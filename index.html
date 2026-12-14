@@ -674,8 +674,10 @@ let LV=LEVELS[5],ISLE=null,skyTex=null;
 function Rad(a){let k=1;for(const l of LV.lobes)k+=l[0]*Math.sin(l[1]*a+l[2]);return LV.r*k;}
 function hW(x,z){const d=Math.hypot(x,z),k=Math.min(1,Math.max(0,(d-70)/130)),s=k*k*(3-2*k),f=LV.hf,q=LV.ph;
   return s*LV.ha*(1+Math.sin(x*.011*f+1.3+q)*Math.cos(z*.013*f+.4+q)+.59*Math.sin((x+z)*.021*f+2.1+q)+.35*Math.cos(x*.034*f-z*.027*f+q));}
-const hAt=(gx,gy,rad)=>{const x=gx-HX,z=gy-HZ,q=rad||9,k=q*.7,f=Math.hypot(x,z)/Rad(Math.atan2(z,x));
-  return Math.max(hW(x,z),hW(x+q,z),hW(x-q,z),hW(x,z+q),hW(x,z-q),hW(x+k,z+k),hW(x-k,z-k),hW(x+k,z-k),hW(x-k,z+k))+1.2-(f>.9?(f-.9)*(f-.9)*1800:0);};
+/* Things rest on the slope itself: their height is the ground averaged under their footprint, and tiltAt leans them to match it. */
+const hG=(x,z)=>{const f=Math.hypot(x,z)/Rad(Math.atan2(z,x));return hW(x,z)-(f>.9?(f-.9)*(f-.9)*1800:0);};
+const hAt=(gx,gy,rad)=>{const x=gx-HX,z=gy-HZ,q=rad||9,k=q*.7;return(hG(x,z)*2+hG(x+q,z)+hG(x-q,z)+hG(x,z+q)+hG(x,z-q)+hG(x+k,z+k)+hG(x-k,z-k)+hG(x+k,z-k)+hG(x-k,z+k))/10+.6;};
+function tiltAt(o,gx,gy,rad,max){const x=gx-HX,z=gy-HZ,q=rad||9,m=max||.5,c=v=>Math.max(-m,Math.min(m,v));o.rotation.order='XZY';o.rotation.x=c(-Math.atan((hG(x,z+q)-hG(x,z-q))/(2*q)));o.rotation.z=c(Math.atan((hG(x+q,z)-hG(x-q,z))/(2*q)));}
 const PLAY=new Set(),BRZ=[];
 /* per-level features: where the gates, vents and rifts sit */
 function levelFeatures(){LV.gateA=null;LV.ventP=null;LV.riftP=null;const cellAt2=(a,f)=>{const q=Rad(a)*f,c=Math.floor((SP.x+Math.cos(a)*q)/CS),r=Math.floor((SP.y+Math.sin(a)*q)/CS);return{c,r,x:c*CS+30,y:r*CS+30};};
@@ -979,7 +981,7 @@ function buildIsland(){if(ISLE){scene.remove(ISLE);(ISLE.userData.big||[]).forEa
   const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));lg.setIndex(li);ISLE.add(new THREE.Mesh(lg,new THREE.MeshBasicMaterial({color:new THREE.Color(fireHex()).multiplyScalar(.62),side:THREE.DoubleSide})));
   const spike=new THREE.MeshPhongMaterial({color:SIDE==='devil'?0xe9e2f5:0x2a0f18,flatShading:true,shininess:10});
   for(let i=0;i<76;i++){const a=r()*TAU,q=Rad(a)*(.965+r()*.03),x=Math.cos(a)*q,z=Math.sin(a)*q,hh=12+r()*32,m=part(cone(1,1,5),spike,x,hW(x,z)-14+hh/2,z,(r()-.5)*.5,r()*3,(r()-.5)*.5);m.scale.set(4+r()*6,hh,4+r()*6);ISLE.add(m);}
-  for(const[bx3,by3]of BRZ){const g=new THREE.Group();g.position.set(bx3-HX,hAt(bx3,by3,15)-1,by3-HZ);
+  for(const[bx3,by3]of BRZ){const g=new THREE.Group();g.position.set(bx3-HX,hAt(bx3,by3,15)-.5,by3-HZ);tiltAt(g,bx3,by3,15,.4);
     g.add(part(cyl(13,15,5,4),0x24121c,0,2.5,0,0,Math.PI/4));g.add(part(cyl(6,11,44,4),0x2e1622,0,26,0,0,Math.PI/4));g.add(part(cyl(13,7,7,8),0x1a0c12,0,51,0));
     for(const sd of[-1,1]){g.add(part(cone(2.6,16,6),0xf0e2c8,sd*13,56,0,0,0,-sd*.7));}
     const f1=part(cone(8,22,8),glow(fireHex()),0,64,0),f2=part(cone(4.5,14,8),glow(0xffd76a),0,61,0);f1.castShadow=f2.castShadow=false;g.add(f1,f2);FLAMES.push(f1,f2);
@@ -1150,7 +1152,7 @@ function towerProto(t,up,sd){sd=sd||SIDE;const key=t+up.join()+sd,hit=protoT[key
   if(d.v){p.add(part(geo('gem',()=>new THREE.OctahedronGeometry(3.4)),glow(d.col),0,58,0,0,0,0,'spin2'));p.add(spr(d.col,34,0,58,0,.9));p.scale.setScalar(d.scale||1);}
   if(d.rar>=4){g.add(part(tor(25,1),glow(RAR[d.rar][2].replace('#','0x')*1),0,2.6,0,Math.PI/2));}
   return protoT[key]=g;}
-function towerMesh(tw){const g=towerProto(tw.t,tw.up).clone();g.position.set(tw.x-HX,hAt(tw.x,tw.y,25),tw.y-HZ);
+function towerMesh(tw){const g=towerProto(tw.t,tw.up).clone();g.position.set(tw.x-HX,hAt(tw.x,tw.y,25),tw.y-HZ);tiltAt(g,tw.x,tw.y,25,.4);
   const u=g.userData=named(g,['pivot','wingL','wingR','flame','bell','ring1','ring2','spin','spin2','orbit','crown']);
   if(tw.k==='choir'){u.pr=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:T[tw.t].col,transparent:true,opacity:0,depthWrite:false}));u.pr.position.y=1.6;g.add(u.pr);}
   return g;}
@@ -1213,7 +1215,7 @@ function sync(rdt){const t=G.time;
       if(b.visible){stretch(b,tw.x-HX,tw.top+hAt(tw.x,tw.y,25),tw.y-HZ,e.x-HX,e.size*1.3+hAt(e.x,e.y),e.y-HZ,(i%2?3.4:1)*(1+tw.ramp*.7));if(i%2===0&&!G.paused)puff(e.x,e.size*1.3,e.y,1,0xffe08a,50,40,.3,90);}}}}
   for(const e of G.enemies){if(!e.m){e.m=devilMesh(e);dyn.add(e.m);}
     const u=e.m.userData,walk=still||e.stun>0||e.at?0:1,ph=e.d*(e.type==='hound'?.16:.2)*(11/e.size)+e.max,sw=Math.sin(ph)*.6*walk;
-    e.m.position.set(e.x-HX,hAt(e.x,e.y,Math.max(9,e.size*.8))+Math.abs(Math.cos(ph))*e.size*.07*walk,e.y-HZ);e.m.rotation.y=-e.ang;
+    e.m.position.set(e.x-HX,hAt(e.x,e.y,Math.max(9,e.size*.8))+Math.abs(Math.cos(ph))*e.size*.07*walk,e.y-HZ);tiltAt(e.m,e.x,e.y,Math.max(9,e.size*.8));e.m.rotation.y=-e.ang;
     const hitA=e.at&&e.stun<=0&&!still?Math.sin(t*11+e.max):null;
     if(u.legL){u.legL.rotation.z=hitA===null?sw:0;u.legR.rotation.z=hitA===null?-sw:0;u.armL.rotation.z=hitA===null?-sw*.7:.9+hitA*.7;u.armR.rotation.z=hitA===null?-.35+sw*.4:1.1-hitA*.8;}
     if(hitA!==null)e.m.position.x+=Math.cos(e.ang)*Math.max(0,hitA)*e.size*.25,e.m.position.z+=Math.sin(e.ang)*Math.max(0,hitA)*e.size*.25;
@@ -1238,7 +1240,7 @@ function sync(rdt){const t=G.time;
   if(G.sel)setRange(selRing,G.sel.x,G.sel.y,G.sel.s.range,true);else selRing.visible=false;
   ghost.visible=ghostRing.visible=false;
   if(G.build&&G.hover&&!G.over&&!drag.on){const{c,r}=G.hover;if(c>=0&&r>=0&&c<COLS&&r<ROWS&&!towerAt(c,r)){const ok=canBuild(c,r)&&G.gold>=T[G.build].cost,x=c*CS+30,y=r*CS+30;
-    setRange(ghostRing,x,y,T[G.build].base.range,ok);if(canBuild(c,r)){ghost.visible=true;ghost.position.set(x-HX,8+hAt(x,y,25),y-HZ);ghost.material.color.setHex(T[G.build].col);}}}
+    setRange(ghostRing,x,y,T[G.build].base.range,ok);if(canBuild(c,r)){ghost.visible=true;ghost.position.set(x-HX,8+hAt(x,y,25),y-HZ);tiltAt(ghost,x,y,25,.4);ghost.material.color.setHex(T[G.build].col);}}}
   if(!still){const a=performance.now()/1000;SPIRE.crown.rotation.z=a*.6;SPIRE.crown.position.y=190+Math.sin(a*1.6)*3;SPIRE.ring.rotation.set(a*.5,a*.8,0);SPIRE.orbit.rotation.y=a*.9;
     const f=.3+Math.sin(a*1.3)*.07;SPIRE.w.wingL.rotation.x=f;SPIRE.w.wingR.rotation.x=-f;SPIRE.lamp.scale.setScalar(1+Math.sin(a*3)*.08);
     if(SPIRE.hero){const q=a*.45,hm=SPIRE.hero,hu=hm.userData,ff=.35+Math.sin(a*5)*.3;hm.position.set(Math.cos(q)*58,112+Math.sin(a*1.1)*9,Math.sin(q)*58);hm.rotation.y=-q-Math.PI/2;if(hu.wingL){hu.wingL.rotation.x=ff;hu.wingR.rotation.x=-ff;}}
