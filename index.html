@@ -390,27 +390,27 @@ const T={
 };
 const TKEYS=Object.keys(T);
 /* PW[tower] = {a: the angels' version, d: the devils' version}, each [name, what it does, change to the tower's stats] */
-const PW={
+const PW={ /* forty powers, no two alike */
   archer:{a:['Guiding Light','Every 4th arrow hits twice as hard and stuns for a moment.',s=>{s.nth=4;s.nthMul=2;s.nthStun=.3;}],d:['Barbed Arrows','Every arrow leaves a wound that bleeds for 5 a second.',s=>{s.burn=Math.max(s.burn||0,5);}]},
   slinger:{a:['Blessed Stones','15% of stones strike for triple damage.',s=>{s.crit=.15;}],d:['Grave Robber','Each kill pays 2 extra gold.',s=>{s.bounty=(s.bounty||0)+2;}]},
   lance:{a:['Judgment','Double damage to archdevils and other bosses.',s=>{s.bossMul=2;}],d:['Impaler','Each strike hurls an ordinary devil a long step backwards.',s=>{s.knock=30;}]},
-  censer:{a:['Sacred Smoke','Devils caught in the blast take 20% more damage from everything for 3 seconds.',s=>{s.curse=.2;}],d:['Brimstone','The blast sets devils alight for 8 a second.',s=>{s.burn=Math.max(s.burn||0,8);}]},
-  choir:{a:['Hymn of Mending','The Spire regains 1.5 health a second.',s=>{s.regen=1.5;}],d:['Dirge of Dread','The song itself wounds: 5 damage a second to every devil in range.',s=>{s.aura=(s.aura||0)+5;}]},
-  thorn:{a:['Rose Briars','Pricked devils are also slowed to 85% speed.',s=>{s.slow=.85;}],d:['Blood Thorns','Half again as much damage, and it ignores armor.',s=>{s.aura*=1.5;s.pierce=true;}]},
-  halo:{a:['Radiant Chain','The light leaps to 2 more devils.',s=>{s.chain+=2;}],d:['Hellfire Ring','Every leap sets its target alight for 8 a second.',s=>{s.burn=Math.max(s.burn||0,8);}]},
+  censer:{a:['Sacred Smoke','Devils caught in the blast take 20% more damage from everything for 3 seconds.',s=>{s.curse=.2;}],d:['Lingering Cinders','Each blast leaves the ground burning for 3 seconds, searing devils that walk through it.',s=>{s.pool=9;}]},
+  choir:{a:['Hymn of Mending','The Spire regains 1.5 health a second.',s=>{s.regen=1.5;}],d:['Dirge of Dread','Devils within the song strike the Spire 30% less hard.',s=>{s.weaken=.3;}]},
+  thorn:{a:['Healing Roses','Every devil that dies among the briars heals the Spire by 3.',s=>{s.bloom=3;}],d:['Blood Thorns','The longer a devil has spent in the thorns, the more they hurt: up to triple.',s=>{s.soak=1;}]},
+  halo:{a:['Radiant Chain','The light leaps to 2 more devils.',s=>{s.chain+=2;}],d:['Backlash','The last devil in the chain is struck twice as hard.',s=>{s.finish=2;}]},
   shrine:{a:['Sanctuary','Devils hit the Spire 12% less hard.',s=>{s.ward=.12;}],d:['Tithe of Souls','Every kill anywhere on the island pays 1 extra gold.',s=>{s.soul=1;}]},
-  frost:{a:['Hoarfrost','The chill bites deeper: devils slow to half speed.',s=>{s.chill=.5;}],d:['Black Ice','Chilled devils take 15% more damage from everything.',s=>{s.curse=.15;}]},
+  frost:{a:['Hoarfrost','The chill bites deeper: devils slow to half speed.',s=>{s.chill=.5;}],d:['Shatter','Devils that are already chilled take 60% more from its shots.',s=>{s.shatter=.6;}]},
   flame:{a:['Purifying Flame','The fire burns away a devil’s armor.',s=>{s.shred=true;}],d:['Wildfire','A devil it kills bursts, hurting those nearby for a quarter of its health.',s=>{s.boom=.25;}]},
   bell:{a:['Peal of Awe','The stun lasts nearly twice as long.',s=>{s.stun=.6;}],d:['Death Knell','Ordinary devils under 12% health are finished at once.',s=>{s.exec=.12;}]},
-  ballista:{a:['Sunbolt','The bolt strikes two devils at once.',s=>{s.multi=2;}],d:['Bone Breaker','A quarter of bolts strike for triple damage.',s=>{s.crit=.25;}]},
-  beam:{a:['Sunfire','The beam heats up much further.',s=>{s.ramp+=1.2;}],d:['Soul Drain','Its target is slowed to 70% speed.',s=>{s.chill=.7;}]},
-  storm:{a:['Thunder of Heaven','Each jolt stuns twice as long.',s=>{s.stun=.3;}],d:['Chain Curse','Struck devils take 20% more damage from everything for 3 seconds.',s=>{s.curse=.2;}]},
-  meteor:{a:['Falling Star','A wider blast that stuns for 0.4 seconds.',s=>{s.splash+=20;s.stun=.4;}],d:['Hellstone','The fire it leaves burns for 22 a second.',s=>{s.burn=22;}]},
-  reliquary:{a:['Relic of Grace','The Spire regains 3 health a second.',s=>{s.regen=3;}],d:['Hoard','Earns 20 more gold every wave.',s=>{s.income+=20;}]},
-  sentinel:{a:['Vigilant','Longer reach and faster strikes.',s=>{s.range+=50;s.rate*=.85;}],d:['Reaper','Finishes devils under 25% health, and each kill pays 3 gold.',s=>{s.exec=.25;s.bounty=(s.bounty||0)+3;}]},
-  seraphim:{a:['Six Wings','A third beam.',s=>{s.beams+=1;}],d:['Balefire','The beams ignore armor and leave devils burning for 20 a second.',s=>{s.pierce=true;s.burn=20;}]},
-  archangel:{a:['Host of Heaven','Arrows at three devils at once.',s=>{s.multi=3;}],d:['Tyrant','Grows 2% stronger with every kill, up to double.',s=>{s.grow=.02;}]},
-  trumpet:{a:['The Last Call','The blast reaches 10 devils and stuns each one.',s=>{s.chain=10;s.stun=.2;}],d:['Horn of Ruin','Each leap burns and throws ordinary devils backwards.',s=>{s.burn=10;s.knock=16;}]}};
+  ballista:{a:['Sunbolt','The bolt strikes two devils at once.',s=>{s.multi=2;}],d:['Run Through','The bolt carries on through its target, hitting every devil in a line behind it.',s=>{s.lineP=.7;}]},
+  beam:{a:['Sunfire','The beam heats up much further.',s=>{s.ramp+=1.2;}],d:['Soul Leech','The Spire is healed by 5% of the damage the beam deals.',s=>{s.leech=.05;}]},
+  storm:{a:['First Thunder','The first devil struck takes 75% more damage.',s=>{s.opener=1.75;}],d:['Forked Sparks','Each jolt arcs into devils standing close by for 35% of its damage.',s=>{s.arc=.35;}]},
+  meteor:{a:['Crater','The impact leaves a crater for 4 seconds that slows devils crossing it to 60% speed.',s=>{s.crater=.6;}],d:['Bullseye','Devils at the heart of the blast take double damage.',s=>{s.eye=2;}]},
+  reliquary:{a:['Relic of Grace','The Spire is repaired by a further 5% after every wave.',s=>{s.mend=.05;}],d:['Usury','After every wave, pays 3% of the gold you are holding (up to 60).',s=>{s.interest=.03;}]},
+  sentinel:{a:['Vigilant','Longer reach and faster strikes.',s=>{s.range+=50;s.rate*=.85;}],d:['Reaper','A kill readies its next strike at once.',s=>{s.reset=true;}]},
+  seraphim:{a:['Six Wings','A third beam.',s=>{s.beams+=1;}],d:['Balefire','The beams burn straight through armor.',s=>{s.pierce=true;}]},
+  archangel:{a:['Rally the Host','Towers within its range attack 15% faster.',s=>{s.haste=.15;}],d:['Tyrant','Grows 2% stronger with every kill, up to double.',s=>{s.grow=.02;}]},
+  trumpet:{a:['Day of Wrath','Deals 1.5% more damage for every 1% of health the Spire has lost.',s=>{s.wrath=1.5;}],d:['Terror','Ordinary devils it strikes turn and flee for a moment.',s=>{s.fear=.8;}]}};
 const pwOf=(t,side)=>PW[t][side==='devil'?'d':'a'];
 const paths=t=>PATHS[t],tcost=(t,p,i)=>Math.round((20+T[t].cost*[.5,1,2][i])/5)*5;
 
@@ -531,8 +531,10 @@ function stats(tw,side){side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({}
   if(G.cfg.perk==='hunt'&&d.kind==='archer')s.dmg*=1.2;
   const m=1+.1*(((G.cfg.stars||{})[tw.t]||1)-1);if(m>1){if(s.dmg)s.dmg*=m;if(s.aura)s.aura*=m;if(s.income)s.income=Math.round(s.income*m);if(d.kind==='choir')s.range=Math.round(s.range*(1+(m-1)*.6));}return s;}
 function mkTower(t,c,r,up,spent){return{id:uid++,t,k:T[t].kind,c,r,up:[0,1,2,3].map(i=>(up&&up[i])|0),spent:spent||T[t].cost,x:c*CS+30,y:r*CS+30,cd:0,ang:-Math.PI/2,pulse:0,ramp:0,last:null,tg:[],buff:1};}
-function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.soul+=tw.s.soul||0;tw.buff=1;tw.top=40+5*(tw.up[0]+tw.up[1]+tw.up[2]+tw.up[3]);if(tw.s.ward)G.ward=Math.max(G.ward,tw.s.ward);}
-  for(const sh of G.towers){if(!sh.s.buff)continue;for(const tw of G.towers){if(tw===sh||tw.k==='shrine')continue;if((tw.x-sh.x)**2+(tw.y-sh.y)**2<=sh.s.range**2)tw.buff=Math.max(tw.buff,1+sh.s.buff);}}}
+function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.soul+=tw.s.soul||0;tw.buff=1;tw.haste=1;tw.top=40+5*(tw.up[0]+tw.up[1]+tw.up[2]+tw.up[3]);if(tw.s.ward)G.ward=Math.max(G.ward,tw.s.ward);}
+  for(const sh of G.towers){if(!sh.s.buff)continue;for(const tw of G.towers){if(tw===sh||tw.k==='shrine')continue;if((tw.x-sh.x)**2+(tw.y-sh.y)**2<=sh.s.range**2)tw.buff=Math.max(tw.buff,1+sh.s.buff);}}
+  for(const sh of G.towers){if(!sh.s.haste)continue;for(const tw of G.towers){if(tw!==sh&&(tw.x-sh.x)**2+(tw.y-sh.y)**2<=sh.s.range**2)tw.haste=Math.max(tw.haste,1+sh.s.haste);}}
+  G.blooms=G.towers.filter(t=>t.s.bloom);}
 function canUp(tw,p){const n=tw.up[p];return n<3&&!(n>=1&&tw.up.some((v,i)=>i!==p&&v>1));}
 function fresh(s){s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.children[0]);
   if(s.cfg&&s.cfg.level===undefined)s.cfg.level=5;const lvl=s.cfg?s.cfg.level:LV.n,sd=s.cfg&&s.cfg.side==='devil'?'devil':s.cfg?'angel':SIDE,turn=sd!==SIDE;SIDE=sd;if(turn&&scene)buildSpire();if(lvl!==LV.n)setLevel(lvl);else if(turn&&scene)buildIsland();
@@ -550,19 +552,19 @@ function spawn(type){const d=E[type],hp=Math.round(d.hp*hpMul(G.wave+LV.shift)*L
   if(LV.riftP&&LV.riftP.length&&!(d.cost>1)&&Math.random()<.34){const v=LV.riftP[Math.random()*LV.riftP.length|0],dx=SP.x-v.x,dy=SP.y-v.y;far=Math.hypot(dx,dy);R={sx:v.x,sy:v.y,ang:Math.atan2(dy,dx),total:far-36-d.size*.6-Math.random()*8};}
   G.enemies.push({type,R,d:0,hp,max:hp,spd:d.spd*LV.spd,armor:d.armor||0,gold:d.gold,size:d.size,col:d.col,cost:d.cost||1,atk:(d.atk||4)*2*G.df.atk,heal:d.heal||0,slow:1,chill:1,chillT:0,stun:0,burn:0,burnT:0,x:R.sx,y:R.sy,ang:R.ang});
   G.fx.push({line:true,x:R.sx,y:R.sy,h:0,x2:R.sx,y2:R.sy,h2:d.size*5,t:0,dur:.5,col:foeCol(),w:d.size*.5,op:.7},{x:R.sx,y:R.sy,r:d.size*3,t:0,dur:.5,col:foeCol()});puff(R.sx,4,R.sy,10,foeCol(),40,70,.7,60);}
-function hurt(e,amt){if(e.dead)return;e.unhit=0;e.hp-=amt*(1+(e.vuln||0));if(e.hp<=0){e.dead=true;e.slain=true;{const gg=e.gold+(G.cfg.perk==='gold'?1:0)+(G.soul||0);G.gold+=gg;G.pops=G.pops||[];if(G.pops.length<8&&(gg>=10||!G.pops.length))G.pops.push({x:e.x,y:e.y,h:e.size*2.4,t:0,s:'+'+gg});}bump('kills');if(e.cost>1)bump('boss');if(e.type==='fallen')bump('fallen');G.fx.push({x:e.x,y:e.y,r:e.size*2.2,t:0,dur:.45,col:0xf5c451});G.fx.push({glow:true,x:e.x,y:e.y,h:e.size,r:e.size*4.5,col:foeCol(),t:0,dur:.35});puff(e.x,e.size,e.y,e.cost>1?90:14,foeCol(),80,90,.8,150);puff(e.x,e.size*1.5,e.y,5,0xffd070,40,70,.6,60);}}
+function hurt(e,amt){if(e.dead)return;e.unhit=0;e.hp-=amt*(1+(e.vuln||0));if(e.hp<=0){e.dead=true;e.slain=true;if(G.blooms)for(const b of G.blooms)if(!(b.off>0)&&(e.x-b.x)**2+(e.y-b.y)**2<=b.s.range**2)G.lives=Math.min(G.maxHp,G.lives+b.s.bloom);{const gg=e.gold+(G.cfg.perk==='gold'?1:0)+(G.soul||0);G.gold+=gg;G.pops=G.pops||[];if(G.pops.length<8&&(gg>=10||!G.pops.length))G.pops.push({x:e.x,y:e.y,h:e.size*2.4,t:0,s:'+'+gg});}bump('kills');if(e.cost>1)bump('boss');if(e.type==='fallen')bump('fallen');G.fx.push({x:e.x,y:e.y,r:e.size*2.2,t:0,dur:.45,col:0xf5c451});G.fx.push({glow:true,x:e.x,y:e.y,h:e.size,r:e.size*4.5,col:foeCol(),t:0,dur:.35});puff(e.x,e.size,e.y,e.cost>1?90:14,foeCol(),80,90,.8,150);puff(e.x,e.size*1.5,e.y,5,0xffd070,40,70,.6,60);}}
 function hit(e,dmg,pierce){hurt(e,Math.max(1,dmg-(pierce?0:e.armor)));}
 /* a hit plus whatever the tower's stats add: fire, stun, chill, finishing blow */
 function strike(e,s,dmg,tw){if(s.shred)e.armor=0;
   if(tw&&s.nth){tw.n=(tw.n||0)+1;if(tw.n%s.nth===0){dmg*=s.nthMul||2;if(s.nthStun)e.stun=Math.max(e.stun,s.nthStun*(e.cost>1?.4:1));}}
   if(s.crit&&Math.random()<s.crit){dmg*=3;G.fx.push({glow:true,x:e.x,y:e.y,h:e.size*1.5,r:46,col:0xffffff,t:0,dur:.2});}
-  if(tw&&s.grow)dmg*=1+Math.min(1,(tw.kills||0)*s.grow);
+  if(tw&&s.grow)dmg*=1+Math.min(1,(tw.kills||0)*s.grow);if(s.shatter&&e.chillT>0)dmg*=1+s.shatter;if(s.wrath)dmg*=1+(1-G.lives/G.maxHp)*s.wrath;
   hit(e,dmg*(s.bossMul&&e.cost>1?s.bossMul:1),s.pierce);
-  if(e.dead){if(tw)tw.kills=(tw.kills||0)+1;if(s.bounty)G.gold+=s.bounty;
+  if(e.dead){if(tw){tw.kills=(tw.kills||0)+1;if(s.reset)tw.cd=0;}if(s.bounty)G.gold+=s.bounty;
     if(s.boom){G.fx.push({x:e.x,y:e.y,r:58,t:0,dur:.4,col:0xff7a2a,fill:true});for(const o of G.enemies){if(o.dead||o===e)continue;if((o.x-e.x)**2+(o.y-e.y)**2<=3364)hurt(o,e.max*s.boom*(o.cost>1?.3:1));}}return;}
   if(s.burn){e.burn=Math.max(e.burn,s.burn);e.burnT=3;}if(s.stun)e.stun=Math.max(e.stun,s.stun*(e.cost>1?.4:1));
   if(s.chill){e.chill=Math.min(e.chill,s.chill);e.chillT=1.6;}if(s.curse){e.curse=Math.max(e.curse||0,s.curse);e.curseT=3;}
-  if(s.knock&&e.cost<=1&&!e.at)e.d=Math.max(0,e.d-s.knock);
+  if(s.knock&&e.cost<=1&&!e.at)e.d=Math.max(0,e.d-s.knock);if(s.fear&&e.cost<=1&&!e.at&&!(e.fearCd>0)){e.fear=s.fear;e.fearCd=4;}
   if(s.exec&&e.cost<=1&&e.hp<e.max*s.exec)hurt(e,e.hp+1);}
 const soft=e=>Math.max(.35,1-e.armor*.08);
 function pick(tw,range,n,strong){const a=[];for(const e of G.enemies){if(e.dead)continue;const dx=e.x-tw.x,dy=e.y-tw.y;if(dx*dx+dy*dy<=range*range)a.push(e);}
@@ -574,42 +576,46 @@ function step(dt){
   if(G.active){G.clock+=dt;while(G.queue.length&&G.queue[0].at<=G.clock)spawn(G.queue.shift().type);}
   const choirs=G.towers.filter(t=>t.k==='choir');
   if(G.cfg.perk==='hp')G.lives=Math.min(G.maxHp,G.lives+2*dt);
-  for(const e of G.enemies){e.slow=1;e.vuln=0;if(e.curseT>0){e.curseT-=dt;e.vuln=e.curse;}else e.curse=0;if(e.chillT>0){e.chillT-=dt;e.slow=e.chill;}else e.chill=1;for(const h of choirs){const rg=h.s.range,dx=e.x-h.x,dy=e.y-h.y;if(dx*dx+dy*dy<=rg*rg){e.slow=Math.min(e.slow,h.s.slow);if(h.s.vuln)e.vuln=Math.max(e.vuln,h.s.vuln);}}
+  if(G.pools){for(const q of G.pools)q.t-=dt;G.pools=G.pools.filter(q=>q.t>0);}
+  for(const e of G.enemies){e.slow=1;e.vuln=0;e.weak=0;if(e.fearCd>0)e.fearCd-=dt;if(G.pools)for(const q of G.pools){if((e.x-q.x)**2+(e.y-q.y)**2<=q.r*q.r){if(q.burn)hurt(e,q.burn*dt);if(q.slow)e.slow=Math.min(e.slow,q.slow);}}if(e.curseT>0){e.curseT-=dt;e.vuln=e.curse;}else e.curse=0;if(e.chillT>0){e.chillT-=dt;e.slow=e.chill;}else e.chill=1;for(const h of choirs){const rg=h.s.range,dx=e.x-h.x,dy=e.y-h.y;if(dx*dx+dy*dy<=rg*rg){e.slow=Math.min(e.slow,h.s.slow);if(h.s.vuln)e.vuln=Math.max(e.vuln,h.s.vuln);if(h.s.weaken)e.weak=Math.max(e.weak,h.s.weaken);if(h.s.soak)e.soak=Math.min(2,(e.soak||0)+dt*.5);}}
     if(e.burnT>0){e.burnT-=dt;hurt(e,e.burn*dt);}
     if(LV.regen&&!e.dead){e.unhit=(e.unhit||0)+dt;if(e.unhit>2&&e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*LV.regen*dt);if(Math.random()<.05)puff(e.x,e.size*2,e.y,1,0x9be06a,8,30,.5,-10);}}
     if(e.heal&&!e.dead){const amt=e.heal*hpMul(G.wave+LV.shift)*dt;for(const o of G.enemies){if(o===e||o.dead||o.hp>=o.max)continue;if((o.x-e.x)**2+(o.y-e.y)**2<8100){o.hp=Math.min(o.max,o.hp+amt);if(Math.random()<.04)puff(o.x,o.size*2,o.y,1,0x6fffb0,8,30,.5,-10);}}}
-    if(e.stun>0)e.stun-=dt;else if(e.d<e.R.total)e.d=Math.min(e.R.total,e.d+e.spd*e.slow*dt);
-    else if(!e.dead){e.at=true;G.hurt=true;G.lives=Math.max(0,G.lives-e.atk*e.slow*(1-(G.ward||0))*dt);if(Math.random()<dt*4)puff(e.x+Math.cos(e.ang)*e.size,e.size*1.5,e.y+Math.sin(e.ang)*e.size,3,0xffb060,60,50,.35,120);
+    if(e.stun>0)e.stun-=dt;else if(e.fear>0&&!e.at){e.fear-=dt;e.d=Math.max(0,e.d-e.spd*.9*dt);}else if(e.d<e.R.total)e.d=Math.min(e.R.total,e.d+e.spd*e.slow*dt);
+    else if(!e.dead){e.at=true;G.hurt=true;G.lives=Math.max(0,G.lives-e.atk*e.slow*(1-(G.ward||0))*(1-(e.weak||0))*dt);if(Math.random()<dt*4)puff(e.x+Math.cos(e.ang)*e.size,e.size*1.5,e.y+Math.sin(e.ang)*e.size,3,0xffb060,60,50,.35,120);
       G.flashCd-=dt;if(G.flashCd<=0){G.flashCd=.45;G.fx.push({glow:true,x:SP.x,y:SP.y,h:50,r:170,col:0xff3a2a,t:0,dur:.4});}}
     const p=posAt(e.R,e.d);e.x=p.x;e.y=p.y;e.ang=p.ang;}
   G.spireCd-=dt;if(G.spireCd<=0){const e=pick(SP,150,1,false)[0];if(e){const wr=G.cfg.perk==='bolt'?2:1;G.spireCd=.8/wr;zap(SP.x,SP.y,125,e.x,e.y,e.size*1.4,0xffd76a);hit(e,(22+2*G.wave)*wr,true);}}
   for(const tw of G.towers){const s=tw.s,bf=tw.buff*(G.storm?.55:1);if(tw.off>0){tw.off-=dt;tw.tg=[];if(!still&&Math.random()<.2)puff(tw.x,tw.top,tw.y,1,0x777777,8,26,.9,-4);continue;}if(s.regen)G.lives=Math.min(G.maxHp,G.lives+s.regen*dt);if(tw.k==='shrine')continue;
-    if(tw.k==='choir'){tw.pulse=(tw.pulse+dt*.8)%1;if(s.aura)for(const e of G.enemies){if((e.x-tw.x)**2+(e.y-tw.y)**2<=s.range*s.range)hurt(e,s.aura*bf*dt*(s.pierce?1:soft(e)));}continue;}
+    if(tw.k==='choir'){tw.pulse=(tw.pulse+dt*.8)%1;if(s.aura)for(const e of G.enemies){if((e.x-tw.x)**2+(e.y-tw.y)**2<=s.range*s.range)hurt(e,s.aura*bf*dt*(s.pierce?1:soft(e))*(s.soak?1+(e.soak||0):1));}continue;}
     if(tw.k==='beam'){const tg=pick(tw,s.range,s.beams,false);if(tg[0]&&tg[0]===tw.last)tw.ramp=Math.min(2,tw.ramp+dt);else tw.ramp=0;tw.last=tg[0]||null;tw.tg=tg;
-      const m=1+(s.ramp-1)*tw.ramp/2;for(const e of tg){hurt(e,s.dmg*m*bf*dt*(s.pierce?1:soft(e)));if(s.burn){e.burn=Math.max(e.burn,s.burn);e.burnT=1.5;}if(s.chill){e.chill=Math.min(e.chill,s.chill);e.chillT=.4;}if(s.curse){e.curse=Math.max(e.curse||0,s.curse);e.curseT=1;}}continue;}
-    tw.cd-=dt*(G.storm?.55:1);if(tw.cd>0)continue;const tg=pick(tw,s.range,s.multi||1,s.strong);if(!tg.length)continue;
+      const m=1+(s.ramp-1)*tw.ramp/2;for(const e of tg){const bd=s.dmg*m*bf*dt*(s.pierce?1:soft(e));hurt(e,bd);if(s.leech)G.lives=Math.min(G.maxHp,G.lives+bd*s.leech);if(s.burn){e.burn=Math.max(e.burn,s.burn);e.burnT=1.5;}if(s.chill){e.chill=Math.min(e.chill,s.chill);e.chillT=.4;}if(s.curse){e.curse=Math.max(e.curse||0,s.curse);e.curseT=1;}}continue;}
+    tw.cd-=dt*(G.storm?.55:1)*(tw.haste||1);if(tw.cd>0)continue;const tg=pick(tw,s.range,s.multi||1,s.strong);if(!tg.length)continue;
     const e=tg[0],dmg=s.dmg*bf;tw.cd=s.rate;tw.ang=Math.atan2(e.y-tw.y,e.x-tw.x);
     if(tw.k==='archer'){for(const o of tg)G.shots.push({ball:true,x:tw.x,y:tw.y,e:o,dmg,st:s,tw,col:T[tw.t].col});}
-    else if(tw.k==='lance'){for(const e of tg){const lh=tw.top-10;G.fx.push({line:true,x:tw.x,y:tw.y,h:lh,x2:e.x,y2:e.y,h2:e.size*1.4,t:0,dur:.25,col:0xffffff,w:1.4},{line:true,x:tw.x,y:tw.y,h:lh,x2:e.x,y2:e.y,h2:e.size*1.4,t:0,dur:.3,col:0xffd76a,w:4.5,op:.35},{glow:true,x:e.x,y:e.y,h:e.size*1.4,r:60,col:0xfff0c0,t:0,dur:.25});puff(e.x,e.size*1.4,e.y,8,0xfff0c0,70,50,.4,90);strike(e,s,dmg,tw);}}
+    else if(tw.k==='lance'){for(const e of tg){const lh=tw.top-10;G.fx.push({line:true,x:tw.x,y:tw.y,h:lh,x2:e.x,y2:e.y,h2:e.size*1.4,t:0,dur:.25,col:0xffffff,w:1.4},{line:true,x:tw.x,y:tw.y,h:lh,x2:e.x,y2:e.y,h2:e.size*1.4,t:0,dur:.3,col:0xffd76a,w:4.5,op:.35},{glow:true,x:e.x,y:e.y,h:e.size*1.4,r:60,col:0xfff0c0,t:0,dur:.25});puff(e.x,e.size*1.4,e.y,8,0xfff0c0,70,50,.4,90);const ex=e.x,ey=e.y;strike(e,s,dmg,tw);
+      if(s.lineP){const L=Math.hypot(ex-tw.x,ey-tw.y)||1,ux=(ex-tw.x)/L,uy=(ey-tw.y)/L;G.fx.push({line:true,x:ex,y:ey,h:e.size*1.4,x2:ex+ux*130,y2:ey+uy*130,h2:10,t:0,dur:.25,col:0xffd76a,w:2.5,op:.5});for(const o of G.enemies){if(o.dead||o===e)continue;const t=(o.x-tw.x)*ux+(o.y-tw.y)*uy;if(t>L&&t<L+130&&Math.abs((o.x-tw.x)*uy-(o.y-tw.y)*ux)<13)strike(o,s,dmg*s.lineP,tw);}}}}
     else if(tw.k==='censer'){const lead=posAt(e.R,Math.min(e.R.total,e.d+(e.stun>0?0:e.spd*e.slow*.55)));tw.ang=Math.atan2(lead.y-tw.y,lead.x-tw.x);
       G.shots.push({x0:tw.x,y0:tw.y,x:tw.x,y:tw.y,h:0,tx:lead.x,ty:lead.y,t:0,dur:.55,dmg,r:s.splash,st:s,tw});}
-    else{let cur=e,d2=dmg,px=tw.x,py=tw.y,ph=tw.top;const seen=new Set();
-      for(let i=0;i<s.chain&&cur;i++){seen.add(cur);zap(px,py,ph,cur.x,cur.y,cur.size*1.4,0x9fd0ff);strike(cur,s,d2,tw);
-        px=cur.x;py=cur.y;ph=cur.size*1.4;if(!s.nofall)d2*=.8;let nx=null,nd=s.jump*s.jump;
-        for(const o of G.enemies){if(o.dead||seen.has(o))continue;const q=(o.x-px)**2+(o.y-py)**2;if(q<nd){nd=q;nx=o;}}cur=nx;}}}
+    else{const ch=[],seen=new Set();let cur=e,px=tw.x,py=tw.y;
+      for(let i=0;i<s.chain&&cur;i++){seen.add(cur);ch.push(cur);px=cur.x;py=cur.y;let nx=null,nd=s.jump*s.jump;for(const o of G.enemies){if(o.dead||seen.has(o))continue;const q=(o.x-px)**2+(o.y-py)**2;if(q<nd){nd=q;nx=o;}}cur=nx;}
+      let d2=dmg,ph=tw.top;px=tw.x;py=tw.y;ch.forEach((c,i)=>{const cx=c.x,cy=c.y;zap(px,py,ph,cx,cy,c.size*1.4,0x9fd0ff);strike(c,s,d2*(i===0&&s.opener?s.opener:1)*(s.finish&&ch.length>1&&i===ch.length-1?s.finish:1),tw);
+        if(s.arc)for(const o of G.enemies){if(o.dead||o===c)continue;if((o.x-cx)**2+(o.y-cy)**2<=1296){hurt(o,d2*s.arc*soft(o));if(Math.random()<.5)zap(cx,cy,c.size*1.4,o.x,o.y,o.size*1.2,0xfff2b0);}}
+        px=cx;py=cy;ph=c.size*1.4;if(!s.nofall)d2*=.8;});}}
   for(const s of G.shots){
     if(s.ball){if(s.e.dead){s.done=true;continue;}const dx=s.e.x-s.x,dy=s.e.y-s.y,dist=Math.hypot(dx,dy),mv=560*dt;
       if(dist<=mv+6){strike(s.e,s.st,s.dmg,s.tw);s.done=true;puff(s.e.x,s.e.size*1.3,s.e.y,3,0xffe08a,50,40,.3,90);}else{s.x+=dx/dist*mv;s.y+=dy/dist*mv;}}
     else{s.t+=dt;const u=Math.min(1,s.t/s.dur);s.x=s.x0+(s.tx-s.x0)*u;s.y=s.y0+(s.ty-s.y0)*u;s.h=Math.sin(u*Math.PI)*110;
       if(u>=1){s.done=true;G.fx.push({x:s.tx,y:s.ty,r:s.r,t:0,dur:.4,col:0xff9a4d,fill:true},{x:s.tx,y:s.ty,r:s.r*1.25,t:0,dur:.5,col:0xffc070},{glow:true,x:s.tx,y:s.ty,h:14,r:s.r*3.2,col:0xff8a3a,t:0,dur:.35});puff(s.tx,8,s.ty,26,0xff8a2a,150,110,.7,220);
-        for(const e of G.enemies){if(e.dead)continue;const dx=e.x-s.tx,dy=e.y-s.ty;if(dx*dx+dy*dy<=s.r*s.r)strike(e,s.st,s.dmg,s.tw);}}}}
+        for(const e of G.enemies){if(e.dead)continue;const dx=e.x-s.tx,dy=e.y-s.ty;if(dx*dx+dy*dy<=s.r*s.r)strike(e,s.st,s.dmg*(s.st.eye&&dx*dx+dy*dy<=s.r*s.r*.2?s.st.eye:1),s.tw);}
+        if(s.st.pool||s.st.crater){G.pools=G.pools||[];if(s.st.pool){G.pools.push({x:s.tx,y:s.ty,r:s.r,t:3,burn:s.st.pool});G.fx.push({pool:true,x:s.tx,y:s.ty,r:s.r,t:0,dur:3,col:0xc8401a,op:.4});}if(s.st.crater){G.pools.push({x:s.tx,y:s.ty,r:s.r,t:4,slow:s.st.crater});G.fx.push({pool:true,x:s.tx,y:s.ty,r:s.r,t:0,dur:4,col:0x140c12,op:.55});}}}}}
   for(const f of G.fx)f.t+=dt;
   G.shots=G.shots.filter(s=>!s.done||(drop(s),false));
   G.fx=G.fx.filter(f=>f.t<f.dur||(drop(f),false));
   G.enemies=G.enemies.filter(e=>{if(!e.dead)return true;if(e.slain&&e.m){G.fx.push({fall:true,m:e.m,t:0,dur:.6});e.m=null;}else drop(e);return false;});
   if(G.lives<=0&&!G.over){G.over=true;G.active=false;saveBest(G.wave-1);
     sfx('fall');show('The Spire has fallen','The devils of wave '+G.wave+' tore it down. You held back '+(G.wave-1)+'.',[['Choose a level','levels',true],['Back to the lobby','restart']]);return;}
-  if(G.active&&!G.queue.length&&!G.enemies.length){G.active=false;G.lives=Math.min(G.maxHp,G.lives+G.maxHp*.1);G.gold+=40+6*G.wave+G.towers.reduce((a,t)=>a+(t.s.income||0),0);bump('waves');peak('best',G.wave);if(!G.hurt)bump('clean');if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hard',G.wave);if(G.cfg.diff==='nightmare')peak('nm',G.wave);G.hurt=false;store();checkTasks();saveRun();
+  if(G.active&&!G.queue.length&&!G.enemies.length){G.active=false;G.lives=Math.min(G.maxHp,G.lives+G.maxHp*.1);G.gold+=40+6*G.wave+G.towers.reduce((a,t)=>a+(t.s.income||0),0);for(const t of G.towers){if(t.s.mend)G.lives=Math.min(G.maxHp,G.lives+G.maxHp*t.s.mend);if(t.s.interest)G.gold+=Math.min(60,Math.floor(G.gold*t.s.interest));}bump('waves');peak('best',G.wave);if(!G.hurt)bump('clean');if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hard',G.wave);if(G.cfg.diff==='nightmare')peak('nm',G.wave);G.hurt=false;store();checkTasks();saveRun();
     saveBest(G.wave);G.autoT=1.2;
     if(G.wave===LV.waves&&!G.won){G.won=true;G.paused=true;peak('lv',LV.n+1);if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hardwin',1);SAVE.lv=Math.max(SAVE.lv,Math.min(LEVELS.length-1,LV.n+1));store();checkTasks();const nx=LEVELS[LV.n+1];
       show(LV.final?'The Fallen One is cast down':'Level '+(LV.n+1)+' cleared: '+LV.name,nx?'The Spire stands. '+nx.name+' is now open.':'All six islands are held. More devils are coming if you want to see how long the host can last.',(nx?[['Next level','next',true]]:[]).concat([['Choose a level','levels',!nx],['Keep going','resume'],['Back to the lobby','restart']]));}}
@@ -1231,10 +1237,12 @@ function sync(rdt){const t=G.time;
     if(!f.m){f.own=true;
       if(f.line){f.m=new THREE.Mesh(rodGeo,new THREE.MeshBasicMaterial({color:f.col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));stretch(f.m,f.x-HX,f.h+hAt(f.x,f.y),f.y-HZ,f.x2-HX,f.h2+hAt(f.x2,f.y2),f.y2-HZ,f.w);}
       else if(f.glow){f.m=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:f.col,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));f.m.position.set(f.x-HX,f.h+hAt(f.x,f.y),f.y-HZ);}
+      else if(f.pool){f.m=new THREE.Mesh(geo('pooldisc',()=>new THREE.CircleGeometry(1,28)),new THREE.MeshBasicMaterial({color:f.col,transparent:true,depthWrite:false}));f.m.rotation.x=-Math.PI/2;f.m.scale.set(f.r,f.r,1);f.m.position.set(f.x-HX,hAt(f.x,f.y,f.r*.6)+2.5,f.y-HZ);}
       else{f.m=new THREE.Mesh(f.fill?domeGeo:ringGeo,new THREE.MeshBasicMaterial({color:f.col,transparent:true,depthWrite:false,blending:f.fill?THREE.AdditiveBlending:THREE.NormalBlending}));f.m.position.set(f.x-HX,hAt(f.x,f.y)+(f.fill?0:4),f.y-HZ);}
       dyn.add(f.m);}
     if(f.line)f.m.material.opacity=(f.op||1)*(1-u);
     else if(f.glow){const r=f.r*(.6+.7*u);f.m.scale.set(r,r,1);f.m.material.opacity=(1-u)*.35;}
+    else if(f.pool)f.m.material.opacity=f.op*Math.min(1,(1-u)*3);
     else if(f.fill){const r=f.r*(.45+.55*u);f.m.scale.set(r,r*.7,r);f.m.material.opacity=(1-u)*.28;}
     else{const r=Math.max(.5,f.r*u);f.m.scale.set(r,1,r);f.m.material.opacity=1-u;}}
   if(G.sel)setRange(selRing,G.sel.x,G.sel.y,G.sel.s.range,true);else selRing.visible=false;
