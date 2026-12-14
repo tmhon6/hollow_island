@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Hollow Island</title>
-<meta name="claude:search" content="Hollow Island is a 3D angels versus devils tower defense game. Devils come from every side toward the Spire in the middle of the board, with no fixed lanes. You can fight as the angels or as the devils, which changes the towers, the Spire, the characters and who attacks. Six levels, each its own floating island with different terrain, colours and devils, unlock one after another. The lobby is a small floating island you walk around as your own character, with a gate, an armory, a summoning dais, a task board and a mirror where you customize your look. From it you choose a character, set the difficulty, save or continue a battle or start a new game, and spend coins, earned by completing tasks, to roll for new towers gacha-style from a roster of twenty; each tower has four upgrade paths of its own, its own look, and a power of its own that is different on the angels’ side and the devils’ side. The islands, the lobby and your character dress for the season it is, with snow in winter, blossom in spring, fireflies in summer and falling leaves in autumn. It plays its own generated soundtrack that changes between the lobby, battle and boss waves, with a music on/off button. Drag to turn the camera and scroll to zoom. A floating island with hills and a burning coast, in dusk violet, gold and crimson; forty waves ending in a final boss, then endless play. Also called a TD or lane defense game.">
+<meta name="claude:search" content="Hollow Island is a 3D angels versus devils tower defense game. Devils come from every side toward the Spire in the middle of the board, with no fixed lanes. You can fight as the angels or as the devils, which changes the towers, the Spire, the characters and who attacks. Six levels, each its own floating island with different terrain, colours and devils, unlock one after another. The lobby is a small floating island you walk around as your own character, with a gate, an armory, a summoning dais, a task board and a mirror where you customize your look. From it you choose a character, set the difficulty, save or continue a battle or start a new game, and spend coins, earned by completing tasks, to roll for new towers gacha-style from a roster of twenty; there are 36 towers, each with four upgrade paths of its own, its own look, and a power of its own that is different on the angels’ side and the devils’ side. The islands, the lobby and your character dress for the season it is, with snow in winter, blossom in spring, fireflies in summer and falling leaves in autumn. It plays its own generated soundtrack that changes between the lobby, battle and boss waves, with a music on/off button. Drag to turn the camera and scroll to zoom. A floating island with hills and a burning coast, in dusk violet, gold and crimson; forty waves ending in a final boss, then endless play. Also called a TD or lane defense game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -88,6 +88,21 @@ body.lobby .board{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(
 #menu[hidden]{display:none}
 #toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;max-width:92%;background:rgba(27,23,48,.95);border:1px solid var(--lamp);color:var(--lamp);padding:7px 14px;font-weight:700;text-align:center;pointer-events:none}
 #toast[hidden]{display:none}
+.qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.qh span{font:400 12.5px 'Alegreya Sans',system-ui,sans-serif;color:var(--dim);letter-spacing:0;text-transform:none}
+.gifts{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.gifts li{display:grid;gap:1px;justify-items:center;padding:5px 2px 6px;border:2px solid #0c0914;border-radius:9px;background:linear-gradient(180deg,#2c2548,#201a36);box-shadow:0 3px 0 #0c0914;font-size:12px}
+.gifts li b{color:var(--lamp);font-size:14px}.gifts li small{color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}.gifts li em{font-style:normal;color:var(--dim);font-size:11.5px}
+.gifts li.had{opacity:.5}.gifts li.now{background:linear-gradient(180deg,#8a6a1c,#5a4310);border-color:var(--lamp)}.gifts li:last-child b{font-size:16px}.gifts .btn{padding:2px 8px;font-size:12px}
+.quests{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}
+.q{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;padding:7px 10px;border:2px solid #0c0914;border-radius:11px;box-shadow:0 3px 0 #0c0914;color:#fff;background:linear-gradient(180deg,#3553b8,#263c8c)}
+.q.weekly{background:linear-gradient(180deg,#7440b8,#54298c)}.q.got{opacity:.5}.q.full{border-color:var(--lamp)}
+.q .ic{width:42px;height:42px;border-radius:9px;background:rgba(0,0,0,.28);display:grid;place-items:center;font-size:22px;color:#ffe9a8;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.q small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}.q b{display:block;font:700 14.5px 'Alegreya Sans',system-ui,sans-serif;margin-bottom:4px}
+.qb{display:block;position:relative;height:15px;border-radius:8px;background:rgba(0,0,0,.4);overflow:hidden;border:1px solid rgba(0,0,0,.5)}.qb i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(180deg,#ffe05a,#f5a623);border-radius:7px}
+.qb em{position:absolute;inset:0;display:grid;place-items:center;font:700 11px 'Alegreya Sans',system-ui,sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 2px #000}
+.qr{display:grid;gap:4px;justify-items:end}.qr .coin{font-weight:700;color:#ffe05a;font-size:15px}.qr .ok{font-size:12px}.qr .btn{padding:3px 10px;font-size:13px}
+.miles summary{cursor:pointer;font:600 14px Cinzel,Georgia,serif;color:var(--ink);padding:4px 0}
+i.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5a4a;margin-left:5px;vertical-align:middle;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
 .tasks{border:1px solid var(--line);background:var(--deep);scrollbar-width:thin;margin:0;padding:0;list-style:none}
 .tasks li{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:3px 10px;font-size:13.5px;border-bottom:1px solid rgba(59,53,96,.5)}
 .tasks li.done{color:var(--dim)}
@@ -348,6 +363,22 @@ const PSRC={
  sentinel:{Executioner:'Whetstone:exec^.22|Clean Cut:exec^.3|Headsman:exec^.4 bounty+4',Watchtower:'Lookout:range+40|Signal Fire:range+50 rate*.85|All-Seeing:range+60 multi+1',Duelist:'Riposte:rate*.75|Flurry of Steel:rate*.7|Blade Dance:rate*.55',Champion:'Tempered Blade:dmg*1.6|Giant Slayer:bossMul^2.5|Final Blow:dmg*2.2 crit^.25'},
  seraphim:{'Burning Ones':'Holy Fire:dmg*1.5|Coal from the Altar:ramp+1.5|Consuming Fire:dmg*2','Many Eyes':'Third Eye:beams+1|Fourth Eye:beams+1|Unblinking:beams+1 range+30',Sanctus:'Trisagion:burn^15|Awe:chill_.6|Thrice Holy:pierce curse^.2',Throne:'Lofty Seat:range+40|Presence:buff+.15|Glory Cloud:buff+.2 regen+3'},
  archangel:{'Heavenly Host':'Rank and File:multi+1|Legion:multi+1 rate*.85|Armageddon:multi+3','Flaming Sword':'Edge of Dawn:dmg*1.5|Fire of Eden:burn^18|Sword of Judgment:dmg*2.2',Herald:'Clarion:range+40|Command:buff+.15|War Cry:buff+.2 rate*.8',Dragonslayer:'Spear of Michael:bossMul^2|Cast Down:stun^.3 knock^15|Dragon’s Bane:bossMul^3.5 exec^.15'},
+crossbow:{Windlass:'Greased Crank:rate*.8|Double String:rate*.75|Arbalest:rate*.6 dmg*1.3',Quarrel:'Steel Quarrel:dmg*1.5|Bodkin:pierce dmg*1.3|Heartseeker:dmg*2.2',Marksman:'Notched Sight:range+35|Called Shot:crit^.2|Dead Centre:crit^.35 range+30',Tripwire:'Caltrops:chill_.8|Snare Bolt:stun^.3|Pinning Volley:multi+1 stun^.4'},
+ watch:{Spyglass:'Polished Lens:range+40|Tall Platform:range+50|Eagle Eye:range+60 dmg*1.5','Signal Horn':'Short Blast:buff+.08|Long Blast:buff+.1|Call to Arms:buff+.15 rate*.8','Night Watch':'Lit Brazier:burn^6|Second Watchman:multi+1|Third Shift:multi+1 rate*.8',Sharpshooter:'Bodkin Point:dmg*1.6|Steady Breath:dmg*1.6|Headshot:dmg*2 exec^.12'},
+ javelin:{'Throwing Arm':'Loose Shoulder:rate*.8|Running Start:rate*.75|Volley of Spears:multi+1 rate*.8','Iron Tip':'Leaf Blade:dmg*1.5|Weighted Shaft:dmg*1.6|Thunder Spear:dmg*2 stun^.4',Skirmisher:'Light Feet:range+40|Harry:chill_.75|Hit and Run:range+40 knock^22',Trophy:'Scalp Taker:bounty+2|Boss Hunter:bossMul^2|Champion’s Prize:bounty+4 bossMul^3'},
+ lantern:{'Oil Lamp':'Trimmed Wick:aura+4|Whale Oil:aura*1.8|Blazing Lamp:aura*2.2 pierce','Wide Glow':'Clear Glass:range+25|Mirror Back:range+30|Lighthouse:range+45 aura*1.4','Moth Light':'Drowsy Glow:slow*.88|Entranced:slow*.82|Spellbound:slow*.7','Safe Harbour':'Welcome Light:regen+1|Harbour Wall:ward^.08|Home Fires:regen+3 buff+.1'},
+ mortar:{'Powder Keg':'Dry Powder:dmg*1.5|Double Charge:dmg*1.6|Bunker Buster:dmg*2.2','Rapid Fire':'Drilled Crew:rate*.8|Ready Shells:rate*.75|Barrage:rate*.6',Shrapnel:'Nail Shot:splash+12|Grapeshot:splash+15 burn^6|Airburst:splash+25',Smoke:'Smoke Shell:chill_.8|Flashbang:stun^.3|Tear Cloud:chill_.6 curse^.15'},
+ drum:{Tempo:'Quick March:buff+.06|Double Time:buff+.08|Thunder Roll:buff+.14',Reach:'Taut Skin:range+30|Hilltop Drum:range+40|Heard for Miles:range+60',Paymaster:'Soldier’s Pay:income+8|War Chest:income+14|Spoils of War:income+25 soul+1',Morale:'Brave Hearts:regen+1.5|Shield Wall:ward^.12|Unbroken:regen+3 ward^.22'},
+ glaive:{Whirl:'Balanced Blade:rate*.8|Spinning Cut:rate*.75|Cyclone:rate*.55',Edge:'Honed Edge:dmg*1.5|Serrated:burn^7|Vorpal:dmg*2.2',Boomerang:'Wide Arc Throw:chain+1|Return Cut:chain+2 jump+30|Endless Circle:chain+4 nofall',Hamstringer:'Low Cut:chill_.8|Crippling Cut:chill_.65|Severing Blow:chill_.5 exec^.12'},
+ ram:{Momentum:'Greased Axle:rate*.8|Counterweight:rate*.75|Unstoppable:rate*.55','Iron Head':'Capped Beam:dmg*1.5|Ram’s Skull:dmg*1.7|Gatecrasher:dmg*2.2 bossMul^2',Tremor:'Rattle:stun^.3|Stagger:stun^.5|Earthshaker:stun^.8 knock^25',Sappers:'Undermine:shred|Long Beam:range+40|Breach:curse^.25 range+30'},
+ oracle:{Foresight:'Dim Vision:range+35|Clear Vision:range+45|All Futures:range+60 beams+1',Prophecy:'Ill Omen:curse^.12|Doom Foretold:curse^.2|Sealed Fate:curse^.35','Third Sight':'Piercing Gaze:pierce|Burning Gaze:burn^10|Gaze of Ages:dmg*2.2',Trance:'Deep Breath:ramp+1|Inner Quiet:ramp+1.5|Revelation:dmg*1.8 ramp+1'},
+ catapult:{Counterpoise:'Heavier Box:dmg*1.5|Longer Arm:dmg*1.6|Mountain Breaker:dmg*2.2','Sling Crew':'Winch Hands:rate*.8|Second Crew:rate*.75|Clockwork Loader:rate*.55',Payload:'Rubble Load:splash+18|Burning Pitch:burn^12|Plague Cart:splash+20 curse^.25',Rangefinder:'Marked Stakes:range+40|Spotter:range+60|Dead Reckoning:range+60 stun^.6'},
+ paladin:{Oath:'Sworn Word:dmg*1.5|Holy Vow:dmg*1.6|Oathkeeper:dmg*2.2 bossMul^2',Zeal:'Fervour:rate*.8|Righteous Fury:rate*.75|Crusade:rate*.55',Shieldbearer:'Raised Shield:ward^.08|Stand Behind Me:ward^.14|Unyielding:ward^.22 regen+2','Smite Evil':'Blessed Blade:burn^8|Stunning Blow:stun^.35|Divine Wrath:exec^.2 stun^.5'},
+ banner:{'High Flag':'Taller Pole:range+30|Silk Banner:range+40|Seen by All:range+60',Muster:'Roll Call:buff+.06|Full Ranks:buff+.08|Grand Army:buff+.14',Quartermaster:'Rations:income+8|Supply Train:income+14|Full Coffers:income+25',Colours:'Guard the Flag:ward^.1|Field Medic:regen+2|Never Lowered:ward^.2 regen+3'},
+ hive:{Brood:'More Drones:multi+1|Crowded Comb:multi+1|Cloud of Wings:multi+2',Sting:'Barbed Sting:dmg*1.5|Venom Sac:burn^8|Killer Swarm:dmg*2.2',Queen:'Royal Jelly:rate*.8|Hive Mind:range+40|Queen’s Guard:rate*.6 range+30',Honey:'Sticky Trail:chill_.8|Honeycomb:bounty+1|Golden Hive:bounty+3 chill_.6'},
+ obelisk:{Glyphs:'Carved Runes:dmg*1.5|Deep Runes:dmg*1.6|Living Stone:dmg*2.2',Conduit:'Copper Cap:chain+2|Ley Line:jump+50 range+30|Nexus:chain+5 nofall',Capacitor:'Stored Charge:rate*.8|Quick Discharge:rate*.75|Perpetual Storm:rate*.55',Petrify:'Stone Gaze:stun^.2|Heavy Limbs:chill_.7|Turned to Stone:stun^.5 curse^.2'},
+ phoenix:{'Ember Heart':'Banked Coals:burn*1.6|Roaring Heart:burn*1.8|Heart of the Sun:burn*2.2',Wingspan:'Spread Wings:range+35|Soaring:range+45|Sky Dancer:range+50 beams+1',Talons:'Raking Claws:dmg*1.5|Searing Talons:dmg*1.7 pierce|Rending Dive:dmg*2.2',Ashes:'Warm Ashes:regen+2|From the Ashes:regen+3 ward^.1|Eternal Flame:regen+5 buff+.15'},
+ star:{'First Light':'Dawn Glimmer:dmg*1.5|Rising Glow:dmg*1.6|Full Radiance:dmg*2.2',Constellation:'Second Point:chain+2|Linked Stars:chain+3 jump+30|Whole Sky:chain+6 nofall',Twinkle:'Quick Pulse:rate*.8|Rapid Pulse:rate*.75|Pulsar:rate*.5',Stardust:'Glitter:curse^.12|Star Blind:stun^.2|Supernova:curse^.3 burn^15'},
  trumpet:{Fanfare:'Brass Call:dmg*1.5|Double Tongue:rate*.75|Triumph:dmg*2',Echo:'Canyon Echo:chain+3|Far Carry:jump+50 range+40|Endless Echo:chain+8','Walls of Jericho':'Trembling:stun^.25|Crumbling:shred|Tumbling Down:stun^.6 curse^.25',Reveille:'Rise Up:buff+.1|Rally:regen+3|Second Wind:buff+.2 ward^.15'}};
 const pct=v=>Math.round(v*100)+'%';
 const OPSAY={dmg:{'*':v=>v<2?'+'+pct(v-1)+' damage':'Damage ×'+v},aura:{'*':v=>v<2?'+'+pct(v-1)+' damage':'Damage ×'+v,'+':v=>'+'+v+' damage a second in range'},
@@ -386,7 +417,23 @@ const T={
   sentinel:{name:'Sentinel',kind:'lance',rar:4,v:1,col:0x7fe0c4,cost:240,desc:'Finishes any ordinary devil below 15% health in one blow.',base:{dmg:60,rate:1.5,range:205,pierce:true,strong:true,exec:.15}},
   seraphim:{name:'Seraphim',kind:'beam',rar:5,v:1,scale:1.25,col:0xffffff,cost:400,desc:'Two searing beams at once, with long reach.',base:{dmg:60,range:185,beams:2,ramp:3}},
   archangel:{name:'Archangel',kind:'archer',rar:5,v:1,scale:1.3,col:0xffe08a,cost:450,desc:'A storm of armor-piercing arrows at two devils at once.',base:{dmg:40,rate:.35,range:195,multi:2,pierce:true}},
-  trumpet:{name:'Last Trumpet',kind:'halo',rar:5,v:1,scale:1.25,col:0xff9ad0,cost:480,desc:'A blast that leaps through eight devils without weakening.',base:{dmg:45,rate:1.6,range:200,chain:8,jump:120,nofall:true}}
+  trumpet:{name:'Last Trumpet',kind:'halo',rar:5,v:1,scale:1.25,col:0xff9ad0,cost:480,desc:'A blast that leaps through eight devils without weakening.',base:{dmg:45,rate:1.6,range:200,chain:8,jump:120,nofall:true}},
+  crossbow:{name:'Crossbow',kind:'archer',rar:0,v:1,scale:.95,col:0xb8a070,cost:60,desc:'Slow, heavy bolts that hit much harder than an arrow.',base:{dmg:26,rate:1.1,range:160,multi:1}},
+  watch:{name:'Watchman',kind:'archer',rar:1,v:1,col:0x8fb4d8,cost:80,desc:'A steady lookout with a long view.',base:{dmg:11,rate:.6,range:185,multi:1}},
+  javelin:{name:'Javelineer',kind:'lance',rar:1,v:1,scale:.9,col:0xd8c8a8,cost:110,desc:'Quick javelins at the toughest devil in reach.',base:{dmg:30,rate:1.1,range:200,pierce:true,strong:true}},
+  lantern:{name:'Lantern',kind:'choir',rar:1,v:1,col:0xffe6a0,cost:100,desc:'A wide pool of light that gently burns devils inside it.',base:{range:115,slow:1,aura:4}},
+  mortar:{name:'Mortar',kind:'censer',rar:1,v:1,scale:.95,col:0x9aa0aa,cost:140,desc:'Small, fast shells with a tight blast.',base:{dmg:16,rate:1.1,range:170,splash:40}},
+  drum:{name:'War Drum',kind:'shrine',rar:2,v:1,col:0xd87a4a,cost:150,desc:'Earns no gold, but every tower in earshot hits 12% harder.',base:{range:125,income:0,buff:.12}},
+  glaive:{name:'Glaive',kind:'halo',rar:2,v:1,col:0xa8e0d0,cost:170,desc:'A spinning blade that cuts through three devils in a row.',base:{dmg:24,rate:1.2,range:140,chain:3,jump:80}},
+  ram:{name:'Battering Ram',kind:'lance',rar:2,v:1,scale:1.1,col:0xa8845a,cost:150,desc:'Short reach, but each blow is a hammer.',base:{dmg:80,rate:2.2,range:130,pierce:true,strong:true}},
+  oracle:{name:'Oracle',kind:'beam',rar:3,v:1,col:0xc8a8ff,cost:240,desc:'A thin, far-seeing beam that never lets go.',base:{dmg:22,range:230,beams:1,ramp:3}},
+  catapult:{name:'Trebuchet',kind:'censer',rar:3,v:1,scale:1.2,col:0xb89a6a,cost:260,desc:'Enormous stones, a long wait between them.',base:{dmg:110,rate:4.2,range:260,splash:70}},
+  paladin:{name:'Paladin',kind:'lance',rar:3,v:1,col:0xf0f0ff,cost:220,desc:'A sworn blade: fast, armor-piercing strikes up close.',base:{dmg:38,rate:.9,range:150,pierce:true,strong:true}},
+  banner:{name:'Standard',kind:'shrine',rar:3,v:1,scale:1.05,col:0x6a8aff,cost:200,desc:'A rallying flag that earns a little gold and blesses the towers around it.',base:{range:130,income:5,buff:.08}},
+  hive:{name:'Hive',kind:'archer',rar:4,v:1,scale:1.1,col:0xf0c040,cost:300,desc:'A swarm of stings at three devils at once.',base:{dmg:9,rate:.3,range:150,multi:3}},
+  obelisk:{name:'Obelisk',kind:'halo',rar:4,v:1,scale:1.15,col:0x70d0ff,cost:340,desc:'Ancient lightning that leaps far between five devils.',base:{dmg:36,rate:1.5,range:185,chain:5,jump:140}},
+  phoenix:{name:'Phoenix',kind:'beam',rar:5,v:1,scale:1.25,col:0xff8a3a,cost:460,desc:'A beam of living fire that sets everything it touches alight.',base:{dmg:55,range:190,beams:1,ramp:3.5,burn:14}},
+  star:{name:'Morning Star',kind:'halo',rar:5,v:1,scale:1.3,col:0xfff0c0,cost:480,desc:'Starlight that leaps between six devils and ignores armor.',base:{dmg:50,rate:1.4,range:195,chain:6,jump:120,pierce:true}}
 };
 const TKEYS=Object.keys(T);
 /* PW[tower] = {a: the angels' version, d: the devils' version}, each [name, what it does, change to the tower's stats] */
@@ -399,34 +446,50 @@ const PW={ /* forty powers, no two alike */
   thorn:{a:['Healing Roses','Every devil that dies among the briars heals the Spire by 3.',s=>{s.bloom=3;}],d:['Blood Thorns','The longer a devil has spent in the thorns, the more they hurt: up to triple.',s=>{s.soak=1;}]},
   halo:{a:['Radiant Chain','The light leaps to 2 more devils.',s=>{s.chain+=2;}],d:['Backlash','The last devil in the chain is struck twice as hard.',s=>{s.finish=2;}]},
   shrine:{a:['Sanctuary','Devils hit the Spire 12% less hard.',s=>{s.ward=.12;}],d:['Tithe of Souls','Every kill anywhere on the island pays 1 extra gold.',s=>{s.soul=1;}]},
-  frost:{a:['Hoarfrost','The chill bites deeper: devils slow to half speed.',s=>{s.chill=.5;}],d:['Shatter','Devils that are already chilled take 60% more from its shots.',s=>{s.shatter=.6;}]},
+  frost:{a:['Hoarfrost','The chill bites deeper: devils slow to half speed.',s=>{s.chill=.5;}],d:['Brittle Ice','Devils that are already chilled take 60% more from its shots.',s=>{s.shatter=.6;}]},
   flame:{a:['Purifying Flame','The fire burns away a devil’s armor.',s=>{s.shred=true;}],d:['Wildfire','A devil it kills bursts, hurting those nearby for a quarter of its health.',s=>{s.boom=.25;}]},
   bell:{a:['Peal of Awe','The stun lasts nearly twice as long.',s=>{s.stun=.6;}],d:['Death Knell','Ordinary devils under 12% health are finished at once.',s=>{s.exec=.12;}]},
   ballista:{a:['Sunbolt','The bolt strikes two devils at once.',s=>{s.multi=2;}],d:['Run Through','The bolt carries on through its target, hitting every devil in a line behind it.',s=>{s.lineP=.7;}]},
   beam:{a:['Sunfire','The beam heats up much further.',s=>{s.ramp+=1.2;}],d:['Soul Leech','The Spire is healed by 5% of the damage the beam deals.',s=>{s.leech=.05;}]},
   storm:{a:['First Thunder','The first devil struck takes 75% more damage.',s=>{s.opener=1.75;}],d:['Forked Sparks','Each jolt arcs into devils standing close by for 35% of its damage.',s=>{s.arc=.35;}]},
-  meteor:{a:['Crater','The impact leaves a crater for 4 seconds that slows devils crossing it to 60% speed.',s=>{s.crater=.6;}],d:['Bullseye','Devils at the heart of the blast take double damage.',s=>{s.eye=2;}]},
+  meteor:{a:['Scar the Earth','The impact leaves a crater for 4 seconds that slows devils crossing it to 60% speed.',s=>{s.crater=.6;}],d:['Bullseye','Devils at the heart of the blast take double damage.',s=>{s.eye=2;}]},
   reliquary:{a:['Relic of Grace','The Spire is repaired by a further 5% after every wave.',s=>{s.mend=.05;}],d:['Usury','After every wave, pays 3% of the gold you are holding (up to 60).',s=>{s.interest=.03;}]},
   sentinel:{a:['Vigilant','Longer reach and faster strikes.',s=>{s.range+=50;s.rate*=.85;}],d:['Reaper','A kill readies its next strike at once.',s=>{s.reset=true;}]},
   seraphim:{a:['Six Wings','A third beam.',s=>{s.beams+=1;}],d:['Balefire','The beams burn straight through armor.',s=>{s.pierce=true;}]},
   archangel:{a:['Rally the Host','Towers within its range attack 15% faster.',s=>{s.haste=.15;}],d:['Tyrant','Grows 2% stronger with every kill, up to double.',s=>{s.grow=.02;}]},
+  crossbow:{a:['Ambush','Triple damage to a devil that has not been hurt yet.',s=>{s.ambush=3;}],d:['Venom','Each bolt adds poison that stacks: 3 a second per bolt, up to 24.',s=>{s.poison=3;}]},
+  watch:{a:['Scattershot','Each arrow also nicks the devils right beside its target for 40%.',s=>{s.mini=.4;}],d:['Pickpocket','Every 6th hit lifts 1 gold from its target.',s=>{s.hitG=6;}]},
+  javelin:{a:['Long Throw','The farther the target, the harder the hit: up to +80% at full reach.',s=>{s.sniper=.8;}],d:['Last Stand','The closer a devil is to the Spire, the harder the hit: up to double.',s=>{s.stand=1;}]},
+  lantern:{a:['Blinding Welcome','A devil stepping into the light for the first time is stunned for a second.',s=>{s.daze=1;}],d:['Wither','Devils in the light lose 1.5% of their remaining health every second.',s=>{s.wither=.015;}]},
+  mortar:{a:['Finishing Charge','The more wounded a devil is, the more it takes: up to double.',s=>{s.cull=1;}],d:['Hobble','Each hit cripples ordinary devils for good: 6% slower every time, down to 60% speed.',s=>{s.cripple=.06;}]},
+  drum:{a:['Steady Beat','Towers in earshot ignore storms and cannot be knocked out.',s=>{s.stead=true;}],d:['First Blood','The first attack each wave from every tower in earshot hits four times as hard.',s=>{s.salvo=4;}]},
+  glaive:{a:['Armor Biter','15% more damage for every point of armor its target wears.',s=>{s.canop=.15;}],d:['Rend','Every cut permanently tears away 1 armor.',s=>{s.sunder=1;}]},
+  ram:{a:['Pincer','Also strikes the devil farthest from the Spire in its reach.',s=>{s.pincer=true;}],d:['Spoils','Damage beyond what a kill needed turns into gold, up to 8 a kill.',s=>{s.overG=8;}]},
+  oracle:{a:['Marked for Tribute','A devil the beam has touched pays double gold when it dies.',s=>{s.mark=true;}],d:['Swift Doom','Double damage to fast devils: imps, hellhounds and wraiths.',s=>{s.swat=2;}]},
+  catapult:{a:['Over the Horizon','Reaches the whole island.',s=>{s.range=1200;}],d:['Long Siege','Hits 2% harder for every second the wave has lasted, up to double.',s=>{s.siege=.02;}]},
+  paladin:{a:['Lay on Hands','Each kill heals the Spire by 4.',s=>{s.lifeKill=4;}],d:['Second Blow','A quarter of its strikes are followed at once by another.',s=>{s.echo=.25;}]},
+  banner:{a:['Many Colours','Its blessing grows by 2% for every different kind of tower you have standing, up to +20%.',s=>{s.variety=.02;}],d:['Serried Ranks','Its blessing grows by 4% for every tower inside its range, up to +24%.',s=>{s.phalanx=.04;}]},
+  hive:{a:['Frenzy','Stings 7% faster for every devil in range, up to +70%.',s=>{s.frenzy=.07;}],d:['Swarm On','When a sting kills, the swarm jumps to another devil nearby for half the damage.',s=>{s.rico=.5;}]},
+  obelisk:{a:['Hold Fast','Archdevils and other bosses are stunned for 0.6 seconds by every bolt, with no resisting.',s=>{s.bossStun=.6;}],d:['Banish','8% of the time, an ordinary devil it strikes is sent back to where it started (once each).',s=>{s.banish=.08;}]},
+  phoenix:{a:['Rebirth','Once a wave, if the Spire falls below 30% health, it is healed by 150.',s=>{s.rites=150;}],d:['Scorched Will','A devil held in the beam cannot hurt the Spire.',s=>{s.disarm=true;}]},
+  star:{a:['Starfall','Every 5th blast strikes every devil in range at once.',s=>{s.nova=5;}],d:['Dusk Hunger','Each kill widens its reach by 1, up to +60.',s=>{s.growR=60;}]},
   trumpet:{a:['Day of Wrath','Deals 1.5% more damage for every 1% of health the Spire has lost.',s=>{s.wrath=1.5;}],d:['Terror','Ordinary devils it strikes turn and flee for a moment.',s=>{s.fear=.8;}]}};
 const pwOf=(t,side)=>PW[t][side==='devil'?'d':'a'];
 const paths=t=>PATHS[t],tcost=(t,p,i)=>Math.round((20+T[t].cost*[.5,1,2][i])/5)*5;
 
 const E={
-  imp:{name:'imp',atk:3,hp:15,spd:50,gold:5,size:8,col:0xff7a4d},
-  fiend:{name:'fiend',atk:5,hp:34,spd:31,gold:8,size:11,col:0xd8342b},
-  hound:{name:'hellhound',atk:6,hp:50,spd:56,gold:11,size:10,col:0xa03cc8},
-  brute:{name:'brute',atk:12,hp:140,spd:21,gold:20,size:16,col:0x9c1f2e},
-  knight:{name:'hell knight',atk:9,hp:95,spd:24,gold:22,armor:5,size:13,col:0x7a1826},
+  imp:{name:'imp',atk:6,hp:27,spd:50,gold:10,size:9,col:0xff7a4d},
+  fiend:{name:'fiend',atk:10,hp:61,spd:31,gold:16,size:12.3,col:0xd8342b},
+  hound:{name:'hellhound',atk:12,hp:90,spd:56,gold:22,size:11.2,col:0xa03cc8},
+  brute:{name:'brute',atk:24,hp:252,spd:21,gold:40,size:17.9,col:0x9c1f2e},
+  knight:{name:'hell knight',atk:18,hp:171,spd:24,gold:44,armor:5,size:14.6,col:0x7a1826},
   boss:{name:'archdevil',atk:28,hp:850,spd:15,gold:170,armor:4,size:24,col:0x5a0f1c,cost:5},
-  wraith:{name:'wraith',atk:6,look:'imp',hp:80,spd:62,gold:13,size:11,col:0x7a5cff},
-  jugg:{name:'juggernaut',atk:20,look:'knight',hp:420,spd:15,gold:40,armor:10,size:19,col:0x4a1a2a},
-  warlock:{name:'warlock',atk:5,look:'fiend',hp:150,spd:24,gold:26,size:13,col:0x3fae7a,heal:5},
+  wraith:{name:'wraith',atk:12,look:'imp',hp:144,spd:62,gold:26,size:12.3,col:0x7a5cff},
+  jugg:{name:'juggernaut',atk:40,look:'knight',hp:756,spd:15,gold:80,armor:10,size:21.3,col:0x4a1a2a},
+  warlock:{name:'warlock',atk:10,look:'fiend',hp:270,spd:24,gold:52,size:14.6,col:0x3fae7a,heal:5},
   fallen:{name:'Fallen One',atk:60,look:'boss',hp:5200,spd:11,gold:600,armor:8,size:32,col:0x2a1040,cost:15}
 };
-function buildWave(w0){const w=w0+LV.shift,last=w0===LV.waves;const q=[],cap=(n,m)=>Math.max(0,Math.min(m,Math.floor(n)));const add=(type,n,gap,delay)=>{for(let i=0;i<n;i++)q.push({type,at:(delay||0)+i*gap});};
+function buildWave(w0){const w=w0+LV.shift,last=w0===LV.waves;const q=[],cap=(n,m)=>Math.max(0,Math.min(m,Math.floor(n)));const add=(type,n,gap,delay)=>{if(!(E[type].cost>1)){n=Math.ceil(n/2);gap*=2;}for(let i=0;i<n;i++)q.push({type,at:(delay||0)+i*gap});};
   add('fiend',cap(3+w,24),Math.max(.6,1.5-w*.03));
   if(w>=3)add('imp',cap(w*1.1,24),.5,4);
   if(w>=5)add('brute',cap((w-3)/2,12),1.6,6);
@@ -447,7 +510,7 @@ let SIDE='angel';
 /* the game dresses for the season it is being played in (northern seasons, from the device's date) */
 const SEASONS={winter:{name:'Winter',fall:[0xffffff,0xdff0ff],tint:'rgba(235,244,255,',wear:0xc7402f},spring:{name:'Spring',fall:[0xffb7d5,0xffe0ee],tint:'rgba(255,190,215,',wear:0xff9ac4},summer:{name:'Summer',fall:[0xfff3a0,0xd8ff9a],tint:'rgba(150,220,120,',wear:0xe8d27a},autumn:{name:'Autumn',fall:[0xff9a3a,0xd9562a],tint:'rgba(230,140,50,',wear:0xd9772a}};
 const SEASON=(()=>{const m=new Date().getMonth();return m===11||m<2?'winter':m<5?'spring':m<8?'summer':'autumn';})(),SEA=SEASONS[SEASON];
-const EVIL={archer:'Imp Archer',slinger:'Stone Imp',lance:'Pike',censer:'Brimstone Pot',choir:'Dirge',thorn:'Bramble',halo:'Hellring',shrine:'Dark Altar',frost:'Frost Fiend',flame:'Flame Imp',bell:'Doom Bell',ballista:'Bone Ballista',beam:'Hellfire',storm:'Storm Ring',meteor:'Brimstone Rain',reliquary:'Ossuary',sentinel:'Reaper',seraphim:'Balefire',archangel:'Archfiend',trumpet:'Last Horn'};
+const EVIL={archer:'Imp Archer',slinger:'Stone Imp',lance:'Pike',censer:'Brimstone Pot',choir:'Dirge',thorn:'Bramble',halo:'Hellring',shrine:'Dark Altar',frost:'Frost Fiend',flame:'Flame Imp',bell:'Doom Bell',ballista:'Bone Ballista',beam:'Hellfire',storm:'Storm Ring',meteor:'Brimstone Rain',reliquary:'Ossuary',sentinel:'Reaper',seraphim:'Balefire',archangel:'Archfiend',trumpet:'Last Horn',crossbow:'Bolt Thrower',watch:'Lurker',javelin:'Spear Fiend',lantern:'Corpse Light',mortar:'Bone Mortar',drum:'Skin Drum',glaive:'Hell Blade',ram:'Skull Ram',oracle:'Seer of Woe',catapult:'Corpse Flinger',paladin:'Black Knight',banner:'Tattered Flag',hive:'Wasp Nest',obelisk:'Black Obelisk',phoenix:'Hellbird',star:'Evening Star'};
 const HOLY={imp:'cherub',fiend:'acolyte',hound:'griffin',brute:'templar',knight:'paladin',boss:'archangel',wraith:'valkyrie',jugg:'colossus',warlock:'cleric',fallen:'Radiant One'};
 let TXRE=null;
 function tx(s,side){if((side||SIDE)!=='devil')return s;if(!TXRE)TXRE=new RegExp('\\b('+TKEYS.map(t=>T[t].name).sort((a,b)=>b.length-a.length).join('|')+')\\b','g');
@@ -476,8 +539,8 @@ function heroSVG(h,sz){const wing=h.wings==='none'?'':h.wings==='bat'?'<path d="
   return '<svg viewBox="0 0 80 80" width="'+sz+'" height="'+sz+'" style="border-radius:50%;flex:none" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="'+(h.ev?'#1c0f16':'#231d3d')+'"/>'+wing+'<path d="M20 82c0-20 9-31 20-31s20 11 20 31z" fill="'+h.robe+'"/><path d="M34 51h12l-6 9z" fill="'+h.acc+'"/><circle cx="40" cy="37" r="11" fill="'+h.skin+'"/><path d="M27.5 39c-3-13 5-21 12.5-21s15.5 8 12.5 21c-3-8-7-11-12.5-11s-9.5 3-12.5 11z" fill="'+h.hair+'"/>'+top+'<circle cx="36" cy="38" r="1.4" fill="'+(h.ev?'#ffe36a':'#231d3d')+'"/><circle cx="44" cy="38" r="1.4" fill="'+(h.ev?'#ffe36a':'#231d3d')+'"/><circle cx="40" cy="40" r="38" fill="none" stroke="'+h.acc+'" stroke-width="2"/></svg>';}
 const CFG={diff:'normal'},ROLL=100;
 /* collection and coins are kept in this browser */
-const SAVE={coins:300,owned:{archer:1},equip:['archer'],st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{}};let NEWT='';
-try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,6);if(!SAVE.equip.length)SAVE.equip=['archer'];if(v.st)for(const k in v.st)SAVE.st[k]=+v.st[k]||0;if(v.done)for(const k in v.done)SAVE.done[k]=1;SAVE.rep=v.rep|0;if(HEROES[v.hero])SAVE.hero=v.hero;if(v.diff)SAVE.diff=v.diff;if(v.music===false)SAVE.music=false;if(v.side==='devil')SAVE.side='devil';if(v.pity&&typeof v.pity==='object')for(const k of['classic','enchanted','celestial'])SAVE.pity[k]=Math.max(0,v.pity[k]|0);if(v.look&&typeof v.look==='object')for(const k of['robe','hair','skin','acc','wings','top'])if(typeof v.look[k]==='string'&&/^(#[0-9a-f]{6}|angel|bat|none|halo|horns)$/.test(v.look[k]))SAVE.look[k]=v.look[k];SAVE.lv=Math.max(0,Math.min(5,v.lv|0));SAVE.level=Math.max(0,Math.min(SAVE.lv,v.level|0));}}catch(e){}
+const SAVE={coins:300,owned:{archer:1},equip:['archer'],st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0}};let NEWT='';
+try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){if(v.q&&Array.isArray(v.q.daily)&&Array.isArray(v.q.weekly))SAVE.q=v.q;if(v.gift)SAVE.gift={day:''+(v.gift.day||''),n:v.gift.n|0};SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,6);if(!SAVE.equip.length)SAVE.equip=['archer'];if(v.st)for(const k in v.st)SAVE.st[k]=+v.st[k]||0;if(v.done)for(const k in v.done)SAVE.done[k]=1;SAVE.rep=v.rep|0;if(HEROES[v.hero])SAVE.hero=v.hero;if(v.diff)SAVE.diff=v.diff;if(v.music===false)SAVE.music=false;if(v.side==='devil')SAVE.side='devil';if(v.pity&&typeof v.pity==='object')for(const k of['classic','enchanted','celestial'])SAVE.pity[k]=Math.max(0,v.pity[k]|0);if(v.look&&typeof v.look==='object')for(const k of['robe','hair','skin','acc','wings','top'])if(typeof v.look[k]==='string'&&/^(#[0-9a-f]{6}|angel|bat|none|halo|horns)$/.test(v.look[k]))SAVE.look[k]=v.look[k];SAVE.lv=Math.max(0,Math.min(5,v.lv|0));SAVE.level=Math.max(0,Math.min(SAVE.lv,v.level|0));}}catch(e){}
 if(!{easy:1,normal:1,hard:1,nightmare:1}[SAVE.diff])SAVE.diff='normal';CFG.diff=SAVE.diff;CFG.level=SAVE.level;
 function store(){try{localStorage.setItem('hallowgate.save',JSON.stringify(SAVE));}catch(e){}}
 /* tasks are the only way to earn coins: [id, what to do, coins, goal, progress] */
@@ -498,11 +561,33 @@ function toast(msg){const el=$('toast');el.textContent=tx(msg);el.hidden=false;t
 function checkTasks(){let got=[];for(const[id,name,coins,goal,prog]of TASKS){if(id==='rep'){while(prog()>=goal){SAVE.rep++;SAVE.coins+=coins;got.push('Cleared 10 more waves · +'+coins+' coins');}continue;}
     if(!SAVE.done[id]&&prog()>=goal){SAVE.done[id]=1;SAVE.coins+=coins;got.push(name+' · +'+coins+' coins');}}
   if(got.length){store();toast('Task complete: '+got.join('  ·  '));if(G&&G.menu)renderMenu();}}
+/* Quests: three daily and three weekly, each a small job with a bar to fill and coins to claim. One quest a day can be swapped.
+   The daily gift is a seven-day run of coins, one claim per day. */
+const GIFTS=[50,75,100,125,150,200,400];
+const QK={kill:['☠',n=>'Slay '+n+' devils'],killT:['⚔',(n,q)=>'Slay '+n+' devils with the '+T[q.t].name],boss:['♛',n=>'Slay '+n+' bosses'],
+  wave:['≋',(n,q)=>'Clear '+n+' waves'+(q.side?' fighting as the '+(q.side==='devil'?'D&#101;vils':'Angels'):q.lv!=null?' on '+LEVELS[q.lv].name:'')],clean:['♥',n=>'Clear '+n+' waves with the Spire unharmed'],
+  build:['♜',n=>'Raise '+n+' towers'],up:['▲',n=>'Buy '+n+' upgrades'],gold:['◆',n=>'Earn '+n.toLocaleString()+' gold in battle'],win:['⚑',(n,q)=>'Win a battle on '+LEVELS[q.lv].name]};
+const dKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),dayKey=()=>dKey(new Date()),weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dKey(d);},giftReady=()=>SAVE.gift.day!==dayKey();
+function qGen(big,avoid){const m=big?3:1,R=a=>a[Math.random()*a.length|0],own=Object.keys(SAVE.owned).filter(t=>['archer','lance','censer','halo'].includes(T[t].kind));
+  const k=R(['kill','killT','wave','clean','build','up','gold'].concat(big?['boss','win']:[]).filter(k=>!avoid.includes(k))),q={k,p:0,got:0};
+  if(k==='kill')q.n=R([30,45,60])*m;else if(k==='killT'){q.t=R(own)||'archer';q.n=R([12,18,25])*m;}else if(k==='boss')q.n=3;
+  else if(k==='wave'){q.n=R([8,12,15])*m;const v=Math.random();if(v<.33)q.side=R(['angel','devil']);else if(v<.6&&SAVE.lv>0)q.lv=Math.random()*(SAVE.lv+1)|0;}
+  else if(k==='clean')q.n=R([2,3,4])*m;else if(k==='build'||k==='up')q.n=R([8,12])*m;else if(k==='gold')q.n=R([800,1200,1600])*m;else{q.n=1;q.lv=Math.random()*(SAVE.lv+1)|0;}
+  q.r=big?R([250,300,350,400]):R([60,70,80,90]);return q;}
+function qSync(){const Q=SAVE.q,dk=dayKey(),wk=weekKey(),ok=q=>q&&QK[q.k]&&q.n>0&&(q.k!=='killT'||T[q.t])&&(q.lv==null||LEVELS[q.lv]);let ch=false;
+  const fresh=(key,big)=>{for(const q of Q[key]||[])if(ok(q)&&q.p>=q.n&&!q.got)SAVE.coins+=q.r|0;const a=[];for(let i=0;i<3;i++)a.push(qGen(big,a.map(q=>q.k)));Q[key]=a;ch=true;};
+  if(Q.day!==dk||Q.daily.length!==3||!Q.daily.every(ok)){fresh('daily',false);Q.day=dk;}if(Q.week!==wk||Q.weekly.length!==3||!Q.weekly.every(ok)){fresh('weekly',true);Q.week=wk;}if(ch)store();}
+function qev(k,n,t){if(SAVE.q.day!==dayKey())qSync();let fin='';for(const q of SAVE.q.daily.concat(SAVE.q.weekly)){if(q.k!==k||q.p>=q.n)continue;if(q.t&&q.t!==t)continue;if(q.side&&q.side!==G.cfg.side)continue;if(q.lv!=null&&q.lv!==LV.n)continue;
+    q.p=Math.min(q.n,q.p+n);if(q.p>=q.n)fin=QK[q.k][1](q.n,q);}
+  if(fin){store();toast('Quest complete: '+fin.replace('&#101;','e')+' · claim it at the Task Board');}}
+const qDot=()=>giftReady()||SAVE.q.daily.concat(SAVE.q.weekly).some(q=>q.p>=q.n&&!q.got)?' <i class="dot" title="Something to claim"></i>':'';
 /* three summon banners, each with seven towers and the chance of each one printed on it */
 const BANNERS=[
-  {id:'classic',name:'Classic Summon',cost:100,pity:30,units:[['slinger',30],['thorn',25],['lance',20],['censer',13],['choir',8],['halo',3.9],['seraphim',.1]]},
-  {id:'enchanted',name:'Enchanted Summon',cost:250,pity:40,units:[['shrine',28],['frost',24],['flame',22],['bell',12],['ballista',8],['meteor',5],['archangel',1]]},
-  {id:'celestial',name:'Celestial Summon',cost:500,pity:60,units:[['beam',30],['storm',26],['sentinel',18],['reliquary',14],['meteor',8],['trumpet',3],['seraphim',1]]}];
+  {id:'classic',name:'Classic Summon',cost:100,pity:30,units:[['slinger',27],['thorn',23],['crossbow',20],['lance',14],['watch',12],['halo',3.9],['seraphim',.1]]},
+  {id:'wayfarer',name:'Wayfarer Summon',cost:175,pity:35,units:[['censer',27],['choir',24],['javelin',20],['lantern',14],['mortar',10],['glaive',4],['phoenix',1]]},
+  {id:'enchanted',name:'Enchanted Summon',cost:250,pity:40,units:[['shrine',26],['frost',23],['flame',21],['drum',13],['ram',9],['ballista',7],['archangel',1]]},
+  {id:'celestial',name:'Celestial Summon',cost:500,pity:60,units:[['beam',27],['storm',23],['bell',18],['oracle',14],['paladin',10],['sentinel',7],['trumpet',1]]},
+  {id:'empyrean',name:'Empyrean Summon',cost:800,pity:60,units:[['catapult',26],['banner',22],['reliquary',18],['meteor',15],['hive',10],['obelisk',7],['star',2]]}];
 /* one pull: the banner's chances, except that the pity counter guarantees its second-rarest tower after enough pulls without either of its two rarest */
 function rollOne(b){const u=b.units,rare=[u[5][0],u[6][0]];let t;SAVE.pity[b.id]=(SAVE.pity[b.id]||0)+1;
   if(SAVE.pity[b.id]>=b.pity)t=u[5][0];else{let x=Math.random()*100;t=u[6][0];for(const q of u){if(x<q[1]){t=q[0];break;}x-=q[1];}}
@@ -531,11 +616,13 @@ function stats(tw,side){side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({}
   if(G.cfg.perk==='hunt'&&d.kind==='archer')s.dmg*=1.2;
   const m=1+.1*(((G.cfg.stars||{})[tw.t]||1)-1);if(m>1){if(s.dmg)s.dmg*=m;if(s.aura)s.aura*=m;if(s.income)s.income=Math.round(s.income*m);if(d.kind==='choir')s.range=Math.round(s.range*(1+(m-1)*.6));}return s;}
 function mkTower(t,c,r,up,spent){return{id:uid++,t,k:T[t].kind,c,r,up:[0,1,2,3].map(i=>(up&&up[i])|0),spent:spent||T[t].cost,x:c*CS+30,y:r*CS+30,cd:0,ang:-Math.PI/2,pulse:0,ramp:0,last:null,tg:[],buff:1};}
-function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.soul+=tw.s.soul||0;tw.buff=1;tw.haste=1;tw.top=40+5*(tw.up[0]+tw.up[1]+tw.up[2]+tw.up[3]);if(tw.s.ward)G.ward=Math.max(G.ward,tw.s.ward);}
+function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.soul+=tw.s.soul||0;tw.buff=1;tw.haste=1;tw.stead=false;tw.salvoOn=0;tw.top=40+5*(tw.up[0]+tw.up[1]+tw.up[2]+tw.up[3]);if(tw.s.ward)G.ward=Math.max(G.ward,tw.s.ward);}
+  {const kinds=new Set(G.towers.map(t=>t.t)).size;for(const sh of G.towers){const near=()=>G.towers.filter(t=>t!==sh&&(t.x-sh.x)**2+(t.y-sh.y)**2<=sh.s.range**2);if(sh.s.variety)sh.s.buff+=Math.min(.2,kinds*sh.s.variety);if(sh.s.phalanx)sh.s.buff+=Math.min(.24,near().length*sh.s.phalanx);if(sh.s.stead)near().forEach(t=>t.stead=true);if(sh.s.salvo)near().forEach(t=>t.salvoOn=Math.max(t.salvoOn,sh.s.salvo));}}
   for(const sh of G.towers){if(!sh.s.buff)continue;for(const tw of G.towers){if(tw===sh||tw.k==='shrine')continue;if((tw.x-sh.x)**2+(tw.y-sh.y)**2<=sh.s.range**2)tw.buff=Math.max(tw.buff,1+sh.s.buff);}}
   for(const sh of G.towers){if(!sh.s.haste)continue;for(const tw of G.towers){if(tw!==sh&&(tw.x-sh.x)**2+(tw.y-sh.y)**2<=sh.s.range**2)tw.haste=Math.max(tw.haste,1+sh.s.haste);}}
   G.blooms=G.towers.filter(t=>t.s.bloom);}
-function canUp(tw,p){const n=tw.up[p];return n<3&&!(n>=1&&tw.up.some((v,i)=>i!==p&&v>1));}
+/* every path can reach tier two, and any two of the four can be finished */
+function canUp(tw,p){const n=tw.up[p];return n<3&&(n<2||tw.up.filter((v,i)=>i!==p&&v>2).length<2);}
 function fresh(s){s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.children[0]);
   if(s.cfg&&s.cfg.level===undefined)s.cfg.level=5;const lvl=s.cfg?s.cfg.level:LV.n,sd=s.cfg&&s.cfg.side==='devil'?'devil':s.cfg?'angel':SIDE,turn=sd!==SIDE;SIDE=sd;if(turn&&scene)buildSpire();if(lvl!==LV.n)setLevel(lvl);else if(turn&&scene)buildIsland();
   const cfg=s.cfg||{side:SIDE,level:LV.n,diff:'normal',deck:['archer','lance','censer','choir','halo','beam','shrine'],stars:{},perk:'none'},df=DIFF[cfg.diff]||DIFF.normal,maxHp=df.spire+(cfg.perk==='hp'?300:0);
@@ -545,25 +632,30 @@ function fresh(s){s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.childr
   recalc();$('auto').checked=G.auto;$('overlay').hidden=true;infoKey='';if(scene)setHero(cfg.hero);shopKey='';}
 function towerAt(c,r){return G.towers.find(t=>t.c===c&&t.r===r);}
 function canBuild(c,r){return PLAY.has(c+','+r)&&!PATH.has(c+','+r)&&!towerAt(c,r);}
-function sendWave(){if(G.active||G.over)return;sfx('horn');G.wave++;G.queue=buildWave(G.wave);G.clock=0;G.active=true;G.paused=false;}
+function sendWave(){if(G.active||G.over)return;for(const t of G.towers){t.salvoReady=true;t.ritesUsed=false;}sfx('horn');G.wave++;G.queue=buildWave(G.wave);G.clock=0;G.active=true;G.paused=false;}
 function spawn(type){const d=E[type],hp=Math.round(d.hp*hpMul(G.wave+LV.shift)*LV.hp*G.df.hp),a=LV.gateA?LV.gateA[Math.random()*LV.gateA.length|0]+(Math.random()-.5)*.24:Math.random()*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a);
   /* start on the rim (through a gate where the level has them), or step out of a rift, and walk straight at the Spire */
   let far=Rad(a)*.95,R={sx:SP.x+ca*far,sy:SP.y+sa*far,ang:Math.atan2(-sa,-ca),total:far-36-d.size*.6-Math.random()*8};
   if(LV.riftP&&LV.riftP.length&&!(d.cost>1)&&Math.random()<.34){const v=LV.riftP[Math.random()*LV.riftP.length|0],dx=SP.x-v.x,dy=SP.y-v.y;far=Math.hypot(dx,dy);R={sx:v.x,sy:v.y,ang:Math.atan2(dy,dx),total:far-36-d.size*.6-Math.random()*8};}
   G.enemies.push({type,R,d:0,hp,max:hp,spd:d.spd*LV.spd,armor:d.armor||0,gold:d.gold,size:d.size,col:d.col,cost:d.cost||1,atk:(d.atk||4)*2*G.df.atk,heal:d.heal||0,slow:1,chill:1,chillT:0,stun:0,burn:0,burnT:0,x:R.sx,y:R.sy,ang:R.ang});
   G.fx.push({line:true,x:R.sx,y:R.sy,h:0,x2:R.sx,y2:R.sy,h2:d.size*5,t:0,dur:.5,col:foeCol(),w:d.size*.5,op:.7},{x:R.sx,y:R.sy,r:d.size*3,t:0,dur:.5,col:foeCol()});puff(R.sx,4,R.sy,10,foeCol(),40,70,.7,60);}
-function hurt(e,amt){if(e.dead)return;e.unhit=0;e.hp-=amt*(1+(e.vuln||0));if(e.hp<=0){e.dead=true;e.slain=true;if(G.blooms)for(const b of G.blooms)if(!(b.off>0)&&(e.x-b.x)**2+(e.y-b.y)**2<=b.s.range**2)G.lives=Math.min(G.maxHp,G.lives+b.s.bloom);{const gg=e.gold+(G.cfg.perk==='gold'?1:0)+(G.soul||0);G.gold+=gg;G.pops=G.pops||[];if(G.pops.length<8&&(gg>=10||!G.pops.length))G.pops.push({x:e.x,y:e.y,h:e.size*2.4,t:0,s:'+'+gg});}bump('kills');if(e.cost>1)bump('boss');if(e.type==='fallen')bump('fallen');G.fx.push({x:e.x,y:e.y,r:e.size*2.2,t:0,dur:.45,col:0xf5c451});G.fx.push({glow:true,x:e.x,y:e.y,h:e.size,r:e.size*4.5,col:foeCol(),t:0,dur:.35});puff(e.x,e.size,e.y,e.cost>1?90:14,foeCol(),80,90,.8,150);puff(e.x,e.size*1.5,e.y,5,0xffd070,40,70,.6,60);}}
+function hurt(e,amt){if(e.dead)return;e.unhit=0;e.hp-=amt*(1+(e.vuln||0));if(e.hp<=0){e.dead=true;e.slain=true;if(G.blooms)for(const b of G.blooms)if(!(b.off>0)&&(e.x-b.x)**2+(e.y-b.y)**2<=b.s.range**2)G.lives=Math.min(G.maxHp,G.lives+b.s.bloom);{const gg=e.gold*(e.mark?2:1)+(G.cfg.perk==='gold'?1:0)+(G.soul||0);G.gold+=gg;qev('kill',1);qev('gold',gg);if(e.cost>1)qev('boss',1);G.pops=G.pops||[];if(G.pops.length<8&&(gg>=10||!G.pops.length))G.pops.push({x:e.x,y:e.y,h:e.size*2.4,t:0,s:'+'+gg});}bump('kills');if(e.cost>1)bump('boss');if(e.type==='fallen')bump('fallen');G.fx.push({x:e.x,y:e.y,r:e.size*2.2,t:0,dur:.45,col:0xf5c451});G.fx.push({glow:true,x:e.x,y:e.y,h:e.size,r:e.size*4.5,col:foeCol(),t:0,dur:.35});puff(e.x,e.size,e.y,e.cost>1?90:14,foeCol(),80,90,.8,150);puff(e.x,e.size*1.5,e.y,5,0xffd070,40,70,.6,60);}}
 function hit(e,dmg,pierce){hurt(e,Math.max(1,dmg-(pierce?0:e.armor)));}
 /* a hit plus whatever the tower's stats add: fire, stun, chill, finishing blow */
 function strike(e,s,dmg,tw){if(s.shred)e.armor=0;
   if(tw&&s.nth){tw.n=(tw.n||0)+1;if(tw.n%s.nth===0){dmg*=s.nthMul||2;if(s.nthStun)e.stun=Math.max(e.stun,s.nthStun*(e.cost>1?.4:1));}}
   if(s.crit&&Math.random()<s.crit){dmg*=3;G.fx.push({glow:true,x:e.x,y:e.y,h:e.size*1.5,r:46,col:0xffffff,t:0,dur:.2});}
-  if(tw&&s.grow)dmg*=1+Math.min(1,(tw.kills||0)*s.grow);if(s.shatter&&e.chillT>0)dmg*=1+s.shatter;if(s.wrath)dmg*=1+(1-G.lives/G.maxHp)*s.wrath;
+  if(tw&&s.grow)dmg*=1+Math.min(1,(tw.kills||0)*s.grow);if(s.shatter&&e.chillT>0)dmg*=1+s.shatter;if(s.ambush&&e.hp>=e.max)dmg*=s.ambush;if(s.sniper&&tw)dmg*=1+Math.min(1,Math.hypot(e.x-tw.x,e.y-tw.y)/s.range)*s.sniper;if(s.stand)dmg*=1+Math.max(0,Math.min(1,e.d/e.R.total))*s.stand;if(s.cull)dmg*=1+(1-e.hp/e.max)*s.cull;if(s.canop)dmg*=1+e.armor*s.canop;if(s.siege)dmg*=1+Math.min(1,G.clock*s.siege);if(tw&&tw.salvoOn&&tw.salvoReady){tw.salvoReady=false;dmg*=tw.salvoOn;}if(s.wrath)dmg*=1+(1-G.lives/G.maxHp)*s.wrath;
   hit(e,dmg*(s.bossMul&&e.cost>1?s.bossMul:1),s.pierce);
-  if(e.dead){if(tw){tw.kills=(tw.kills||0)+1;if(s.reset)tw.cd=0;}if(s.bounty)G.gold+=s.bounty;
+  if(e.dead){if(tw){tw.kills=(tw.kills||0)+1;qev('killT',1,tw.t);if(s.reset)tw.cd=0;if(s.growR)tw.gr=Math.min(s.growR,(tw.gr||0)+1);}if(s.lifeKill)G.lives=Math.min(G.maxHp,G.lives+s.lifeKill);if(s.overG)G.gold+=Math.min(s.overG,Math.floor(-e.hp/12));
+    if(s.rico){let nx=null,nd=14400;for(const o of G.enemies){if(o.dead)continue;const q=(o.x-e.x)**2+(o.y-e.y)**2;if(q<nd){nd=q;nx=o;}}if(nx){zap(e.x,e.y,e.size*1.3,nx.x,nx.y,nx.size*1.3,0xf0c040);hurt(nx,dmg*s.rico*soft(nx));}}if(s.bounty)G.gold+=s.bounty;
     if(s.boom){G.fx.push({x:e.x,y:e.y,r:58,t:0,dur:.4,col:0xff7a2a,fill:true});for(const o of G.enemies){if(o.dead||o===e)continue;if((o.x-e.x)**2+(o.y-e.y)**2<=3364)hurt(o,e.max*s.boom*(o.cost>1?.3:1));}}return;}
   if(s.burn){e.burn=Math.max(e.burn,s.burn);e.burnT=3;}if(s.stun)e.stun=Math.max(e.stun,s.stun*(e.cost>1?.4:1));
   if(s.chill){e.chill=Math.min(e.chill,s.chill);e.chillT=1.6;}if(s.curse){e.curse=Math.max(e.curse||0,s.curse);e.curseT=3;}
+  if(s.poison){e.burn=Math.min(s.poison*8,(e.burnT>0?e.burn:0)+s.poison);e.burnT=3;}if(s.hitG&&tw){tw.hg=(tw.hg||0)+1;if(tw.hg>=s.hitG){tw.hg=0;G.gold+=1;}}if(s.echo&&tw&&Math.random()<s.echo)tw.cd=0;if(s.sunder)e.armor=Math.max(0,e.armor-s.sunder);
+  if(s.mini)for(const o of G.enemies){if(o.dead||o===e)continue;if((o.x-e.x)**2+(o.y-e.y)**2<=784)hurt(o,dmg*s.mini*soft(o));}
+  if(s.cripple&&e.cost<=1){e.spd0=e.spd0||e.spd;e.spd=Math.max(e.spd0*.6,e.spd*(1-s.cripple));}if(s.bossStun&&e.cost>1)e.stun=Math.max(e.stun,s.bossStun);
+  if(s.banish&&e.cost<=1&&!e.at&&!e.ban&&Math.random()<s.banish){e.ban=1;G.fx.push({glow:true,x:e.x,y:e.y,h:e.size*1.4,r:70,col:0x70d0ff,t:0,dur:.4});e.d=0;}
   if(s.knock&&e.cost<=1&&!e.at)e.d=Math.max(0,e.d-s.knock);if(s.fear&&e.cost<=1&&!e.at&&!(e.fearCd>0)){e.fear=s.fear;e.fearCd=4;}
   if(s.exec&&e.cost<=1&&e.hp<e.max*s.exec)hurt(e,e.hp+1);}
 const soft=e=>Math.max(.35,1-e.armor*.08);
@@ -577,31 +669,32 @@ function step(dt){
   const choirs=G.towers.filter(t=>t.k==='choir');
   if(G.cfg.perk==='hp')G.lives=Math.min(G.maxHp,G.lives+2*dt);
   if(G.pools){for(const q of G.pools)q.t-=dt;G.pools=G.pools.filter(q=>q.t>0);}
-  for(const e of G.enemies){e.slow=1;e.vuln=0;e.weak=0;if(e.fearCd>0)e.fearCd-=dt;if(G.pools)for(const q of G.pools){if((e.x-q.x)**2+(e.y-q.y)**2<=q.r*q.r){if(q.burn)hurt(e,q.burn*dt);if(q.slow)e.slow=Math.min(e.slow,q.slow);}}if(e.curseT>0){e.curseT-=dt;e.vuln=e.curse;}else e.curse=0;if(e.chillT>0){e.chillT-=dt;e.slow=e.chill;}else e.chill=1;for(const h of choirs){const rg=h.s.range,dx=e.x-h.x,dy=e.y-h.y;if(dx*dx+dy*dy<=rg*rg){e.slow=Math.min(e.slow,h.s.slow);if(h.s.vuln)e.vuln=Math.max(e.vuln,h.s.vuln);if(h.s.weaken)e.weak=Math.max(e.weak,h.s.weaken);if(h.s.soak)e.soak=Math.min(2,(e.soak||0)+dt*.5);}}
+  for(const e of G.enemies){e.slow=1;e.vuln=0;e.weak=0;if(e.fearCd>0)e.fearCd-=dt;if(e.disarm>0)e.disarm-=dt;if(G.pools)for(const q of G.pools){if((e.x-q.x)**2+(e.y-q.y)**2<=q.r*q.r){if(q.burn)hurt(e,q.burn*dt);if(q.slow)e.slow=Math.min(e.slow,q.slow);}}if(e.curseT>0){e.curseT-=dt;e.vuln=e.curse;}else e.curse=0;if(e.chillT>0){e.chillT-=dt;e.slow=e.chill;}else e.chill=1;for(const h of choirs){const rg=h.s.range,dx=e.x-h.x,dy=e.y-h.y;if(dx*dx+dy*dy<=rg*rg){e.slow=Math.min(e.slow,h.s.slow);if(h.s.vuln)e.vuln=Math.max(e.vuln,h.s.vuln);if(h.s.weaken)e.weak=Math.max(e.weak,h.s.weaken);if(h.s.soak)e.soak=Math.min(2,(e.soak||0)+dt*.5);if(h.s.daze&&!e.dz){e.dz=1;e.stun=Math.max(e.stun,h.s.daze*(e.cost>1?.4:1));}if(h.s.wither&&!e.dead)hurt(e,e.hp*h.s.wither*(e.cost>1?.25:1)*dt);}}
     if(e.burnT>0){e.burnT-=dt;hurt(e,e.burn*dt);}
     if(LV.regen&&!e.dead){e.unhit=(e.unhit||0)+dt;if(e.unhit>2&&e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*LV.regen*dt);if(Math.random()<.05)puff(e.x,e.size*2,e.y,1,0x9be06a,8,30,.5,-10);}}
     if(e.heal&&!e.dead){const amt=e.heal*hpMul(G.wave+LV.shift)*dt;for(const o of G.enemies){if(o===e||o.dead||o.hp>=o.max)continue;if((o.x-e.x)**2+(o.y-e.y)**2<8100){o.hp=Math.min(o.max,o.hp+amt);if(Math.random()<.04)puff(o.x,o.size*2,o.y,1,0x6fffb0,8,30,.5,-10);}}}
     if(e.stun>0)e.stun-=dt;else if(e.fear>0&&!e.at){e.fear-=dt;e.d=Math.max(0,e.d-e.spd*.9*dt);}else if(e.d<e.R.total)e.d=Math.min(e.R.total,e.d+e.spd*e.slow*dt);
-    else if(!e.dead){e.at=true;G.hurt=true;G.lives=Math.max(0,G.lives-e.atk*e.slow*(1-(G.ward||0))*(1-(e.weak||0))*dt);if(Math.random()<dt*4)puff(e.x+Math.cos(e.ang)*e.size,e.size*1.5,e.y+Math.sin(e.ang)*e.size,3,0xffb060,60,50,.35,120);
+    else if(!e.dead){e.at=true;G.hurt=true;G.lives=Math.max(0,G.lives-e.atk*e.slow*(1-(G.ward||0))*(1-(e.weak||0))*(e.disarm>0?0:1)*dt);if(Math.random()<dt*4)puff(e.x+Math.cos(e.ang)*e.size,e.size*1.5,e.y+Math.sin(e.ang)*e.size,3,0xffb060,60,50,.35,120);
       G.flashCd-=dt;if(G.flashCd<=0){G.flashCd=.45;G.fx.push({glow:true,x:SP.x,y:SP.y,h:50,r:170,col:0xff3a2a,t:0,dur:.4});}}
     const p=posAt(e.R,e.d);e.x=p.x;e.y=p.y;e.ang=p.ang;}
   G.spireCd-=dt;if(G.spireCd<=0){const e=pick(SP,150,1,false)[0];if(e){const wr=G.cfg.perk==='bolt'?2:1;G.spireCd=.8/wr;zap(SP.x,SP.y,125,e.x,e.y,e.size*1.4,0xffd76a);hit(e,(22+2*G.wave)*wr,true);}}
-  for(const tw of G.towers){const s=tw.s,bf=tw.buff*(G.storm?.55:1);if(tw.off>0){tw.off-=dt;tw.tg=[];if(!still&&Math.random()<.2)puff(tw.x,tw.top,tw.y,1,0x777777,8,26,.9,-4);continue;}if(s.regen)G.lives=Math.min(G.maxHp,G.lives+s.regen*dt);if(tw.k==='shrine')continue;
+  for(const tw of G.towers){const s=tw.s,bf=tw.buff*(G.storm&&!tw.stead?.55:1);if(tw.off>0&&tw.stead)tw.off=0;if(tw.off>0){tw.off-=dt;tw.tg=[];if(!still&&Math.random()<.2)puff(tw.x,tw.top,tw.y,1,0x777777,8,26,.9,-4);continue;}if(s.regen)G.lives=Math.min(G.maxHp,G.lives+s.regen*dt);if(s.rites&&!tw.ritesUsed&&G.active&&G.lives<G.maxHp*.3){tw.ritesUsed=true;G.lives=Math.min(G.maxHp,G.lives+s.rites);G.fx.push({glow:true,x:SP.x,y:SP.y,h:60,r:220,col:0xffe08a,t:0,dur:.9});}if(tw.k==='shrine')continue;
     if(tw.k==='choir'){tw.pulse=(tw.pulse+dt*.8)%1;if(s.aura)for(const e of G.enemies){if((e.x-tw.x)**2+(e.y-tw.y)**2<=s.range*s.range)hurt(e,s.aura*bf*dt*(s.pierce?1:soft(e))*(s.soak?1+(e.soak||0):1));}continue;}
     if(tw.k==='beam'){const tg=pick(tw,s.range,s.beams,false);if(tg[0]&&tg[0]===tw.last)tw.ramp=Math.min(2,tw.ramp+dt);else tw.ramp=0;tw.last=tg[0]||null;tw.tg=tg;
-      const m=1+(s.ramp-1)*tw.ramp/2;for(const e of tg){const bd=s.dmg*m*bf*dt*(s.pierce?1:soft(e));hurt(e,bd);if(s.leech)G.lives=Math.min(G.maxHp,G.lives+bd*s.leech);if(s.burn){e.burn=Math.max(e.burn,s.burn);e.burnT=1.5;}if(s.chill){e.chill=Math.min(e.chill,s.chill);e.chillT=.4;}if(s.curse){e.curse=Math.max(e.curse||0,s.curse);e.curseT=1;}}continue;}
-    tw.cd-=dt*(G.storm?.55:1)*(tw.haste||1);if(tw.cd>0)continue;const tg=pick(tw,s.range,s.multi||1,s.strong);if(!tg.length)continue;
-    const e=tg[0],dmg=s.dmg*bf;tw.cd=s.rate;tw.ang=Math.atan2(e.y-tw.y,e.x-tw.x);
+      const m=1+(s.ramp-1)*tw.ramp/2;for(const e of tg){const bd=s.dmg*m*bf*dt*(s.pierce?1:soft(e))*(s.swat&&e.spd>=50?s.swat:1);if(s.mark)e.mark=1;if(s.disarm)e.disarm=.3;hurt(e,bd);if(s.leech)G.lives=Math.min(G.maxHp,G.lives+bd*s.leech);if(s.burn){e.burn=Math.max(e.burn,s.burn);e.burnT=1.5;}if(s.chill){e.chill=Math.min(e.chill,s.chill);e.chillT=.4;}if(s.curse){e.curse=Math.max(e.curse||0,s.curse);e.curseT=1;}}continue;}
+    tw.cd-=dt*(G.storm&&!tw.stead?.55:1)*(tw.haste||1);if(tw.cd>0)continue;const tg=pick(tw,s.range+(tw.gr||0),s.multi||1,s.strong);if(!tg.length)continue;
+    const e=tg[0],dmg=s.dmg*bf;tw.cd=s.rate/(s.frenzy?1+Math.min(10,G.enemies.reduce((a,o)=>a+(!o.dead&&(o.x-tw.x)**2+(o.y-tw.y)**2<=s.range*s.range?1:0),0))*s.frenzy:1);tw.ang=Math.atan2(e.y-tw.y,e.x-tw.x);
     if(tw.k==='archer'){for(const o of tg)G.shots.push({ball:true,x:tw.x,y:tw.y,e:o,dmg,st:s,tw,col:T[tw.t].col});}
-    else if(tw.k==='lance'){for(const e of tg){const lh=tw.top-10;G.fx.push({line:true,x:tw.x,y:tw.y,h:lh,x2:e.x,y2:e.y,h2:e.size*1.4,t:0,dur:.25,col:0xffffff,w:1.4},{line:true,x:tw.x,y:tw.y,h:lh,x2:e.x,y2:e.y,h2:e.size*1.4,t:0,dur:.3,col:0xffd76a,w:4.5,op:.35},{glow:true,x:e.x,y:e.y,h:e.size*1.4,r:60,col:0xfff0c0,t:0,dur:.25});puff(e.x,e.size*1.4,e.y,8,0xfff0c0,70,50,.4,90);const ex=e.x,ey=e.y;strike(e,s,dmg,tw);
+    else if(tw.k==='lance'){if(s.pincer){let far=null;for(const o of G.enemies){if(o.dead||tg.includes(o))continue;if((o.x-tw.x)**2+(o.y-tw.y)**2<=s.range*s.range&&(!far||o.d<far.d))far=o;}if(far)tg.push(far);}for(const e of tg){const lh=tw.top-10;G.fx.push({line:true,x:tw.x,y:tw.y,h:lh,x2:e.x,y2:e.y,h2:e.size*1.4,t:0,dur:.25,col:0xffffff,w:1.4},{line:true,x:tw.x,y:tw.y,h:lh,x2:e.x,y2:e.y,h2:e.size*1.4,t:0,dur:.3,col:0xffd76a,w:4.5,op:.35},{glow:true,x:e.x,y:e.y,h:e.size*1.4,r:60,col:0xfff0c0,t:0,dur:.25});puff(e.x,e.size*1.4,e.y,8,0xfff0c0,70,50,.4,90);const ex=e.x,ey=e.y;strike(e,s,dmg,tw);
       if(s.lineP){const L=Math.hypot(ex-tw.x,ey-tw.y)||1,ux=(ex-tw.x)/L,uy=(ey-tw.y)/L;G.fx.push({line:true,x:ex,y:ey,h:e.size*1.4,x2:ex+ux*130,y2:ey+uy*130,h2:10,t:0,dur:.25,col:0xffd76a,w:2.5,op:.5});for(const o of G.enemies){if(o.dead||o===e)continue;const t=(o.x-tw.x)*ux+(o.y-tw.y)*uy;if(t>L&&t<L+130&&Math.abs((o.x-tw.x)*uy-(o.y-tw.y)*ux)<13)strike(o,s,dmg*s.lineP,tw);}}}}
     else if(tw.k==='censer'){const lead=posAt(e.R,Math.min(e.R.total,e.d+(e.stun>0?0:e.spd*e.slow*.55)));tw.ang=Math.atan2(lead.y-tw.y,lead.x-tw.x);
       G.shots.push({x0:tw.x,y0:tw.y,x:tw.x,y:tw.y,h:0,tx:lead.x,ty:lead.y,t:0,dur:.55,dmg,r:s.splash,st:s,tw});}
     else{const ch=[],seen=new Set();let cur=e,px=tw.x,py=tw.y;
       for(let i=0;i<s.chain&&cur;i++){seen.add(cur);ch.push(cur);px=cur.x;py=cur.y;let nx=null,nd=s.jump*s.jump;for(const o of G.enemies){if(o.dead||seen.has(o))continue;const q=(o.x-px)**2+(o.y-py)**2;if(q<nd){nd=q;nx=o;}}cur=nx;}
+      let nova=false;if(s.nova){tw.nv=(tw.nv||0)+1;if(tw.nv%s.nova===0){nova=true;for(const o of G.enemies){if(!o.dead&&!seen.has(o)&&(o.x-tw.x)**2+(o.y-tw.y)**2<=s.range*s.range)ch.push(o);}}}
       let d2=dmg,ph=tw.top;px=tw.x;py=tw.y;ch.forEach((c,i)=>{const cx=c.x,cy=c.y;zap(px,py,ph,cx,cy,c.size*1.4,0x9fd0ff);strike(c,s,d2*(i===0&&s.opener?s.opener:1)*(s.finish&&ch.length>1&&i===ch.length-1?s.finish:1),tw);
         if(s.arc)for(const o of G.enemies){if(o.dead||o===c)continue;if((o.x-cx)**2+(o.y-cy)**2<=1296){hurt(o,d2*s.arc*soft(o));if(Math.random()<.5)zap(cx,cy,c.size*1.4,o.x,o.y,o.size*1.2,0xfff2b0);}}
-        px=cx;py=cy;ph=c.size*1.4;if(!s.nofall)d2*=.8;});}}
+        px=cx;py=cy;ph=c.size*1.4;if(!s.nofall&&!nova)d2*=.8;});}}
   for(const s of G.shots){
     if(s.ball){if(s.e.dead){s.done=true;continue;}const dx=s.e.x-s.x,dy=s.e.y-s.y,dist=Math.hypot(dx,dy),mv=560*dt;
       if(dist<=mv+6){strike(s.e,s.st,s.dmg,s.tw);s.done=true;puff(s.e.x,s.e.size*1.3,s.e.y,3,0xffe08a,50,40,.3,90);}else{s.x+=dx/dist*mv;s.y+=dy/dist*mv;}}
@@ -615,9 +708,9 @@ function step(dt){
   G.enemies=G.enemies.filter(e=>{if(!e.dead)return true;if(e.slain&&e.m){G.fx.push({fall:true,m:e.m,t:0,dur:.6});e.m=null;}else drop(e);return false;});
   if(G.lives<=0&&!G.over){G.over=true;G.active=false;saveBest(G.wave-1);
     sfx('fall');show('The Spire has fallen','The devils of wave '+G.wave+' tore it down. You held back '+(G.wave-1)+'.',[['Choose a level','levels',true],['Back to the lobby','restart']]);return;}
-  if(G.active&&!G.queue.length&&!G.enemies.length){G.active=false;G.lives=Math.min(G.maxHp,G.lives+G.maxHp*.1);G.gold+=40+6*G.wave+G.towers.reduce((a,t)=>a+(t.s.income||0),0);for(const t of G.towers){if(t.s.mend)G.lives=Math.min(G.maxHp,G.lives+G.maxHp*t.s.mend);if(t.s.interest)G.gold+=Math.min(60,Math.floor(G.gold*t.s.interest));}bump('waves');peak('best',G.wave);if(!G.hurt)bump('clean');if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hard',G.wave);if(G.cfg.diff==='nightmare')peak('nm',G.wave);G.hurt=false;store();checkTasks();saveRun();
+  if(G.active&&!G.queue.length&&!G.enemies.length){G.active=false;G.lives=Math.min(G.maxHp,G.lives+G.maxHp*.1);G.gold+=40+6*G.wave+G.towers.reduce((a,t)=>a+(t.s.income||0),0);for(const t of G.towers){if(t.s.mend)G.lives=Math.min(G.maxHp,G.lives+G.maxHp*t.s.mend);if(t.s.interest)G.gold+=Math.min(60,Math.floor(G.gold*t.s.interest));}bump('waves');peak('best',G.wave);qev('wave',1);qev('gold',40+6*G.wave);if(!G.hurt){bump('clean');qev('clean',1);}if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hard',G.wave);if(G.cfg.diff==='nightmare')peak('nm',G.wave);G.hurt=false;store();checkTasks();saveRun();
     saveBest(G.wave);G.autoT=1.2;
-    if(G.wave===LV.waves&&!G.won){G.won=true;G.paused=true;peak('lv',LV.n+1);if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hardwin',1);SAVE.lv=Math.max(SAVE.lv,Math.min(LEVELS.length-1,LV.n+1));store();checkTasks();const nx=LEVELS[LV.n+1];
+    if(G.wave===LV.waves&&!G.won){G.won=true;G.paused=true;peak('lv',LV.n+1);qev('win',1);if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hardwin',1);SAVE.lv=Math.max(SAVE.lv,Math.min(LEVELS.length-1,LV.n+1));store();checkTasks();const nx=LEVELS[LV.n+1];
       show(LV.final?'The Fallen One is cast down':'Level '+(LV.n+1)+' cleared: '+LV.name,nx?'The Spire stands. '+nx.name+' is now open.':'All six islands are held. More devils are coming if you want to see how long the host can last.',(nx?[['Next level','next',true]]:[]).concat([['Choose a level','levels',!nx],['Keep going','resume'],['Back to the lobby','restart']]));}}
   if(!G.active&&G.auto&&!G.over&&G.wave>0){G.autoT-=dt;if(G.autoT<=0)sendWave();}
 }
@@ -658,6 +751,21 @@ function drawBg(){const S=2;bg.width=bg.height=TX*2*S;const c=bx,r=rng(11),x0=HX
     if(r()<.4){let x=X+r()*Z,y=Y+1;c.strokeStyle='rgba(8,4,20,.42)';c.lineWidth=.9;c.beginPath();c.moveTo(x,y);for(let k=0;k<4;k++){x+=(r()-.5)*14;y+=4+r()*9;c.lineTo(Math.max(X+2,Math.min(X+Z-2,x)),y);}c.stroke();}
     if(r()<.3){c.fillStyle='rgba(8,4,20,.4)';c.beginPath();c.moveTo(X+Z,Y+Z-9);c.lineTo(X+Z,Y+Z);c.lineTo(X+Z-9,Y+Z);c.closePath();c.fill();}
     if(r()<.55){const e=Math.floor(r()*4);for(let k=0;k<4;k++){const t=r()*Z,mx=e===0?X+t:e===1?X+Z:e===2?X+t:X,my=e===0?Y:e===1?Y+t:e===2?Y+Z:Y+t;c.fillStyle=SEASON==='winter'?'rgba(240,246,255,.2)':'hsla('+(100+r()*30)+',34%,34%,.3)';c.beginPath();c.arc(mx,my,2.5+r()*4.5,0,7);c.fill();}}}
+  /* the board itself: raised-looking tiles with inlay and mosaic, and worked ground around them */
+  {const sq=(x,y)=>Math.abs(x-SP.x)<214&&Math.abs(y-SP.y)<214,win=SEASON==='winter';
+    for(let i=0;i<2600;i++){const a=r()*Math.PI*2,q=225+r()*(Rad(a)-250),x=SP.x+Math.cos(a)*q,y=SP.y+Math.sin(a)*q;if(sq(x,y))continue;const l=3+r()*5,t=r()*6;c.strokeStyle=win?'rgba(235,242,250,.16)':'hsla('+(95+r()*40)+',38%,'+(28+r()*16)+'%,.3)';c.lineWidth=.9;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(t)*l,y+Math.sin(t)*l);c.stroke();}
+    for(let i=0;i<70;i++){const a=r()*Math.PI*2,q=240+r()*(Rad(a)-290),x=SP.x+Math.cos(a)*q,y=SP.y+Math.sin(a)*q;if(sq(x,y))continue;const rr2=10+r()*22,g=c.createRadialGradient(x,y,1,x,y,rr2);g.addColorStop(0,i%3?'rgba(10,6,16,.3)':'rgba(60,40,24,.22)');g.addColorStop(1,'rgba(10,6,16,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,rr2,0,7);c.fill();}
+    const ways=LV.gateA||[0,1,2,3,4,5,6,7].map(k=>k*Math.PI/4+.39);for(const a of ways){const q=Rad(a)*.94;c.lineCap='round';for(const[w2,al]of[[34,.035],[20,.045],[9,.05]]){c.strokeStyle='rgba(255,236,200,'+al+')';c.lineWidth=w2;c.beginPath();c.moveTo(SP.x+Math.cos(a)*q,SP.y+Math.sin(a)*q);c.lineTo(SP.x+Math.cos(a)*225,SP.y+Math.sin(a)*225);c.stroke();}
+      for(let d=235;d<q;d+=13){const sd=(Math.round(d/13)%2?1:-1)*4.5,x=SP.x+Math.cos(a)*d-Math.sin(a)*sd,y=SP.y+Math.sin(a)*d+Math.cos(a)*sd;c.fillStyle='rgba(8,4,16,.22)';c.beginPath();c.ellipse(x,y,2.8,1.7,a,0,7);c.fill();}}
+    for(let i=0;i<46;i++){const a=r()*Math.PI*2,q0=Rad(a)*(.86+r()*.1);let x=SP.x+Math.cos(a)*q0,y=SP.y+Math.sin(a)*q0;c.strokeStyle='rgba(6,3,14,.4)';c.lineWidth=.9;c.beginPath();c.moveTo(x,y);for(let k=0;k<5;k++){x-=Math.cos(a+(r()-.5)*1.2)*(8+r()*10);y-=Math.sin(a+(r()-.5)*1.2)*(8+r()*10);c.lineTo(x,y);}c.stroke();}
+    for(const key of PLAY){if(PATH.has(key))continue;const[cx,cy]=key.split(',').map(Number),X=cx*CS+3,Y=cy*CS+3,Z=CS-6,mx=X+Z/2,my=Y+Z/2;
+      c.lineWidth=1.6;c.strokeStyle='rgba(255,255,255,.11)';c.beginPath();c.moveTo(X+1,Y+Z-1);c.lineTo(X+1,Y+1);c.lineTo(X+Z-1,Y+1);c.stroke();c.strokeStyle='rgba(0,0,0,.4)';c.beginPath();c.moveTo(X+Z-1,Y+1);c.lineTo(X+Z-1,Y+Z-1);c.lineTo(X+1,Y+Z-1);c.stroke();
+      c.strokeStyle='rgba(245,196,81,.13)';c.lineWidth=1;c.beginPath();c.moveTo(mx,my-15);c.lineTo(mx+15,my);c.lineTo(mx,my+15);c.lineTo(mx-15,my);c.closePath();c.stroke();c.fillStyle='rgba(245,196,81,.2)';c.beginPath();c.arc(mx,my,1.6,0,7);c.fill();
+      for(let k=0;k<5;k++){const u=9+k*9;for(const[px,py]of[[X+u,Y+3.2],[X+u,Y+Z-5.6],[X+3.2,Y+u],[X+Z-5.6,Y+u]]){c.fillStyle=(k+cx+cy)%2?'hsla('+LH+','+LS+'%,62%,.16)':'rgba(245,196,81,.14)';c.fillRect(px,py,2.4,2.4);}}
+      if(r()<.35){c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=.6;for(let k=0;k<3;k++){const x=X+8+r()*(Z-16),y=Y+8+r()*(Z-16),t=r()*6,l=5+r()*9;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(t)*l,y+Math.sin(t)*l);c.stroke();}}
+      if(r()<.18){c.fillStyle='rgba(8,4,16,.55)';c.fillRect(mx-5,my+17,10,5);c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=.6;for(let k=0;k<4;k++){c.beginPath();c.moveTo(mx-4+k*2.7,my+17.6);c.lineTo(mx-4+k*2.7,my+21.4);c.stroke();}}}
+    c.strokeStyle='rgba(245,196,81,.3)';c.lineWidth=1.3;for(let i=0;i<20;i++){const a=i*Math.PI/10,x=SP.x+Math.cos(a)*57,y=SP.y+Math.sin(a)*57;c.save();c.translate(x,y);c.rotate(a+Math.PI/2);c.beginPath();const v=Math.floor(r()*4);c.moveTo(-3,-4);c.lineTo(v%2?3:-3,4);c.moveTo(-3,v>1?0:4);c.lineTo(3,v>1?-4:0);if(v===3){c.moveTo(3,4);c.lineTo(3,-1);}c.stroke();c.restore();}
+    c.strokeStyle='rgba(245,196,81,.18)';c.lineWidth=1;for(const q of[48,66]){c.beginPath();c.arc(SP.x,SP.y,q,0,7);c.stroke();}}
   if(tex)tex.needsUpdate=true;}
 
 /* ---------- 3D scene ---------- */
@@ -711,7 +819,7 @@ const sph=(r,a,b)=>geo('s'+[r,a,b],()=>new THREE.SphereGeometry(r,a||12,b||10));
 const box=(x,y,z)=>geo('b'+[x,y,z],()=>new THREE.BoxGeometry(x,y,z));
 const cone=(r,h,n,open)=>geo('k'+[r,h,n,open],()=>new THREE.ConeGeometry(r,h,n||10,1,!!open));
 const tor=(r,t,arc)=>geo('t'+[r,t,arc],()=>new THREE.TorusGeometry(r,t,8,28,arc||Math.PI*2));
-function part(g,m,x,y,z,rx,ry,rz,name){const o=new THREE.Mesh(g,typeof m==='number'?mat(m):m);o.position.set(x||0,y||0,z||0);if(rx||ry||rz)o.rotation.set(rx||0,ry||0,rz||0);if(name)o.name=name;o.castShadow=true;return o;}
+function part(g,m,x,y,z,rx,ry,rz,name){const o=new THREE.Mesh(g,typeof m==='number'?mat(m):m);o.position.set(x||0,y||0,z||0);if(rx||ry||rz)o.rotation.set(rx||0,ry||0,rz||0);if(typeof name==='number')o.scale.set(name,arguments[9]||name,arguments[10]||name);else if(name)o.name=name;o.castShadow=true;return o;}
 function spr(col,size,x,y,z,op){const key='h'+col+op,m=mats[key]||(mats[key]=new THREE.SpriteMaterial({map:GT,color:col,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:(op||.8)*.2}));
   const s=new THREE.Sprite(m);s.scale.set(size,size,1);s.position.set(x||0,y||0,z||0);return s;}
 function flat(g){g.rotateX(-Math.PI/2);return g;}
@@ -878,6 +986,18 @@ function buildHub(){const key=SAVE.side+SAVE.equip.join()+CFG.level+'|'+SAVE.lv+
       else{const k=1.6+rr()*3.4;peb.push([x,y+k*.3,z,rr()*3,k,k*.6,k*.8,rr(),rr()]);}}
     const lam=o=>new THREE.MeshLambertMaterial(o);g.add(instd(cone(1,1,4),lam({color:SEASON==='winter'?(ev?0x6a4a54:0x8aa894):ev?0x5a3a44:0x7a9a72}),tuft));g.add(instd(cyl(.35,.35,1,4),lam({color:0x4a7a44}),stem));g.add(instd(sph(1,6,5),lam({color:0xffffff}),head));
     g.add(instd(geo('ico',()=>new THREE.IcosahedronGeometry(1,0)),new THREE.MeshPhongMaterial({color:ev?0x4a3a48:0xa8a0bc,flatShading:true,shininess:4}),peb,true));}
+  {const rr=rng(83),S=[],W=[],Mt=[],F=[],GL=[],yy=(x,z)=>hubH(x,z),st=id=>STN.find(s=>s.id===id)||STN[0];
+    for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,x=Math.cos(a)*108,z=Math.sin(a)*108,y=yy(x,z);S.push([box(26,2.2,8),x,y+7,z,0,-a+Math.PI/2,0],[box(3,7,7),x+Math.sin(a)*10,y+3.5,z-Math.cos(a)*10,0,-a+Math.PI/2,0],[box(3,7,7),x-Math.sin(a)*10,y+3.5,z+Math.cos(a)*10,0,-a+Math.PI/2,0],[box(26,7,1.6),x+Math.cos(a)*4,y+11.5,z+Math.sin(a)*4,0,-a+Math.PI/2,0]);}
+    for(let i=0;i<4;i++){const s=STN[i===1?4:i]||STN[0],L=Math.hypot(s.x,s.z)||1,x=s.x/L*150+s.z/L*30,z=s.z/L*150-s.x/L*30,y=yy(x,z);if(L<90)continue;S.push([box(12,4,12),x,y+2,z],[box(9,10,9),x,y+9,z],[cyl(2.6,3.6,13,6),x,y+20.5,z],[sph(2.9,8,6),x,y+29.5,z],[cone(5,15,4),x-3.5,y+23,z+4.5,.5,0,.5,1,1,.3],[cone(5,15,4),x-3.5,y+23,z-4.5,-.5,0,.5,1,1,.3]);Mt.push([tor(2.6,.4),x,y+33.5,z,Math.PI/2]);}
+    for(let i=0;i<10;i++){const a=i*Math.PI/5+.31,x=Math.cos(a)*262,z=Math.sin(a)*262,y=yy(x,z);W.push([cyl(.9,1.1,54,6),x,y+27,z]);Mt.push([sph(1.8,7,6),x,y+55,z]);F.push([box(.5,15,10),x-Math.sin(a)*5.6,y+45,z+Math.cos(a)*5.6,0,-a+Math.PI/2,0]);}
+    {const s=st('tasks'),x=s.x*.62+34,z=s.z*.62,y=yy(x,z);for(let i=0;i<10;i++){const a=i*.628;S.push([box(5.4,9,4.2),x+Math.cos(a)*8.6,y+4.5,z+Math.sin(a)*8.6,0,-a,0]);}for(const sd of[-1,1])W.push([cyl(.8,.8,24,5),x+sd*8.6,y+12,z]);W.push([cyl(.7,.7,19,5),x,y+21,z,0,0,Math.PI/2],[cone(13,8,4),x,y+28,z,0,.785,0],[cyl(2,2,3,8),x,y+14,z]);Mt.push([cyl(.15,.15,7,3),x,y+17.5,z]);}
+    {const s=st('towers'),x=s.x*.7,z=s.z*.7+46,y=yy(x,z);for(const[ox,oz,k]of[[0,0,1],[9,3,.85],[4,-8,.9]]){W.push([cyl(4*k,3.4*k,9*k,10),x+ox,y+4.5*k,z+oz]);Mt.push([tor(3.9*k,.35),x+ox,y+2.4*k,z+oz,Math.PI/2],[tor(3.9*k,.35),x+ox,y+6.8*k,z+oz,Math.PI/2]);}
+      W.push([box(8,8,8),x-11,y+4,z+2,0,.4,0],[box(6,6,6),x-10,y+11,z+1,0,.9,0],[cyl(.7,.7,20,5),x+22,y+10,z-8],[cyl(.7,.7,20,5),x+22,y+10,z+8],[cyl(.6,.6,18,5),x+22,y+17,z,Math.PI/2]);for(let i=0;i<4;i++){W.push([cyl(.4,.4,26,4),x+23.5,y+13,z-6+i*4,0,0,.16]);Mt.push([cone(.9,3.4,4),x+21.4,y+27,z-6+i*4]);}}
+    for(const s of STN){const L=Math.hypot(s.x,s.z);if(L<90)continue;const x=s.x/L*(L-64)-s.z/L*22,z=s.z/L*(L-64)+s.x/L*22,y=yy(x,z),a=Math.atan2(s.z,s.x);W.push([cyl(.8,.8,20,5),x,y+10,z],[box(13,4.4,1),x+Math.cos(a)*4,y+17,z+Math.sin(a)*4,0,-a,0]);Mt.push([sph(1,6,5),x,y+20.6,z]);for(let i=0;i<5;i++){const d=L-52+i*9,px=s.x/L*d+s.z/L*(i%2?15:-15),pz=s.z/L*d-s.x/L*(i%2?15:-15);S.push([cyl(4.6,4.6,1.2,7),px,yy(px,pz)+.7,pz,0,rr()*3,0]);}}
+    for(let i=0;i<44;i++){const a=i*Math.PI/22,x=Math.cos(a)*82,z=Math.sin(a)*82;if(STN.some(s=>{const L=Math.hypot(s.x,s.z);return L>1&&Math.abs(Math.atan2(s.z,s.x)-a+(Math.atan2(s.z,s.x)-a>Math.PI?-2*Math.PI:Math.atan2(s.z,s.x)-a<-Math.PI?2*Math.PI:0))<.2;}))continue;S.push([box(6.5,3.4,3.4),x,yy(x,z)+1.7,z,0,-a+Math.PI/2,0]);}
+    for(let i=0;i<60;i++){const a=rr()*TAU,q=205+rr()*40,len=20+rr()*60;W.push([cone(1,1,5),Math.cos(a)*q,-22-len/2,Math.sin(a)*q,Math.PI+(rr()-.5)*.3,0,(rr()-.5)*.3,1.4+rr()*2.4,len,1.4+rr()*2.4]);}
+    for(let i=0;i<26;i++){const a=rr()*TAU,q=60+rr()*190;GL.push([sph(1,6,5),Math.cos(a)*q,yy(Math.cos(a)*q,Math.sin(a)*q)+28+rr()*46,Math.sin(a)*q,0,0,0,.9+rr()*.8]);}
+    for(const[L,m,sh]of[[S,new THREE.MeshPhongMaterial({color:ev?0x4a3a48:0xcfc8e0,flatShading:true,shininess:8}),1],[W,new THREE.MeshLambertMaterial({color:ev?0x2a1a1e:0x5a3e2a}),1],[Mt,new THREE.MeshPhongMaterial({color:0xd8a83a,shininess:60}),0],[F,new THREE.MeshLambertMaterial({color:ev?0x7a1a26:0x3a52b8}),0],[GL,new THREE.MeshBasicMaterial({color:new THREE.Color(ev?0xff7a4a:0xffe6a8).multiplyScalar(.8),transparent:true,opacity:.75}),0]]){if(!L.length)continue;const q=new THREE.Mesh(mergeG(L),m);q.castShadow=!!sh;g.add(q);}}
   const l=new THREE.PointLight(ev?0xff8a5a:0xfff0d0,0.41,900);l.position.set(0,230,120);g.add(l);if(HUB.hero)g.add(HUB.hero);if(HUB.shade)g.add(HUB.shade);g.visible=!!(G&&G.menu);}
 function hubHero(){const key=SAVE.side+SAVE.hero+JSON.stringify(SAVE.look);if(!HUB.shade){HUB.shade=new THREE.Mesh(flat(new THREE.CircleGeometry(15,24)),new THREE.MeshBasicMaterial({color:0x05030a,transparent:true,opacity:.38,depthWrite:false}));}
   if(HUB.g&&HUB.shade.parent!==HUB.g)HUB.g.add(HUB.shade);if(HUB.hero&&HUB.hkey===key){if(HUB.g&&HUB.hero.parent!==HUB.g)HUB.g.add(HUB.hero);return;}HUB.hkey=key;if(HUB.hero&&HUB.g)HUB.g.remove(HUB.hero);HUB.hero=heroBuild(SAVE.hero,SAVE.side);HUB.hero.scale.setScalar(1.9);if(HUB.g)HUB.g.add(HUB.hero);}
@@ -947,6 +1067,17 @@ function detailIsle(){const D=DET[LV.n]||DET[5],r=rng(91+LV.n*13),TAU=Math.PI*2,
   for(let i=0;i<6;i++){const s=spot(.6,.9,40);if(!s)continue;keep.push([s[0],s[2]]);const a=r()*TAU,tl=(r()-.5)*.24;R1.push([box(10,24,4),s[0],s[1]+10,s[2],tl,a,0]);R2.push([box(3.4,9,.7),s[0]+Math.sin(a)*2.2,s[1]+13,s[2]+Math.cos(a)*2.2,tl,a,0],[box(6,1.2,.7),s[0]+Math.sin(a)*2.2,s[1]+15,s[2]+Math.cos(a)*2.2,tl,a,0]);}
   if(R1.length){const g1=mergeG(R1),m1=new THREE.Mesh(g1,new THREE.MeshPhongMaterial({color:SIDE==='devil'?0x4a3a44:0xb9b2c8,flatShading:true,shininess:8}));m1.castShadow=m1.receiveShadow=true;ISLE.add(m1);big.push(g1);}
   if(R2.length){const g2=mergeG(R2);ISLE.add(new THREE.Mesh(g2,new THREE.MeshBasicMaterial({color:new THREE.Color(fireHex()).multiplyScalar(.5)})));big.push(g2);}
+  /* the board's own stonework: a kerb round the tiles, a stud at every tile corner, and a lamp pylon at each corner */
+  {const kerb=[],stud=[],PY=[],PL=[],PF=[],H0=CS*4-HX,H1=CS*11-HX,at=(x,z)=>hG(x,z);
+    for(let i=0;i<=28;i++){const u=H0+(H1-H0)*i/28;for(const[x,z,ry]of[[u,H0-5,0],[u,H1+5,0],[H0-5,u,Math.PI/2],[H1+5,u,Math.PI/2]]){if(r()<.12)continue;kerb.push([x,at(x,z)+1.4,z,ry+(r()-.5)*.2,11+r()*3,3+r()*2.4,5+r()*2,(r()-.5)*.16,(r()-.5)*.16]);}}
+    for(let a=4;a<=11;a++)for(let b=4;b<=11;b++){const x=a*CS-HX,z=b*CS-HZ;if(Math.hypot(x,z)<50)continue;stud.push([x,at(x,z)+1.2,z,.785,2.6,2.4,2.6]);}
+    for(const[sx,sz]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const x=sx*(H1+9),z=sz*(H1+9),y=at(x,z);PY.push([box(15,5,15),x,y+2.5,z],[box(11,4,11),x,y+6.5,z],[cyl(3,5,44,4),x,y+30,z,0,.785,0],[box(9,2.4,9),x,y+53,z],[cone(6.5,9,4),x,y+66,z,0,.785,0]);
+      PL.push([box(5,7,5),x,y+58,z]);PF.push([box(.5,13,9),x-sx*1.5,y+38,z+sz*7.5,0,sx*sz>0?.785:-.785,0]);for(const[ox,oz]of[[-1,-1],[1,-1],[-1,1],[1,1]])PY.push([cyl(.5,.5,8,4),x+ox*3.6,y+58,z+oz*3.6]);}
+    ISLE.add(instd(box(1,1,1),new THREE.MeshPhongMaterial({color:new THREE.Color().setHSL(LV.hue/360,LV.sat/100*.5,.5),flatShading:true,shininess:6}),kerb,true));
+    ISLE.add(instd(cone(1,1,4),new THREE.MeshPhongMaterial({color:0xb08a34,shininess:50,flatShading:true}),stud));
+    const g5=mergeG(PY),m5=new THREE.Mesh(g5,new THREE.MeshPhongMaterial({color:SIDE==='devil'?0x4a3a44:0xc4bdd6,flatShading:true,shininess:8}));m5.castShadow=true;ISLE.add(m5);big.push(g5);
+    const g6=mergeG(PL);ISLE.add(new THREE.Mesh(g6,new THREE.MeshBasicMaterial({color:new THREE.Color(SIDE==='devil'?0xff6a3a:0xffe0a0).multiplyScalar(.75)})));big.push(g6);
+    const g7=mergeG(PF);ISLE.add(new THREE.Mesh(g7,new THREE.MeshLambertMaterial({color:SIDE==='devil'?0x7a1a26:0x3a52b8})));big.push(g7);}
   /* roots hanging from the rim, and three falls pouring off the edge */
   const RT=[];for(let i=0;i<70;i++){const a=r()*TAU,q=Rad(a)*(.975+r()*.02),x=Math.cos(a)*q,z=Math.sin(a)*q,len=18+r()*70;RT.push([cone(1,1,5),x,hW(x,z)-17-len/2,z,Math.PI+(r()-.5)*.3,0,(r()-.5)*.3,1.2+r()*2.2,len,1.2+r()*2.2]);}
   const g3=mergeG(RT);ISLE.add(new THREE.Mesh(g3,new THREE.MeshLambertMaterial({color:0x2a1c22})));big.push(g3);
@@ -954,6 +1085,9 @@ function detailIsle(){const D=DET[LV.n]||DET[5],r=rng(91+LV.n*13),TAU=Math.PI*2,
   for(let i=0;i<3;i++){const a=i*TAU/3+.9+r()*.5,q=Rad(a)*.992,x=Math.cos(a)*q,z=Math.sin(a)*q,f=new THREE.Mesh(geo('fall',()=>new THREE.PlaneGeometry(15,300,1,6)),fm);f.position.set(x,hW(x,z)-16-150,z);f.rotation.y=Math.PI/2-a;ISLE.add(f);
     const f2=new THREE.Mesh(geo('fall2',()=>new THREE.PlaneGeometry(6,300)),new THREE.MeshBasicMaterial({color:new THREE.Color(fireHex()).multiplyScalar(.8),transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));f2.position.set(x*1.004,f.position.y,z*1.004);f2.rotation.y=f.rotation.y;ISLE.add(f2);}
   return big;}
+function bake(g){const by=new Map();for(const c of g.children.slice()){if(c.isMesh&&!c.name&&!c.children.length&&c.geometry.attributes.normal&&!c.isInstancedMesh){const k=c.material.uuid;if(!by.has(k))by.set(k,{m:c.material,L:[],sh:c.castShadow});
+      by.get(k).L.push([c.geometry,c.position.x,c.position.y,c.position.z,c.rotation.x,c.rotation.y,c.rotation.z,c.scale.x,c.scale.y,c.scale.z]);g.remove(c);}else if(c.isGroup)bake(c);}
+  for(const o of by.values()){const m=new THREE.Mesh(mergeG(o.L),o.m);m.castShadow=o.sh;g.add(m);}return g;}
 function buildIsland(){if(ISLE){scene.remove(ISLE);(ISLE.userData.big||[]).forEach(g=>g.dispose());}ISLE=new THREE.Group();scene.add(ISLE);FLAMES.length=0;ROCKS.length=0;const r=rng(5+LV.n*7);
   if(skyTex){const s2=skyTex.image.getContext('2d'),sg=s2.createLinearGradient(0,0,0,256);[0,.5,.85,1].forEach((q,k)=>sg.addColorStop(q,LV.sky[k]));s2.fillStyle=sg;s2.fillRect(0,0,4,256);skyTex.needsUpdate=true;scene.fog.color.set(LV.sky[2]).multiplyScalar(.75);}
   /* floating island: rolling ground on top, a hanging mass of rock underneath */
@@ -1119,6 +1253,22 @@ function towerProp(t,p,g,P,d){const X=-Math.PI/2,c=d.col,M=P.metal,dk=P.evil?0x1
   else if(t==='seraphim'){wings(p,P.wk,1.2,P.wing,-4,36,3,.15);for(const n of['wingL','wingR']){const q=p.getObjectByName(n);if(q)q.name='';}wings(p,P.wk,.85,P.wing,-4,27,3,.6);}
   else if(t==='archangel'){p.add(part(box(1.3,28,3.6),glow(P.evil?0xff5a2a:0xfff2b0),10,31,-8));p.add(part(box(1.7,1.7,9.5),M,10,16.5,-8));for(const n of['wingL','wingR']){const q=p.getObjectByName(n);if(q)q.scale.setScalar(1.75);}}
   else if(t==='trumpet'){const hn=new THREE.Mesh(cone(9.5,32,14,true),new THREE.MeshPhongMaterial({color:P.evil?0x8a1a1a:0xd8a83a,specular:0xfff2c8,shininess:70,side:THREE.DoubleSide}));hn.position.set(18,27,0);hn.rotation.z=Math.PI/2;hn.castShadow=true;p.add(hn);p.add(part(cyl(1.7,1.7,14,8),M,-3,27,0,0,0,X));}
+  else if(t==='crossbow'){p.add(part(box(3,2.4,26),0x5a3a22,11,22,0));p.add(part(box(18,2.6,3),0x5a3a22,4,22,0));p.add(part(cyl(.25,.25,26,4),0xe8dcc8,7,22,0,Math.PI/2));}
+  else if(t==='watch'){for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])p.add(part(cyl(.7,.7,16,5),0x5a3a22,a*7-4,30,b*7));p.add(part(cyl(11,11,1.6,8),0x6a4a2a,-4,38,0));p.add(part(cone(13,9,8),c,-4,50,0));p.add(part(cyl(.5,.5,8,4),M,-4,42,0));}
+  else if(t==='javelin'){for(let i=0;i<4;i++)p.add(part(cyl(.5,.5,30,5),0x6a4a2a,-12+i*1.5,16,-8+i*5,.12*(i-1.5),0,.1));for(let i=0;i<4;i++)p.add(part(cone(1.1,4,5),STEEL(),-12+i*1.5-1.5,32.5,-8+i*5+.6*(i-1.5)));}
+  else if(t==='lantern'){p.add(part(cyl(.8,.8,34,6),dk,0,17,0));p.add(part(box(9,1.4,9),M,0,34,0));p.add(part(box(9,1.4,9),M,0,45,0));for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])p.add(part(cyl(.5,.5,10,4),M,a*4,39.5,b*4));p.add(part(sph(3.6,8,6),glow(P.evil?0x7aa86a:0xcfa850),0,39.5,0));p.add(part(cone(6.5,5,4),M,0,48.5,0,0,.785,0));}
+  else if(t==='mortar'){p.add(part(cyl(5.5,6.5,15,10),STEEL(),5,16,0,0,0,-.6));p.add(part(tor(6,1),M,8.6,21.4,0,Math.PI/2,0,-.6));p.add(part(box(16,3,12),0x5a3a22,2,8.5,0));for(let i=0;i<3;i++)p.add(part(sph(2.8,7,6),0x3a3a44,-11,9.5+(i>1?4.6:0),-4+(i%2)*6-(i>1?-3:0)));}
+  else if(t==='drum'){p.add(part(cyl(12,12,10,14),0x7a3a22,0,22,0,Math.PI/2));for(const z of[-1,1])p.add(part(cyl(12.4,12.4,.8,14),0xe8dcc8,0,22,z*5.2,Math.PI/2));for(const z of[-1,1])p.add(part(tor(12.2,.6),M,0,22,z*3,0,0,0));for(const x of[-1,1])p.add(part(box(2,22,2),0x5a3a22,x*10,11,0,0,0,x*.3));for(const x of[-1,1]){p.add(part(cyl(.5,.5,14,4),0xe8dcc8,x*6,36,7,.8,0,x*.4));p.add(part(sph(1.6,6,5),c,x*8.6,41,11));}}
+  else if(t==='glaive'){p.add(part(tor(12,1.3),STEEL(),0,40,0,Math.PI/2,0,0,'spin'));for(let i=0;i<4;i++){const a=i*Math.PI/2;p.add(part(cone(2.6,8,3),STEEL(),Math.cos(a)*15,40,Math.sin(a)*15,0,-a,-Math.PI/2));}p.add(part(cyl(.8,.8,12,5),dk,0,34,0));}
+  else if(t==='ram'){p.add(part(cyl(4.4,4.4,40,10),0x6a4a2a,2,24,0,0,0,Math.PI/2));p.add(part(cone(5.6,9,8),STEEL(),26,24,0,0,0,-Math.PI/2));for(let i=0;i<3;i++)p.add(part(tor(4.6,.6),M,-10+i*10,24,0,0,Math.PI/2,0));for(const z of[-1,1])for(const x of[-1,1])p.add(part(box(2.4,34,2.4),0x4a3324,x*9,17,z*7,z*.22,0,0));p.add(part(box(24,2.4,2.4),0x4a3324,0,35,0));}
+  else if(t==='oracle'){for(let i=0;i<3;i++){const a=i*2.094;p.add(part(cyl(.6,.6,26,5),M,Math.cos(a)*5,13,Math.sin(a)*5,Math.sin(a)*.38,0,-Math.cos(a)*.38));}p.add(part(tor(4.5,.7),M,0,26,0,Math.PI/2));p.add(part(sph(6.4,14,10),new THREE.MeshPhongMaterial({color:c,emissive:new THREE.Color(c).multiplyScalar(.25),shininess:90,transparent:true,opacity:.9}),0,31,0));}
+  else if(t==='catapult'){p.add(part(box(44,2.6,2.6),0x6a4a2a,2,30,0,0,0,.55));p.add(part(box(9,9,9),0x3a3a44,-15,17,0));p.add(part(sph(4.2,8,6),0x8a8a96,21,43,0));for(const z of[-1,1]){p.add(part(box(2.6,30,2.6),0x4a3324,-4,15,z*8,0,0,.2));p.add(part(box(2.6,30,2.6),0x4a3324,6,15,z*8,0,0,-.2));}p.add(part(cyl(1,1,18,6),M,1,29,0,Math.PI/2));}
+  else if(t==='paladin'){p.add(part(cyl(8.5,8.5,1.4,6),STEEL(),8,24,10,Math.PI/2,0,0));p.add(part(box(1.6,9,.8),M,8,24,10.9));p.add(part(box(6,1.6,.8),M,8,25.5,10.9));p.add(part(box(1.6,26,3.4),STEEL(),8,30,-10));p.add(part(box(1.8,1.8,9),M,8,18,-10));p.add(part(cone(2.6,7,4),0xb01c28,0,52,0));}
+  else if(t==='banner'){p.add(part(cyl(.9,.9,58,6),0x5a3a22,0,29,0));p.add(part(sph(1.8,7,6),M,0,59,0));p.add(part(box(.5,16,22),c,0,48,11.5));p.add(part(box(.6,3,22),M,0,48,11.5));p.add(part(box(.6,16,2),M,0,48,22));}
+  else if(t==='hive'){for(let i=0;i<4;i++)p.add(part(sph(1,10,7),i%2?0xd89a20:0xf0c040,0,16+i*6.4,0,0,0,0,11.5-i*1.9,4.2,11.5-i*1.9));p.add(part(sph(2.6,7,6),0x2a1a0a,9.4,22,0));for(let i=0;i<5;i++){const a=i*1.257;p.add(part(sph(1.1,5,4),0x2a1a0a,Math.cos(a)*15,26+Math.sin(a*3)*8,Math.sin(a)*15));}}
+  else if(t==='obelisk'){p.add(part(cyl(3.6,6.4,48,4),P.evil?0x1a1420:0x8a86a8,0,26,0,0,.785,0));p.add(part(cone(5.1,8,4),M,0,54,0,0,.785,0));for(let i=0;i<4;i++)p.add(part(box(.5,5,3),glow(new THREE.Color(c).multiplyScalar(.7).getHex()),3.6+(3-i)*.45,14+i*9,0));}
+  else if(t==='phoenix'){wings(p,P.wk,1.5,P.evil?0x8a1a1a:0xff8a3a,-4,34,3,.25);for(let i=0;i<5;i++)p.add(part(cone(1.8,16,5),i%2?0xffc24a:0xff6a2a,-9,20,(i-2)*3.4,0,0,2.2+Math.abs(i-2)*.12));p.add(part(cone(2.2,7,5),0xffc24a,2,50,0));}
+  else if(t==='star'){const sg2=new THREE.Group();sg2.name='spin2';sg2.position.y=46;sg2.add(part(geo('gem',()=>new THREE.OctahedronGeometry(3.4)),new THREE.MeshPhongMaterial({color:c,emissive:new THREE.Color(c).multiplyScalar(.3),shininess:90,flatShading:true}),0,0,0,0,0,0,1.9,1.9,1.9));for(let i=0;i<6;i++){const a=i*1.047;sg2.add(part(cone(1.8,9,4),M,Math.cos(a)*9.5,0,Math.sin(a)*9.5,0,-a,-Math.PI/2));}p.add(sg2);}
   else if(P.evil){ /* the seven original towers show their side: a ring of small flames for the devils */
     for(let i=0;i<4;i++){const a=i*Math.PI/2+.8;const f=part(cone(1.6,5,5),glow(0xff5a2a),Math.cos(a)*21.5,3+2.5,Math.sin(a)*21.5);f.castShadow=false;g.add(f);}}
   else{for(let i=0;i<4;i++){const a=i*Math.PI/2+.8;g.add(part(sph(1.5,6,5),glow(0xfff2b0),Math.cos(a)*21.5,4.2,Math.sin(a)*21.5));}}}
@@ -1157,7 +1307,7 @@ function towerProto(t,up,sd){sd=sd||SIDE;const key=t+up.join()+sd,hit=protoT[key
   towerProp(t,p,g,P,d);
   if(d.v){p.add(part(geo('gem',()=>new THREE.OctahedronGeometry(3.4)),glow(d.col),0,58,0,0,0,0,'spin2'));p.add(spr(d.col,34,0,58,0,.9));p.scale.setScalar(d.scale||1);}
   if(d.rar>=4){g.add(part(tor(25,1),glow(RAR[d.rar][2].replace('#','0x')*1),0,2.6,0,Math.PI/2));}
-  return protoT[key]=g;}
+  return protoT[key]=bake(g);}
 function towerMesh(tw){const g=towerProto(tw.t,tw.up).clone();g.position.set(tw.x-HX,hAt(tw.x,tw.y,25),tw.y-HZ);tiltAt(g,tw.x,tw.y,25,.4);
   const u=g.userData=named(g,['pivot','wingL','wingR','flame','bell','ring1','ring2','spin','spin2','orbit','crown']);
   if(tw.k==='choir'){u.pr=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:T[tw.t].col,transparent:true,opacity:0,depthWrite:false}));u.pr.position.y=1.6;g.add(u.pr);}
@@ -1194,9 +1344,32 @@ function devilProto(type){const holy=SIDE==='devil',key=type+SIDE,hit=protoD[key
       for(let i=0;i<7;i++){const a=i/7*Math.PI*2;g.add(part(cone(s*.06,s*.26,5),glow(0xff9a3a),s*.05+Math.cos(a)*s*.27,hy+s*.42,Math.sin(a)*s*.27));}
       aR.add(part(cyl(s*.05,s*.05,s*2.6,6),0x1a0c12,s*.16,-s*.3,0));for(const z of[-1,0,1])aR.add(part(cone(s*.07,s*.5,5),glow(0xff7a2a),s*.16,s*1.2,z*s*.18));aR.add(part(box(s*.08,s*.08,s*.46),0x1a0c12,s*.16,s*.98,0));
       for(const z of[-1,1])g.add(part(cone(s*.1,s*.4,5),bone,0,s*1.75,z*s*.6,z*.6));g.add(spr(holy?0xffe08a:0xff3a1e,s*5,0,s*1.2,0,.45));}}
+  /* finer detail: teeth, claws, brows, belts, spines, and something of its own for each kind */
+  if(look==='hound'){g.add(part(tor(s*.4,s*.07),STEEL(),s*.78,s*.95,0,0,Math.PI/2,0));for(let i=0;i<6;i++){const a=i*1.047;g.add(part(cone(s*.05,s*.2,4),STEEL(),s*.78,s*.95+Math.cos(a)*s*.46,Math.sin(a)*s*.46,a,0,0));}
+    for(let i=0;i<3;i++)g.add(part(tor(s*.37,s*.035,Math.PI),dark,s*(.25-i*.3),s*.72,0,0,Math.PI/2,0));
+    for(let i=0;i<6;i++)g.add(part(cone(s*.03,s*.11,4),bone,s*(1.2+i%3*.11),s*.9,(i<3?-1:1)*s*.1,Math.PI));
+    for(let k=0;k<4;k++){const L=g.getObjectByName('leg'+k);if(L)for(const z of[-1,0,1])L.add(part(cone(s*.03,s*.12,4),bone,s*.16,-s*.6,z*s*.06,0,0,-Math.PI/2));}
+    for(const z of[-1,1])g.add(part(sph(s*.05,5,4),dark,s*1.58,s*1.02,z*s*.07));g.add(part(box(s*.5,s*.03,s*.03),holy?bone:glow(0xff6a1e),s*.0,s*1.05,0));}
+  else{const wd=look==='brute'?1.45:look==='boss'?1.2:1,hs=look==='imp'?1.25:1,hy=s*1.9,aL=g.getObjectByName('armL'),aR=g.getObjectByName('armR');
+    g.add(part(cyl(s*.15*wd,s*.19*wd,s*.2,8),skin,0,s*1.66,0));g.add(part(box(s*.12,s*.06,s*.44*hs),dark,s*.34*hs,hy+s*.2,0));
+    for(let i=0;i<5;i++)g.add(part(cone(s*.025,s*.09,4),bone,s*.42*hs,hy-s*.25,(i-2)*s*.055,Math.PI));
+    g.add(part(sph(s*.09,6,5),bone,s*.31*wd,s*.8,0));g.add(part(box(s*.04,s*.42,s*.3*wd),dark,s*.29*wd,s*.58,0,0,0,.12));g.add(part(box(s*.04,s*.36,s*.3*wd),dark,-s*.29*wd,s*.6,0,0,0,-.12));
+    for(let i=0;i<4;i++)g.add(part(cone(s*.07,s*.22,4),dark,-s*.36*wd,s*(1.0+i*.19),0,0,0,1.25));
+    for(const z of[-1,1]){g.add(part(cone(s*.07,s*.26,5),bone,0,s*1.72,z*s*.5*wd,z*.9));g.add(part(box(s*.03,s*.16,s*.1),dark,s*.36*wd,s*(1.3),z*s*.12));}
+    for(const A of[aL,aR])if(A){A.add(part(sph(s*.11*wd,6,5),dark,0,-s*.34,0));for(const z of[-1,0,1])A.add(part(cone(s*.03,s*.13,4),bone,s*.05,-s*.84,z*s*.07,Math.PI));}
+    for(const n of['legL','legR']){const L=g.getObjectByName(n);if(L){L.add(part(sph(s*.13*wd,6,5),dark,s*.03,-s*.36,0));for(const z of[-1,0,1])L.add(part(cone(s*.035,s*.13,4),bone,s*.28,-s*.74,z*s*.07,0,0,-Math.PI/2));}}
+    if(type==='imp'){g.add(part(sph(s*.3,8,6),skin,s*.14,s*1.0,0));if(aR)aR.add(part(box(s*.04,s*.5,s*.1),STEEL(),s*.1,-s*.95,0));}
+    if(type==='wraith'){for(let i=0;i<8;i++){const a=i*.785;g.add(part(cone(s*.16,s*.75,4),dark,Math.cos(a)*s*.34,s*.62,Math.sin(a)*s*.34,Math.PI));}g.add(part(geo('hood',()=>new THREE.SphereGeometry(1,10,6,0,Math.PI*2,0,Math.PI*.55)),dark,-s*.02,hy+s*.02,0,0,0,.25,s*.5,s*.5,s*.5));}
+    if(look==='fiend'){g.add(part(tor(s*.42,s*.045),0x3a2418,0,s*1.25,0,Math.PI/2,.5,0));for(let i=0;i<3;i++)g.add(part(sph(s*.06,5,4),bone,s*.36,s*(1.05+i*.16),s*(.2-i*.2)));}
+    if(type==='warlock'){g.add(part(cone(s*.42,s*.7,7),dark,-s*.04,hy+s*.52,0,0,0,.2));if(aL){aL.add(part(cyl(s*.045,s*.045,s*2.3,5),0x3a2a22,s*.14,-s*.3,0));aL.add(part(tor(s*.14,s*.03),bone,s*.14,s*.95,0));}for(let i=0;i<6;i++){const a=i*1.047;g.add(part(cone(s*.14,s*.6,4),dark,Math.cos(a)*s*.36,s*.6,Math.sin(a)*s*.36,Math.PI));}}
+    if(look==='brute'){for(const z of[-1,1])g.add(part(cone(s*.06,s*.26,5),bone,s*.4,hy-s*.12,z*s*.16,0,0,-.3));g.add(part(box(s*.03,s*.5,s*.05),dark,s*.57,s*1.22,s*.1,.5,0,0));for(const z of[-1,1])g.add(part(tor(s*.16,s*.04),STEEL(),0,s*.95,z*s*.5*wd,0,0,0));}
+    if(type==='knight'||type==='jugg'){g.add(part(cone(s*.1,s*.5,5),0xb01c28,-s*.1,hy+s*.62,0,0,0,.5));g.add(part(box(s*.05,s*1.1,s*.8),0x5a0f1c,-s*.48,s*1.05,0,0,0,.16));for(let i=0;i<4;i++)g.add(part(box(s*.04,s*.05,s*.34),dark,s*.46,s*(1.0+i*.14),0));}
+    if(type==='jugg'){for(const z of[-1,1]){g.add(part(box(s*.5,s*.16,s*.4),STEEL(),0,s*1.66,z*s*.5));for(let i=0;i<3;i++)g.add(part(cone(s*.06,s*.24,4),bone,(i-1)*s*.16,s*1.84,z*s*.52));}g.add(part(tor(s*.2,s*.04),GOLD(),s*.47,s*1.3,0,0,Math.PI/2,0));}
+    if(look==='boss'){g.add(part(geo('gem',()=>new THREE.OctahedronGeometry(3.4)),eye,s*.5,s*1.32,0,0,0,0,s*.035,s*.035,s*.035));for(let i=0;i<8;i++){const a=i*.785;g.add(part(sph(s*.08,6,5),bone,Math.cos(a)*s*.4,s*.82,Math.sin(a)*s*.4));}
+      for(const z of[-1,1]){g.add(part(sph(s*.16,7,6),bone,0,s*1.72,z*s*.62));for(const q of[-1,1])g.add(part(sph(s*.04,4,4),dark,s*.13,s*1.74,z*s*.62+q*s*.06));}for(let i=0;i<3;i++)g.add(part(tor(s*.44-i*s*.02,s*.03,Math.PI),bone,s*.02,s*(1.05+i*.15),0,Math.PI/2,0,-Math.PI/2));}}
   if(d.heal){g.add(spr(0x4fffa0,s*4,0,s*2.9,0,.9));g.add(part(sph(s*.22,8,6),glow(0x8fffc0),s*.14,s*2.6,s*.47));}
   for(const[nm,col,y]of[['slow',0x7fe0c4,1.5],['burn',0xff9a4d,s*.9]]){const t=new THREE.Mesh(tor(s+5,1.2),glow(col));t.rotation.x=Math.PI/2;t.position.y=y;t.name=nm;t.visible=false;g.add(t);}
-  return protoD[key]=g;}
+  return protoD[key]=bake(g);}
 function devilMesh(e){const g=devilProto(e.type).clone();g.userData=named(g,['legL','legR','armL','armR','wingL','wingR','leg0','leg1','leg2','leg3','tail','slow','burn']);return g;}
 
 function animParts(u,ph){
@@ -1304,10 +1477,10 @@ function ui(){setText($('gold'),G.gold);setText($('lives'),Math.ceil(G.lives));s
     el.innerHTML=tx(d?'<h3>'+d.name+' · '+d.cost+'</h3><p><span style="color:'+RAR[d.rar][2]+'">'+RAR[d.rar][0]+' '+'★'.repeat((G.cfg.stars||{})[G.build]||1)+'</span> · '+d.desc+'</p><p><b style="color:var(--lamp)">'+pwOf(G.build,SIDE)[0]+'.</b> '+pwOf(G.build,SIDE)[1]+'</p><p>Upgrade paths: '+paths(G.build).map(q=>q.name).join(', ')+'. Click an open tile to build.</p>'+wv
       :'<h3>The host awaits</h3><p>Pick a tower to build, or click one on the board to upgrade it.</p>'+wv);return;}
   el.innerHTML=tx('<h3>'+T[s.t].name+' <span style="font:500 13px var(--body);color:'+RAR[T[s.t].rar][2]+'">'+'★'.repeat((G.cfg.stars||{})[s.t]||1)+'</span></h3><p>'+statLine(s)+'</p><p><b style="color:var(--lamp)">'+pwOf(s.t,SIDE)[0]+'.</b> '+pwOf(s.t,SIDE)[1]+'</p>'+pathRow(s,0)+pathRow(s,1)+pathRow(s,2)+pathRow(s,3)+
-    '<p style="margin:3px 0;font-size:12px">One path can go all the way; the others stop at tier one.</p><button type="button" class="btn sell" data-act="sell">Sell for '+Math.floor(s.spent*.8)+'</button>');}
-function upgrade(p){const s=G.sel;if(!s||!canUp(s,p))return;const c=tcost(s.t,p,s.up[p]);if(G.gold<c)return;G.gold-=c;s.spent+=c;s.up[p]++;recalc();if(s.up[p]===3){bump('tier3');checkTasks();}}
+    '<p style="margin:3px 0;font-size:12px">Any two paths can go all the way; the others stop at tier two.</p><button type="button" class="btn sell" data-act="sell">Sell for '+Math.floor(s.spent*.8)+'</button>');}
+function upgrade(p){const s=G.sel;if(!s||!canUp(s,p))return;const c=tcost(s.t,p,s.up[p]);if(G.gold<c)return;G.gold-=c;s.spent+=c;s.up[p]++;qev('up',1);recalc();if(s.up[p]===3){bump('tier3');checkTasks();}}
 function sell(){const s=G.sel;if(!s)return;G.gold+=Math.floor(s.spent*.8);G.towers=G.towers.filter(t=>t!==s);drop(s);G.sel=null;recalc();}
-function build(t,c,r){if(!G.cfg.deck.includes(t)||!canBuild(c,r)||G.gold<T[t].cost)return false;G.gold-=T[t].cost;G.towers.push(mkTower(t,c,r));recalc();if(G.towers.length>stv('towers')){peak('towers',G.towers.length);checkTasks();}return true;}
+function build(t,c,r){if(!G.cfg.deck.includes(t)||!canBuild(c,r)||G.gold<T[t].cost)return false;G.gold-=T[t].cost;G.towers.push(mkTower(t,c,r));qev('build',1);recalc();if(G.towers.length>stv('towers')){peak('towers',G.towers.length);checkTasks();}return true;}
 const LOB={tab:'play',focus:'archer',msg:'',arm:false,saved:false,drawn:[],best:'',view:null,ban:'classic'};
 const KI={archer:'<path d="M4 2c5 3 5 9 0 12M4 2v12M2 8h11M10.5 5.5 13 8l-2.5 2.5"/>',lance:'<path d="M2 14 12 4M8 4h4v4"/>',censer:'<path d="M3 9h10c0 3-2 5-5 5s-5-2-5-5zM8 7C6 5 9 4 8 2c2 1 3 3 0 5z"/>',choir:'<path d="M4 11c0-5 1-8 4-8s4 3 4 8zM3 11h10M8 13v1"/>',halo:'<ellipse cx="8" cy="8" rx="6" ry="3.5"/><ellipse cx="8" cy="8" rx="2.5" ry="1.2"/>',beam:'<circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/>',shrine:'<path d="M2 6 8 2l6 4zM4 6v7M8 6v7M12 6v7M2 13h12"/>'};
 const KNAME={archer:'Marksman',lance:'Piercer',censer:'Blaster',choir:'Aura',halo:'Chain',beam:'Beam',shrine:'Support'};
@@ -1316,7 +1489,7 @@ const bar=(f,col)=>'<span class="bar"><i style="width:'+Math.round(Math.max(0,Ma
 function power(s,k){return k==='beam'?s.dmg*(1+s.ramp)/2*s.beams:k==='choir'?(s.aura||0)*3:k==='shrine'?0:s.dmg/s.rate*(s.multi||1)*(s.chain?Math.min(s.chain,4)*.75:1)*(s.splash?2.2:1);}
 function tcard(t){const d=T[t],st=SAVE.owned[t]||0,r=RAR[d.rar],eq=SAVE.equip.includes(t);
   return '<button type="button" class="tc'+(st?'':' locked')+(eq?' eq':'')+(LOB.drawn.includes(t)?' new':'')+(LOB.tab==='towers'&&LOB.focus===t?' foc':'')+'" style="--rar:'+r[2]+'" data-card="'+t+'"'+(st?' title="'+d.desc+'"':' disabled title="'+r[0]+' tower, not drawn yet"')+'><i>'+(st?kindSVG(d.kind):'?')+'</i><b>'+(st?d.name:r[0])+'</b><span>'+(st?'★'.repeat(st)+'<s>'+'★'.repeat(5-st)+'</s>':'not drawn')+'</span></button>';}
-function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;
+function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();
   const live=G.live&&!G.over,hero=heroOf(SAVE.hero,SAVE.side),note=LOB.msg?'<p class="note">'+LOB.msg+'</p>':'',own=Object.keys(SAVE.owned).length,done=TASKS.filter(t=>t[0]!=='rep'&&SAVE.done[t[0]]).length;let b='';
   if(LOB.tab==='play'){
     b=(live?'<h3>Your battle</h3><div class="resume"><div><b>Level '+(LV.n+1)+' · '+LV.name+' · wave '+G.wave+' of '+LV.waves+(G.active?', under way':'')+'</b><p>'+DIFF[G.cfg.diff].name+' · '+heroOf(G.cfg.hero,G.cfg.side).name+' · '+G.gold+' gold · '+G.towers.length+' towers</p>'+
@@ -1345,11 +1518,17 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;
       '<h3>'+bn.name+' · 7 towers</h3><div class="units">'+bn.units.map(q=>{const d=T[q[0]],r=RAR[d.rar],st=SAVE.owned[q[0]]||0;return '<div class="un" style="--rar:'+r[2]+'" title="'+d.desc+'"><i>'+kindSVG(d.kind)+'</i><b>'+d.name+'</b><span>'+r[0]+'</span><em>'+q[1]+'%</em><s>'+(st?'★'.repeat(st):'not owned')+'</s></div>';}).join('')+'</div>'+
       '<div class="seg"><button type="button" class="btn go big" data-menu="roll"'+(SAVE.coins<bn.cost?' disabled':'')+'>Summon ×1 · '+bn.cost+'</button><button type="button" class="btn go big" data-menu="roll10"'+(SAVE.coins<bn.cost*9?' disabled':'')+'>Summon ×10 · '+bn.cost*9+'</button></div>'+
       '<p class="meter"><span>Pity</span>'+bar((SAVE.pity[bn.id]||0)/bn.pity,RAR[pt.rar][2])+'<em>'+pt.name+' guaranteed in '+left+'</em></p>'+
-      '<p>Ten at once costs the price of nine. A repeat adds a star, worth 10% more power; at five stars half the price comes back. You have <b style="color:var(--lamp)">'+SAVE.coins+' coins</b>, earned from tasks.</p>'+note;}
-  else{b='<h3>Tasks · the only way to earn coins · '+done+' of '+(TASKS.length-1)+' done</h3><ul class="tasks">'+TASKS.map(t=>[t,t[0]==='rep'?0:SAVE.done[t[0]]?1:0]).sort((x,y)=>x[1]-y[1]).map(([t,dn])=>{const v=Math.min(t[3],Math.max(0,t[4]()));return '<li'+(dn?' class="done"':'')+' style="--p:'+(dn?100:Math.round(v/t[3]*100))+'%"><span>'+t[1]+'</span><em>'+(dn?'done':v.toLocaleString()+' / '+t[3].toLocaleString())+'</em><b>'+(dn?'✓':'+'+t[2])+'</b></li>';}).join('')+'</ul>';}
+      '<p>Ten at once costs the price of nine. A repeat adds a star, worth 10% more power; at five stars half the price comes back. You have <b style="color:var(--lamp)">'+SAVE.coins+' coins</b>, earned from quests, milestones and the daily gift.</p>'+note;}
+  else{qSync();const dk=dayKey(),gr=giftReady(),gn=SAVE.gift.n%7,now=new Date(),left=ms=>{const m=Math.ceil(ms/6e4);return m>=1440?Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h':Math.floor(m/60)+'h '+m%60+'m';},
+      mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now,mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(((8-now.getDay())%7)||7))-now,
+      qcard=(q,i,set)=>{const full=q.p>=q.n,K=QK[q.k];return '<li class="q '+set+(q.got?' got':full?' full':'')+'"><span class="ic" aria-hidden="true">'+K[0]+'</span><div><small>'+(set==='daily'?'Daily':'Weekly')+'</small><b>'+K[1](q.n,q)+'</b><span class="qb" style="--p:'+Math.round(q.p/q.n*100)+'%"><i></i><em>'+Math.floor(q.p).toLocaleString()+' / '+q.n.toLocaleString()+'</em></span></div><div class="qr"><span class="coin">● '+q.r+'</span>'+
+        (q.got?'<span class="ok">Collected ✓</span>':full?'<button type="button" class="btn go" data-menu="qclaim" data-set="'+set+'" data-i="'+i+'">Claim</button>':SAVE.q.rr!==dk?'<button type="button" class="btn" data-menu="qroll" data-set="'+set+'" data-i="'+i+'" title="Swap this quest for another, once a day">↻ Swap</button>':'')+'</div></li>';};
+    b=(LOB.msg?'<p class="note">'+LOB.msg+'</p>':'')+'<h3 class="qh">Daily gift <span>day '+(gn+1)+' of 7 · one a day</span></h3><ol class="gifts">'+GIFTS.map((r,i)=>'<li class="'+(i<gn?'had':i===gn&&gr?'now':'')+'"><small>Day '+(i+1)+'</small><b>● '+r+'</b>'+(i<gn?'<em>✓</em>':i===gn&&gr?'<button type="button" class="btn go" data-menu="gift">Claim</button>':i===gn?'<em>tomorrow</em>':'<em>&nbsp;</em>')+'</li>').join('')+'</ol>'+
+      '<h3 class="qh">Quests <span>new daily quests in '+left(mid)+' · weekly in '+left(mon)+'</span></h3><ul class="quests">'+SAVE.q.daily.map((q,i)=>qcard(q,i,'daily')).join('')+SAVE.q.weekly.map((q,i)=>qcard(q,i,'weekly')).join('')+'</ul>'+
+      '<details class="miles"><summary>Milestones · '+done+' of '+(TASKS.length-1)+' done</summary><ul class="tasks">'+TASKS.map(t=>[t,t[0]==='rep'?0:SAVE.done[t[0]]?1:0]).sort((x,y)=>x[1]-y[1]).map(([t,dn])=>{const v=Math.min(t[3],Math.max(0,t[4]()));return '<li'+(dn?' class="done"':'')+' style="--p:'+(dn?100:Math.round(v/t[3]*100))+'%"><span>'+t[1]+'</span><em>'+(dn?'done':v.toLocaleString()+' / '+t[3].toLocaleString())+'</em><b>'+(dn?'✓':'+'+t[2])+'</b></li>';}).join('')+'</ul></details>';}
   const card='<div class="card"><div class="lobhead">'+heroSVG(hero,46)+'<div><h2>'+(STN.find(q=>q.id===LOB.tab)||STN[0]).name+'</h2><p>'+hero.name+' '+hero.title+' · best wave '+Math.max(best,stv('best'))+'</p></div><ul class="chips"><li>'+SEA.name+'</li><li class="mus"><button type="button" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button></li><li><b>'+SAVE.coins+'</b> coins</li><li><b>'+own+'</b> / '+TKEYS.length+' towers</li><li><b>'+done+'</b> / '+(TASKS.length-1)+' tasks</li><li class="mus"><button type="button" data-menu="close">Close ✕</button></li></ul></div><div class="tabs">'+
-    [['play','Play'],['hero','Character'],['towers','Towers'],['summon','Summon'],['tasks','Tasks']].map(([k,n])=>'<button type="button" class="tab" data-tab="'+k+'" aria-pressed="'+(k===LOB.tab)+'">'+n+'</button>').join('')+'</div><div class="lobbody">'+b+'</div></div>';
-  const nav='<div class="hubnav">'+STN.map(s=>'<button type="button" class="btn'+(HUB.near===s?' go':'')+'" data-go="'+s.id+'">'+s.name+'</button>').join('')+(live?'<button type="button" class="btn go" data-menu="resume">Continue battle</button>':'')+'<button type="button" class="btn" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button>'+(fsCan()?'<button type="button" class="btn" data-menu="full">'+(fsOn()?'Exit full screen':'Full screen')+'</button>':'')+'</div>'+
+    [['play','Play'],['hero','Character'],['towers','Towers'],['summon','Summon'],['tasks','Tasks']].map(([k,n])=>'<button type="button" class="tab" data-tab="'+k+'" aria-pressed="'+(k===LOB.tab)+'">'+n+(k==='tasks'?qDot():'')+'</button>').join('')+'</div><div class="lobbody">'+b+'</div></div>';
+  const nav='<div class="hubnav">'+STN.map(s=>'<button type="button" class="btn'+(HUB.near===s?' go':'')+'" data-go="'+s.id+'">'+s.name+(s.id==='tasks'?qDot():'')+'</button>').join('')+(live?'<button type="button" class="btn go" data-menu="resume">Continue battle</button>':'')+'<button type="button" class="btn" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button>'+(fsCan()?'<button type="button" class="btn" data-menu="full">'+(fsOn()?'Exit full screen':'Full screen')+'</button>':'')+'</div>'+
     '<p class="hubhint">Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys, drag anywhere to steer, or click the ground. Walk up to a station and press <kbd>E</kbd>'+(live?'':'. Start at the Gate')+'.</p>';
   $('menu').innerHTML=tx(LOB.open?card:nav,SAVE.side);$('menu').classList.toggle('open',!!LOB.open);$('menu').classList.toggle('play',!!LOB.open&&LOB.tab==='play');buildHub();hubHero();setShow();}
 function runData(){return{cfg:G.cfg,gold:G.gold,hp:G.lives,wave:G.active?G.wave-1:G.wave,speed:G.speed,auto:G.auto,won:G.won,towers:G.towers.map(t=>({t:t.t,c:t.c,r:t.r,up:t.up,spent:t.spent}))};}
@@ -1373,6 +1552,10 @@ $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
   else if(ds.menu==='equip'){const t=LOB.focus,i=SAVE.equip.indexOf(t);sel='[data-menu="equip"]';
     if(i>=0){if(SAVE.equip.length>1)SAVE.equip.splice(i,1);else LOB.msg='Take at least one tower into battle.';}else if(SAVE.equip.length<6)SAVE.equip.push(t);else LOB.msg='Six towers is the most you can take. Leave one behind first.';store();}
   else if(ds.ban){LOB.ban=ds.ban;sel='[data-ban="'+ds.ban+'"]';}
+  else if(ds.menu==='qclaim'||ds.menu==='qroll'){const L=SAVE.q[ds.set]||[],q=L[+ds.i];if(!q)return;
+    if(ds.menu==='qclaim'){if(q.p>=q.n&&!q.got){q.got=1;SAVE.coins+=q.r;store();sfx('chime');renderMenu('Quest reward: +'+q.r+' coins.');}}
+    else if(SAVE.q.rr!==dayKey()&&q.p<q.n){L[+ds.i]=qGen(ds.set==='weekly',L.map(x=>x.k));SAVE.q.rr=dayKey();store();renderMenu('Quest swapped. You can swap again tomorrow.');}return;}
+  else if(ds.menu==='gift'){if(giftReady()){const r=GIFTS[SAVE.gift.n%7];SAVE.coins+=r;SAVE.gift.n++;SAVE.gift.day=dayKey();store();sfx('chime');renderMenu('Daily gift: +'+r+' coins. Come back tomorrow for the next one.');}return;}
   else if(ds.menu==='roll'){summon(1);return;}
   else if(ds.menu==='roll10'){summon(10);return;}
   else if(ds.menu==='music'){muSet(!SAVE.music);const f=$('menu').querySelector('[data-menu="music"]');if(f)f.focus();return;}
