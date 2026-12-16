@@ -5819,7 +5819,12 @@ function devilProto(type){const holy=SIDE==='devil',key=type+SIDE,hit=protoD[key
    The models load after the page starts. Until they arrive, or if they fail to, the built-in shape models are used instead. */
 const MODELS={},MNAMES=['knight','barbarian','mage','rogue','rogue_hooded','skeleton_minion','skeleton_warrior','skeleton_rogue','skeleton_mage'],MTINT={};let MREADY=false;
 function loadModels(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return;const L=new THREE.GLTFLoader();let left=MNAMES.length;
-  MNAMES.forEach(n=>L.load('models/'+n+'.glb',q=>{q.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;}});MODELS[n]={scene:q.scene,clips:q.animations};if(--left===0)modelsReady();},undefined,()=>{left=-99;}));}
+  const got=(n,q)=>{q.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;}});MODELS[n]={scene:q.scene,clips:q.animations};if(--left===0)modelsReady();},bad=()=>{left=-99;};
+  const files=()=>MNAMES.forEach(n=>L.load('models/'+n+'.glb',q=>got(n,q),undefined,bad));
+  /* where .glb files can't be hosted the same models come packed as text in models/pack.js */
+  const s=document.createElement('script');s.src='models/pack.js';s.onerror=files;
+  s.onload=()=>{const P=window.__GLB;if(!P)return files();MNAMES.forEach(n=>{try{const bin=atob(P[n]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);L.parse(u.buffer,'',q=>got(n,q),bad);}catch(e){bad();}});window.__GLB=null;};
+  document.head.appendChild(s);}
 function modelsReady(){MREADY=true;for(const e of(G&&G.enemies)||[])if(e.m){dyn.remove(e.m);e.m=null;}HUB.hkey='';if(HUB.g)hubHero();if(scene&&G&&G.cfg)setHero(G.cfg.hero);}
 function figure(name,tall,tint){const M=MODELS[name],w=new THREE.Group(),inner=THREE.SkeletonUtils.clone(M.scene);inner.scale.setScalar(tall/2.45);inner.rotation.y=Math.PI/2;
   if(tint!=null&&tint!==0xffffff)inner.traverse(o=>{if(o.isMesh){const k=o.material.uuid+'|'+tint;if(!MTINT[k]){MTINT[k]=o.material.clone();MTINT[k].color.setHex(tint);}o.material=MTINT[k];}});
