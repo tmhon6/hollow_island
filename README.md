@@ -12,3 +12,7 @@ The whole game is one static file, `index.html`. It loads three.js and two fonts
 Best played with a keyboard and mouse.
 
 © 2026 TM Hong. All rights reserved. Free to play for personal use.
+
+## Credits
+
+Character models: KayKit Adventurers and Skeletons packs by Kay Lousberg (www.kaylousberg.com), CC0.
