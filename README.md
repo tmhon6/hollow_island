@@ -1,14 +1,16 @@
 # Hollow Island
 
-A 3D tower defense game. Devils (or angels, if you side with the devils) close in on the Spire from every side of a floating island, and you build towers to stop them. Served by GitHub Pages at https://tmhon6.github.io/hollow_island/ and listed on the games start page at https://tmhon6.github.io/games/.
+[Play Hollow Island](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
 
-The whole game is one static file, `index.html`. It loads three.js and two fonts from public CDNs and needs nothing else.
+Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-- Six levels, each its own island, unlocked one after another.
-- A walk-around lobby: move with W A S D or the arrow keys, or click the ground, and press E at a station.
-- Twenty towers to collect by rolling with coins, which are earned by completing tasks.
-- Coins, towers, tasks and the battle in progress are saved in the browser.
+- Pick from 50 towers across seven summon banners and the starting Archer. Tidecaller, Wind Dancer and Sunlance are also available from the start. They strike a circle, a fan and a line respectively.
+- Equip eight towers, or ten with Wider Banner. Select a tower and an open tile to build. Click a placed tower to upgrade or sell it.
+- Open Daily Tower and choose **Begin the climb**. Send three waves per floor and defeat the Warden on floor five. The daily challenge at the Task Board lasts 12 waves. Both have their own checkpoints and rewards.
+- Music starts with your first interaction. Use the music button or M to toggle it. The original score uses Web Audio and follows the lobby, islands, battles and results.
 
-Best played with a keyboard and mouse.
+Progress is saved in the current browser. A battle stays paused while you visit the lobby. Returning to an active wave in the same tab preserves the action. Reloading during a defense wave restarts that wave.
+
+The game runs from `index.html` with WebGL and no build step. Keep `art/` alongside the page for illustrated skies, terrain, characters, units and scenery. Serve the project over HTTP, for example with `python3 -m http.server`. The page loads Three.js and two fonts from public CDNs.
 
 © 2026 TM Hong. All rights reserved. Free to play for personal use.
