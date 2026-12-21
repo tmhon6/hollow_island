@@ -525,6 +525,11 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
 #cutVeil{position:absolute;inset:0;background:#07122c;pointer-events:none;opacity:0}
 #skipCut{color:#fff2ca;background:#0b1831c7;border-color:#ffda9180;letter-spacing:.03em;min-height:36px}
 @media(max-width:620px){.cutTop{padding-top:10px;letter-spacing:.08em}#cut .cutBottom{padding-bottom:30px}#cutTrack{width:80%;left:10%}}
+
+/* A quiet version mark below the play area, clear of the touch controls. */
+.wrap{padding-bottom:calc(17px + env(safe-area-inset-bottom,0px))}
+#gameVersion{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(2px + env(safe-area-inset-bottom,0px));z-index:12;font:500 11px/13px system-ui,sans-serif;letter-spacing:.06em;color:rgba(223,234,246,.62);user-select:none;pointer-events:none}
+@media(max-width:660px){#gameVersion{left:max(6px,env(safe-area-inset-left,0px))}}
 /* Summoning Dais */
 :root{--night:url("art/aurora.webp")}
 #menu.wishing{padding:0;background:#070e23}
@@ -710,6 +715,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
+<small id="gameVersion" aria-label="Game version">v1.20</small>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
