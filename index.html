@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ink">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#120f1f">
+<meta name="theme-color" content="#101014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Hollow Island">
+<meta name="apple-mobile-web-app-title" content="Skybound">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Hollow Island</title>
-<meta name="claude:search" content="Hollow Island is a 3D angels versus devils tower defense game. Devils come from every side toward the Spire in the middle of the board, with no fixed lanes. You can fight as the angels or as the devils, which changes the towers, the Spire, the characters and who attacks. Ten levels, each its own floating island with different terrain, colours and devils, unlock one after another. The lobby is a small floating island you walk around as your own character, with a gate, an armory, a summoning dais, a task board and a mirror where you customize your look. From it you choose a character, set the difficulty, save or continue a battle or start a new game, and spend coins, earned by completing tasks, to roll for new towers gacha-style from a roster of 50. Each tower has eight upgrade paths. The islands, the lobby and your character dress for the season it is, with snow in winter, blossom in spring, fireflies in summer and falling leaves in autumn. It plays its own generated soundtrack that changes between the lobby, battle and boss waves, with a music on/off button. Drag to turn the camera and scroll to zoom. A floating island with hills and a burning coast, in dusk violet, gold and crimson; forty waves ending in a final boss, then endless play. Also called a TD or lane defense game.">
+<title>Skybound</title>
+<meta name="claude:search" content="Skybound is a 3D angels versus devils tower defense game. Devils come from every side toward the Spire in the middle of the board, with no fixed lanes. You can fight as the angels or as the devils, which changes the towers, the Spire, the characters and who attacks. Ten levels, each its own floating island with different terrain, colours and devils, unlock one after another. The lobby is a small floating island you walk around as your own character, with a gate, an armory, a summoning dais, a task board and a mirror where you customize your look. From it you choose a character, set the difficulty, save or continue a battle or start a new game, and spend coins, earned by completing tasks, to roll for new towers gacha-style from a roster of 50. Each tower has eight upgrade paths. The islands, the lobby and your character dress for the season it is, with snow in winter, blossom in spring, fireflies in summer and falling leaves in autumn. It plays its own generated soundtrack that changes between the lobby, battle and boss waves, with a music on/off button. Drag to turn the camera and scroll to zoom. A floating island with hills and a burning coast, in dusk violet, gold and crimson; forty waves ending in a final boss, then endless play. Also called a TD or lane defense game.">
 <style>
 /* Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
 
@@ -252,9 +252,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp);outline-o
  #coverNote{max-width:min(43vw,295px);font-size:14px}
 }
 </style>
-<section id="islandCover" aria-label="Hollow Island preview">
+<section id="islandCover" aria-label="Skybound preview">
  <div class="gallery">
-  <header><h1>Hollow <i>Island</i></h1></header>
+  <header><h1 aria-label="Skybound"><svg class="logotype" aria-hidden="true" viewBox="0 0 472 92" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(26 7) skewX(-11)" fill="currentColor" fill-rule="evenodd">
+<path d="M-13 10 19 2 53 3 52 17 20 16 15 24 46 35 49 42 45 61 34 70 2 71 -4 55 28 57 33 47 2 36 -1 29 4 12Z"/>
+<path d="M57 9H74V32L93 9 116 5 87 35 109 69 88 65 74 43 71 47 71 65 56 68 59 19Z"/>
+<path d="M106 10H124L135 32 147 9 166 2 143 43 141 70 126 79 127 42Z"/>
+<path d="M163 10H198L207 17 207 31 201 36 210 42 209 56 200 65 164 65 167 19ZM181 22V32H191L194 29V24L191 22ZM181 42V54H192L195 51V45L192 42Z"/>
+<path d="M216 19 225 10H253L263 19V56L254 65H225L216 56ZM231 25V50L234 53H245L248 50V25L245 22H234Z"/>
+<path d="M267 10H284V49L288 53H298L302 49V10H318L316 55 307 65H278L269 55 270 20Z"/>
+<path d="M322 10H339L357 42V10L373 7 371 65H355L337 35V65L323 69 325 20Z"/>
+<path d="M376 6H407L429 23V50L407 68 378 65 381 17ZM395 20V54H403L414 45V29L403 20Z"/>
+<g fill="var(--lamp)"><path d="M209 2 239 -3 272 2 242 5 239 15 236 5Z M226 37 235 34 239 23 242 34 252 37 242 40 239 51 235 40Z"/>
+<path d="M150 73 213 69 363 74 219 76Z M428 12 450 6 432 23Z M432 26 448 20 432 34Z"/></g></g></svg></h1></header>
   <input type="radio" id="showHero" name="islandArt" checked>
   <input type="radio" id="showSpire" name="islandArt">
   <input type="radio" id="showBoss" name="islandArt">
@@ -267,7 +278,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp);outline-o
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.22</small>
+ <small>v1.23</small>
 </section>
 
 <main class="wrap">
@@ -288,7 +299,19 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp);outline-o
 </style>
 <header class="top">
   <div>
-    <h1>Hollow <span>Island</span></h1>
+    <h1 aria-label="Skybound"><svg class="logotype" aria-hidden="true" viewBox="0 0 472 92" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(26 7) skewX(-11)" fill="currentColor" fill-rule="evenodd">
+<path d="M-13 10 19 2 53 3 52 17 20 16 15 24 46 35 49 42 45 61 34 70 2 71 -4 55 28 57 33 47 2 36 -1 29 4 12Z"/>
+<path d="M57 9H74V32L93 9 116 5 87 35 109 69 88 65 74 43 71 47 71 65 56 68 59 19Z"/>
+<path d="M106 10H124L135 32 147 9 166 2 143 43 141 70 126 79 127 42Z"/>
+<path d="M163 10H198L207 17 207 31 201 36 210 42 209 56 200 65 164 65 167 19ZM181 22V32H191L194 29V24L191 22ZM181 42V54H192L195 51V45L192 42Z"/>
+<path d="M216 19 225 10H253L263 19V56L254 65H225L216 56ZM231 25V50L234 53H245L248 50V25L245 22H234Z"/>
+<path d="M267 10H284V49L288 53H298L302 49V10H318L316 55 307 65H278L269 55 270 20Z"/>
+<path d="M322 10H339L357 42V10L373 7 371 65H355L337 35V65L323 69 325 20Z"/>
+<path d="M376 6H407L429 23V50L407 68 378 65 381 17ZM395 20V54H403L414 45V29L403 20Z"/>
+<g fill="var(--lamp)"><path d="M209 2 239 -3 272 2 242 5 239 15 236 5Z M226 37 235 34 239 23 242 34 252 37 242 40 239 51 235 40Z"/>
+<path d="M150 73 213 69 363 74 219 76Z M428 12 450 6 432 23Z M432 26 448 20 432 34Z"/></g></g></svg></h1>
+    <button id="printSwitch" type="button" aria-pressed="true" aria-label="Ink with color accents"><span>Ink</span></button>
     <p id="lvname">Level 1 · Dawn Shoal</p>
   </div>
   <dl class="hud">
@@ -955,7 +978,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.22</small>
+<small id="gameVersion" aria-label="Game version">v1.23</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -1036,6 +1059,49 @@ body.cinema .stage{border:none}
 #cutTitle,#menu h2,#overlay h2{letter-spacing:-.025em}
 #cutCaption{letter-spacing:.012em;line-height:1.32}
 button,.hud,.chips{font-variant-numeric:tabular-nums}
+.top>div{align-items:center;gap:6px 15px}
+.logotype{width:clamp(165px,16.2vw,254px);height:auto;display:block;color:#fbf8f0;filter:drop-shadow(0 2px 0 #05050a)}
+#islandCover .logotype{width:min(68vw,450px);margin:auto}
+#islandCover{background:#15151a}
+#printSwitch{border:1px solid #9995;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;height:34px;font:700 14px var(--body);min-width:84px;color:var(--ink);position:relative;touch-action:manipulation}
+#printSwitch::before{content:"";height:15px;width:15px;display:block;transform:rotate(45deg);background:linear-gradient(90deg,#fff 49%,#18181a 50%);border:1px solid var(--lamp);box-sizing:border-box}
+#printSwitch[aria-pressed=false]::before{background:linear-gradient(90deg,#ffc454 33%,#59dcfc 33% 66%,#ff6a70 66%)}
+#printSwitch:hover{border-color:var(--lamp)}
+#printSwitch::after{content:"";position:absolute;inset:-5px -2px}
+#cut .cutBottom p,.hero-tag em,#captain em{font-family:var(--body);font-style:normal}
+#cut .cutBottom h2{letter-spacing:-.04em}
+#cut .cutTop{font-weight:700}
+.ink{--deep:#101014;--panel:#222329;--ink:#fcfaf6;--dim:#ceced1;--lamp:#ffd26f;--line:#69696c;--kelp:#56e6fa;--flare:#ff645b}
+.ink body{background:linear-gradient(108deg,#19191e,#0c0d10 62%);color:#f8f7f3}
+.ink .stage{border-color:#777476;background:#d6d5d1}
+.ink .stage::before{filter:grayscale(1) contrast(1.25) brightness(1.12)}
+.ink .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#16161648 .52px,transparent .72px) 0 0/3px 3px;z-index:-1}
+.ink .hud{background:none;border-color:#5b5959}
+.ink .hud dt,.ink .hero-tag em,.ink #captain em{color:var(--lamp)}
+.ink .hud dd{font-family:var(--body);font-weight:700}
+.ink #labels{box-shadow:inset 0 -36px 72px -36px #04040488}
+.ink .hubnav .btn,.ink .hero-tag,.ink #captain,.ink #info,.ink #shop button,.ink #miracles button,.ink #zoomer button,.ink #menu p.hubhint,.ink #toast,.ink .bcard,.ink #bless,.ink .tc,.ink .dc,.ink .hc,.ink .tab,.ink .btn,.ink .pc,.ink #overlay .card,.ink #menu .tabs,.ink #menu .lobhead,.ink .dais .paths button,.ink .dais .rates button{color:var(--ink);background:#151519f2;border-color:#fff6;box-shadow:0 2px 0 #09090c5c}
+.ink .hubnav .btn{position:relative;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);font-weight:700}
+.ink .hubnav .btn:hover,.ink .btn.go,.ink .hubnav .btn.go,.ink .tab[aria-selected=true],.ink #menu button[aria-pressed=true],.ink #shop button[aria-pressed=true],.ink .dais .paths button[aria-pressed=true]{background:#ffda85;color:#101014;border-color:#ffdc8c}
+.ink #menu button[aria-pressed=true] :is(small,b,em,span),.ink #shop button[aria-pressed=true] :is(b,em){color:#201816}
+.ink .hero-tag{border-left:3px solid var(--lamp);background:linear-gradient(115deg,#2f2f36 33%,#131316 33%)}
+.ink #menu.open{background:linear-gradient(90deg,#07070799,transparent 65%)}
+.ink #menu .card{background:linear-gradient(146deg,#25262afa,#101015fc 77%)!important}
+.ink .cel,.ink .portrait::before,.ink #islandCover figure img{filter:grayscale(.74) contrast(1.29) drop-shadow(0 2px 1px #03030688)}
+.ink #menu.wishing .card,.ink #reveal{background:radial-gradient(ellipse at 50% 52%,#65666c,#1d1e23 58%,#101014)!important}
+.ink #cut{background:linear-gradient(#050509ca,transparent 22%,transparent 58%,#050506cc 86%,#08080a)}
+.ink #cut .cutBottom{background:linear-gradient(transparent,#04040866)}
+.ink #cut .cutBottom p{color:#fff}
+.ink #islandCover::before{filter:grayscale(1) contrast(1.12)}
+.ink #islandCover .pick{background:#18181be8}
+@media(max-width:660px){.logotype{width:clamp(120px,38vw,172px)}.top>div{gap:4px}#printSwitch{min-width:68px;font-size:13px;height:30px;padding:0 6px}.top p{font-size:11px}}
+@media(max-width:376px){.top p{display:none}}
+@media(max-height:520px){.logotype{width:124px}#printSwitch{height:27px;min-width:60px;padding:0 6px;font-size:12px}.top>div{gap:8px}}
+.ink #menu.wishing .dais button[aria-pressed=true]{background:#ffdb85;border-color:#ffe6b0;color:#161218;box-shadow:inset 0 0 0 2px #34271b}
+.ink #cut .cutTop{background:linear-gradient(#08080bd9,transparent)}
+.ink #menu.wishing .paths button[aria-pressed=true] :is(small,b,em,span),.ink #menu.wishing .rates button[aria-pressed=true] :is(small,b,em,span){color:#171218}
+.ink #menu .card .tab[aria-selected=true]{color:#231c11}
+@media(max-width:480px){#cut .cutBottom h2{font-size:clamp(23px,6vw,28px)}#cut .cutBottom p{font-size:16px}}
 </style></main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2341,7 +2407,7 @@ function courtyards(c){
   c.save();c.lineCap='round';
   for(const {id,x,z} of STN){
     if(!x&&!z)continue;
-    const angle=Math.atan2(z,x),d=Math.hypot(x,z),nx=Math.cos(angle),nz=Math.sin(angle);
+    const angle=Math.atan2(z,x),d=Math.hypot(x,z);
     c.save();c.rotate(angle);
     for(const [w,col] of [[39,'#57443a24'],[32,'#7351353b'],[25,'#bd955e5c']]){
       c.beginPath();c.moveTo(94,0);c.lineTo(d,0);c.strokeStyle=col;c.lineWidth=w;c.stroke();
@@ -2352,9 +2418,12 @@ function courtyards(c){
       c.fillStyle='#fff5deaa';c.fillRect(t,-8,1,16);
     }
     c.restore();
-    const shadow=c.createRadialGradient(x,z,9,x,z,60);
-    shadow.addColorStop(0,'#211125bc');shadow.addColorStop(.5,'#371f396b');shadow.addColorStop(1,'#41374400');
-    c.fillStyle=shadow;c.fillRect(x-60,z-60,120,120);
+    // Thin mortar at the contact line is baked into the ground surface.
+    const width={play:33,tasks:29,tower:34,hero:21,towers:38}[id]||32;
+    c.save();c.translate(x,z);c.scale(width,4.5);
+    const contact=c.createRadialGradient(0,0,0,0,0,1);
+    contact.addColorStop(0,'#17131c91');contact.addColorStop(1,'#16141d00');
+    c.fillStyle=contact;c.fillRect(-1,-1,2,2);c.restore();
   }
   c.restore();
 }
@@ -2602,7 +2671,7 @@ function ink(sheet,n,flip=false){
     if(flip){map.repeat.x=-1;map.offset.x=1;}
     const mat=new THREE.SpriteMaterial({map,alphaTest:.21,fog:false});
     if(['guardians','veterans','legends','factions'].includes(sheet)||sheet==='sanctum'&&n<10){
-      mat.onBeforeCompile=sheet==='sanctum'?architecture:enamel;mat.extensions={derivatives:true};
+      mat.onBeforeCompile=sheet==='sanctum'?(n===0?portalPaint:architecture):enamel;mat.extensions={derivatives:true};
     }
     inks.set(key,mat);
   }
@@ -2725,7 +2794,7 @@ function walkerView(u,sheet){
     if(canvas===src){
       mat.extensions={derivatives:true};
       mat.onBeforeCompile=shader=>{
-        outlineHero(shader);
+        characterInk(shader);
         shader.fragmentShader=shader.fragmentShader.replace('stroke));',
           'stroke)*smoothstep(.25,.44,vUv.y+max(0.,abs(vUv.x-.5)-.16)));');
       };
@@ -3140,27 +3209,46 @@ function stirIsland(group,t){
   }
 }
 
+// Read the central course of stone, not the transparent lower edge of a
+// square art tile. Measure a band of solid pixels to skip haze and sparkles.
+const masonryLines=new WeakMap();
+function sill(map){
+  if(masonryLines.has(map))return masonryLines.get(map);
+  const c=map.image,w=c.width,h=c.height,alpha=c.getContext('2d').getImageData(0,0,w,h).data;
+  const heights=[];
+  for(let x=Math.floor(w*.23);x<w*.77;x++){
+    let run=0;
+    for(let y=h-1;y>=.57*h;y--){
+      run=alpha[(y*w+x)*4+3]>165?run+1:0;
+      if(run===3){heights.push((h-y-3)/h);break;}
+    }
+  }
+  heights.sort((a,b)=>a-b);
+  const line=(heights[Math.floor(heights.length*.65)]??.068)+.006;
+  masonryLines.set(map,line);return line;
+}
+const footprints=[37,43,39,36,26,40];
+// Level only the patch underneath each station and blend it into the
+// triangle mesh. This includes the sloping rim at the Daily Tower.
+function stationHeight(x,z,h){
+  for(let i=0;i<STN.length;i++){
+    const s=STN[i],d=Math.hypot(x-s.x,z-s.z),r=footprints[i];
+    if(d<r+16)return THREE.MathUtils.lerp(hubH(s.x,s.z),h,THREE.MathUtils.smoothstep(d,r,r+16));
+  }
+  return h;
+}
+
 function dressHub(g){
   const icons=[0,1,2,3,4,5],sizes=[113,116,94,86,95,154];
   HUB.signs=[];HUB.props=[];
   for(const [i,s] of STN.entries()){
-    const y=hubH(s.x,s.z);
-    g.add(shade(s.x,y+1,s.z,sizes[i]*.43));
-    const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:0xffdd8a,transparent:true,opacity:.3,depthWrite:false}));
-    ring.position.set(s.x,y+2,s.z);ring.scale.set(s.r||32,1,s.r||32);s.ring=ring;g.add(ring);
-    const radius=[33,42,34,30,21,34][i];
-    s.r=Math.max(s.r||24,radius+3);
-    stoneLanding(g,s.x,y,s.z,radius,pal(SAVE.side));
+    const y=groundY(HUB.ground,s.x,s.z);
+    s.r=Math.max(s.r||24,[36,66,37,33,24,37][i]);
+    s.ring=null;
     if(i===1)continue;
-    const o=figure('sanctum',icons[i],sizes[i],s.x,y+radius*10/44,s.z);
-    o.center.y=.072;o.userData.station=s.id;g.add(o);HUB.props.push(o);if(!i){
-      const portal=spr(0xaa6dff,54,s.x,y+41,s.z+3,.94);
-      const path=new THREE.Group(),loop=new THREE.Group();
-      path.position.set(s.x+1,y+46,s.z+5);path.scale.y=1.38;path.rotation.y=.32;
-      path.add(loop);
-      for(let j=0;j<4;j++)loop.add(part(sph(1.25,6,6),glow(0xfff8cf),17*Math.cos(j*1.571),17*Math.sin(j*1.571),0));
-      g.add(portal,path);HUB.portal=portal;HUB.halo=loop;
-    }
+    const o=figure('sanctum',icons[i],sizes[i],s.x,y,s.z);
+    o.center.y=sill(o.material.map);o.userData.station=s.id;g.add(o);HUB.props.push(o);
+    if(!i)HUB.gateArt=o;
   }
   // Keep scenery clear of the six interactive silhouettes.
   const scenery=(sheet,n,x,z,k)=>{
@@ -3197,7 +3285,7 @@ function buildHub(){const key=String(!!CFG.raid)+stv('raidlv')+SAVE.side+SAVE.eq
   const c=paintCourtyard(ev);
   const tex2=new THREE.CanvasTexture(c);tex2.anisotropy=Rn.capabilities.getMaxAnisotropy();
   const M=36,N=128,pos=[0,0,0],uv=[.5,.5],idx=[],rim=[];
-  for(let i=1;i<=M;i++)for(let j=0;j<N;j++){const a=j/N*TAU,f=i/M,q=HR(a)*f,px=Math.cos(a)*q,pz=Math.sin(a)*q,py=hubH(px,pz)-(f>.9?(f-.9)*(f-.9)*900:0);pos.push(px,py,pz);uv.push((px+280)/560,1-(pz+280)/560);if(i===M)rim.push(py);}
+  for(let i=1;i<=M;i++)for(let j=0;j<N;j++){const a=j/N*TAU,f=i/M,q=HR(a)*f,px=Math.cos(a)*q,pz=Math.sin(a)*q,py=ART.sanctum?stationHeight(px,pz,hubH(px,pz)-900*Math.max(0,f-.9)**2):hubH(px,pz)-900*Math.max(0,f-.9)**2;pos.push(px,py,pz);uv.push((px+280)/560,1-(pz+280)/560);if(i===M)rim.push(py);}
   for(let j=0;j<N;j++)idx.push(0,1+(j+1)%N,1+j);
   for(let i=1;i<M;i++)for(let j=0;j<N;j++){const a=1+(i-1)*N+j,b=1+(i-1)*N+(j+1)%N;idx.push(a,b,a+N,b,b+N,a+N);}
   const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));tg.setIndex(idx);tg.computeVertexNormals();
@@ -3244,7 +3332,7 @@ function buildHub(){const key=String(!!CFG.raid)+stv('raidlv')+SAVE.side+SAVE.eq
     for(let k=0;k<3+i;k++){const a=k/(3+i)*Math.PI*2+i;m.add(part(cone(2+i*.25,5+i*1.3,5),new THREE.MeshLambertMaterial({color:top.clone().multiplyScalar(.75)}),Math.cos(a)*11,4.5+i*.6,Math.sin(a)*11));}
     if(stv('lv')>i){const st=part(geo('gem',()=>new THREE.OctahedronGeometry(3.4)),glow(0xffd76a),0,33,0);st.name='star';m.add(st);}
     if(!open){m.add(part(box(9,7,3),0x2a2832,0,12,6));m.add(part(tor(3,.8,Math.PI),0x2a2832,0,16,6));}
-    {const row=Math.floor(i/5),dx=(i%5-2)*49,dz=78-row*30;
+    {const row=Math.floor(i/5),dx=(i%5-2)*43+(i%5<2?-14:32),dz=78-row*30;
       m.position.set(gx+dxx*dz+rx*dx,44+row*74,gz+dzz*dz+rz*dx);}m.userData={lv:i,open,y:m.position.y};m.visible=false;g.add(m);HUB.minis.push(m);});
   if(!illustrated){
   /* the Armory: a table showing the towers you take into battle */
@@ -3314,10 +3402,8 @@ function hubTick(dt){const oldX=HUB.x,oldZ=HUB.z,k=HUB.keys;let dx=(k.d||k.arrow
   let near=null,nd=1e9;for(const s of STN){const rr=s.r||24,ex=HUB.x-s.x,ez=HUB.z-s.z,q=Math.hypot(ex,ez)||1;if(q<rr){HUB.x=s.x+ex/q*rr;HUB.z=s.z+ez/q*rr;}if(q-rr<34&&q-rr<nd){nd=q-rr;near=s;}}
   if(near!==HUB.near){HUB.near=near;if(!LOB.open)renderMenu();}
   const a=performance.now()/1000;for(const s of STN)if(s.ring){s.ring.material.opacity=s===near?.55+Math.sin(a*5)*.3:.22;}
-  if(HUB.portal&&HUB.portal.isSprite&&!still){
-    const k=54+6*Math.sin(a*2.7);HUB.portal.scale.set(k,k,1);
-    HUB.halo.rotation.z=a*.65;
-  }else if(HUB.portal&&!still){HUB.portal.material.map.rotation=a*.3;HUB.portal.userData.veil.material.map.rotation=1.3-a*.45;}
+  if(!still)portalTime.value=a;
+  if(HUB.portal&&!still){HUB.portal.material.map.rotation=a*.3;HUB.portal.userData.veil.material.map.rotation=1.3-a*.45;}
   if(HUB.minis){const on=LOB.open&&LOB.tab==='play';HUB.minis.forEach((m,i)=>{m.visible=on;if(!on)return;const sel=i===CFG.level,k=sel?1.21:.9;m.scale.setScalar(m.scale.x+(k-m.scale.x)*Math.min(1,dt*8));if(!still){m.rotation.y+=dt*(sel?1.3:.25);m.position.y=m.userData.y+Math.sin(a*1.4+i)*2.2+(sel?7:0);}});}
   const hm=HUB.hero;if(hm){if(LOB.open&&LOB.tab==='hero')turnHero(hm,0,1);else turnHero(hm,Math.cos(HUB.face),Math.sin(HUB.face));hm.visible=!(LOB.open&&(LOB.tab==='summon'||LOB.tab==='towers'));
     const travel=Math.hypot(HUB.x-oldX,HUB.z-oldZ);
@@ -3572,11 +3658,13 @@ function setShow(){if(!SHOW.g)return;const on=!!(G&&G.menu);setLighting(on);SHOW
   const tab=LOB.open?LOB.tab:'',tw=tab==='towers'?(SAVE.owned[LOB.focus]?LOB.focus:'archer'):tab==='summon'&&LOB.best?LOB.best:'',id=(tw?tab[0]+':'+tw+SHOW.n:'c')+SAVE.side;
   if(id===SHOW.key)return;SHOW.key=id;if(SHOW.model)SHOW.spin.remove(SHOW.model);let m;
   if(!tw&&ART.sanctum){
-    m=new THREE.Group();m.add(figure('sanctum',1,110,0,3.7,0),spr(0x75eaff,72,0,57,0,.88));
+    const dais=figure('sanctum',1,110,0,0,0);
+    dais.center.y=sill(dais.material.map);
+    m=new THREE.Group();m.userData.dais=true;m.add(dais,spr(0x75eaff,72,0,57,0,.88));
   }else if(!tw){m=new THREE.Group();const c=part(new THREE.OctahedronGeometry(9),new THREE.MeshPhongMaterial({color:0x32c9ef,emissive:0x092354,shininess:22,flatShading:true}),0,52,0,0,0,0,'spin');c.scale.set(2.2,3.4,2.2);m.add(c);m.add(spr(0xb090ff,220,0,52,0,.9));m.add(part(tor(30,.8),glow(0xc9a0ff),0,52,0,0,0,0,'ring1'));m.add(part(tor(22,.6),glow(0xffffff),0,52,0,0,0,0,'ring2'));m.userData=named(m,['spin','ring1','ring2']);}
   else{m=towerProto(tw,[0,0,0],SAVE.side).clone();const f=m.getObjectByName('found');if(f)f.visible=false;m.userData=named(m,['pivot','pennant','wingL','wingR','flame','bell','ring1','ring2','spin','spin2','orbit','crown']);m.scale.setScalar(1.75);if(tab==='towers')SHOW.t=0;}
   if(ART.sanctum){
-    for(const child of SHOW.g.children)child.visible=[SHOW.spin,SHOW.beam,SHOW.orb,SHOW.ring].includes(child);
+    for(const child of SHOW.g.children)child.visible=child===SHOW.spin||!!tw&&[SHOW.beam,SHOW.orb,SHOW.ring].includes(child);
     SHOW.ring.scale.setScalar(.7);
   }
   if(tw)m.scale.setScalar(2.15);
@@ -3584,7 +3672,9 @@ function setShow(){if(!SHOW.g)return;const on=!!(G&&G.menu);setLighting(on);SHOW
 function showTick(dt){if(!SHOW.g||!SHOW.g.visible)return;const a=performance.now()/1000,m=SHOW.model;SHOW.t+=dt;
   if(!still){SHOW.spin.rotation.y+=dt*.55;SHOW.ring.rotation.z=a*.4;SHOW.ring2.rotation.set(a*.5,a*.3,0);SHOW.ring3.rotation.set(-a*.4,0,a*.35);SHOW.orb.rotation.y=-a*.25;if(m)animParts(m.userData,a);
     if(Math.random()<.6){const q=Math.random()*7,r=20+Math.random()*60;puffW(Math.cos(q)*r,SHOW.y+4,Math.sin(q)*r,1,Math.random()<.3?0xc9a0ff:0xffdc80,4,24,2.2,-2);}}
-  const k=Math.min(1,SHOW.t/.8),e=still?1:1-Math.pow(1-k,3),rise=LOB.open&&LOB.tab==='summon'&&LOB.best;SHOW.spin.scale.setScalar(.25+.75*e);SHOW.spin.position.y=6+(rise?(1-e)*70:0);
+  const k=Math.min(1,SHOW.t/.8),e=still?1:1-Math.pow(1-k,3),rise=LOB.open&&LOB.tab==='summon'&&LOB.best;const seated=m&&m.userData.dais;
+  SHOW.spin.scale.setScalar(seated?1:.25+.75*e);
+  SHOW.spin.position.y=seated?groundY(HUB.ground,0,0):6+(rise?(1-e)*70:0);
   SHOW.beam.material.opacity=rise?Math.max(0,.26*(1-SHOW.t/1.5)):0;
   if(SHOW.burst){SHOW.burst=false;SHOW.beam.material.color.setHex(SHOW.col);puffW(0,SHOW.y+60,0,90,SHOW.col,190,130,1.2,90);puffW(0,SHOW.y+10,0,40,0xffffff,260,30,.8,0);}}
 
@@ -3617,8 +3707,8 @@ function stoneLanding(parent,x,y,z,r,P,grand=false){
   if(!grand){
     // Mortar bed beneath the irregular lower silhouette of each station.
     course(30,35,3.7,11.1,P.base);
-    course(30,30.6,.65,13.02,P.metal);
-    g.add(shade(0,12.56,0,27));
+    course(30,30.6,.65,13.02,slate);
+    g.add(shade(0,12.55,0,24));
   }
   if(grand){
     // Four open stairways, with blue or amber lanterns on the parapet.
@@ -3654,9 +3744,9 @@ function buildSpire(){
   if(ART.sanctum){
     const g=SPIRE.g=new THREE.Group(),P=pal();
     g.position.set(SP.x-HX,0,SP.y-HZ);
-    stoneLanding(g,0,0,0,44,P,true);
-    const castle=figure(...spireFrame(SIDE),145,0,10.05,0);
-    castle.center.y=.068;castle.scale.x=124;castle.material=castle.material.clone();castle.material.onBeforeCompile=architecture;
+    stoneLanding(g,0,-8.5,0,44,P,true);
+    const castle=figure(...spireFrame(SIDE),145,0,1.4,0);
+    castle.center.y=sill(castle.material.map);castle.scale.x=124;castle.material=castle.material.clone();castle.material.onBeforeCompile=architecture;
     SPIRE.art=castle;SPIRE.lamp=new THREE.Group();SPIRE.lamp.position.y=112;
     SPIRE.lamp.add(spr(P.glow,75,0,0,0,.76));
     SPIRE.orbit=new THREE.Group();SPIRE.orbit.position.y=127;
@@ -3665,12 +3755,12 @@ function buildSpire(){
       SPIRE.orbit.add(part(geo('drop',()=>new THREE.OctahedronGeometry(2.4)),glow(P.lamp),Math.cos(a)*23,0,Math.sin(a)*23));
     }
     SPIRE.orbit.add(part(tor(23,.66),P.metal,0,0,0,Math.PI/2));
-    g.add(castle,shade(0,0,0,53),shade(0,9.16,0,32),SPIRE.lamp,SPIRE.orbit);
+    g.add(castle,SPIRE.lamp,SPIRE.orbit);
     scene.add(g);return;
   }
   SPIRE.art=null;castleModel(new THREE.Group(),pal());
 }
-function setHero(id){if(SPIRE.hero){releaseActor(SPIRE.hero);SPIRE.g.remove(SPIRE.hero);SPIRE.hero=null;}if(!HEROES[id])return;const g=heroBuild(id,SIDE);g.scale.setScalar(g.userData.model?1.15:1.44);g.position.set(-18.7,10,23.45);SPIRE.hero=g;SPIRE.g.add(g);}
+function setHero(id){if(SPIRE.hero){releaseActor(SPIRE.hero);SPIRE.g.remove(SPIRE.hero);SPIRE.hero=null;}if(!HEROES[id])return;const g=heroBuild(id,SIDE);g.scale.setScalar(g.userData.model?1.15:1.44);g.position.set(-18.7,SPIRE.art?1.5:10,23.45);SPIRE.hero=g;SPIRE.g.add(g);}
 /* Wrap hand-inked details around the head so they follow both the live
    character and the smaller hero circling the Spire. Local +X is forward. */
 function heroFace(h){
@@ -3882,8 +3972,8 @@ function towerProto(t,up,sd){sd=sd||SIDE;
   const p=new THREE.Group();p.name='pivot';p.position.y=hB;g.add(p);const X=-Math.PI/2;
   if(ART[towerFrame(t,sd)[0]]){
     const height=57+Math.min(9,nAll)*1.2+d.rar*1.65;
-    const art=figure(...towerFrame(t,sd),height,2,.22,0);
-    art.center.y=.063+Math.min(...soles(art.material.map).map(f=>f.y));
+    const art=figure(...towerFrame(t,sd),height,2,0,0);
+    art.center.y=sill(art.material.map);
     art.scale.x*=1.075;art.name='art';p.add(art);
     const rank=Math.max(...up);
     const halo=part(tor(20,rank?1.25:.72),glow(rank===3?0xffcd56:rank===2?0x7decff:rank?0x74efb7:scol(sd)),0,hB,0,Math.PI/2);
@@ -4046,7 +4136,7 @@ function sync(rdt){const t=G.time,a=performance.now()/1000;
       faceTarget(u.art,-u.pivot.rotation.y);
       if(!G.paused){
         const recoil=!still&&tw.cd>0?Math.max(0,1-((tw.s.rate||1)-tw.cd)*7):0;
-        u.art.position.set(2-3*recoil,.22,0);
+        u.art.position.set(2-3*recoil,0,0);
       }
     }
     if(!still&&!G.paused&&!(tw.off>0)){
@@ -4103,7 +4193,7 @@ function faceSpire(dt=0){
   const x=30*Math.sin(arc),z=30*Math.cos(arc);
   const v=still?0:Math.cos(phase),pace=Math.min(1,Math.abs(v)*1.6);
   const distance=30*(.73+(v>=0?arc:-arc));
-  setGuard(h,x,z,10,Math.cos(arc)*v,Math.max(.18,-Math.sin(arc)*v),
+  setGuard(h,x,z,SPIRE.art?1.5:10,Math.cos(arc)*v,Math.max(.18,-Math.sin(arc)*v),
     distance*Math.PI/18,pace,still?0:Math.sin(t*3.3));
 }
 function labels(){const w=lb.width,h=lb.height,dpr=w/(lb.clientWidth||w);lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,w,h);
@@ -4122,16 +4212,22 @@ function labels(){const w=lb.width,h=lb.height,dpr=w/(lb.clientWidth||w);lx.setT
       lx.strokeStyle='rgba(245,196,81,.7)';lx.lineWidth=2*dpr;lx.beginPath();lx.arc(ox,oy,70*dpr,0,7);lx.stroke();lx.fillStyle='rgba(245,196,81,.5)';lx.beginPath();lx.arc(ox+(j.px-j.ox)*k*dpr,oy+(j.py-j.oy)*k*dpr,20*dpr,0,7);lx.fill();}
     lx.textAlign='center';lx.textBaseline='middle';for(const s of STN){tmp.set(s.x,HUB.y+s.h+(s.id==='tower'?(ART.sanctum?-42:15):s.id==='summon'?-42:s.id==='towers'?(ART.sanctum?40:14):22),s.z).project(cam);if(tmp.z>1)continue;const x=(tmp.x+1)/2*w,y=(1-tmp.y)/2*h,nr=s===HUB.near;
       if(x<0||x>w||y<0||y>h)continue;
-      const compact=w/dpr<640;
+      const compact=w/dpr<640||h/dpr<450;
       if(compact&&!nr&&s.id==='summon')continue;
-      const name=nr?s.name+'  ·  E':s.name;
+      const name=nr&&!PHONE?s.name+'  ·  E':s.name;
       lx.font='700 '+(nr?16:compact?11:14)*dpr+'px "Spire Serif",Georgia,serif';
       const half=lx.measureText(name).width*.5+12*dpr,hg=12*dpr;
-      const dx=Math.max(half+2,Math.min(w-half-2,x)),dy=Math.max(y,Math.min(h*.3,(compact?116:64)*dpr));
-      HUB.signs.push({x:dx,y:dy,w:half*2,h:hg*2,id:s.id});
-      lx.save();lx.translate(dx,dy);lx.beginPath();lx.moveTo(-half,0);
+      const dx=Math.max(half+2,Math.min(w-half-2,x)),dy=Math.max(y,Math.min(h*.3,(compact&&h/dpr>=450?116:64)*dpr));
+      let labelY=dy;
+      for(const placed of HUB.signs){
+        if(Math.abs(placed.x-dx)<placed.w/2+half+2*dpr&&Math.abs(placed.y-labelY)<placed.h/2+hg+3*dpr)
+          labelY=placed.y-placed.h/2-hg-3*dpr;
+      }
+      if(labelY<hg&&!nr)continue;
+      HUB.signs.push({x:dx,y:labelY,w:half*2,h:hg*2,id:s.id});
+      lx.save();lx.translate(dx,labelY);lx.beginPath();lx.moveTo(-half,0);
       for(const [px,py] of [[-half+6*dpr,-hg],[half-6*dpr,-hg],[half,0],[half-6*dpr,hg],[-half+6*dpr,hg]])lx.lineTo(px,py);
-      lx.closePath();lx.lineWidth=dpr;lx.strokeStyle='#ffdd93';lx.fillStyle=nr?'#ffdb89':'rgba(12,25,48,.91)';lx.fill();lx.stroke();
+      lx.closePath();lx.lineWidth=dpr;lx.strokeStyle='#ffdd93';lx.fillStyle=nr?'#ffdb89':document.documentElement.classList.contains('ink')?'#101014f2':'rgba(12,25,48,.91)';lx.fill();lx.stroke();
       lx.fillStyle=nr?'#142033':'#fff1d0';lx.fillText(name,0,0);lx.restore();
     }return;}
   for(const e of G.enemies){if(e.hp>=e.max)continue;tmp.set(e.x-HX,(ART.invaders?e.size*2.7+33:e.size*2.7+8)+hAt(e.x,e.y),e.y-HZ).project(cam);if(tmp.z>1)continue;
@@ -4658,7 +4754,7 @@ function cinemaTick(ts){
     const phase=walk*9+aftermath*11+settle*7;
     const enlarge=heroClose?1.29:1.0;
     hm.visible=true;hm.scale.copy(movie.home.s).multiplyScalar(enlarge);
-    setGuard(hm,heroX,heroZ,10,fallen&&aftermath>.05||settle>0&&settle<.9?-1:.25,1,phase,still?0:Math.min(1,pace+Math.sin(Math.PI*settle)),still?0:Math.sin(t*3.3)+2*hit);
+    setGuard(hm,heroX,heroZ,SPIRE.art?1.5:10,fallen&&aftermath>.05||settle>0&&settle<.9?-1:.25,1,phase,still?0:Math.min(1,pace+Math.sin(Math.PI*settle)),still?0:Math.sin(t*3.3)+2*hit);
   }
   actors.children.forEach((o,i)=>{
     const d=o.userData,spread=1+.46*pull,x=d.px*spread,pz=z+d.pz;
@@ -4853,13 +4949,153 @@ function showPreview(){
 }
 note.textContent='Loading the island…';
 cv.addEventListener('webglcontextlost',showPreview);
+// One pass over the complete 3D stage gives sprites, geometry and particles the
+// same value scale and contour weight. The transparent sky is inked in CSS.
+let printPass=null;
+const inkOn={value:1};
+// Use the opening in the original Gate artwork as the aperture. Rotate the
+// center of its painted spiral and let the motion fall off before the stone.
+const portalTime={value:0};
+function portalPaint(shader){
+  architecture(shader);
+  shader.uniforms.portalTime=portalTime;
+  shader.fragmentShader='uniform float portalTime;\n'+shader.fragmentShader.replace(
+    '#include <map_fragment>',`
+      #include <map_fragment>
+      vec2 center=vec2(.556,.453);
+      vec2 offset=vUv-center;
+      float radius=length(offset);
+      float spin=portalTime*.52;
+      float core=1.-smoothstep(.064,.124,radius);
+      vec2 swirl=mat2(cos(spin),-sin(spin),sin(spin),cos(spin))*offset;
+      vec3 paint=texture2D(map,center+swirl).rgb;
+      diffuseColor.rgb=mix(diffuseColor.rgb,paint,core);
+      float sparks=0.;
+      for(int i=0;i<5;i++){
+        float angle=1.25664*float(i)+portalTime*.84;
+        vec2 pos=vec2(.105*cos(angle),.17*sin(angle));
+        sparks+=1.-smoothstep(.002,.012,distance(offset,pos));
+      }
+      diffuseColor.rgb+=vec3(.78,.57,1.)*sparks;
+    `);
+}
+
+function characterInk(shader){
+  outlineHero(shader);
+  shader.uniforms.inkOn=inkOn;
+  shader.fragmentShader='uniform float inkOn;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    #include <color_fragment>
+    vec3 pigment=diffuseColor.rgb;
+    float metal=smoothstep(.14,.36,pigment.r-pigment.b)*smoothstep(.66,.90,pigment.r)*smoothstep(.39,.65,pigment.g);
+    diffuseColor.rgb=mix(pigment,vec3(1.,.79,.26),metal*inkOn);
+  `);
+}
+const printSwitch=$('printSwitch');
+function printMode(on){
+  document.documentElement.classList.toggle('ink',on);
+  inkOn.value=on?1:0;
+  printSwitch.setAttribute('aria-pressed',String(on));
+  printSwitch.querySelector('span').textContent=on?'Ink':'Color';
+  printSwitch.title=on?'Compare with full color':'Show ink with color accents';
+  try{localStorage.setItem('hallowgate.artPreview',on?'ink':'color')}catch(e){}
+}
+let preferInk=true;
+try{preferInk=localStorage.getItem('hallowgate.artPreview')!=='color'}catch(e){}
+printMode(preferInk);
+printSwitch.addEventListener('click',e=>{
+  e.stopPropagation();printMode(!document.documentElement.classList.contains('ink'));
+});
+function makePrintPass(){
+  const target=new THREE.WebGLRenderTarget(1,1,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,
+    format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});
+  target.texture.generateMipmaps=false;
+  const portalBox=new THREE.Vector4(),projected=new THREE.Vector3(),texel=new THREE.Vector2(),stage=new THREE.Scene(),eye=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  const pen=new THREE.ShaderMaterial({
+    depthTest:false,depthWrite:false,uniforms:{sheet:{value:target.texture},texel:{value:texel},portalBox:{value:portalBox}},
+    vertexShader:`varying vec2 uv0;
+      void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+    fragmentShader:`
+      varying vec2 uv0;
+      uniform sampler2D sheet;
+      uniform vec2 texel;
+      uniform vec4 portalBox;
+      float valueOf(vec3 c){return dot(c,vec3(.25,.65,.10));}
+      float valueAt(vec2 p){
+        vec4 v=texture2D(sheet,p);return valueOf(v.rgb)+.86*(1.-v.a);
+      }
+      void main(){
+        vec4 src=texture2D(sheet,uv0);
+        if(src.a<.003){gl_FragColor=vec4(0.);return;}
+        vec3 c=clamp(src.rgb/max(.01,src.a),0.,1.);
+        float y=valueOf(c);
+        vec2 x=vec2(texel.x,0.),z=vec2(0.,texel.y);
+        float l=valueAt(uv0-x),r=valueAt(uv0+x),t=valueAt(uv0+z),b=valueAt(uv0-z);
+        float edge=max(max(l,r),max(t,b))-y;
+        float pen=smoothstep(.145,.43,edge);
+        float v=smoothstep(.086,.94,y);
+        float band=(floor(v*6.)+smoothstep(.25,.75,fract(v*6.)))/6.;
+        v=mix(v,band,.63);
+        // Faint diagonal hatching in the middle shadows.
+        float halfTone=.5+.5*cos(dot(gl_FragCoord.xy,vec2(1.16,-1.7)));
+        float hatch=smoothstep(.72,1.,halfTone)*smoothstep(.08,.33,v)*(1.-smoothstep(.35,.62,v));
+        vec3 tint=mix(vec3(.044,.045,.064),vec3(1.,.995,.971),v-.054*hatch);
+        // Preserve strong spell light, fire, gold trim and faction emblems.
+        // Soft gradients in the terrain stay neutral even in sunset levels.
+        float fire=smoothstep(.31,.56,c.r-max(c.g,c.b))*smoothstep(.58,.93,c.r);
+        float gold=smoothstep(.30,.52,c.r-c.b)*smoothstep(.53,.73,c.g)*smoothstep(.83,.99,c.r);
+        float ice=smoothstep(.25,.55,min(c.g,c.b)-c.r)*smoothstep(.78,.98,c.b);
+        float arc=smoothstep(.36,.68,c.b-c.r)*smoothstep(.7,.97,c.b)*smoothstep(.17,.38,c.g);
+        float magic=smoothstep(.21,.48,min(c.r,c.b)-c.g)*smoothstep(.77,.98,c.b);
+        float accent=max(max(fire,gold),max(ice,max(arc,magic)));
+        vec3 pigment=clamp((c-vec3(y))*1.23+y,0.,1.);
+        vec3 color=mix(tint,pigment,accent);
+        color=mix(color,vec3(.025,.022,.036),pen*.70*(1.-.62*accent));
+        // Apply the full violet range only inside the projected arch.
+        if(portalBox.z>0.){
+          vec2 q=(uv0-portalBox.xy)/portalBox.zw;
+          float space=length(vec2(q.x,max(0.,abs(q.y)-.104)));
+          float aperture=1.-smoothstep(.118,.142,space);
+          float violet=smoothstep(.016,.09,c.b-c.g);
+          color=mix(color,c,aperture*violet);
+        }
+        gl_FragColor=vec4(color*src.a,src.a);
+      }`
+  });
+  stage.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),pen));
+  return {target,texel,stage,eye,portalBox,projected};
+}
+function printFrame(){
+  if(!document.documentElement.classList.contains('ink')){Rn.render(scene,cam);return;}
+  if(!printPass)printPass=makePrintPass();
+  const {target,texel,stage,eye,portalBox,projected}=printPass;
+  const width=Math.max(1,cv.width),height=Math.max(1,cv.height);
+  if(target.width!==width||target.height!==height){
+    target.setSize(width,height);texel.set(1/width,1/height);
+  }
+  Rn.setRenderTarget(target);Rn.render(scene,cam);
+  Rn.setRenderTarget(null);
+  const gate=G.menu&&HUB.gateArt;
+  portalBox.z=0;
+  if(gate){
+    projected.setFromMatrixPosition(gate.matrixWorld).applyMatrix4(cam.matrixWorldInverse);
+    const z=-projected.z;
+    if(z>0){
+      projected.x+=.056*gate.scale.x;projected.y+=(.453-gate.center.y)*gate.scale.y;
+      projected.applyMatrix4(cam.projectionMatrix);
+      const m=cam.projectionMatrix.elements;
+      portalBox.set(.5+.5*projected.x,.5+.5*projected.y,.5*gate.scale.x*m[0]/z,.5*gate.scale.y*m[5]/z);
+    }
+  }
+  Rn.render(stage,eye);
+}
+
 let last=0;
 function frame(ts){if(window.__stop)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
   if(!movie&&!G.paused&&!G.over&&!G.menu)for(let i=0;i<G.speed&&!movie&&!G.over&&!G.paused;i++)step(dt);
   MU.want=scoreMode();
   if(G.menu){hubTick(dt);placeCam();camEase(dt);showTick(dt);}
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').hidden=true;}if(!G.menu&&(G.tick=(G.tick||0)+1)%90===0)checkTasks();
-  ambient();tickParticles(dt);sync(dt);birdTick();quality(dt);mirUI();if(movie)cinemaTick(ts);Rn.render(scene,cam);labels();ui();
+  ambient();tickParticles(dt);sync(dt);birdTick();quality(dt);mirUI();if(movie)cinemaTick(ts);printFrame();labels();ui();
   if(cover.hidden===false&&!Rn.getContext().isContextLost())cover.hidden=true;
   requestAnimationFrame(frame);}
 function start(saved){
