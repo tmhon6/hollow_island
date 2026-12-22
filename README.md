@@ -12,8 +12,10 @@ Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to 
 - Open Daily Tower and choose **Begin the climb**. Send three waves per floor and defeat the Warden on floor five. The daily challenge at the Task Board lasts 12 waves. Both have their own checkpoints and rewards.
 - Music starts with your first interaction. Use the music button or M to toggle it. The original score uses Web Audio and follows the lobby, islands, battles and results.
 
+On phones, drag to move around the island. During defense, hold an open tile to preview a tower’s range and tap to build. Drag the battlefield to rotate it.
+
 Progress is saved in the current browser. A battle stays paused while you visit the lobby. Returning to an active wave in the same tab preserves the action. Reloading during a defense wave restarts that wave.
 
-The game runs from `index.html` with WebGL and no build step. Keep `art/` alongside the page for illustrated skies, terrain, characters, units and scenery. Serve the project over HTTP, for example with `python3 -m http.server`. The page loads Three.js and two fonts from public CDNs.
+The game runs from `index.html` with WebGL and no build step. Keep `art/` alongside the page for illustrated skies, terrain, characters, units and scenery. Serve the project over HTTP, for example with `python3 -m http.server`. The page loads Three.js from cdnjs. The UI embeds subsets of Lora and Jost with their SIL Open Font Licenses.
 
 © 2026 TM Hong. All rights reserved. Free to play for personal use.
