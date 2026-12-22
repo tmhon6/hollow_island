@@ -1,6 +1,8 @@
-# Hollow Island
+# Skybound
 
-[Play Hollow Island](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
+[Play Skybound](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
+
+Skybound v1.23 opens in black and white with color accents. Select **Ink** beside the title to switch to full color. Select **Color** to return to ink. Your browser remembers the setting.
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 

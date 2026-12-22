@@ -1,13 +1,13 @@
 {
-  "name": "Hollow Island",
-  "short_name": "Hollow Island",
-  "description": "A 3D angels-versus-devils tower defense game.",
+  "name": "Skybound",
+  "short_name": "Skybound",
+  "description": "Defend the Spire or lead a raid on ten floating islands.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#120f1f",
-  "theme_color": "#120f1f",
+  "background_color": "#101014",
+  "theme_color": "#101014",
   "icons": [
     {
       "src": "icon-192.png",
