@@ -2,7 +2,7 @@
 
 [Play Skybound](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
 
-Skybound v1.26 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
+Skybound v1.27 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
 
 The first time you enter the island, a skippable tutorial lets you choose a tower, pair it with a second one, pick an upgrade and practice a dodge and counter. Select **Skip tutorial** at any step, or choose **The Gate → Replay tutorial** to practice again. Practice uses separate gold and leaves your saved battle intact.
 
