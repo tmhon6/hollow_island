@@ -2,11 +2,14 @@
 
 [Play Skybound](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
 
-Skybound v1.24 opens in full color. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
+Skybound v1.25 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
+
+The first time you enter the island, a skippable tutorial guides you through placing and upgrading a tower and repelling a practice wave. Select **Skip tutorial** at any step, or choose **The Gate → Replay tutorial** to practice again. Practice uses separate gold and leaves your saved battle intact.
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
 - Choose **The Gate → Raid the Spire** to attack as Devils, Angels, Raiders or Aliens. Choose a gate and deploy a squad to start the two-minute siege. Supply refills over time. Tap a defending tower to temporarily disable it, and use Charge to speed up your troops. Raids save separately from defense.
+- All 16 heroes wear clothing and gear based on their selection art. Moving shadows follow the terrain, and the Mirror lets you inspect and customize your hero.
 - Your hero turns smoothly and plants each boot on the island. The six stations, companions, towers, enemies and four faction Spires have 3D models. Drag the battle view to look around the island and zoom in to inspect towers and the Spire. The 15-second opening and 16-second ending show the island, the approaching army, the defender, and the outcome. Click the scene or press Escape to skip. Reduced motion shows one still for about five seconds.
 - At the Summoning Dais, choose a banner and select any tower to preview its art, ability, and odds. Ten summons cost the same as nine singles. Select a revealed tower to inspect it in the Armory.
 - Pick from 50 towers across seven summon banners and the starting Archer. Tidecaller, Wind Dancer and Sunlance are also available from the start. They strike a circle, a fan and a line respectively.
