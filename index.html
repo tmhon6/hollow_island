@@ -536,7 +536,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.36</small>
+ <small>v1.37</small>
 </section>
 
 <main class="wrap">
@@ -1277,7 +1277,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.36</small>
+<small id="gameVersion" aria-label="Game version">v1.37</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -2120,8 +2120,8 @@ const Lodge=(()=>{
     toast(PETS[k][0]+' · '+talents[k][0]);
   }
   function picture(k){
-    if(['wisp','owl','drake'].includes(k))return icon(petFrame(k),56);
-    if(ART.pets)return icon(['pets',['ray','moth','hare'].indexOf(k)],56);
+    if(!ART.pets&&['wisp','owl','drake'].includes(k))return icon(petFrame(k),56);
+    if(ART.pets)return icon(['pets',['ray','moth','hare','wisp','owl','drake'].indexOf(k)],56);
     const path={
       ray:'M31 48 Q7 51 3 14 L23 23 Q32 8 41 23 L61 14 Q57 51 33 48 L30 62Z',
       moth:'M31 23 C8 -4 -5 20 16 36 Q0 60 30 48 L32 58 L34 48 Q64 60 48 36 C69 20 56 -4 33 23Z',
@@ -2169,7 +2169,7 @@ function flyingPet(id){
   g.userData.wings=wings;g.position.set(-3,30,-9);return g;
 }
 function petMesh(id){
-  const g=petBody(id),size={ray:15,moth:13,hare:14,wisp:11,owl:12,drake:14}[id];
+  const g=petBody(id),size={ray:20,moth:19,hare:20,wisp:16,owl:18,drake:20}[id];
   needProps('pets',()=>{const d=PROP3D['pet_'+id];if(!d)return;
     const {g:solid,m}=propSolid('pet_'+id),flat=id==='ray',beat=m.userData.beat||(m.userData.beat={value:0});
     if(!m.userData.flaps){m.userData.flaps=true;const base=m.onBeforeCompile;m.customProgramCacheKey=()=>'pet'+(flat?1:0);
@@ -2177,10 +2177,10 @@ function petMesh(id){
         '#include <begin_vertex>\nfloat wingOut=max(0.,abs(transformed.x)-.12);transformed.'+(flat?'z':'y')+'+=wingOut*wingOut*beat*'+(flat?'1.7':'1.1')+';');};}
     for(const old of [...g.children])old.visible=false;
     const o=new THREE.Mesh(solid,m);o.castShadow=true;o.name='painted';o.scale.setScalar(size);
-    if(flat){o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0)));o.position.x=size*.5;}
+    if(flat){o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0)));o.position.x=size*.5;const lay=new THREE.Group();lay.rotation.set(-.5,0,-.25);lay.add(o);g.add(lay);}
     else{o.rotation.y=Math.PI/2-.35;o.position.y=-size*.45;}
     o.onBeforeRender=()=>{beat.value=still?0:Math.sin(performance.now()*(id==='ray'?.0032:id==='owl'||id==='drake'?.007:.011));};
-    g.add(o);});
+    if(!flat)g.add(o);});
   return g;
 }
 function petBody(id){
@@ -4178,11 +4178,11 @@ const sheets={
   faces:['art/heroes.webp',4],
   veterans:['art/veterans.webp',4],backs:['art/backs.webp',4],profiles:['art/profiles.webp',4],
   sanctum:['art/sanctum.webp',4],champions:['art/champions.webp',4],
-  bands:['art/bands.webp',4],pets:['art/pets.webp',2],
+  bands:['art/bands.webp',4],pets:['art/pets.webp',3],
   bandfoes:['art/bandfoes.webp',8],charms:['art/charms.webp',4],regalia:['art/regalia.webp',4],
   guardians:['art/guardians.webp',6],factions:['art/factions.webp',6],
   invaders:['art/invaders.webp',6],legends:['art/legends.webp',4],
-  fronts:['art/fronts.webp',16],seasons:['art/seasons.webp',4],winter:['art/winter.webp',1],garden:['art/garden.webp',1],crag:['art/crag.webp',1]
+  bandtowers:['art/bandtowers.webp',15],seasons:['art/seasons.webp',4],winter:['art/winter.webp',1],garden:['art/garden.webp',1],crag:['art/crag.webp',1]
 };
 function loadPaint(){
   return Promise.all(Object.entries(sheets).map(([key,[url]])=>new Promise(resolve=>{
@@ -4572,7 +4572,7 @@ const factionFrames={
 };
 const veteranArt=['archer','slinger','lance','choir','frost','flame','archangel','crossbow','javelin','glaive','oracle','paladin','tide','fan','reaper','blades'];
 function towerFrame(t,sd){
-  if(BANDS[sd])return ['fronts',Object.keys(BANDS).indexOf(sd)*64+rosterKeys.indexOf(t)];
+  if(BANDS[sd])return ['bandtowers',Object.keys(BANDS).indexOf(sd)*50+rosterKeys.indexOf(t)];
   const hero=veteranArt.indexOf(t);
   if(ART.veterans&&hero>=0&&(sd==='angel'||LEGENDS[t]))return ['veterans',hero];
   const i=TKEYS.indexOf(t);
@@ -4580,7 +4580,7 @@ function towerFrame(t,sd){
   return sd==='angel'?['guardians',i]:['factions',factionFrames[sd][i]];
 }
 function foeFrame(type,sd){
-  if(BANDS[sd])return ART.bandfoes?['bandfoes',Object.keys(BANDS).indexOf(sd)*14+enemyKeys.indexOf(type)]:['fronts',Object.keys(BANDS).indexOf(sd)*64+50+enemyKeys.indexOf(type)];
+  if(BANDS[sd])return ['bandfoes',Object.keys(BANDS).indexOf(sd)*14+enemyKeys.indexOf(type)];
   const i=Object.keys(E).indexOf(type);
   if(sd==='angel')return ['invaders',i];
   if(sd==='devil')return ['invaders',[14,15,16,17,18,19,20,21,22,16,23,15,21,19][i]];
@@ -6331,8 +6331,8 @@ function workshop(g,id){
   };
   return {h,metal,light,dark,base,add,crystal,hoop,ring};
 }
-function frontTower(t,up,id){
-  const n=Math.min(6,up.reduce((a,b)=>a+b,0)),key=id+'/'+t+'/'+n;
+function frontTower(t,up,id,bare){
+  const n=Math.min(6,up.reduce((a,b)=>a+b,0)),key=id+'/'+t+'/'+(bare?'b'+up.join():n);
   if(protoT[key])return protoT[key];
   const g=new THREE.Group(),{metal,light,dark,base,add,crystal,ring,hoop}=workshop(g,id);
   const d=T[t],h=26+2*n,trim=0xffe1a1,iron=0x253146,gem=glow(d.col);
@@ -6377,7 +6377,9 @@ function frontTower(t,up,id){
   }
   // One, two or three lamps on the parapet mark the investment in this tower.
   for(let i=0;i<Math.ceil(n/2);i++)add(sph(1.8,7,5),light,(i-1)*5,h+1,18);
-  const head=new THREE.Group();head.name='pivot';head.position.y=h+1;g.add(head);
+  const head=new THREE.Group();head.name='pivot';head.position.y=h+1;
+  if(bare){for(const o of g.children.slice())if(o.name!=='found')g.remove(o);g.add(head);upLook(t,up,id,g,head,pal(BANDS[id].kit),h,up.reduce((a,b)=>a+(b|0),0));return protoT[key]=batchParts(g);}
+  g.add(head);
   const {add:b,hoop:band,ring:around,crystal:cut}=workshop(head,id);
   const pole=0x422735,ivory=0xffedc7;
   b(cyl(8,11,5,10),iron,0,2,0);band(9,4,metal,1);
@@ -6635,11 +6637,13 @@ function frontUnit(type,id){
 
 /* The painted figure on a tower's roof, in 3D. Pictures aim left or right; the
    ones listed here have no weapon to point and keep still. */
-const STILL3D={factions:[2,4,5,6,9,11,15,16,17,18,22,23,28,29,30,35],guardians:[3,5,6,7,10,13,14,15,17,21,23,25,31,32,33,34,35],legends:[3,6,10,14,15]};
+const STILL3D={factions:[2,4,5,6,9,11,15,16,17,18,22,23,28,29,30,35],guardians:[3,5,6,7,10,13,14,15,17,21,23,25,31,32,33,34,35],legends:[3,6,10,14,15],
+  outlaw:[4,5,7,10,12,13,15,16,17,19,21,23,25,31,33,34,35,39,42,46],deep:[4,5,6,7,9,10,12,13,15,17,19,21,23,25,31,32,33,34,35,36,39,41,42,46],tideborn:[5,6,7,8,9,10,12,13,14,15,17,18,21,23,25,31,33,34,35,39,42,46],frostfang:[5,6,7,10,12,13,15,17,21,23,25,31,32,33,34,35,36,39,42,46]};
+const RIGHT3D={outlaw:[20,26,37,38],deep:[20,22,37,38],tideborn:[2,38],frostfang:[26,37,38]};
 const TOWER_BITS=['art','pivot','pennant','wingL','wingR','flame','bell','ring1','ring2','spin','spin2','orbit','crown'];
 function towerFigure(sheet,n,shown){
   const {g,m}=propSolid('t_'+sheet+'_'+n),o=new THREE.Mesh(g,m);o.name='painted';o.castShadow=true;
-  if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,s=Math.min(47,50/(b.max.x-b.min.x)),right=sheet==='veterans',calm=(STILL3D[sheet]||[]).includes(n);
+  if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,s=Math.min(47,50/(b.max.x-b.min.x)),right=sheet==='veterans'||!!RIGHT3D[sheet]&&RIGHT3D[sheet].includes(n),calm=(STILL3D[sheet]||[]).includes(n);
   let away=false;o.position.y=-.6;o.rotation.order='YXZ';if(!shown){o.rotation.x=-.3;o.position.y=.6;}
   const base=o.updateMatrixWorld;o.updateMatrixWorld=function(f){
     const p=this.parent;if(p){const w=p.matrixWorld.elements,yaw=Math.atan2(w[8],w[10]),eye=cam.matrixWorld.elements,view=Math.atan2(eye[8],eye[10]);
@@ -6652,17 +6656,17 @@ function towerFigure(sheet,n,shown){
   return o;
 }
 function dressTower(g,t,up,sd,shown,front=DEFENDER){
-  if(BANDS[front])return g;
-  const [sheet,n]=towerFrame(t,sd),own=g.children.slice();
-  needProps('tower/'+sheet+'_'+n,()=>{if(!PROP3D['t_'+sheet+'_'+n])return;
-    const bare=towerProto(t,up,sd,sd,true).clone(),hid=own.some(o=>o.name==='found'&&!o.visible);
+  const house=BANDS[front]?front:sd,[sheet,n]=BANDS[front]?[front,rosterKeys.indexOf(t)]:towerFrame(t,sd),own=g.children.slice();
+  needProps('base_'+house,()=>needProps('tower/'+sheet+'_'+(BANDS[front]?'set'+(n/5|0):n),()=>{if(!PROP3D['t_'+sheet+'_'+n]||!PROP3D['base_'+house])return;
+    const bare=towerProto(t,up,sd,house,true).clone(),hid=own.some(o=>o.name==='found'&&!o.visible);
     for(const o of own)g.remove(o);for(const o of [...bare.children]){if(hid&&o.name==='found')o.visible=false;g.add(o);}
     const u=g.userData;for(const k of TOWER_BITS)delete u[k];const fresh=named(g,TOWER_BITS);for(const k of TOWER_BITS)if(fresh[k])u[k]=fresh[k];
-    delete u.height;u.pivot.add(towerFigure(sheet,n,shown));});
+    delete u.height;const {g:shape,m}=propSolid('base_'+house),b=new THREE.Mesh(shape,m),fit=PROP3D['base_'+house],top=u.pivot.position.y;
+    b.name='painted';b.castShadow=b.receiveShadow=true;b.scale.set(fit.w,(top+1)/fit.top,fit.w);g.add(b);u.pivot.add(towerFigure(sheet,n,shown));}));
   return g;
 }
 function towerProto(t,up,sd,front=DEFENDER,bare=false){sd=sd||SIDE;
-  if(BANDS[front])return frontTower(t,up,front);
+  if(BANDS[front])return frontTower(t,up,front,bare);
 
   const key=t+up.join()+sd+(bare?'b':''),hit=protoT[key],P=pal(sd);if(hit)return hit;
   const d=T[t],k=d.kind,g=new THREE.Group(),nAll=up.reduce((a,b)=>a+(b|0),0),n=Math.min(6,nAll),hB=27+2*n,MB=mat(P.marble),ST=mat(P.stone),GD=P.metal,W2=mat(P.evil?0x5a1a24:0xffffff);
@@ -6671,7 +6675,7 @@ function towerProto(t,up,sd,front=DEFENDER,bare=false){sd=sd||SIDE;
     g.add(new THREE.Mesh(geo('stud'+hB,()=>{const L=[[cyl(.4,.4,16,5),-14.6,hB+9,-14.6],[sph(.8,6,5),-14.6,hB+17.4,-14.6]];for(let i=0;i<8;i++){const a=i*Math.PI/4;L.push([sph(1.2,6,5),Math.cos(a)*24.7,3.3,Math.sin(a)*24.7]);}return mergeG(L);}),GD));
     const fl=new THREE.Mesh(geo('pennant',()=>{const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,0,-5.5,0,9,-2.75,0],3));q.computeVertexNormals();return q;}),mats['fl'+d.col]||(mats['fl'+d.col]=new THREE.MeshLambertMaterial({color:d.col,side:THREE.DoubleSide})));fl.name='pennant';fl.position.set(-14.6,hB+16.6,-14.6);fl.rotation.y=-.3;g.add(fl);}
   g.add(part(tor(21.16,.68),shiny(d.col),0,3.36,0,Math.PI/2));
-  const p=new THREE.Group();p.name='pivot';p.position.y=hB;g.add(p);const X=-Math.PI/2;
+  const p=new THREE.Group();p.name='pivot';p.position.y=hB;if(bare)for(const o of g.children.slice())if(o.name!=='found')g.remove(o);g.add(p);const X=-Math.PI/2;
   if(bare);else if(LEGENDS[t])legendModel(t,p,P,d);else if(sd==='warrior')warModel(p,k,P,d,g,hB);else if(sd==='cyborg')cybModel(p,k,P,d,g,hB);else
   if(k==='archer'){
     const dye=shiny(d.col);
