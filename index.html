@@ -445,7 +445,7 @@ html:is([data-weather="fog"],[data-weather="clouds"],[data-weather="storm"]) #sk
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.31</small>
+ <small>v1.32</small>
 </section>
 
 <main class="wrap">
@@ -1157,7 +1157,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.31</small>
+<small id="gameVersion" aria-label="Game version">v1.32</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -3823,6 +3823,17 @@ function needProps(file,ok){
 }
 const propSolid=n=>propKit[n]||(propKit[n]=paintedSolid(PROP3D[n],false));
 
+/* Swap a hand-built prop for its painted solid once the file has arrived. */
+function paintProp(g,file,name,h,turn=0,y=0){
+  needProps(file,()=>{const {g:a,m}=propSolid(name),o=new THREE.Mesh(a,m);
+    for(const old of [...g.children])if(!old.isSprite)old.visible=false;
+    o.name='painted';o.castShadow=o.receiveShadow=true;o.scale.setScalar(h);o.position.y=y;o.rotation.y=turn;g.add(o);});
+  return g;
+}
+const treeKind=(leaf,snowy)=>{if(snowy)return 's_14';const h={};new THREE.Color(leaf).getHSL(h);return h.h>.8&&h.l>.55?'s_12':h.h<.12||h.h>.9?'s_15':'s_13';};
+function paintedTree(parent,x,y,z,k,leaf,snowy,seed,stand){
+  const g=stand||new THREE.Group();g.position.set(x,y-2.5*k,z);paintProp(g,'trees',treeKind(leaf,snowy),(snowy?62:52)*k,Math.sin(seed*7.3)*.9);if(!stand)parent.add(g);return g;
+}
 const BANDSTONE={
   outlaw:{marble:0xb98a5a,stone:0x8a5a34,roof:0x7a3f22,ray:0xffa040},deep:{marble:0x6a5a86,stone:0x453a5e,roof:0x4f2f8a,ray:0xb070ff},
   tideborn:{marble:0xf0d5cc,stone:0xcfa79f,roof:0x2f9a9a,ray:0x5ff0e0},frostfang:{marble:0xcfe2f2,stone:0x8fb0cc,roof:0x4a82b4,ray:0x9fe0ff}};
@@ -4646,8 +4657,14 @@ if(id==='summon'||id==='hero'||id==='play'){
   batchParts(g);places.set(id,g);return g.clone();
 }
 function sceneryProp(type){
+  const g=plainProp(type);
+  if(type==='snow'||type==='fir')paintProp(g,'trees',type==='snow'?'s_14':{spring:'s_12',autumn:'s_15'}[SEASON]||'s_13',type==='snow'?66:58,0,-3);
+  else if(type==='fire')paintProp(g,'lobby','s_11',40,0,-3);
+  return g;
+}
+function plainProp(type){
   if(places.has(type))return places.get(type).clone();
-  const g=new THREE.Group();
+  const g=new THREE.Group();g.name='prop-'+type;
   if(type==='fire'){
     g.add(part(cyl(4,6,5,7),0x62536a,0,0,0),part(cyl(2.7,4,20,7),0xb1a7bd,0,11,0),
       part(cyl(6.4,3,5,8),GOLD(),0,22,0),part(cyl(6.4,6.4,1.4,8),0x31223a,0,25,0));
@@ -4727,6 +4744,7 @@ function dressHub(g){
     s.r=[39,56,40,34,24,36][i];s.ring=null;
     if(i===1)continue;
     const m=landmark(s.id);
+    const solid={hero:['s_4',84],tasks:['s_3',74],towers:['s_2',72],tower:['s_5',150]}[s.id];if(solid)paintProp(m,'lobby',solid[0],solid[1],s.id==='towers'?-.25:0,-1);
     m.userData.station=s.id;m.position.set(s.x,groundY(HUB.ground,s.x,s.z),s.z);
     m.rotation.y=Math.atan2(-s.x,250-s.z)*.64;g.add(m);HUB.props.push(m);
 
@@ -4883,11 +4901,12 @@ function detailIsle(){const D=DET[LV.n]||DET[5],r=rng(91+LV.n*13),TAU=Math.PI*2,
   const tg2=treeGeo(D.tree);for(let i=0;i<9;i++){const s=spot(.7,.9,44);if(!s)continue;keep.push([s[0],s[2]]);const k=.8+r()*.7;tr.push([s[0],s[1]-4,s[2],r()*6,k,k*(.9+r()*.3),k]);}
   if(winter){
     for(const [x,y,z,angle,k] of tr){
-      const tree=sceneryProp('snow');tree.position.set(x,y,z);tree.scale.setScalar(k*.9);tree.rotation.y=angle;
+      const tree=sceneryProp('snow');tree.position.set(x,y,z);tree.scale.setScalar(k*.9);tree.rotation.y=Math.sin(angle)*.9;
       ISLE.add(tree);breeze(ISLE).trees.push(tree);
     }
   }else{
-  add(tg2[0],lam({color:D.tree==='dead'?0x2a1c20:0x4a3324}),tr,true);if(D.tree!=='dead')add(tg2[1],new THREE.MeshPhongMaterial({color:winter&&D.tree==='pine'?0xd8e6ea:D.leaf,flatShading:true,shininess:3}),tr,true);
+  const first=ISLE.children.length;add(tg2[0],lam({color:D.tree==='dead'?0x2a1c20:0x4a3324}),tr,true);if(D.tree!=='dead')add(tg2[1],new THREE.MeshPhongMaterial({color:winter&&D.tree==='pine'?0xd8e6ea:D.leaf,flatShading:true,shininess:3}),tr,true);
+  if(D.tree!=='dead'){const plain=ISLE.children.slice(first),home=ISLE;needProps('trees',()=>{plain.forEach(o=>{o.visible=false;});for(const [x,y,z,a,k] of tr)paintedTree(home,x,y+2,z,k,D.leaf,false,a);});}
   }
   /* ruins of an older wall: broken columns, fallen drums, a few standing rune stones */
   const R1=[],R2=[];for(let i=0;i<8;i++){const s=spot(.55,.88,40);if(!s)continue;keep.push([s[0],s[2]]);const hh=10+r()*34;R1.push([box(13,3,13),s[0],s[1]+1,s[2],0,r()*3,0],[cyl(4.6,5.2,hh,8),s[0],s[1]+2.5+hh/2,s[2]],[cyl(5.4,4.6,2.6,8),s[0]+1,s[1]+3.5+hh,s[2],.28,0,.2]);
@@ -4995,7 +5014,8 @@ function vista(){
   const keep=BRZ.map(b=>[b[0]-HX,b[1]-HZ,34]);for(const v of(LV.ventP||[]).concat(LV.riftP||[]))keep.push([v.x-HX,v.y-HZ,40]);for(const a of LV.gateA||[]){const q=Rad(a);keep.push([Math.cos(a)*q*.93,Math.sin(a)*q*.93,62]);}for(const a of falls){const q=Rad(a)*.94;keep.push([Math.cos(a)*q,Math.sin(a)*q,30]);}
   const spot=(f0,f1,gap)=>{for(let k=0;k<26;k++){const a=r()*TAU,f=f0+r()*(f1-f0),q=Rad(a)*f,x=Math.cos(a)*q,z=Math.sin(a)*q;if([[0,0],[10,0],[-10,0],[0,10],[0,-10]].some(([p,s])=>PLAY.has(Math.floor((x+p+HX)/CS)+','+Math.floor((z+s+HZ)/CS)))||keep.some(o=>Math.hypot(o[0]-x,o[1]-z)<Math.max(o[2],gap)))continue;keep.push([x,z,gap]);return[x,hW(x,z)-(f>.9?(f-.9)**2*1800:0)-1,z];}return null;};
   const each=(n,f0,f1,gap,fn)=>{for(let i=0;i<n;i++){const s=spot(f0,f1,gap);if(s)fn(s,i);}};
-  each(L.palm?8:snowy?6:10,.87,.95,34,s=>lushTree(B,...s,.8+r()*.55,L,r,snowy));
+  each(L.palm?8:snowy?6:10,.87,.95,34,(s,i)=>{const k=.8+r()*.55;if(L.palm)return lushTree(B,...s,k,L,r,snowy);
+    const own=new THREE.Group(),b=frame3(own);lushTree(b,0,2.5*k,0,k,L,r,snowy);batchParts(own);g.add(own);paintedTree(g,...s,k,L.leaf[0],snowy,i,own);});
   if(L.shard)each(9,.86,.97,24,s=>shards(B,...s,.6+r()*.75,L.shard,r));
   if(L.cap)each(13,.85,.96,17,([x,y,z],i)=>{const k=.7+r()*1.3;B(cyl(.7,1,1,8),0xf2e6d4,x,y+5*k,z,0,0,0,2*k,11*k,2*k);B(geo('capdome',()=>new THREE.SphereGeometry(1,14,7,0,TAU,0,Math.PI/2)),L.cap,x,y+9*k,z,0,0,0,7.5*k,6*k,7.5*k);for(let j=0;j<5;j++){const a=j*1.26+i;B(sph(1,6,5),glow(0xfff2d8),x+Math.cos(a)*4.7*k,y+13*k,z+Math.sin(a)*4.7*k,0,0,0,1.05*k);}});
   if(L.coral)each(16,.85,.97,18,([x,y,z],i)=>{const c=L.coral[i%3],k=.7+r()*.8;for(let j=0;j<7;j++){const a=j*.9,s=.35+.65*r();B(swoop([[0,0,0],[Math.cos(a)*4*s,8,Math.sin(a)*4*s],[Math.cos(a)*9*s,17+4*s,Math.sin(a)*9*s]],1.7,1.7,1),c,x,y,z,0,0,0,k);}});
