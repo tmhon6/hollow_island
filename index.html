@@ -536,7 +536,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.35</small>
+ <small>v1.36</small>
 </section>
 
 <main class="wrap">
@@ -1277,7 +1277,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.35</small>
+<small id="gameVersion" aria-label="Game version">v1.36</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -4179,7 +4179,7 @@ const sheets={
   veterans:['art/veterans.webp',4],backs:['art/backs.webp',4],profiles:['art/profiles.webp',4],
   sanctum:['art/sanctum.webp',4],champions:['art/champions.webp',4],
   bands:['art/bands.webp',4],pets:['art/pets.webp',2],
-  charms:['art/charms.webp',4],regalia:['art/regalia.webp',4],
+  bandfoes:['art/bandfoes.webp',8],charms:['art/charms.webp',4],regalia:['art/regalia.webp',4],
   guardians:['art/guardians.webp',6],factions:['art/factions.webp',6],
   invaders:['art/invaders.webp',6],legends:['art/legends.webp',4],
   fronts:['art/fronts.webp',16],seasons:['art/seasons.webp',4],winter:['art/winter.webp',1],garden:['art/garden.webp',1],crag:['art/crag.webp',1]
@@ -4580,7 +4580,7 @@ function towerFrame(t,sd){
   return sd==='angel'?['guardians',i]:['factions',factionFrames[sd][i]];
 }
 function foeFrame(type,sd){
-  if(BANDS[sd])return ['fronts',Object.keys(BANDS).indexOf(sd)*64+50+enemyKeys.indexOf(type)];
+  if(BANDS[sd])return ART.bandfoes?['bandfoes',Object.keys(BANDS).indexOf(sd)*14+enemyKeys.indexOf(type)]:['fronts',Object.keys(BANDS).indexOf(sd)*64+50+enemyKeys.indexOf(type)];
   const i=Object.keys(E).indexOf(type);
   if(sd==='angel')return ['invaders',i];
   if(sd==='devil')return ['invaders',[14,15,16,17,18,19,20,21,22,16,23,15,21,19][i]];
@@ -5722,7 +5722,7 @@ function buildSpire(){
   SPIRE.lamp.visible=SPIRE.orbit.visible=true;tintSpire(1,1,1);
   g.add(SPIRE.shell,SPIRE.lamp,SPIRE.orbit);scene.add(g);
 }
-function setHero(id){if(SPIRE.kind!==(liveBand()||SIDE))buildSpire();if(SPIRE.hero){SPIRE.g.remove(SPIRE.hero);SPIRE.hero=null;}if(!HEROES[id])return;const g=heroBuild(id,SIDE,liveBand()||SIDE);g.scale.setScalar(1.15);g.position.set(-24.3,1.5,30.5);SPIRE.hero=g;SPIRE.g.add(g);}
+function setHero(id){foePicture('imp');if(SPIRE.kind!==(liveBand()||SIDE))buildSpire();if(SPIRE.hero){SPIRE.g.remove(SPIRE.hero);SPIRE.hero=null;}if(!HEROES[id])return;const g=heroBuild(id,SIDE,liveBand()||SIDE);g.scale.setScalar(1.15);g.position.set(-24.3,1.5,30.5);SPIRE.hero=g;SPIRE.g.add(g);}
 /* Wrap hand-inked details around the head so they follow both the live
    character and the smaller hero circling the Spire. Local +X is forward. */
 function heroFace(h){
@@ -7115,7 +7115,7 @@ function castHound(o){
 const foeAsked={},foeKit={};window.foeReady=()=>{};
 function needFoes(sd){if(foeAsked[sd]||window.FOE3D&&FOE3D[sd])return;foeAsked[sd]=1;
   const s=document.createElement('script');s.src='art/foe/'+sd+'.js';document.head.appendChild(s);}
-function foePicture(type){if(BANDS[DEFENDER])return null;const [,i]=foeFrame(type,DEFENDER),sd=i<14?'angel':i<24?'devil':i<30?'warrior':'cyborg';
+function foePicture(type){if(BANDS[DEFENDER]){needFoes(DEFENDER);const n=enemyKeys.indexOf(type),d=window.FOE3D&&FOE3D[DEFENDER]&&FOE3D[DEFENDER][n];return d?[100+Object.keys(BANDS).indexOf(DEFENDER)*14+n,d]:null;}const [,i]=foeFrame(type,DEFENDER),sd=i<14?'angel':i<24?'devil':i<30?'warrior':'cyborg';
   needFoes(sd);return window.FOE3D&&FOE3D[sd]&&FOE3D[sd][i]?[i,FOE3D[sd][i]]:null;}
 const unpack=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);};
 // One painted sheet, plus colour for the places no picture shows.
@@ -7159,8 +7159,8 @@ function foeSolid(i,d,g,size){
     base.call(this,f);};
   mesh.raycast=()=>{};g.add(mesh);}
 function devilProto(type){
-  if(BANDS[DEFENDER])return frontUnit(type,DEFENDER);
-  const pic=foePicture(type),key=type+SIDE+(pic?'3d':''),hit=protoD[key];if(hit)return hit;
+  const pic=foePicture(type);if(BANDS[DEFENDER]&&!pic)return frontUnit(type,DEFENDER);
+  const key=type+(BANDS[DEFENDER]?DEFENDER:SIDE)+(pic?'3d':''),hit=protoD[key];if(hit)return hit;
   const d=E[type],s=d.size,g=new THREE.Group(),o=(CAST[SIDE]||CAST.angel)[type]||CAST.angel.fiend;
   const body=pic?foeRig(pic[1].kind):type==='hound'?castHound(o):castFigure(o,type);body.scale.setScalar(s);g.add(body);
   if(!pic)inkify(batchParts(body),.0115);
@@ -8238,7 +8238,7 @@ function enterArena(d){
   const home=h&&{p:h.position.clone(),q:h.quaternion.clone(),s:h.scale.clone(),on:h.visible};
   arena={d,group,h,home,b,you,foe,mine,theirs,ring,orb,burst,cut,swipe,visible:dyn.visible,near:cam.near,seq:d.seq};
   b.scale.setScalar(65/(E[d.boss].size*2.8));
-  arena.loadingBoss=!BANDS[d.side]&&!foePicture(d.boss);
+  arena.loadingBoss=!foePicture(d.boss);
   if(h){h.visible=true;h.scale.setScalar(1.12);h.userData.gait=null;h.rotation.y=d.raid?-Math.PI+.32:-.32;}
   G.hover=null;dyn.visible=false;
   $('duel').hidden=false;$('toast').hidden=true;
