@@ -29,9 +29,26 @@ function reset(sd='angel',hero='seraphine',level=0,diff='normal',raid=false,rand
   CFG.diff=diff;CFG.level=level;CFG.raid=raid;plan.side=sd;reseed(random);qSync();
   fresh({cfg:Object.assign(newCfg(raid),extra)});G.live=true;
 }
+function playDuel(){
+  const d=G.duel;
+  if(!d)return;
+  if(d.pause)duelAction('pause');
+  for(let i=0;i<3600&&G.duel===d;i++){
+    if(d.phase==='ready')duelAction('begin');
+    else if(d.phase==='end')duelAction('continue');
+    else if(d.phase==='wind'&&d.pattern!=='break'&&d.left<.46)duelAction('dodge');
+    else if(d.phase==='rest'&&d.charge>=5)duelAction('special');
+    else if(d.phase==='counter'||d.phase==='rest'||(d.phase==='wind'&&d.pattern==='break'))duelAction('strike');
+    if(G.duel===d)step(1/60);
+  }
+  assert.ok(!G.duel&&d.won,'the player can win '+d.kind+' for '+d.side);
+  return d;
+}
+
 function wave(dt=1/30){
   sendWave();const t=G.time;let minhp=G.lives;
   while(G.active&&!G.over&&G.time-t<180){step(dt);minhp=Math.min(minhp,G.lives);}
+  if(G.duel)playDuel();
   return {n:G.wave,gold:G.gold,minhp:Math.round(minhp),hp:Math.round(G.lives),won:G.won,dead:G.over,duration:+(G.time-t).toFixed(1)};
 }
 `;
@@ -158,7 +175,7 @@ console.log('Passed both tower and upgrade choices across all eight factions');
 function raid(level,random,mixed){
   reset('angel','seraphine',level,'normal',true,random);
   let sent=0;
-  for(let n=0;n<242&&!G.over;n++){
+  for(let n=0;n<242&&!G.over&&!G.duel;n++){
     if(mixed){
       G.lane=sent%3;
       if(G.active&&G.enemies.some(e=>e.d>e.R.total*.2)){
@@ -169,10 +186,12 @@ function raid(level,random,mixed){
     }
     const type=mixed?['knight','hound','sapper','hound','brute','hound'][sent%6]:'hound';
     if(G.gold>=rcost(type)){raidBuy(type);sent++;}
-    for(let i=0;i<15&&!G.over;i++)step(1/30);
+    for(let i=0;i<15&&!G.over&&!G.duel;i++)step(1/30);
     if(n===15){saveRun();const heat=G.heat.slice(),timer=G.alertTime;reload();assert.deepEqual(G.heat,heat);assert.equal(G.alertTime,timer);}
   }
-  assert.ok(G.over);return Number(G.won);
+  const breached=G.lives<=0;
+  playDuel();assert.ok(G.over);
+  return Number(breached);
 }
 const wins=mixed=>[1,2,3,4].reduce((n,seed)=>n+raid(9,seed,mixed),0);
 assert.ok(wins(true)>wins(false),'mixed raiding should outperform one-gate spam on the last island');
@@ -254,7 +273,7 @@ returnFromEvent();assert.equal(G,campaignState);assert.ok(G.active);
 console.log('Passed sandbox gold, drills, reward isolation and live campaign recovery');
 
 reset();G.menu=true;Strategy.startSpecial('weekly');const weekly=G.cfg.weekly;
-assert.deepEqual(G.cfg.deck,weekly.deck);assert.ok(!G.cfg.skills);
+playDuel();assert.deepEqual(G.cfg.deck,weekly.deck);assert.ok(!G.cfg.skills);
 sendWave();step(.2);saveRun();reload();
 assert.equal(G.cfg.weekly.date,weekKey());assert.ok(G.active);
 assert.ok(planWave(8).queue.some(q=>q.type===weekly.boss));
@@ -429,6 +448,110 @@ for(const k of ['angel','tideborn']){
   hurt(e,999999);assert.equal(SAVE.fieldNotes[k].hound,1);
 }
 console.log('Passed independent enemy journals and army-specific raid damage');
+// Exercise the shipped input actions at fixed time steps. No graphics or real saves.
+const arrive=(phase,delay=180)=>until(()=>G.duel?.phase===phase,delay);
+function clash(k,raid=false,level=0,mode={}){
+  reset();SAVE.kept=path.slice();chooseFaction(k);plan.side=k;CFG.level=SAVE.level=level;
+  fresh({cfg:Object.assign(newCfg(raid),mode)});G.live=true;
+}
+function lastFight(){
+  G.wave=lastWave();G.queue=[];G.active=true;step(.02);
+  assert.equal(G.duel.kind,'final');assert.ok(!G.won&&!G.over);
+}
+function attackDuel(){
+  arrive('ready');duelAction('begin');assert.equal(G.duel.phase,'wind');
+}
+function loseDuel(){
+  attackDuel();until(()=>G.duel.phase==='end');assert.equal(G.duel.won,false);
+  step(.9);
+}
+const abilities=new Set();
+for(const id of path)for(const raidMode of [false,true]){
+  clash(id,raidMode);
+  const gold=G.gold;
+  startDuel('opening');
+  assert.ok(G.duel.opening);assert.equal(G.duel.raid,raidMode);
+  abilities.add(duelKit(G.duel).name);
+  assert.notEqual(duelKit(G.duel,true).name,duelKit(G.duel).name);
+  const opening=playDuel();
+  assert.equal(opening.countered,1);assert.ok(opening.edge);
+  assert.equal(G.gold,gold+(raidMode?20:25));assert.equal(G.duelEdge,2);
+  duelAction('skip');assert.equal(G.gold,gold+(raidMode?20:25));
+  if(raidMode){
+    raidBuy('hound');G.lives=0;step(.025);assert.ok(!G.over);
+    assert.equal(G.duel.kind,'raid');assert.ok(G.duel.breach);
+  }else lastFight();
+  assert.equal(G.duel.side,id);assert.equal(G.duel.charge,2);
+  const stamp=G.clock;
+  attackDuel();step(.2);
+  duelAction('pause');const frozen=JSON.stringify(G.duel);
+  step(4);sendWave();raidBuy('hound');duelAction('strike');
+  assert.equal(JSON.stringify(G.duel),frozen);
+  reload();assert.equal(JSON.stringify(G.duel),frozen);
+  assert.equal(G.clock,stamp);assert.equal(DEFENDER,id);
+  assert.equal(SAVE.wins[id]||0,0);
+  const final=playDuel();assert.ok(final.countered>0);
+  assert.ok(G.won&&G.duel===null);
+  const paid=SAVE.coins;
+  assert.equal(SAVE.wins[id]||0,raidMode?0:1);
+  if(raidMode)assert.ok(G.over&&!eventProgress('raid'));else assert.ok(G.result);
+  duelAction('continue');assert.equal(paid,SAVE.coins);
+}
+assert.equal(abilities.size,16);
+console.log('Passed 16 playable openings, hero and boss victories, pause, saved duels and rewards');
+clash('warrior');
+const budget=G.gold;
+startDuel('opening');duelAction('skip');
+assert.equal(G.gold,budget);assert.equal(G.duel,null);
+startDuel('opening');until(()=>!G.duel);
+assert.equal(G.gold,budget);assert.ok(!G.over);
+startDuel('opening');arrive('wind');duelAction('dodge');
+arrive('rest');assert.equal(G.duel.countered,0);
+arrive('wind');until(()=>G.duel.left<.5);duelAction('dodge');arrive('counter');duelAction('strike');
+until(()=>!G.duel);assert.equal(G.gold,budget+25);assert.ok(!G.duelEdge);
+clash('outlaw');startDuel('opening');arrive('wind');until(()=>G.duel.left<.4);
+duelAction('dodge');arrive('counter');duelAction('strike');
+duelAction('skip');assert.equal(G.gold,budget+25);assert.ok(!G.duelEdge);
+console.log('Passed skip, missed openings, recovery on the second attempt and optional interrupt bonus');
+clash('deep');G.lives=.2*G.maxHp;lastFight();
+assert.equal(G.duel.startHP,77);const prizeBefore=SAVE.coins;
+loseDuel();assert.ok(!G.over&&!G.result&&!G.won);assert.equal(SAVE.coins,prizeBefore);
+duelAction('retry');assert.equal(G.duel.hp,77);assert.equal(G.duel.foe,G.duel.max);
+assert.equal(G.duel.charge,0);playDuel();assert.equal(SAVE.wins.deep,1);
+clash('frostfang');lastFight();loseDuel();duelAction('continue');
+assert.ok(G.over&&!G.won);assert.ok(!SAVE.wins.frostfang);
+assert.equal(localStorage.getItem('hallowgate.run'),null);
+clash('devil',true);raidBuy('fiend');G.lives=.8*G.maxHp;G.clock=RAID_TIME;step(.02);
+assert.equal(G.duel.hp,53);assert.equal(G.duel.foe,235);
+loseDuel();duelAction('retry');assert.equal(G.duel.phase,'end');duelAction('continue');
+assert.ok(!G.won&&G.over);
+clash('cyborg',true);raidBuy('fiend');G.lives=0;step(.025);
+loseDuel();assert.equal(SAVE.coins,300);duelAction('retry');playDuel();
+assert.ok(G.won&&G.over&&SAVE.coins>300);
+console.log('Passed Spire health advantage, raid timeout, retries and defeat without rewards');
+clash('tideborn');sendWave();spawn('brute');G.lives=0;step(.02);
+assert.equal(G.duel.kind,'rescue');
+const remaining=G.queue.length;
+playDuel();assert.equal(G.wave,1);assert.equal(remaining,G.queue.length);
+assert.ok(G.active&&G.rescued&&G.lives===Math.ceil(G.maxHp*.25));
+assert.ok(G.enemies.every(e=>e.stun>=3&&!e.at));
+reload();assert.ok(G.rescued&&G.active);G.lives=0;step(.04);assert.ok(G.over&&!G.duel);
+for(const extra of [{tower:true,date:dayKey()},{daily:'fast',date:dayKey()},{weekly:Strategy.weekPlan(weekKey())},{}]){
+  clash('angel',false,9,extra);
+  lastFight();assert.equal(G.duel.boss,extra.weekly?.boss||(extra.tower?'warden':'fallen'));
+  assert.ok(!G.won&&!G.result);playDuel();assert.ok(G.won);
+}
+console.log('Passed single last stand, daily, weekly, Tower and final island boss selection');
+clash('cyborg');lastFight();attackDuel();
+step(G.duel.left-.731);duelAction('dodge');step(.75);
+assert.equal(G.duel.phase,'counter');assert.equal(G.duel.hp,G.duel.startHP);
+const during=G.duel.left;saveRun();reload();step(.5);
+assert.equal(G.duel.left,during);assert.equal(G.duel.phase,'counter');
+duelAction('pause');duelAction('strike');assert.ok(G.duel.foe<G.duel.max);
+clash('warrior');startDuel('opening');step(3);duelAction('pause');duelAction('skip');
+assert.ok(G.duel.pause);duelAction('pause');duelAction('skip');assert.ok(!G.duel);
+console.log('Passed narrow dodge timing and resume during the counter window');
+
 `;
 new Function('document','localStorage','memory','console','assert',setup+rules+common+tests)(document,localStorage,memory,console,require('node:assert/strict'));
 
