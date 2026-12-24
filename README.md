@@ -2,7 +2,7 @@
 
 [Play Skybound](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
 
-Skybound v1.36 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
+Skybound v1.37 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
 
 The first time you enter the island, a skippable tutorial lets you choose a tower, pair it with a second one, pick an upgrade and practice a dodge and counter. Select **Skip tutorial** at any step, or choose **The Gate → Replay tutorial** to practice again. Practice uses separate gold and leaves your saved battle intact.
 
@@ -102,7 +102,8 @@ Run the gameplay regression checks with `node tests/gameplay.cjs`. They use the 
 ## Art credits
 
 - `art/bandfoes.webp` holds the armies of the four new sides, painted with LCM Dreamshaper v7 (MIT License) from this game's own enemy pictures.
-- `art/fronts.webp` contains tower portraits rendered from the game's 3D models for the four new sides.
+- `art/bandtowers.webp`, `art/prop/tower/*_set*.js` and `art/prop/base_*.js`: the 200 towers of the four new sides and the tower buildings of all eight, painted with LCM Dreamshaper v7 (MIT License) from this game's own art, then made 3D.
+- `art/fronts.webp` holds the earlier tower and enemy portraits for the four new sides. The game no longer loads it.
 - `art/people.js`: heads, hands and bodies adapted from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), (c) 2020 Microsoft, MIT License (full text in the file).
 - `art/hero/*.js` and `art/foe/*.js`: 3D shapes built from this game's own hero and enemy paintings with [TripoSR](https://github.com/VAST-AI-Research/TripoSR) (MIT License), then repainted from the same paintings. Files load only when needed. The hero and enemy picture sheets were enlarged with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD 3-Clause).
 - `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Outlaw, Deepkin, Tideborn and Frostfang castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`).
