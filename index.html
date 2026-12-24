@@ -445,7 +445,7 @@ html:is([data-weather="fog"],[data-weather="clouds"],[data-weather="storm"]) #sk
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.30</small>
+ <small>v1.31</small>
 </section>
 
 <main class="wrap">
@@ -769,6 +769,7 @@ body{background:linear-gradient(145deg,#142940 0,#0b1425 65%,#102337)}
 .hc .portrait{grid-row:1/-1}
 .portrait{display:block;flex:none;width:var(--size);height:var(--size);position:relative;overflow:hidden;background:var(--panel);border:1px solid #e4c081}
 .portrait::before{content:"";position:absolute;inset:-2%;background:url("art/heroes.webp") calc(var(--col)*100%/3) calc(var(--row)*100%/3) / 400% 400% no-repeat}
+.portrait.band::before{background-image:url("art/bandfaces.webp")}
 .lobhead .portrait,.who .portrait{border-radius:50%}
 .hero-tag,#captain{display:flex;align-items:center;gap:12px;text-align:left;position:relative;
   border:1px solid #d3ad69;background:linear-gradient(110deg,#0e1629 25%,#203c5b 78%,#101e38);box-shadow:0 4px 14px #0710234f}
@@ -1156,7 +1157,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.30</small>
+<small id="gameVersion" aria-label="Game version">v1.31</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -1699,8 +1700,8 @@ const heroOf=(id,side,raw)=>{const b=HEROES[id]||HEROES.seraphine,o=side==='devi
    still wears the player's choice of colours and equipment. */
 function portrait(id,side,size){
   const col={seraphine:0,aldric:1,mira:2,uriel:3}[id]||0;
-  const row={angel:0,devil:1,warrior:2,cyborg:3}[side]||0;
-  return '<i aria-hidden="true" class="portrait" style="--size:'+size+'px;--col:'+col+';--row:'+row+'"></i>';
+  const band=Object.keys(BANDS).indexOf(side),row=band<0?{angel:0,devil:1,warrior:2,cyborg:3}[side]||0:band;
+  return '<i aria-hidden="true" class="portrait'+(band<0?'':' band')+'" style="--size:'+size+'px;--col:'+col+';--row:'+row+'"></i>';
 }
 
 const CFG={diff:'normal'},ROLL=100;
@@ -1874,6 +1875,7 @@ const Lodge=(()=>{
   }
   function picture(k){
     if(['wisp','owl','drake'].includes(k))return icon(petFrame(k),56);
+    if(ART.pets)return icon(['pets',['ray','moth','hare'].indexOf(k)],56);
     const path={
       ray:'M31 48 Q7 51 3 14 L23 23 Q32 8 41 23 L61 14 Q57 51 33 48 L30 62Z',
       moth:'M31 23 C8 -4 -5 20 16 36 Q0 60 30 48 L32 58 L34 48 Q64 60 48 36 C69 20 56 -4 33 23Z',
@@ -1921,6 +1923,21 @@ function flyingPet(id){
   g.userData.wings=wings;g.position.set(-3,30,-9);return g;
 }
 function petMesh(id){
+  const g=petBody(id),size={ray:15,moth:13,hare:14,wisp:11,owl:12,drake:14}[id];
+  needProps('pets',()=>{const d=PROP3D['pet_'+id];if(!d)return;
+    const {g:solid,m}=propSolid('pet_'+id),flat=id==='ray',beat=m.userData.beat||(m.userData.beat={value:0});
+    if(!m.userData.flaps){m.userData.flaps=true;const base=m.onBeforeCompile;m.customProgramCacheKey=()=>'pet'+(flat?1:0);
+      m.onBeforeCompile=sh=>{base(sh);sh.uniforms.beat=beat;sh.vertexShader='uniform float beat;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\nfloat wingOut=max(0.,abs(transformed.x)-.12);transformed.'+(flat?'z':'y')+'+=wingOut*wingOut*beat*'+(flat?'1.7':'1.1')+';');};}
+    for(const old of [...g.children])old.visible=false;
+    const o=new THREE.Mesh(solid,m);o.castShadow=true;o.name='painted';o.scale.setScalar(size);
+    if(flat){o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0)));o.position.x=size*.5;}
+    else{o.rotation.y=Math.PI/2-.35;o.position.y=-size*.45;}
+    o.onBeforeRender=()=>{beat.value=still?0:Math.sin(performance.now()*(id==='ray'?.0032:id==='owl'||id==='drake'?.007:.011));};
+    g.add(o);});
+  return g;
+}
+function petBody(id){
   if(['ray','moth','hare'].includes(id))return flyingPet(id);
   const g=new THREE.Group(),c=PETS[id][3];if(id==='wisp'){g.add(part(sph(2.2,10,8),glow(new THREE.Color(c).multiplyScalar(.85).getHex()),0,0,0));g.add(spr(c,14,0,0,0,.5));for(const z of[-1,1])g.add(part(cone(1.2,4,4),0xffffff,-1,0,z*2.6,z*1.2,0,.4));}
   else if(id==='owl'){g.add(part(sph(2.6,10,8),c,0,0,0,0,0,0,1,1.25,1));g.add(part(sph(2,10,8),c,.4,3.2,0));g.add(part(sph(1.6,8,6),0xe8d8b8,1.1,-.3,0,0,0,0,.6,1.2,1));for(const z of[-1,1]){g.add(part(sph(.75,8,6),0xfff2b0,1.9,3.5,z*.85,0,0,0,.5,1,1));g.add(part(sph(.35,6,5),0x14101e,2.2,3.5,z*.85));g.add(part(cone(.5,1.5,4),c,0,5.1,z*1.1));g.add(part(sph(2.2,8,6),0x7a5a3a,-.4,0,z*2.6,0,0,0,.6,1.1,.4));}g.add(part(cone(.45,1,4),0xd8a83a,2.4,2.9,0,0,0,-Math.PI/2));}
@@ -2124,7 +2141,7 @@ function fresh(s){finishScene();s=s||{};if(dyn)while(dyn.children.length)dyn.rem
   cfg.seed??=Math.floor(Math.random()*2000000000);
   $('bless').hidden=true;mirKey='';
   const captain=heroOf(cfg.hero,cfg.side,true);
-  $('captain').innerHTML=portrait(cfg.hero,cfg.side,90)+'<div><b>'+captain.name+'</b><em>'+captain.title+'</em></div>';
+  $('captain').innerHTML=portrait(cfg.hero,factionOf(cfg),90)+'<div><b>'+captain.name+'</b><em>'+captain.title+'</em></div>';
   if(cfg.raid)setupRaid(s);
   restoreBattle(s.battle);
   Strategy.begin(s);
@@ -3630,6 +3647,7 @@ const sheets={
   faces:['art/heroes.webp',4],
   veterans:['art/veterans.webp',4],backs:['art/backs.webp',4],profiles:['art/profiles.webp',4],
   sanctum:['art/sanctum.webp',4],champions:['art/champions.webp',4],
+  bands:['art/bands.webp',4],pets:['art/pets.webp',2],
   charms:['art/charms.webp',4],regalia:['art/regalia.webp',4],
   guardians:['art/guardians.webp',6],factions:['art/factions.webp',6],
   invaders:['art/invaders.webp',6],legends:['art/legends.webp',4],
@@ -3795,11 +3813,32 @@ function shrineRoof(){
   });
 }
 const castles=new Map();
+const liveBand=()=>BANDS[G?.cfg?.faction]?G.cfg.faction:null;
+/* Painted scenery in 3D: files under art/prop, one unit tall, facing +z. */
+const propWait={},propKit={};window.propReady=()=>{};
+function needProps(file,ok){
+  const w=propWait[file];if(w===true)return ok();if(w){w.push(ok);return;}
+  propWait[file]=[ok];const el=document.createElement('script');el.src='art/prop/'+file+'.js';
+  el.onload=()=>{const list=propWait[file];propWait[file]=true;list.forEach(f=>f());};document.head.appendChild(el);
+}
+const propSolid=n=>propKit[n]||(propKit[n]=paintedSolid(PROP3D[n],false));
+
+const BANDSTONE={
+  outlaw:{marble:0xb98a5a,stone:0x8a5a34,roof:0x7a3f22,ray:0xffa040},deep:{marble:0x6a5a86,stone:0x453a5e,roof:0x4f2f8a,ray:0xb070ff},
+  tideborn:{marble:0xf0d5cc,stone:0xcfa79f,roof:0x2f9a9a,ray:0x5ff0e0},frostfang:{marble:0xcfe2f2,stone:0x8fb0cc,roof:0x4a82b4,ray:0x9fe0ff}};
+function paintCastle(c,kind){
+  needProps('spire_'+kind,()=>{const d=PROP3D['spire_'+kind];if(!d)return;
+    const {g,m}=propSolid('spire_'+kind),o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;o.name='painted';
+    g.computeBoundingBox();const b=g.boundingBox,wide=Math.min(108,37/Math.max(b.max.x,-b.min.x,b.max.z,-b.min.z));
+    o.scale.set(wide,108,wide);o.position.y=.4;o.rotation.y=-.18;for(const old of [...c.shell.children])old.visible=false;c.shell.add(o);
+    c.paints.set({color:new THREE.Color(1,1,1)},m);});
+  return c;
+}
 function castleModel(P){
   const shell=new THREE.Group(),{war,tech,evil}=P,stone=P.marble,dark=evil?0x150f20:0x28334b;
-  const roof=war?0xc63429:tech?0x425570:evil?0x391f3e:0x32477c;
+  const roof=P.roof||P.roof===0?P.roof:war?0xc63429:tech?0x425570:evil?0x391f3e:0x32477c;
   const gold=tech?STEEL():evil?shiny(0x995267):GOLD();
-  const color=tech?0x12eaff:evil?0xff3216:0xffb51e,lit=glow(tech?0x00dfff:evil?0xff4324:war?0xffba3b:0x58eaff);
+  const color=P.ray||(tech?0x12eaff:evil?0xff3216:0xffb51e),lit=glow(P.ray?P.ray:tech?0x00dfff:evil?0xff4324:war?0xffba3b:0x58eaff);
   const add=(...a)=>{const m=part(...a);shell.add(m);return m;};
   function windowAt(x,z,a,r,y,w,h,door){
     const dx=Math.sin(a),dz=Math.cos(a);
@@ -4745,8 +4784,8 @@ function buildHub(){const key=String(!!CFG.raid)+stv('raidlv')+SAVE.side+SAVE.eq
     {const row=Math.floor(i/5),dx=(i%5-2)*43+(i%5<2?-14:32),dz=78-row*30;
       m.position.set(gx+dxx*dz+rx*dx,44+row*74,gz+dzz*dz+rz*dx);}m.userData={lv:i,open,y:m.position.y};m.visible=false;g.add(m);HUB.minis.push(m);});
   const l=new THREE.PointLight(ev?0xff8a5a:0xfff0d0,0.21,600);l.position.set(0,230,120);g.add(l);if(HUB.hero)g.add(HUB.hero);g.visible=!!(G&&G.menu);}
-function hubHero(){const key=SAVE.side+SAVE.hero+JSON.stringify(SAVE.look)+SAVE.pet;
-  if(HUB.hero&&HUB.hkey===key){if(HUB.g&&HUB.hero.parent!==HUB.g)HUB.g.add(HUB.hero);return;}HUB.hkey=key;if(HUB.hero&&HUB.g){HUB.g.remove(HUB.hero);}HUB.hero=heroBuild(SAVE.hero,SAVE.side);if(PETS[SAVE.pet]){const pet=petMesh(SAVE.pet);HUB.hero.userData.pet=pet;HUB.hero.add(pet);}HUB.hero.scale.setScalar(1.88);HUB.hero.rotation.y=-HUB.face;if(HUB.g)HUB.g.add(HUB.hero);}
+function hubHero(){const key=factionOf(SAVE)+SAVE.hero+JSON.stringify(SAVE.look)+SAVE.pet;
+  if(HUB.hero&&HUB.hkey===key){if(HUB.g&&HUB.hero.parent!==HUB.g)HUB.g.add(HUB.hero);return;}HUB.hkey=key;if(HUB.hero&&HUB.g){HUB.g.remove(HUB.hero);}HUB.hero=heroBuild(SAVE.hero,SAVE.side,factionOf(SAVE));if(PETS[SAVE.pet]){const pet=petMesh(SAVE.pet);HUB.hero.userData.pet=pet;HUB.hero.add(pet);}HUB.hero.scale.setScalar(1.88);HUB.hero.rotation.y=-HUB.face;if(HUB.g)HUB.g.add(HUB.hero);}
 function openStation(id){LOB.tab=id;LOB.open=true;LOB.arm=LOB.saved=false;LOB.msg='';HUB.tx=null;HUB.go=null;renderMenu();shiftView();}
 function closeCard(){LOB.book='';LOB.open=false;LOB.drawn=[];LOB.best='';renderMenu();shiftView();}
 function walkTo(id,open){const s=STN.find(q=>q.id===id);if(!s)return;const rr=(s.r||24)+8,d=Math.hypot(s.x,s.z)||1,ox=s.x?-s.x/d:0,oz=s.x||s.z?-s.z/d:1;HUB.tx=s.x+ox*rr;HUB.tz=s.z+oz*rr;HUB.go=open?id:null;
@@ -4772,7 +4811,7 @@ function hubTick(dt){const oldX=HUB.x,oldZ=HUB.z,k=HUB.keys;let dx=(k.d||k.arrow
     u.beat=still?0:Math.sin(a*3.3)*.65;
     if(u.pet&&!still){
       const pet=u.pet,wisp=SAVE.pet==='wisp';
-      pet.position.set(-4+1.1*Math.cos(a*1.6)-(mv?3:0),32+Math.sin(a*(wisp?2.7:3.8))*1.6,-12+Math.sin(a*1.8)*1.1);
+      pet.position.set(1+1.1*Math.cos(a*1.6)-(mv?3:0),31+Math.sin(a*(wisp?2.7:3.8))*1.6,-25+Math.sin(a*1.8)*1.1);
       pet.rotation.y=.32*Math.sin(a*1.6);pet.rotation.z=mv?-.18:.07*Math.cos(a*3.8);
       for(const wing of pet.userData.wings)wing.rotation.x=wing.userData.fold+Math.sign(wing.position.z)*Math.sin(a*(wisp?12:8))*.48;
     }
@@ -5124,12 +5163,13 @@ function buildSpire(){
   const g=SPIRE.g=new THREE.Group(),P=pal();
   g.position.set(SP.x-HX,0,SP.y-HZ);
   stoneLanding(g,0,-8.5,0,44,P,true);
-  if(!castles.has(SIDE))castles.set(SIDE,castleModel(P));
-  Object.assign(SPIRE,castles.get(SIDE));
+  const band=liveBand(),kind=band||SIDE;
+  if(!castles.has(kind))castles.set(kind,paintCastle(castleModel(band?{...P,...BANDSTONE[band]}:P),kind));
+  Object.assign(SPIRE,castles.get(kind));SPIRE.kind=kind;
   SPIRE.lamp.visible=SPIRE.orbit.visible=true;tintSpire(1,1,1);
   g.add(SPIRE.shell,SPIRE.lamp,SPIRE.orbit);scene.add(g);
 }
-function setHero(id){if(SPIRE.hero){SPIRE.g.remove(SPIRE.hero);SPIRE.hero=null;}if(!HEROES[id])return;const g=heroBuild(id,SIDE);g.scale.setScalar(1.15);g.position.set(-18.7,1.5,23.45);SPIRE.hero=g;SPIRE.g.add(g);}
+function setHero(id){if(SPIRE.kind!==(liveBand()||SIDE))buildSpire();if(SPIRE.hero){SPIRE.g.remove(SPIRE.hero);SPIRE.hero=null;}if(!HEROES[id])return;const g=heroBuild(id,SIDE,liveBand()||SIDE);g.scale.setScalar(1.15);g.position.set(-24.3,1.5,30.5);SPIRE.hero=g;SPIRE.g.add(g);}
 /* Wrap hand-inked details around the head so they follow both the live
    character and the smaller hero circling the Spire. Local +X is forward. */
 function heroFace(h){
@@ -5565,8 +5605,8 @@ function heroMesh(n,d){
 const HB={q:new THREE.Quaternion(),e:new THREE.Euler(),v:new THREE.Vector3(),w:new THREE.Vector3(),m:new THREE.Matrix4(),n:new THREE.Matrix4(),one:new THREE.Quaternion(),t:new THREE.Quaternion(),down:new THREE.Vector3(0,-1,0)};
 // Turn a bone about its own painted joint, after whatever its parent did.
 function turnBone(out,parent,j,q){HB.v.copy(j).applyMatrix4(parent);out.makeRotationFromQuaternion(q);HB.w.copy(j).applyMatrix4(out);out.setPosition(HB.v.x-HB.w.x,HB.v.y-HB.w.y,HB.v.z-HB.w.z);return out;}
-function paintHero(g,id,side){
-  const n=side+'_'+id,old=[];g.traverse(o=>{if((o.isMesh||o.isSprite)&&o.visible){old.push(o);o.visible=false;}});
+function paintHero(g,id,side,look=side){
+  const n=look+'_'+id,old=[];g.traverse(o=>{if((o.isMesh||o.isSprite)&&o.visible){old.push(o);o.visible=false;}});
   needHero(n,d=>{
     const {g:geo3,m}=heroMesh(n,d),mesh=new THREE.SkinnedMesh(geo3,m),bones=Array.from({length:13},()=>({matrixWorld:new THREE.Matrix4()}));
     mesh.name='painted';mesh.bindMode='detached';mesh.bind(new THREE.Skeleton(bones,bones.map(()=>new THREE.Matrix4())),new THREE.Matrix4());
@@ -5574,7 +5614,8 @@ function paintHero(g,id,side){
     const J={};for(const k in d.j)J[k]=new THREE.Vector3(...d.j[k]);J.hips=J[11].clone().add(J[12]).multiplyScalar(.5);
     const pose={k:0,sw:0,t:performance.now(),yaw:null,bank:0},B=bones.map(b=>b.matrixWorld),u=g.userData;
     const dirs=[[12,14,16],[11,13,15]].map(([a,b,c])=>[J[b].clone().sub(J[a]).normalize(),J[c].clone().sub(J[b]).normalize()]);
-    const base=mesh.updateMatrixWorld;mesh.updateMatrixWorld=function(f){bendHero(g,u,J,B,dirs,pose,id,side);base.call(this,f);};
+    const base=mesh.updateMatrixWorld;if(BANDS[look])side=id==='uriel'?look==='outlaw'?'warrior':'cyborg':'devil'; // whose weapon grip this picture shares
+    mesh.updateMatrixWorld=function(f){bendHero(g,u,J,B,dirs,pose,id,side);base.call(this,f);};
     g.add(mesh);
     if(d.halo){const r=new THREE.Mesh(tor(3.5,.2),glow(0xffdf8a));r.name='painted';r.matrixAutoUpdate=false;const at=new THREE.Matrix4().makeTranslation(J.neck.x+.6,d.top+2.3,J.neck.z).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2+.12));
       const hb=r.updateMatrixWorld;r.updateMatrixWorld=function(f){this.matrix.multiplyMatrices(B[2],at);this.matrixWorldNeedsUpdate=true;hb.call(this,f);};g.add(r);}
@@ -5604,7 +5645,7 @@ function bendHero(g,u,J,B,dirs,s,id,side){
   arm(3,J[6],J[8],-sw*(id==='uriel'&&sword?.09:sword?.34:.8)+hit*(sword?1.15:.2)+.02*breath,k*(id==='uriel'&&sword?.16:sword?.12:.55)+hit*.25,0);
   arm(5,J[5],J[7],sw*load+hit*(sword?0:.35)-.02*breath,k*(id==='uriel'?.5:.08),0);
 }
-function heroBuild(id,side){
+function heroBuild(id,side,look=side){
   const key=JSON.stringify([id,side,SAVE.look]);
   if(!heroModels.has(key)){
     if(heroModels.size>=8){
@@ -5617,7 +5658,7 @@ function heroBuild(id,side){
   const g=heroModels.get(key).clone(),u=g.userData=named(g,['top','head','armL','coat','wingL','wingR','orbit']);
   u.size=49/190;
   u.legs=[0,1].map(i=>({thigh:g.getObjectByName('thigh'+i),shin:g.getObjectByName('shin'+i),boot:g.getObjectByName('boot'+i)}));
-  if(!Object.values(SAVE.look||{}).some(Boolean))paintHero(g,id,side);
+  if(!Object.values(SAVE.look||{}).some(Boolean))paintHero(g,id,side,look);
   return g;
 }
 function towerProp(t,p,g,P,d){if((P.war||P.tech)&&(t==='seraphim'||t==='archangel'||t==='phoenix')){p.add(part(cyl(.5,.5,30,5),P.tech?STEEL():0x6a4a2a,-9,26,-9));p.add(part(box(.5,9,12),d.col,-9,37,-3));return;}const X=-Math.PI/2,c=d.col,M=P.metal,dk=P.evil?0x1a0c12:0x5a4a6a;
@@ -6327,7 +6368,7 @@ function faceSpire(dt=0){
   if(!G.cfg.raid&&G.fighter&&G.active){
     const f=G.fighter,a=f.angle;
     const x=Math.cos(a),z=Math.sin(a);
-    setGuard(h,x*30,z*30,1.5,x,z,still?0:Math.sin(G.time*3.3),G.paused?0:dt);
+    setGuard(h,x*39,z*39,1.5,x,z,still?0:Math.sin(G.time*3.3),G.paused?0:dt);
     if(!still){
       const swing=Math.sin(f.swing/.32*Math.PI);
       u.top.rotation.y+=swing*(f.combo===2?-.85:.85);
@@ -6339,7 +6380,7 @@ function faceSpire(dt=0){
   u.top.rotation.z=0;
   if(!still&&!G.paused&&!G.over)u.watch=(u.watch||0)+Math.min(.05,dt);
   const t=u.watch||0,phase=t*.67-1.18,arc=.73*Math.sin(phase);
-  const x=30*Math.sin(arc),z=30*Math.cos(arc);
+  const x=39*Math.sin(arc),z=39*Math.cos(arc);
   const v=still?0:Math.cos(phase);
   setGuard(h,x,z,1.5,Math.cos(arc)*v,Math.max(.18,-Math.sin(arc)*v),
     still?0:Math.sin(t*3.3),G.paused||G.over?0:dt);
@@ -6527,12 +6568,12 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
       '<h3>Level '+(CFG.level+1)+' · '+LEVELS[CFG.level].name+'</h3><p>'+LEVELS[CFG.level].blurb+'</p><p class="note">Choose a level below or select an island at the Gate.</p><div class="seg lvseg">'+LEVELS.map((l,i)=>{const open=islandOpen(i);return '<button type="button" class="btn" data-level="'+i+'" aria-pressed="'+(i===CFG.level)+'" aria-label="Level '+(i+1)+' '+l.name+'"'+(open?'':' disabled')+'>'+(i+1)+'</button>';}).join('')+'</div>'+
       (CFG.raid?'':Strategy.objectiveHint(CFG.level))+
       '<h3>Difficulty</h3><div class="dcards">'+Object.keys(DIFF).map(k=>{const d=DIFF[k];return '<button type="button" class="dc" data-diff="'+k+'" aria-pressed="'+(k===CFG.diff)+'"><b>'+d.name+'</b>'+(CFG.raid?'<span>Keeper gold ×'+RDM[k]+'</span><span>Spire '+raidHP(CFG.level,k).toLocaleString()+' health</span>':'<span>Devil health ×'+d.hp+'</span><span>'+d.gold+' gold to start</span><span>Spire '+d.spire.toLocaleString()+' health</span>')+'</button>';}).join('')+'</div>'+
-      (CFG.raid?'':'<div class="resume"><div class="who">'+portrait(SAVE.hero,SAVE.side,58)+'<p><b>'+hero.name+' '+hero.title+'</b><br>'+hero.text+'</p></div><button type="button" class="btn'+(live?'':' go big')+'" data-menu="new">'+(live?(LOB.arm?'Abandon this battle? Click again':'New game'):'Start new game')+'</button></div>'+
+      (CFG.raid?'':'<div class="resume"><div class="who">'+portrait(SAVE.hero,factionOf(SAVE),58)+'<p><b>'+hero.name+' '+hero.title+'</b><br>'+hero.text+'</p></div><button type="button" class="btn'+(live?'':' go big')+'" data-menu="new">'+(live?(LOB.arm?'Abandon this battle? Click again':'New game'):'Start new game')+'</button></div>'+
       '<h3>Taken into battle · '+SAVE.equip.length+' of '+deckMax()+'</h3><div class="deck six">'+TKEYS.filter(t=>SAVE.equip.includes(t)).map(tcard).join('')+'</div>')+note;}
   else if(LOB.tab==='hero'){
     b='<h3>Choose your side</h3><div class="sides">'+Object.keys(FACTIONS).map(k=>{const S=FACTIONS[k],open=sideOpen(k),P=S.prev&&SIDES[S.prev];return '<button type="button" class="dc sd'+(open?'':' locked')+'" '+(open?'data-side="'+k+'"':'aria-disabled="true" data-menu="sidelock" data-id="'+k+'"')+' aria-pressed="'+(factionOf(SAVE)===k)+'" style="--rar:'+S.col+'"><b>'+(open?'':'🔒 ')+S.name+'</b><span>'+S.text+'</span><em>'+S.perk+'</em>'+(open?'':'<i>Win '+S.need+' battle'+(S.need>1?'s':'')+' as the '+P.name+' to unlock · '+Math.min(S.need,SAVE.wins[S.prev]||0)+' / '+S.need+'</i>')+'</button>';}).join('')+'</div>'+
 
-      '<h3>Choose your character</h3><div class="heroes">'+Object.keys(HEROES).map(k=>{const hd=heroOf(k,SAVE.side,true);return '<button type="button" class="hc" data-hero="'+k+'" aria-pressed="'+(k===SAVE.hero)+'" style="--rar:'+hd.acc+'">'+portrait(k,SAVE.side,84)+'<b>'+hd.name+'</b><em>'+hd.title+'</em><span>'+hd.text+'</span><q>'+hd.say+'</q></button>';}).join('')+'</div>'+
+      '<h3>Choose your character</h3><div class="heroes">'+Object.keys(HEROES).map(k=>{const hd=heroOf(k,SAVE.side,true);return '<button type="button" class="hc" data-hero="'+k+'" aria-pressed="'+(k===SAVE.hero)+'" style="--rar:'+hd.acc+'">'+portrait(k,factionOf(SAVE),84)+'<b>'+hd.name+'</b><em>'+hd.title+'</em><span>'+hd.text+'</span><q>'+hd.say+'</q></button>';}).join('')+'</div>'+
       (LOB.msg?'<p class="note">'+LOB.msg+'</p>':'')+'<h3>Companion</h3><button class="btn" type="button" data-menu="lodge">Pet Lodge · '+(PETS[SAVE.pet]?.[0]||'Choose a pet')+'</button>'+
       '<h3>Customize</h3>'+['robe','hair','skin','acc'].map(f=>'<div class="lookrow"><span>'+{robe:'Robe',hair:'Hair',skin:'Skin',acc:'Trim'}[f]+'</span><div class="sws">'+LOOKS[f].map(v=>'<button type="button" class="sw" data-look="'+f+'" data-val="'+v+'" aria-pressed="'+(hero[f]===v)+'" aria-label="'+f+' '+v+'" style="background:'+v+'"></button>').join('')+'</div></div>').join('')+
       '<div class="lookrow"><span>Wings</span><div class="seg">'+[['angel','Feathered'],['bat','Bat'],['none','None']].map(q=>'<button type="button" class="btn" data-look="wings" data-val="'+q[0]+'" aria-pressed="'+(hero.wings===q[0])+'">'+q[1]+'</button>').join('')+'</div></div>'+
@@ -6565,9 +6606,9 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
       '<h3 class="qh">Quests <span>new daily quests in '+left(mid)+' · weekly in '+left(mon)+'</span></h3><ul class="quests">'+SAVE.q.daily.map((q,i)=>qcard(q,i,'daily')).join('')+SAVE.q.weekly.map((q,i)=>qcard(q,i,'weekly')).join('')+'</ul>'+
       '<details class="miles"><summary>Milestones · '+done+' of '+(TASKS.length-1)+' done</summary><ul class="tasks">'+TASKS.map(t=>[t,t[0]==='rep'?0:SAVE.done[t[0]]?1:0]).sort((x,y)=>x[1]-y[1]).map(([t,dn])=>{const v=Math.min(t[3],Math.max(0,t[4]()));return '<li'+(dn?' class="done"':'')+' style="--p:'+(dn?100:Math.round(v/t[3]*100))+'%"><span>'+t[1]+'</span><em>'+(dn?'done':v.toLocaleString()+' / '+t[3].toLocaleString())+'</em><b>'+(dn?'✓':'+'+t[2])+'</b></li>';}).join('')+'</ul></details>';}
   if(LOB.tab==='play'&&!CFG.raid)b=Strategy.gate(b);
-  const card='<div class="card"><div class="lobhead">'+portrait(SAVE.hero,SAVE.side,52)+'<div><h2>'+(STN.find(q=>q.id===LOB.tab)||{name:LOB.tab==='codex'?'The Library':'The Sanctum'}).name+'</h2><p>'+hero.name+' '+hero.title+' · best wave '+Math.max(best,stv('best'))+'</p></div><ul class="chips"><li>'+SEA.name+'</li><li class="mus"><button type="button" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button></li><li><b>'+SAVE.coins+'</b> coins</li><li><b>'+own+'</b> / '+TKEYS.length+' towers</li><li><b>'+done+'</b> / '+(TASKS.length-1)+' tasks</li><li class="mus"><button type="button" data-menu="close">Close ✕</button></li></ul></div><div class="tabs">'+
+  const card='<div class="card"><div class="lobhead">'+portrait(SAVE.hero,factionOf(SAVE),52)+'<div><h2>'+(STN.find(q=>q.id===LOB.tab)||{name:LOB.tab==='codex'?'The Library':'The Sanctum'}).name+'</h2><p>'+hero.name+' '+hero.title+' · best wave '+Math.max(best,stv('best'))+'</p></div><ul class="chips"><li>'+SEA.name+'</li><li class="mus"><button type="button" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button></li><li><b>'+SAVE.coins+'</b> coins</li><li><b>'+own+'</b> / '+TKEYS.length+' towers</li><li><b>'+done+'</b> / '+(TASKS.length-1)+' tasks</li><li class="mus"><button type="button" data-menu="close">Close ✕</button></li></ul></div><div class="tabs">'+
     [['play','Play'],['hero','Character'],['towers','Towers'],['summon','Summon'],['tasks','Tasks'],['tower','Tower'],['boons','Boons'],['codex','Codex']].map(([k,n])=>'<button type="button" class="tab" data-tab="'+k+'" aria-pressed="'+(k===LOB.tab)+'">'+n+(k==='tasks'?qDot():'')+'</button>').join('')+'</div><div class="lobbody">'+b+'</div></div>';
-  const nav='<button type="button" data-go="hero" class="hero-tag" title="Open the Mirror">'+portrait(SAVE.hero,SAVE.side,106)+'<span><b>'+hero.name+'</b><em>'+hero.title+'</em></span></button><div class="hubnav">'+STN.map(s=>'<button type="button" class="btn'+(HUB.near===s?' go':'')+'" data-go="'+s.id+'">'+icon(['sanctum',STN.indexOf(s)],30)+s.name+(s.id==='tasks'?qDot():'')+'</button>').join('')+(live?'<button type="button" class="btn go" data-menu="resume">Resume defense</button>':'')+'<button type="button" class="btn" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button>'+(fsCan()?'<button type="button" class="btn" data-menu="full">'+(fsOn()?'Exit full screen':'Full screen')+'</button>':'')+'</div>'+
+  const nav='<button type="button" data-go="hero" class="hero-tag" title="Open the Mirror">'+portrait(SAVE.hero,factionOf(SAVE),106)+'<span><b>'+hero.name+'</b><em>'+hero.title+'</em></span></button><div class="hubnav">'+STN.map(s=>'<button type="button" class="btn'+(HUB.near===s?' go':'')+'" data-go="'+s.id+'">'+icon(['sanctum',STN.indexOf(s)],30)+s.name+(s.id==='tasks'?qDot():'')+'</button>').join('')+(live?'<button type="button" class="btn go" data-menu="resume">Resume defense</button>':'')+'<button type="button" class="btn" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button>'+(fsCan()?'<button type="button" class="btn" data-menu="full">'+(fsOn()?'Exit full screen':'Full screen')+'</button>':'')+'</div>'+
     '<p class="hubhint"><span class="touch-hint">Tap a station to visit it. Start at the Gate.</span><span class="key-hint">Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys, drag anywhere to steer, or click the ground. Walk up to a station and press <kbd>E</kbd>'+(live?'':'. Start at the Gate')+'.</span></p>';
   $('menu').classList.toggle('wishing',LOB.open&&LOB.tab==='summon');
   $('menu').innerHTML=(LOB.open&&LOB.tab==='play'&&CFG.raid?card:tx((LOB.open?card:nav).replace(/(data-(?:side|id)=")devil"/g,'$1__dark__"'),SAVE.side).replace(/__dark__/g,'devil'));$('menu').classList.toggle('open',!!LOB.open);$('menu').classList.toggle('play',!!LOB.open&&LOB.tab==='play');buildHub();hubHero();setShow();
@@ -7418,7 +7459,7 @@ function endLesson(gate){
     for(const o of saved.nodes)dyn.add(o);
     setHero(G.cfg.hero);Object.assign(view,saved.view);
     const captain=heroOf(G.cfg.hero,G.cfg.side,true);
-    $('captain').innerHTML=portrait(G.cfg.hero,G.cfg.side,90)+'<div><b>'+captain.name+'</b><em>'+captain.title+'</em></div>';
+    $('captain').innerHTML=portrait(G.cfg.hero,factionOf(G.cfg),90)+'<div><b>'+captain.name+'</b><em>'+captain.title+'</em></div>';
     $('auto').checked=G.auto;infoKey=shopKey=mirKey='';
     $('toast').hidden=true;toastT=0;document.body.classList.add('lobby');$('menu').hidden=false;
   }
@@ -7462,7 +7503,7 @@ function chooseChampion(){
     for(const b of sheet.querySelectorAll('[data-faction]'))b.setAttribute('aria-pressed',String(b.dataset.faction===faction));
     roster.innerHTML=Object.keys(HEROES).map((k,i)=>{
       const h=heroOf(k,side,true);
-      return '<button type="button" data-pick="'+k+'"><span class="cameo" aria-hidden="true" style="background-position:'+i*100/3+'% '+['angel','devil','warrior','cyborg'].indexOf(side)*100/3+'%"></span><strong>'+h.name+'</strong><em>'+h.title+'</em></button>';
+      return '<button type="button" data-pick="'+k+'"><span class="cameo" aria-hidden="true" style="'+(BANDS[faction]?'background-image:var(--bands);':'')+'background-position:'+i*100/3+'% '+Object.keys(BANDS[faction]?BANDS:SIDES).indexOf(faction)*100/3+'%"></span><strong>'+h.name+'</strong><em>'+h.title+'</em></button>';
     }).join('');
     highlight();
   }
