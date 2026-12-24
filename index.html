@@ -301,6 +301,92 @@ body:not(.lobby,.siege) #zoomer{bottom:auto;top:10px}
 @media(max-height:510px){#training .choices:has(button:nth-child(2):not([hidden])){flex-direction:column}}
 @media(max-width:360px){#combat button{width:54px}#miracles{gap:3px}#miracles button{width:42px}}
 </style>
+<style>
+/* Gate tools and combat orders inherit the current theme. */
+.routeTabs,.priority{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;flex:none}
+#menu .routeTabs .btn{padding:8px 4px;min-height:40px;font:600 15px var(--body);letter-spacing:.01em}
+.routeTabs{margin:4px 0}
+.islandBook{display:grid;gap:14px;text-align:left;margin:2px 0 20px}
+.islandBook h4,.islandBook h3,.islandBook p{margin:0}
+.islandBook h4{font:700 19px/1.2 var(--display);color:var(--lamp)}
+.islandBook p,.islandBook span,.islandBook b{font:500 16px/1.38 var(--body)}
+.islandBook b{font-weight:700}
+.islandBook .skillGrid,.islandBook .awardGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.islandBook .awardGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.islandBook article{background:#14263c;border:1px solid #d1b16d6e;border-radius:9px;display:grid;gap:9px;padding:13px;min-width:0}
+.islandBook article small{font-size:14px;color:#cdd8eb}
+.islandBook button.lessonNode{color:#fff1ca;display:grid;gap:3px;text-align:left;background:#243c59;border:1px solid #ecc682;border-radius:6px;padding:10px;cursor:pointer}
+.islandBook button.lessonNode:disabled{background:#101e32;border-color:#47617e;color:#d5e3f5;cursor:default;opacity:1}
+.islandBook button.lessonNode:focus-visible,.priority button:focus-visible{outline:3px solid #9ce5ff}
+.islandBook button.lessonNode em{font:600 14px var(--body);color:var(--lamp)}
+.islandBook button.lessonNode span{font-size:14px;color:#cad8eb}
+.bookBack{align-self:flex-start;margin-bottom:6px}
+.playerBadge,.rewardLine,.bonusPlan b,#info .evoNote b{color:var(--lamp)!important}
+#info .evoNote{border-left:2px solid var(--lamp);padding:5px 8px;background:#0d1b30;font:500 14px/1.32 var(--body);margin:7px 0}
+#info .evoNote button{margin-top:6px;width:100%;font:600 14px var(--body);padding:8px}
+.priority{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.priority button,#drillType{font:600 14px var(--body);background:#112239;color:#e9f5ff;cursor:pointer;border:1px solid #627c9a;border-radius:5px;min-height:35px;padding:4px}
+.priority button[aria-pressed="true"]{background:#ffdc92;color:#162436;border-color:#fff0c3}
+#islandGoal{position:absolute;max-width:min(420px,calc(100% - 72px));left:9px;top:54px;background:#0e2037ed;pointer-events:none;color:#fff0c5;padding:6px 9px;border-left:3px solid #f2d490;font:600 14px/1.28 var(--body);z-index:2;border-radius:4px}
+#islandGoal.liveGoal{top:9px}
+body:is(.cinema,.lobby,.learning) #islandGoal,#islandGoal[hidden],.stage:has(#forecast[open]) #islandGoal,#sandboxTools[hidden]{display:none}
+#sandboxTools{padding:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#172b44}
+#sandboxTools label,#sandboxTools button,#sandboxTools summary{font:600 14px var(--body);color:#fff1d3}
+#sandboxTools summary{padding:8px 0;cursor:pointer}
+#sandboxTools details{width:100%}
+#sandboxTools table{width:100%;font-size:13px;text-align:left}
+#sandboxTools .btn{padding:7px 9px}
+#report .breach p{padding:8px;font:500 15px var(--body)}
+#report .rewardLine{margin:3px auto;font:600 15px var(--body)}
+@media(max-width:720px),(max-height:540px){
+  #menu .routeTabs .btn{font-size:14px;min-height:36px}
+  .islandBook .skillGrid{grid-template-columns:1fr}
+  .islandBook article{padding:10px}
+  #islandGoal{font-size:12px;top:47px}
+  .priority button{font-size:13px}
+  #info .evoNote{font-size:13px}
+}
+@media(max-width:510px){.routeTabs{grid-template-columns:repeat(2,minmax(0,1fr))}.islandBook .awardGrid{grid-template-columns:1fr}}
+#arrival .arrivalSides{flex-wrap:wrap;justify-content:center;max-width:100%}
+.side:has(#sandboxTools:not([hidden])) #shop{max-height:clamp(135px,35vh,340px);overflow:auto}
+#menu .companion header{display:flex;gap:8px;align-items:center}
+#menu .companion h4{color:var(--c);font-size:21px}
+#menu .companion progress{width:100%;accent-color:var(--c)}
+#menu .companion button{width:100%;padding:9px 6px}
+#menu .companion{align-content:start}
+#menu .islandBook{container-type:inline-size;grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+#menu .islandBook :is(article,button,span,h4){min-width:0;overflow-wrap:anywhere}
+@container (max-width:620px){#menu .islandBook .skillGrid{grid-template-columns:1fr}}
+@container (max-width:455px){#menu .islandBook .awardGrid{grid-template-columns:1fr}}
+</style>
+<style>
+/* Only the sky behind the 3D canvas changes. */
+html[data-light="dawn"]{--local-scene:url("art/dawn.webp");--tone:sepia(.23) brightness(.98);--horizon:#ffb3786b}
+html[data-light="day"]{--local-scene:url("art/dawn.webp");--tone:saturate(1.15) brightness(1.1);--horizon:#ccf7ff20}
+html[data-light="dusk"]{--local-scene:url("art/eclipse.webp");--tone:sepia(.24) saturate(1.25);--horizon:#fa815a5e}
+html[data-light="night"]{--local-scene:var(--night);--tone:brightness(.8) saturate(1.18);--horizon:#33377459}
+html[data-light] .stage::before{--sky:var(--local-scene);--sun:var(--horizon);--dusk:var(--haze,transparent);filter:var(--tone) var(--sky-filter,brightness(1));transition:filter 2s ease}
+html[data-light] #arrival:before{background-image:linear-gradient(#0e1020bd,#12112070 47%,#0d0c16fc),var(--local-scene);filter:var(--tone) var(--sky-filter,brightness(1))}
+html[data-weather="clouds"]{--sky-filter:saturate(.6) brightness(.88);--haze:#b0c5dcb8}
+html[data-weather="fog"]{--sky-filter:contrast(.46) saturate(.5);--haze:#d5e1eff0}
+html[data-weather="rain"]{--sky-filter:brightness(.72) saturate(.66)}
+html[data-weather="storm"]{--sky-filter:brightness(.53) saturate(.6)}
+html[data-weather="snow"]{--sky-filter:saturate(.55) brightness(1.13);--haze:#e5ffffb3}
+html[data-weather]:not([data-weather="local"]) .stage::after{display:none}
+#skyVeil{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#skyVeil::before,#skyVeil::after{position:absolute;inset:-100px;pointer-events:none}
+html:is([data-weather="rain"],[data-weather="storm"]) #skyVeil::before{content:"";background:linear-gradient(100deg,transparent 47%,#e4f2ff8a 49%,transparent 54%) 0 0/29px 24px repeat-x,linear-gradient(100deg,transparent 44%,#dbebff88 48%,transparent 52%) 0 0/51px 55px;animation:rainfall .64s linear infinite}
+html[data-weather="storm"] #skyVeil::before{animation-duration:.36s}
+html[data-weather="snow"] #skyVeil::before{content:"";background:radial-gradient(#fff 1.4px,transparent 2px) 0 0/45px 54px,radial-gradient(#fff9 1px,transparent 1.9px) 0 0/30px 36px;animation:flurry 5s linear infinite}
+html:is([data-weather="fog"],[data-weather="clouds"],[data-weather="storm"]) #skyVeil::after{content:"";background:radial-gradient(ellipse 55% 29% at 34% 35%,#e4eafd70,transparent),radial-gradient(ellipse 70% 39% at 70% 80%,#bec9e451,transparent);animation:mist 20s ease-in-out infinite alternate}
+@keyframes rainfall{to{transform:translate(-51px,165px)}}
+@keyframes flurry{to{transform:translate(90px,108px)}}
+@keyframes mist{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
+@media(prefers-reduced-motion:reduce){html[data-weather] #skyVeil::before,html[data-weather] #skyVeil::after{animation:none!important}}
+#menu .islandBook a{color:#a8dfff}
+.routeTabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.routeTabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body><style>
 #islandCover{position:fixed;inset:0;z-index:99999;overflow:auto;color:#ffefd0;background:#0b162a;overscroll-behavior:contain;isolation:isolate;text-align:center}
@@ -359,7 +445,7 @@ body:not(.lobby,.siege) #zoomer{bottom:auto;top:10px}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.28</small>
+ <small>v1.29</small>
 </section>
 
 <main class="wrap">
@@ -1012,9 +1098,11 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
 </style>
 <div class="board">
   <div class="stage">
+    <div id="skyVeil" aria-hidden="true"></div>
     <canvas id="sea" aria-label="3D battlefield. Click an open tile to build the selected tower. Drag to turn the view."></canvas>
     <canvas id="labels" aria-hidden="true"></canvas>
     <div id="miracles"></div>
+    <div id="islandGoal" hidden></div>
     <details id="forecast" hidden><summary></summary><div></div></details>
     <div id="combat" hidden>
       <output id="threat" aria-live="polite" hidden></output>
@@ -1040,6 +1128,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
   </div>
 
   <aside class="side">
+    <section id="sandboxTools" hidden></section>
     <div id="lanes" hidden aria-label="Deployment gate"><button class="btn" data-lane="0">Gate A</button><button class="btn" data-lane="1">Gate B</button><button class="btn" data-lane="2">Gate C</button></div>
     <div id="captain"></div>
     <section>
@@ -1067,7 +1156,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.28</small>
+<small id="gameVersion" aria-label="Game version">v1.29</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -1453,8 +1542,53 @@ const SIDES={angel:{name:'Angels',one:'Angel',col:'#f5c451',r:1.08,d:1,g:0,h:0,p
   warrior:{name:'Warriors',one:'Warrior',col:'#d8743a',r:1.08,d:1.1,g:0,h:0,pw:'w',prev:'angel',need:1,text:'Spears, shields and siege engines from every age of war. Bronze, sandstone and red crests.',perk:'Reach +8%, damage +10%. Rally: towers grow 3% stronger with every wave cleared, up to +30%.'},
   devil:{name:'D&#101;vils',one:'D&#101;vil',col:'#ff5544',r:1.08,d:1.15,g:.1,h:0,pw:'d',prev:'warrior',need:2,text:'Hold the Obsidian Spire against the angels. Black stone, bat wings and fire.',perk:'Reach +8%, damage +15%, and 10% more gold from kills.'},
   cyborg:{name:'Cyborgs',one:'Cyborg',col:'#4ae0ff',r:1.1,d:1.2,g:.1,h:.12,pw:'c',prev:'devil',need:3,text:'Steel, circuitry and cold blue light. Machines that never tire.',perk:'Reach +10%, damage +20%, gold +10%, attacks 12% faster. Hardened: towers ignore storms and cannot be knocked out.'}};
+// A battle saves its faction separately from the existing art and upgrade set.
+const BANDS={
+  outlaw:{name:'Outlaws',kit:'warrior',col:'#fabe65',r:1.05,d:1,g:.18,h:0,
+    text:'Bounty hunters from the lawless western isles. Finish weakened enemies for a quick payday.',
+    perk:'+18% kill gold. Towers deal 40% more damage below 35% health. Wanted marks five targets for double gold.'},
+  deep:{name:'Deepkin',kit:'warrior',col:'#c49bf9',r:1.04,d:1.10,g:0,h:0,
+    text:'Miners who carved a city below the Spire. Their picks split even the thickest plates.',
+    perk:'+10% damage. Hits ignore up to 4 armor. Cave In cracks armor and stuns enemies.'},
+  tideborn:{name:'Tideborn',kit:'angel',col:'#77ebdf',r:1.10,d:1,g:0,h:0,
+    text:'Guardians of a drowned reef. Pull the front line back into the reach of your towers.',
+    perk:'+10% range. Towers deal 30% more damage to soaked enemies. Undertow pulls foes back and soaks them.'},
+  frostfang:{name:'Frostfangs',kit:'warrior',col:'#abddff',r:1.05,d:1.05,g:0,h:0,
+    text:'Stone Age hunters from the last Ice Age. They lure prey onto the ice and strike with flint.',
+    perk:'Towers chill on first hit for 2s and deal 25% more damage to chilled foes. Mammoth Rush hits and freezes the front line.'}
+};
+for(const band of Object.values(BANDS)){band.prev='angel';band.need=1;}
+const FACTIONS={...SIDES,...BANDS};
+const factionOf=profile=>BANDS[profile.faction]?profile.faction:profile.side;
+function chooseFaction(k){
+  if(!sideOpen(k))return;
+  SAVE.faction=BANDS[k]?k:null;
+  SAVE.side=BANDS[k]?.kit||k;
+}
+function sideVictory(cfg){
+  const k=factionOf(cfg),newSides=Object.keys(FACTIONS).filter(id=>FACTIONS[id].prev===k&&!sideOpen(id));
+  SAVE.wins[k]=(SAVE.wins[k]||0)+1;
+  const names=newSides.filter(sideOpen).map(id=>FACTIONS[id].name.replace('&#101;','e'));
+  if(names.length){
+    const msg='Unlocked at the Mirror · '+names.join(', ');
+    (G.notices??=[]).push(msg);toast(msg);
+  }
+}
+function sideDamage(e,amt,source){
+  if(!source?.t||G.cfg.raid||lesson?.saved)return amt;
+  switch(G.cfg.faction){
+    case 'outlaw':return e.hp<.35*e.max?amt*1.4:amt;
+    case 'tideborn':return e.soaked>0?amt*1.3:amt;
+    case 'frostfang':
+      if(e.imm)return amt;
+      if(!e.flint){
+        e.flint=true;e.chill=Math.min(e.chill,.65);e.chillT=Math.max(2,e.chillT);
+      }else if(e.chillT>0)return amt*1.25;
+  }
+  return amt;
+}
 const SCOL={angel:0x3a52b8,warrior:0xb8501e,devil:0x7a1a26,cyborg:0x1a9ac8},scol=sd=>SCOL[sd]||SCOL.angel;
-const sideOpen=k=>{const S=SIDES[k];return !!S&&(!S.prev||(SAVE.wins[S.prev]||0)>=S.need);};
+const sideOpen=k=>{const S=FACTIONS[k];return !!S&&(!S.prev||(SAVE.wins[S.prev]||0)>=S.need);};
 const PWC={},pwOf=(t,side)=>{if(LEGENDS[t]){
   const power={angel:'Daybreak:range+14',devil:'Offering:lifeKill+1',warrior:'War Cry:dmg*1.12',cyborg:'Overclock:rate*.89'}[side]||'Daybreak:range+14';
   const key=side+'-'+t;
@@ -1479,7 +1613,9 @@ const E={
   warden:{name:'Tower Warden',atk:44,look:'boss',hp:3000,spd:12,gold:300,armor:6,size:30,col:0x3a5a8a,cost:10,note:'Waits at the top of the Daily Tower.'},
   fallen:{name:'Fallen One',atk:60,look:'boss',hp:5200,spd:11,gold:600,armor:8,size:32,col:0x2a1040,cost:15}
 };
-function buildWave(w0){const tower=G&&G.cfg&&G.cfg.tower,w=w0+LV.shift+(tower?4:0),last=tower?w0===15:w0===LV.waves;const q=[],cap=(n,m)=>Math.max(0,Math.min(m,Math.floor(n)));const add=(type,n,gap,delay)=>{if(!(E[type].cost>1)){n=Math.ceil(n/2);gap*=2;}for(let i=0;i<n;i++)q.push({type,at:(delay||0)+i*gap});};
+function buildWave(w0){
+  if(G?.cfg?.sandbox)return Strategy.waveList(w0);
+  const tower=G&&G.cfg&&G.cfg.tower,w=w0+LV.shift+(tower?4:0),last=tower?w0===15:w0===LV.waves;const q=[],cap=(n,m)=>Math.max(0,Math.min(m,Math.floor(n)));const add=(type,n,gap,delay)=>{if(!(E[type].cost>1)){n=Math.ceil(n/2);gap*=2;}for(let i=0;i<n;i++)q.push({type,at:(delay||0)+i*gap});};
   add('fiend',cap(3+w,24),Math.max(.6,1.5-w*.03));
   if(w>=3)add('imp',cap(w*1.1,24),.5,4);
   if(w>=5)add('brute',cap((w-3)/2,12),1.6,6);
@@ -1491,6 +1627,7 @@ function buildWave(w0){const tower=G&&G.cfg&&G.cfg.tower,w=w0+LV.shift+(tower?4:
   if(w>=14)add('wraith',cap((w-10)/1.5,16),.5,3);
   if(w>=18)add('jugg',cap((w-14)/3,8),3,10);
   if(w>=22)add('warlock',cap((w-18)/3,7),2.5,7);
+  if(G.cfg.weekly&&w0===8)add(G.cfg.weekly.boss,1,1,6);
   if(tower&&w0===15)add('warden',1,1,9);
   if(w0%10===0&&!last)add('boss',Math.max(1,Math.round(w/10)),6,12);
   if(last&&!tower){if(LV.final){add('boss',3,5,10);add('fallen',1,0,22);}else add('boss',LV.n+1,5,10);}
@@ -1571,16 +1708,18 @@ const CFG={diff:'normal'},ROLL=100;
 const BASE_SLOTS=8,STARTERS=['archer','tide','fan','solar'];
 let lesson=null;
 let SAVE={coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
-try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){if(v.q&&Array.isArray(v.q.daily)&&Array.isArray(v.q.weekly))SAVE.q=v.q;if(v.gift)SAVE.gift={day:''+(v.gift.day||''),n:v.gift.n|0};if(v.boon)for(const k in v.boon)SAVE.boon[k]=Math.max(0,v.boon[k]|0);if(v.kills&&typeof v.kills==='object')for(const k in v.kills)SAVE.kills[k]=v.kills[k]|0;if(v.pets&&typeof v.pets==='object')for(const k in v.pets)SAVE.pets[k]=1;if(typeof v.pet==='string'&&SAVE.pets[v.pet])SAVE.pet=v.pet;SAVE.daily=''+(v.daily||'');if(v.tower&&typeof v.tower==='object')SAVE.tower={day:''+(v.tower.day||''),floor:Math.max(0,Math.min(5,v.tower.floor|0))};SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,BASE_SLOTS+Math.min(2,SAVE.boon.slot||0));if(!SAVE.equip.length)SAVE.equip=['archer'];
+try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){
+  if(v.journal&&['clears','learned','bonus','titles'].every(k=>Array.isArray(v.journal[k])))SAVE.journal=v.journal;
+  if(v.q&&Array.isArray(v.q.daily)&&Array.isArray(v.q.weekly))SAVE.q=v.q;if(v.gift)SAVE.gift={day:''+(v.gift.day||''),n:v.gift.n|0};if(v.boon)for(const k in v.boon)SAVE.boon[k]=Math.max(0,v.boon[k]|0);if(v.kills&&typeof v.kills==='object')for(const k in v.kills)SAVE.kills[k]=v.kills[k]|0;if(v.bond&&typeof v.bond==='object')SAVE.bond=v.bond;if(v.pets&&typeof v.pets==='object')for(const k in v.pets)SAVE.pets[k]=1;if(typeof v.pet==='string'&&SAVE.pets[v.pet])SAVE.pet=v.pet;SAVE.daily=''+(v.daily||'');if(v.tower&&typeof v.tower==='object')SAVE.tower={day:''+(v.tower.day||''),floor:Math.max(0,Math.min(5,v.tower.floor|0))};SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,BASE_SLOTS+Math.min(2,SAVE.boon.slot||0));if(!SAVE.equip.length)SAVE.equip=['archer'];
   if(!v.expanded)for(const t of STARTERS.slice(1)){
     if(SAVE.equip.length<BASE_SLOTS+Math.min(2,SAVE.boon.slot||0)&&!SAVE.equip.includes(t))SAVE.equip.push(t);
   }
-  if(v.st)for(const k in v.st)SAVE.st[k]=+v.st[k]||0;if(v.done)for(const k in v.done)SAVE.done[k]=1;SAVE.rep=v.rep|0;if(HEROES[v.hero])SAVE.hero=v.hero;if(v.diff)SAVE.diff=v.diff;if(v.music===false)SAVE.music=false;if(v.wins&&typeof v.wins==='object'){for(const k of['angel','warrior','devil','cyborg'])SAVE.wins[k]=v.wins[k]|0;}else if(v.side==='devil'){SAVE.wins.angel=1;SAVE.wins.warrior=2;}else if(v.st&&v.st.lv>=1)SAVE.wins.angel=1;
-  if(['warrior','devil','cyborg'].includes(v.side)){const o=['angel','warrior','devil','cyborg'],need=[0,1,2,3],i=o.indexOf(v.side);if((SAVE.wins[o[i-1]]||0)>=need[i])SAVE.side=v.side;}if(v.pity&&typeof v.pity==='object')for(const k of['classic','enchanted','celestial','wayfarer','empyrean','tides','eclipse'])SAVE.pity[k]=Math.max(0,v.pity[k]|0);if(v.look&&typeof v.look==='object')for(const k of['robe','hair','skin','acc','wings','top'])if(typeof v.look[k]==='string'&&/^(#[0-9a-f]{6}|angel|bat|none|halo|horns)$/.test(v.look[k]))SAVE.look[k]=v.look[k];SAVE.lv=Math.max(0,Math.min(9,v.lv|0));SAVE.level=Math.max(0,Math.min(SAVE.lv,v.level|0));}}catch(e){}
+  if(v.st)for(const k in v.st)SAVE.st[k]=+v.st[k]||0;if(v.done)for(const k in v.done)SAVE.done[k]=1;SAVE.rep=v.rep|0;if(HEROES[v.hero])SAVE.hero=v.hero;if(v.diff)SAVE.diff=v.diff;if(v.music===false)SAVE.music=false;if(v.wins&&typeof v.wins==='object'){for(const k of Object.keys(FACTIONS))SAVE.wins[k]=v.wins[k]|0;}else if(v.side==='devil'){SAVE.wins.angel=1;SAVE.wins.warrior=2;}else if(v.st&&v.st.lv>=1)SAVE.wins.angel=1;
+  if(['warrior','devil','cyborg'].includes(v.side)){const o=['angel','warrior','devil','cyborg'],need=[0,1,2,3],i=o.indexOf(v.side);if((SAVE.wins[o[i-1]]||0)>=need[i])SAVE.side=v.side;}if(Object.hasOwn(BANDS,v.faction)&&sideOpen(v.faction))chooseFaction(v.faction);if(v.pity&&typeof v.pity==='object')for(const k of['classic','enchanted','celestial','wayfarer','empyrean','tides','eclipse'])SAVE.pity[k]=Math.max(0,v.pity[k]|0);if(v.look&&typeof v.look==='object')for(const k of['robe','hair','skin','acc','wings','top'])if(typeof v.look[k]==='string'&&/^(#[0-9a-f]{6}|angel|bat|none|halo|horns)$/.test(v.look[k]))SAVE.look[k]=v.look[k];SAVE.lv=Math.max(0,Math.min(9,v.lv|0));SAVE.level=Math.max(0,Math.min(SAVE.lv,v.level|0));}}catch(e){}
 if(SAVE.st&&SAVE.st.lv>SAVE.lv)SAVE.lv=Math.min(9,SAVE.st.lv|0);if(!{easy:1,normal:1,hard:1,nightmare:1}[SAVE.diff])SAVE.diff='normal';CFG.diff=SAVE.diff;CFG.level=SAVE.level;
-function store(){if(lesson&&lesson.saved)return;try{localStorage.setItem('hallowgate.save',JSON.stringify(SAVE));}catch(e){}}
+function store(){if(lesson?.saved||G?.cfg?.sandbox)return;try{localStorage.setItem('hallowgate.save',JSON.stringify(SAVE));}catch(e){}}
 /* tasks are the only way to earn coins: [id, what to do, coins, goal, progress] */
-const stv=k=>SAVE.st[k]||0,bump=(k,n)=>{SAVE.st[k]=stv(k)+(n||1);},peak=(k,v)=>{if(v>stv(k))SAVE.st[k]=v;};
+const stv=k=>SAVE.st[k]||0,bump=(k,n)=>{if(G?.cfg?.sandbox)return;SAVE.st[k]=stv(k)+(n||1);},peak=(k,v)=>{if(G?.cfg?.sandbox)return;if(v>stv(k))SAVE.st[k]=v;};
 const TASKS=[
   ['w5','Clear wave 5',80,5,()=>stv('best')],['w10','Clear wave 10',120,10,()=>stv('best')],['w20','Clear wave 20',200,20,()=>stv('best')],['w30','Clear wave 30',300,30,()=>stv('best')],['w40','Clear wave 40',500,40,()=>stv('best')],
   ['lv1','Clear level 1',100,1,()=>stv('lv')],['lv2','Clear level 2',150,2,()=>stv('lv')],['lv3','Clear level 3',200,3,()=>stv('lv')],['lv4','Clear level 4',300,4,()=>stv('lv')],['lv5','Clear level 5',400,5,()=>stv('lv')],['lv6','Clear level 6',600,6,()=>stv('lv')],
@@ -1594,7 +1733,7 @@ const TASKS=[
   ['rep','Clear 10 more waves (repeats)',150,10,()=>stv('waves')-10*SAVE.rep]];
 let toastT=0;
 function toast(msg){const el=$('toast');el.textContent=tx(msg);el.hidden=false;toastT=3.2;sfx('chime');}
-function checkTasks(){if(lesson&&lesson.saved)return;let got=[];for(const[id,name,coins,goal,prog]of TASKS){if(id==='rep'){while(prog()>=goal){SAVE.rep++;SAVE.coins+=coins;got.push('Cleared 10 more waves · +'+coins+' coins');}continue;}
+function checkTasks(){if(lesson?.saved||G?.cfg?.sandbox)return;let got=[];for(const[id,name,coins,goal,prog]of TASKS){if(id==='rep'){while(prog()>=goal){SAVE.rep++;SAVE.coins+=coins;got.push('Cleared 10 more waves · +'+coins+' coins');}continue;}
     if(!SAVE.done[id]&&prog()>=goal){SAVE.done[id]=1;SAVE.coins+=coins;got.push(name+' · +'+coins+' coins');}}
   if(got.length){store();toast('Task complete: '+got.join('  ·  '));if(G&&G.menu)renderMenu();}}
 /* Blessings: after every fifth wave, pick one of three. They last for that battle. */
@@ -1609,9 +1748,46 @@ const MIRS={angel:[['smite','⚡','Smite','Lightning strikes the five devils nea
   warrior:[['volley','➶','Arrow Storm','A rain of arrows on the eight devils nearest the Spire.',26],['rally','⚑','War Cry','Every tower attacks 50% faster for 6 seconds.',45],['levy','⛃','Reinforcements','The war chest opens: 150 gold at once.',55]],
   devil:[['hellfire','♨','Hellfire','Every devil on the island is set burning for 4 seconds.',30],['terror','☠','Terror','Every ordinary devil turns and flees for 2 seconds.',44],['pact','⛧','Blood Pact','The Spire gives up 8% of its health for 250 gold.',50]],
   cyborg:[['orbital','⌖','Orbital Laser','A beam from orbit hits the two toughest devils very hard.',30],['emp','◎','EMP','Every devil is frozen in place for 2.5 seconds.',46],['nano','⬢','Nanobots','Heals the Spire 10% now and 2% a second for 5 seconds.',58]]};
-const mirs=()=>MIRS[(G&&G.cfg&&G.cfg.side)||'angel']||MIRS.angel;
-function miracle(i){if(G.pick||G.result)return;const M=mirs()[i];if(!M||G.cfg.raid||G.menu||G.over||!G.mir||G.mir[i]>0)return;const live=G.enemies.filter(e=>!e.dead),near=n=>live.slice().sort((a,b)=>(a.R.total-a.d)-(b.R.total-b.d)).slice(0,n),k=M[0],need=['smite','volley','hellfire','terror','orbital','emp','frost'].includes(k);
+const bandPowers={
+  outlaw:[['wanted','★','Wanted','Mark the five toughest enemies for double gold.',32],MIRS.warrior[1],MIRS.warrior[2]],
+  deep:[['cave','◆','Cave In','Remove 6 armor and stun enemies for 2s. Bosses recover in 1s.',34],MIRS.warrior[0],MIRS.angel[2]],
+  tideborn:[['undertow','≈','Undertow','Pull enemies back and soak them for 6s.',32],MIRS.angel[1],MIRS.angel[2]],
+  frostfang:[['mammoth','❄','Mammoth Rush','Freeze and strike the eight enemies closest to the Spire.',30],MIRS.warrior[1],MIRS.angel[1]]
+};
+function bandCast(k,live,near,bolt){
+  if(k==='wanted'){
+    const group=live.slice().sort((a,b)=>b.hp-a.hp).slice(0,5);
+    for(const e of group)e.mark=e.wanted=true;
+    toast('Wanted · '+group.length+' bounties placed');
+  }else if(k==='cave'){
+    for(const e of live){
+      e.armor=Math.max(0,e.armor-6);
+      if(!e.imm)e.stun=Math.max(e.stun,e.cost>1?1:2);
+    }
+    toast('Cave In · armor cracked');
+  }else if(k==='undertow'){
+    for(const e of live){
+      e.soaked=6;
+      if(!e.imm){e.d=Math.max(0,e.d-(e.cost>1?26:82));e.at=false;Object.assign(e,posAt(e.R,e.d));}
+    }
+    toast('Undertow · soaked for 6s');
+  }else if(k==='mammoth'){
+    for(const e of near(8)){
+      if(!e.imm){e.chill=Math.min(e.chill,.4);e.chillT=4;e.stun=Math.max(e.stun,e.cost>1?.6:1.4);}
+      bolt(e,85+12*G.wave,0xb0edff);
+    }
+  }else return false;
+  return true;
+}
+const charmFrames=Object.values(MIRS).flat();
+function miracleIcon(id,power){
+  const frame=charmFrames.indexOf(power);
+  return frame>=0?frame:{outlaw:8,deep:10,tideborn:1,frostfang:3}[id];
+}
+const mirs=()=>bandPowers[G?.cfg?.faction]||MIRS[(G&&G.cfg&&G.cfg.side)||'angel']||MIRS.angel;
+function miracle(i){if(G.pick||G.result)return;const M=mirs()[i];if(!M||G.cfg.raid||G.menu||G.over||!G.mir||G.mir[i]>0)return;const live=G.enemies.filter(e=>!e.dead),near=n=>live.slice().sort((a,b)=>(a.R.total-a.d)-(b.R.total-b.d)).slice(0,n),k=M[0],need=['wanted','cave','undertow','mammoth','smite','volley','hellfire','terror','orbital','emp','frost'].includes(k);
   if(need&&!live.length){toast('Nothing to strike yet.');return;}G.mir[i]=M[4]*Math.pow(.8,bl('zeal'));sfx('chime');const bolt=(e,dmg,col)=>{zap(e.x,e.y,420,e.x,e.y,e.size*1.4,col);G.fx.push({x:e.x,y:e.y,r:46,t:0,dur:.4,col,fill:true});hurt(e,dmg,'miracle');};
+  if(bandCast(k,live,near,bolt)){saveRun();return;}
   if(k==='smite')for(const e of near(5)){if(!e.imm)e.stun=Math.max(e.stun,1);bolt(e,(110+16*G.wave)*(e.cost>1?1.5:1),0xfff2b0);}
   else if(k==='volley')for(const e of near(8))bolt(e,(75+11*G.wave)*soft(e),0xe8c89a);
   else if(k==='orbital')for(const e of live.slice().sort((a,b)=>b.hp-a.hp).slice(0,2))bolt(e,420+44*G.wave,0x7fe8ff);
@@ -1626,12 +1802,126 @@ function miracle(i){if(G.pick||G.result)return;const M=mirs()[i];if(!M||G.cfg.ra
   else{G.lives=Math.min(G.capHp,G.lives+G.maxHp*.2);G.fx.push({glow:true,x:SP.x,y:SP.y,h:70,r:240,col:0xffe9a8,t:0,dur:.9});}
   saveRun();
 }
-let mirKey='';function mirUI(){if(!G||!G.mir)return;$('miracles').style.display=G.cfg.raid?'none':'';const sd=G.cfg.side||'angel',k=sd+G.mir.map(v=>Math.ceil(v)).join()+(G.menu?'m':'');if(k===mirKey)return;mirKey=k;const el=$('miracles');if(el.dataset.side!==sd){el.dataset.side=sd;el.innerHTML=tx(mirs().map((M,i)=>'<button type="button" data-act="mir'+i+'" title="'+M[2]+': '+M[3]+'">'+(icon(['charms',Object.keys(MIRS).indexOf(sd)*3+i],34)||M[1])+'<b></b><small>'+M[2]+'</small></button>').join(''),sd);}
+let mirKey='';function mirUI(){if(!G||!G.mir)return;$('miracles').style.display=G.cfg.raid?'none':'';const sd=G.cfg.side||'angel',id=factionOf(G.cfg),k=id+G.mir.map(v=>Math.ceil(v)).join()+(G.menu?'m':'');if(k===mirKey)return;mirKey=k;const el=$('miracles');if(el.dataset.side!==id){el.dataset.side=id;el.innerHTML=tx(mirs().map((M,i)=>'<button type="button" data-act="mir'+i+'" title="'+M[2]+': '+M[3]+'">'+(icon(['charms',miracleIcon(id,M)],34)||M[1])+'<b></b><small>'+M[2]+'</small></button>').join(''),sd);}
   [...el.children].forEach((b,i)=>{const v=Math.ceil(G.mir[i]);b.disabled=v>0;b.querySelector('b').textContent=v>0?v:'';});}
 /* Companions: a small friend who follows your character in the lobby and lends a hand in battle. */
 const PETS={wisp:['Wisp','A drifting light. Devils drop 10% more gold.',600,0xffe9a8],owl:['Owl','A sharp-eyed owl. Towers reach 6% further.',1800,0xb08a5a],drake:['Drakeling','A tiny dragon. The Spire’s bolt hits 40% harder.',4000,0xe04a3a]};
 const pet=k=>G&&G.cfg&&G.cfg.pet===k;
+Object.assign(PETS,{
+  ray:['Cloud Ray','Rides the wind. Towers fire 4% faster.',0,0x54e3da],
+  moth:['Ember Moth','Smolders by the forge. Towers deal 7% more damage.',950,0xff9955],
+  hare:['Snow Hare','Guards the Spire. Start with 120 extra health.',2200,0xbdd9ff]
+});
+const Lodge=(()=>{
+  const talents={
+    ray:['Slipstream','Push ordinary attackers back 32 steps.'],
+    moth:['Firefly','Burn enemies for 3 seconds.'],
+    hare:['Snowfall','Chill enemies for 3 seconds.'],
+    wisp:['Treasure','Find 20 extra gold.'],
+    owl:['Night watch','Expose enemies for 20% extra damage for 4 seconds.'],
+    drake:['Dragonheart','Mend 6% of the Spire’s health.']
+  };
+  const thresholds=[0,5,12,24,40];
+  const xp=k=>Math.min(40,Math.max(0,SAVE.bond?.[k]?.xp|0));
+  const rank=k=>thresholds.filter(x=>x<=xp(k)).length;
+  function gain(k,n){
+    const before=rank(k),value=xp(k);
+    SAVE.bond??={};
+    (SAVE.bond[k]??={}).xp=Math.min(40,value+n);
+    if(before<rank(k))toast(PETS[k][0]+' · bond level '+rank(k));
+    store();
+  }
+  function care(k,action){
+    if(!Object.hasOwn(PETS,k)||G.cfg.sandbox||lesson?.saved)return;
+    const [name,,price]=PETS[k];
+    if(action==='feed'){
+      if(!SAVE.pets[k]||xp(k)>=40||SAVE.bond?.[k]?.fed===dayKey())return;
+      SAVE.bond??={};(SAVE.bond[k]??={}).fed=dayKey();gain(k,2);
+    }else if(action==='equip'){
+      if(!SAVE.pets[k]){
+        if(price>SAVE.coins)return;
+        SAVE.coins-=price;SAVE.pets[k]=1;
+      }
+      SAVE.pet=SAVE.pet===k?'':k;store();hubHero();
+    }else return;
+    sfx('chime');
+  }
+  function train(){
+    const k=G.cfg.pet;
+    if(!k||!SAVE.pets[k]||!Strategy.campaign(G.cfg)||G.wave>LV.waves||xp(k)>=40)return;
+    // A resumed end-of-wave checkpoint cannot earn the same bond twice.
+    const token=G.cfg.seed+'/'+LV.n+'/'+G.wave;
+    if(SAVE.bond?.[k]?.last===token)return;
+    SAVE.bond??={};(SAVE.bond[k]??={}).last=token;gain(k,1);
+  }
+  const threshold=()=>16-(G.cfg.petLevel||1);
+  function trigger(){
+    const k=G.cfg.pet;
+    if(!talents[k]||lesson?.saved||G.cfg.raid||G.cfg.weekly)return;
+    if((G.petCharge=(G.petCharge||0)+1)<threshold())return;
+    G.petCharge=0;
+    if(k==='wisp')G.gold+=20;
+    if(k==='drake')G.lives=Math.min(G.capHp,G.lives+G.maxHp*.06);
+    for(const e of G.enemies){
+      if(e.dead)continue;
+      if(k==='ray'&&!e.imm&&e.cost<=1){e.at=false;e.d=Math.max(0,e.d-32);Object.assign(e,posAt(e.R,e.d));}
+      if(k==='hare'&&!e.imm){e.chill=Math.min(e.chill,.55);e.chillT=Math.max(e.chillT,3);}
+      if(k==='moth'){e.burn=Math.max(e.burn,14+G.wave*2);e.burnT=Math.max(e.burnT,3);e.burnBy='pet';}
+      if(k==='owl'){e.curse=Math.max(.2,e.curse||0);e.curseT=Math.max(4,e.curseT||0);}
+    }
+    G.fx.push({glow:true,x:SP.x,y:SP.y,h:68,r:210,col:PETS[k][3],t:0,dur:.8});
+    toast(PETS[k][0]+' · '+talents[k][0]);
+  }
+  function picture(k){
+    if(['wisp','owl','drake'].includes(k))return icon(petFrame(k),56);
+    const path={
+      ray:'M31 48 Q7 51 3 14 L23 23 Q32 8 41 23 L61 14 Q57 51 33 48 L30 62Z',
+      moth:'M31 23 C8 -4 -5 20 16 36 Q0 60 30 48 L32 58 L34 48 Q64 60 48 36 C69 20 56 -4 33 23Z',
+      hare:'M19 28 Q4 -9 23 5 L32 24 Q46 -15 52 10 L45 28 Q65 51 32 57 Q-1 51 19 28Z'
+    }[k];
+    return '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="'+path+'" fill="var(--c)" stroke="#faf5d7" stroke-width="1.8"/><path fill="#fff9" d="M20 41 Q32 34 44 41 Q33 54 20 41"/><g fill="#152843"><circle cx="25" cy="32" r="3"/><circle cx="39" cy="32" r="3"/></g></svg>';
+  }
+  function panel(){
+    const current=PETS[SAVE.pet]?.[0]||'None';
+    return '<div class="islandBook"><h3>Pet Lodge · '+Object.keys(PETS).filter(k=>SAVE.pets[k]).length+' / 6</h3>'+
+      '<p>Next defense · <b>'+current+'</b> · '+SAVE.coins.toLocaleString()+' coins. Call one companion to follow you around the island. A battle in progress keeps its pet and level.</p>'+
+      '<p>Clear a campaign wave for 1 bond or give a free daily treat for 2. Each level shortens the wait between automatic powers by one kill. Level 5 is the maximum.</p>'+
+      '<div class="awardGrid">'+['ray','wisp','moth','owl','hare','drake'].map(k=>{
+        const [name,desc,cost,color]=PETS[k],own=!!SAVE.pets[k],equipped=SAVE.pet===k;
+        const lv=rank(k),fed=SAVE.bond?.[k]?.fed===dayKey();
+        return '<article class="companion" style="--c:#'+color.toString(16)+'">'+
+          '<header>'+picture(k)+'<h4>'+name+'</h4></header><p>'+desc+'</p>'+
+          '<p><b>'+talents[k][0]+' · every '+(16-lv)+' kills</b><br>'+talents[k][1]+'</p>'+
+          (own?'<span>Level '+lv+' · '+(lv<5?xp(k)+' / '+thresholds[lv]+' bond':'Max bond')+'</span><progress aria-label="Bond" value="'+xp(k)+'" max="'+(thresholds[lv]||40)+'"></progress>':'')+
+          '<button class="btn" data-care="equip" data-id="'+k+'" aria-pressed="'+equipped+'" '+(!own&&cost>SAVE.coins?'disabled':'')+'>'+
+          (equipped?'✓ Called · rest':own?'Call pet':cost?'Adopt · '+cost+' coins':'Adopt free')+'</button>'+
+          (own&&lv<5?'<button class="btn" data-care="feed" data-id="'+k+'" '+(fed?'disabled':'')+'>'+(fed?'Fed today':'Treat · +2 bond')+'</button>':'')+'</article>';
+      }).join('')+'</div></div>';
+  }
+  return {rank,train,trigger,panel,care,threshold,talents};
+})();
+function flyingPet(id){
+  const g=new THREE.Group(),c=PETS[id][3],snow=0xe5f9ff,ink=0x102039;
+  const oval=(x,y,z,sx,sy,sz,color,tilt=0)=>{const m=part(sph(1,12,8),color,x,y,z,0,0,tilt,sx,sy,sz);g.add(m);return m;};
+  const ray=id==='ray',hare=id==='hare';
+  oval(0,0,0,ray?4:2.4,ray?1.1:1.8,ray?2.9:1.7,c);
+  oval(1.8,.2,0,1.6,ray?1:1.75,1.65,hare?snow:c);
+  const wings=[];
+  for(const d of [-1,1]){
+    oval(3,.55,d*.92,.35,.42,.31,ink);oval(3.2,.73,d*.96,.15,.15,.15,snow);
+    if(hare){oval(1.2,2.5,d*.86,.6,2.25,.47,c,.42);oval(1.55,2.7,d*.86,.34,1.65,.31,0xffbddb,.42);}
+    const w=new THREE.Group();g.add(w);w.position.set(0,0,d*1.2);
+    const fin=part(sph(1,11,8),hare?snow:c,0,0,d*2,0,d*.28,0,ray?2.65:1.9,ray?.48:.65,hare?2.2:3.6);
+    w.add(fin);w.add(part(sph(1,8,6),ray?0x136895:hare?0x95caff:0x762938,-.2,.5,d*2.9,0,0,0,.85,.17,.88));
+    w.userData.fold=d*.21;wings.push(w);
+    if(id==='moth')oval(-1.85,-.45,d*2,1.6,1,1.8,0xffc250);
+  }
+  if(ray)g.add(part(cone(.65,7,6),0x268faf,-5,0,0,0,0,Math.PI/2));
+  else oval(-2,0,0,1,1,1,hare?snow:0xffde83);
+  g.userData.wings=wings;g.position.set(-3,30,-9);return g;
+}
 function petMesh(id){
+  if(['ray','moth','hare'].includes(id))return flyingPet(id);
   const g=new THREE.Group(),c=PETS[id][3];if(id==='wisp'){g.add(part(sph(2.2,10,8),glow(new THREE.Color(c).multiplyScalar(.85).getHex()),0,0,0));g.add(spr(c,14,0,0,0,.5));for(const z of[-1,1])g.add(part(cone(1.2,4,4),0xffffff,-1,0,z*2.6,z*1.2,0,.4));}
   else if(id==='owl'){g.add(part(sph(2.6,10,8),c,0,0,0,0,0,0,1,1.25,1));g.add(part(sph(2,10,8),c,.4,3.2,0));g.add(part(sph(1.6,8,6),0xe8d8b8,1.1,-.3,0,0,0,0,.6,1.2,1));for(const z of[-1,1]){g.add(part(sph(.75,8,6),0xfff2b0,1.9,3.5,z*.85,0,0,0,.5,1,1));g.add(part(sph(.35,6,5),0x14101e,2.2,3.5,z*.85));g.add(part(cone(.5,1.5,4),c,0,5.1,z*1.1));g.add(part(sph(2.2,8,6),0x7a5a3a,-.4,0,z*2.6,0,0,0,.6,1.1,.4));}g.add(part(cone(.45,1,4),0xd8a83a,2.4,2.9,0,0,0,-Math.PI/2));}
   else{g.add(part(sph(2.2,10,8),c,0,0,0,0,0,0,1.5,1,1));g.add(part(sph(1.5,8,6),c,3,1.6,0));g.add(part(cone(.9,2.4,5),c,4.5,1.3,0,0,0,-Math.PI/2));g.add(part(cyl(.9,.2,5,5),c,-4,-.6,0,0,0,1.2));g.add(part(cone(.8,1.6,3),0xffc24a,-6.3,-1.6,0,0,0,1.6));for(const z of[-1,1]){g.add(part(sph(.3,5,4),glow(0xffe36a),3.9,2.1,z*.7));g.add(part(cone(.3,1.2,4),0xf0e2c8,2.6,3.1,z*.6));g.add(part(cone(3.2,5.5,3),0x8a1a1a,-.6,2,z*2.8,z*1.1,0,.3,1,1,.25));}for(let i=0;i<4;i++)g.add(part(cone(.4,1.1,4),0x8a1a1a,-1.5+i*1,2.2,0));}
@@ -1656,13 +1946,13 @@ const boonLv=k=>(SAVE.boon[k]||0),bn=k=>((G&&G.cfg&&G.cfg.boon)||{})[k]||0,deckM
    The daily gift is a seven-day run of coins, one claim per day. */
 const GIFTS=[50,75,100,125,150,200,400];
 const QK={kill:['☠',n=>'Slay '+n+' devils'],killT:['⚔',(n,q)=>'Slay '+n+' devils with the '+T[q.t].name],boss:['♛',n=>'Slay '+n+' bosses'],
-  wave:['≋',(n,q)=>'Clear '+n+' waves'+(q.side?' fighting as the '+SIDES[q.side].name:q.lv!=null?' on '+LEVELS[q.lv].name:'')],clean:['♥',n=>'Clear '+n+' waves with the Spire unharmed'],
+  wave:['≋',(n,q)=>'Clear '+n+' waves'+(q.side?' fighting as the '+FACTIONS[q.side].name:q.lv!=null?' on '+LEVELS[q.lv].name:'')],clean:['♥',n=>'Clear '+n+' waves with the Spire unharmed'],
   build:['♜',n=>'Raise '+n+' towers'],up:['▲',n=>'Buy '+n+' upgrades'],gold:['◆',n=>'Earn '+n.toLocaleString()+' gold in battle'],win:['⚑',(n,q)=>'Win a battle on '+LEVELS[q.lv].name]};
 const dKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),dayKey=()=>dKey(new Date()),weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dKey(d);},giftReady=()=>SAVE.gift.day!==dayKey();
 function qGen(big,avoid){const m=big?3:1,R=a=>a[Math.random()*a.length|0],own=Object.keys(SAVE.owned).filter(t=>['archer','lance','censer','halo'].includes(T[t].kind));
   const k=R(['kill','killT','wave','clean','build','up','gold'].concat(big?['boss','win']:[]).filter(k=>!avoid.includes(k))),q={k,p:0,got:0};
   if(k==='kill')q.n=R([30,45,60])*m;else if(k==='killT'){q.t=R(own)||'archer';q.n=R([12,18,25])*m;}else if(k==='boss')q.n=3;
-  else if(k==='wave'){q.n=R([8,12,15])*m;const v=Math.random();if(v<.33)q.side=R(Object.keys(SIDES).filter(sideOpen));else if(v<.6&&SAVE.lv>0)q.lv=Math.random()*(SAVE.lv+1)|0;}
+  else if(k==='wave'){q.n=R([8,12,15])*m;const v=Math.random();if(v<.33)q.side=R(Object.keys(FACTIONS).filter(sideOpen));else if(v<.6&&SAVE.lv>0)q.lv=Math.random()*(SAVE.lv+1)|0;}
   else if(k==='clean')q.n=R([2,3,4])*m;else if(k==='build'||k==='up')q.n=R([8,12])*m;else if(k==='gold')q.n=R([800,1200,1600])*m;else{q.n=1;q.lv=Math.random()*(SAVE.lv+1)|0;}
   q.r=big?R([250,300,350,400]):R([60,70,80,90]);return q;}
 function qSync(){const Q=SAVE.q,dk=dayKey(),wk=weekKey(),ok=q=>q&&QK[q.k]&&q.n>0&&(q.k!=='killT'||T[q.t])&&(q.lv==null||LEVELS[q.lv]);let ch=false;
@@ -1673,7 +1963,7 @@ function qSync(){const Q=SAVE.q,dk=dayKey(),wk=weekKey(),ok=q=>q&&QK[q.k]&&q.n>0
     q.side='angel';ch=true;
   }
   if(ch)store();}
-function qev(k,n,t){if(lesson&&lesson.saved)return;if(SAVE.q.day!==dayKey())qSync();let fin='';for(const q of SAVE.q.daily.concat(SAVE.q.weekly)){if(q.k!==k||q.p>=q.n)continue;if(q.t&&q.t!==t)continue;if(q.side&&q.side!==G.cfg.side)continue;if(q.lv!=null&&q.lv!==LV.n)continue;
+function qev(k,n,t){if(lesson?.saved||G?.cfg?.sandbox)return;if(SAVE.q.day!==dayKey())qSync();let fin='';for(const q of SAVE.q.daily.concat(SAVE.q.weekly)){if(q.k!==k||q.p>=q.n)continue;if(q.t&&q.t!==t)continue;if(q.side&&q.side!==factionOf(G.cfg))continue;if(q.lv!=null&&q.lv!==LV.n)continue;
     q.p=Math.min(q.n,q.p+n);if(q.p>=q.n)fin=QK[q.k][1](q.n,q);}
   if(fin){store();toast('Quest complete: '+fin.replace('&#101;','e')+' · claim it at the Task Board');}}
 const TFLOOR=[40,60,90,130,400],towerFloor=()=>SAVE.tower.day===dayKey()?SAVE.tower.floor:0;
@@ -1803,9 +2093,9 @@ let G,uid=1,best=0;
 try{best=+localStorage.getItem('hallowgate.best')||0;}catch(e){}
 
 /* ---------- game rules ---------- */
-function stats(tw,side){side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({},d.base),ps=paths(tw.t,side);pwOf(tw.t,side)[2](s);
+function stats(tw,side){const band=BANDS[(side?SAVE:G.cfg).faction];side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({},d.base),ps=paths(tw.t,side);pwOf(tw.t,side)[2](s);
   /* the sides differ as a whole too: angels see further, devils hit harder */
-  {const S=SIDES[side]||SIDES.angel,dm=S.d*(side==='warrior'&&G.cfg&&G.cfg.side==='warrior'?1+Math.min(.3,.03*(G.active?G.wave-1:G.wave)):1);if(s.dmg)s.dmg*=dm;if(s.aura)s.aura*=dm;s.range=Math.round(s.range*S.r);if(S.h&&s.rate)s.rate/=1+S.h;}
+  {const S=band||SIDES[side]||SIDES.angel,dm=S.d*(!band&&side==='warrior'&&G.cfg&&G.cfg.side==='warrior'?1+Math.min(.3,.03*(G.active?G.wave-1:G.wave)):1);if(s.dmg)s.dmg*=dm;if(s.aura)s.aura*=dm;s.range=Math.round(s.range*S.r);if(S.h&&s.rate)s.rate/=1+S.h;}
   for(let p=0;p<NP;p++)for(let i=0;i<tw.up[p];i++)ps[p].tiers[i][3](s);
   if(tw.spec==='reach')s.range=Math.round(s.range*1.24);
   if(tw.spec==='power'){
@@ -1814,7 +2104,7 @@ function stats(tw,side){side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({}
   }
   if(G.cfg.perk==='hunt'&&d.kind==='archer')s.dmg*=1.2;
   if(bl('haste')&&s.rate)s.rate/=1+.1*bl('haste');if(bl('reach')||pet('owl'))s.range=Math.round(s.range*(1+.1*bl('reach')+(pet('owl')?.06:0)));
-  const m=(1+.1*(((G.cfg.stars||{})[tw.t]||1)-1))*(1+.1*bn('crews'))*(1+.12*bl('might'));if(m>1){if(s.dmg)s.dmg*=m;if(s.aura)s.aura*=m;if(s.income)s.income=Math.round(s.income*m);if(d.kind==='choir')s.range=Math.round(s.range*(1+(m-1)*.6));}return s;}
+  const m=(1+.1*(((G.cfg.stars||{})[tw.t]||1)-1))*(1+.1*bn('crews'))*(1+.12*bl('might'));if(m>1){if(s.dmg)s.dmg*=m;if(s.aura)s.aura*=m;if(s.income)s.income=Math.round(s.income*m);if(d.kind==='choir')s.range=Math.round(s.range*(1+(m-1)*.6));}return Strategy.modify(tw,s);}
 function mkTower(t,c,r,up,spent){return{id:uid++,t,k:T[t].kind,c,r,up:[0,1,2,3,4,5,6,7].map(i=>(up&&up[i])|0),spent:spent||T[t].cost,x:c*CS+30,y:r*CS+30,cd:0,ang:-Math.PI/2,pulse:0,ramp:0,last:null,tg:[],buff:1};}
 function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.soul+=tw.s.soul||0;tw.buff=1;tw.haste=1;tw.stead=G.cfg.side==='cyborg';tw.salvoOn=0;tw.top=(56+2*Math.min(6,tw.up.reduce((a,b)=>a+b,0)))*(1+.03*Math.min(12,tw.up.reduce((a,b)=>a+b,0)));if(tw.s.ward)G.ward=Math.max(G.ward,tw.s.ward);}
   {const kinds=new Set(G.towers.map(t=>t.t)).size;for(const sh of G.towers){const near=()=>G.towers.filter(t=>t!==sh&&(t.x-sh.x)**2+(t.y-sh.y)**2<=sh.s.range**2);if(sh.s.variety)sh.s.buff+=Math.min(.2,kinds*sh.s.variety);if(sh.s.phalanx)sh.s.buff+=Math.min(.24,near().length*sh.s.phalanx);if(sh.s.stead)near().forEach(t=>t.stead=true);if(sh.s.salvo)near().forEach(t=>t.salvoOn=Math.max(t.salvoOn,sh.s.salvo));}}
@@ -1825,7 +2115,7 @@ function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.s
 function canUp(tw,p){const n=tw.up[p];return n<3&&(n<2||tw.up.filter((v,i)=>i!==p&&v>2).length<2+bn('design'));}
 function fresh(s){finishScene();s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.children[0]);
   if(s.cfg&&s.cfg.level===undefined)s.cfg.level=5;const lvl=s.cfg?s.cfg.level:LV.n,sd=s.cfg?(SIDES[s.cfg.side]?s.cfg.side:'angel'):SIDE,turn=sd!==SIDE;SIDE=sd;if(turn&&scene)buildSpire();if(lvl!==LV.n)setLevel(lvl);else if(turn&&scene)buildIsland();
-  const cfg=s.cfg||{side:SIDE,level:LV.n,diff:'normal',deck:['archer','lance','censer','choir','halo','beam','shrine'],stars:{},perk:'none'},df=DIFF[cfg.diff]||DIFF.normal,bo=cfg.boon||{},maxHp=Math.round((df.spire+(cfg.perk==='hp'?300:0))*(1+.25*(bo.heart||0))*(cfg.daily==='glass'?.5:1));
+  const cfg=s.cfg||{side:SIDE,level:LV.n,diff:'normal',deck:['archer','lance','censer','choir','halo','beam','shrine'],stars:{},perk:'none'},df=DIFF[cfg.diff]||DIFF.normal,bo=cfg.boon||{},maxHp=Math.round((df.spire+(cfg.pet==='hare'?120:0)+(cfg.skills?.[2]?100:0)+(cfg.perk==='hp'?300:0))*(1+.25*(bo.heart||0))*(cfg.daily==='glass'?.5:1));
   G={cfg,df,maxHp,capHp:Math.round(maxHp*(bo.over?1.5:1)),menu:false,live:false,gold:s.gold??df.gold+LV.bonus+(cfg.perk==='gold'?150:0)+100*(bo.chest||0),lives:s.hp??maxHp,flashCd:0,spireCd:0,wave:s.wave??0,towers:[],enemies:[],shots:[],fx:[],queue:[],clock:0,active:false,
      speed:s.speed??1,auto:!!s.auto,paused:false,over:false,won:!!s.won,sel:null,build:'archer',hover:null,time:0,autoT:0};
   (s.towers||[{t:'archer',c:6,r:6}]).forEach(t=>{if(!T[t.t])return;if(PLAY.has(t.c+','+t.r)&&!PATH.has(t.c+','+t.r))G.towers.push(mkTower(t.t,t.c,t.r,t.up,t.spent));else G.gold+=t.spent||0;});
@@ -1837,6 +2127,7 @@ function fresh(s){finishScene();s=s||{};if(dyn)while(dyn.children.length)dyn.rem
   $('captain').innerHTML=portrait(cfg.hero,cfg.side,90)+'<div><b>'+captain.name+'</b><em>'+captain.title+'</em></div>';
   if(cfg.raid)setupRaid(s);
   restoreBattle(s.battle);
+  Strategy.begin(s);
   recalc();$('auto').checked=G.auto;$('overlay').hidden=true;infoKey='';if(scene)setHero(cfg.hero);shopKey='';}
 function towerAt(c,r){return G.towers.find(t=>t.c===c&&t.r===r);}
 function canBuild(c,r){return PLAY.has(c+','+r)&&!PATH.has(c+','+r)&&!towerAt(c,r);}
@@ -1918,6 +2209,7 @@ function raidBuy(k){
     G.alertLane=G.lane;G.alertTime=11;
     G.heat.fill(0);toast('Gate '+laneNames[G.lane]+' guarded · switch gates or send armor.');
   }
+  G.ledger.gates|=1<<G.lane;
   G.gold-=squad[1];G.sent+=squad[2];G.last=k;
   for(let i=0;i<squad[2];i++)G.queue.push({type:k,at:G.clock+.17*i,lane:G.lane});
   G.queue.sort((a,b)=>a.at-b.at);saveRun();
@@ -1960,6 +2252,7 @@ function raidEnd(won){
   let coins=0;
   if(won){
     coins=Math.round((60+25*LV.n)*DIFF[G.cfg.diff].coin);SAVE.coins+=coins;
+    if(G.ledger.gates===7)Strategy.unlock('raider');
     bump('raids');peak('raidlv',LV.n+1);store();checkTasks();sfx('chime');
   }else sfx('fall');
   show(won?'The Spire has fallen':'The Keeper held the Spire',
@@ -2052,8 +2345,8 @@ function planWave(w){
   if(G.preview?.wave===w)return G.preview;
   const rand=rng((G.cfg.seed+7919*w+LV.n*149)%2147483646+1);
   const queue=buildWave(w),groups=new Map(),start=Math.floor(rand()*8);
-  const gates=LV.gateA?.length?LV.gateA:null,count=gates?.length||8;
-  const lanes=Math.min(count,1+Math.floor((w+LV.shift)/3),5);
+  const gates=G.cfg.weekly?.angles||(LV.gateA?.length?LV.gateA:null),count=gates?.length||8;
+  const lanes=G.cfg.weekly?count:Math.min(count,1+Math.floor((w+LV.shift)/3),5);
   queue.forEach((q,i)=>{
     const lane=(start+Math.round((i%lanes)*count/lanes))%count;
     const a=gates?gates[lane]:lane*Math.PI/4;
@@ -2062,6 +2355,7 @@ function planWave(w){
     const ang=a+(rand()-.5)*.14,dist=Rad(ang)*.95;
     q.route=rift?{x:rift.x,y:rift.y}:{x:SP.x+Math.cos(ang)*dist,y:SP.y+Math.sin(ang)*dist};
     q.route.stop=rand()*8;
+    if(i===0&&G.goal?.kind==='scouts'&&w<=5)q.route.scout=true;
     const key=rift?'r'+rift.x+','+rift.y:'g'+lane;
     if(!groups.has(key)){
       const angle=rift?Math.atan2(rift.y-SP.y,rift.x-SP.x):a;
@@ -2079,7 +2373,7 @@ function forecast(){
     :plan.queue.some(q=>E[q.type].armor)?'Armor resists arrows. Use piercing shots.'
     :'Cover the center. A Tidecaller can slow a crowd for heavy shots.';
   return '<b>Wave '+plan.wave+'</b> · '+plan.groups.map(g=>g.label+' ×'+g.n).join(' · ')+
-    '<br>'+describe(plan.wave)+'<br>'+tip;
+    '<br>'+describe(plan.wave)+'<br>'+tip+Strategy.forecastNote(plan);
 }
 function dailyTowerRules(){
   const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
@@ -2112,15 +2406,15 @@ function record(source,damage,kill){
   line.damage+=damage;if(kill)line.kills++;
 }
 function battleSummary(){
-  for(const t of G.towers)record(t,0,false);
+  for(const t of G.towers){record(t,0,false);if(t.evo)G.report[t.id].evo=t.evo;}
   const rows=Object.values(G.report).sort((a,b)=>b.damage-a.damage);
   const fmt=x=>Math.round(x).toLocaleString();
   const total=rows.reduce((sum,r)=>[sum[0]+r.damage,sum[1]+r.kills],[0,0]);
-  const names={hero:heroOf(G.cfg.hero,SIDE,true).name,spire:'Spire',miracle:'Miracles',terrain:'Island'};
+  const names={hero:heroOf(G.cfg.hero,SIDE,true).name,spire:'Spire',miracle:'Miracles',terrain:'Island',pet:PETS[G.cfg.pet]?.[0]||'Companion'};
   const head=G.cfg.raid?G.sent+' deployed · '+fmt(G.maxHp-G.lives)+' Spire damage':'';
   const title=(G.cfg.raid?'Keeper · ':'')+fmt(total[0])+' damage · '+total[1]+' kills';
   return head+'<details><summary>'+title+'</summary><table><thead><tr><th>Source</th><th>Damage</th><th>Kills</th></tr></thead><tbody>'+
-    rows.map(r=>'<tr><td>'+(names[r.type]||tx(T[r.type]?.name||'Tower',SIDE))+
+    rows.map(r=>'<tr><td>'+(r.evo||names[r.type]||tx(T[r.type]?.name||'Tower',SIDE))+
       (Number.isInteger(r.c)?' · '+String.fromCharCode(65+r.c)+(r.r+1):'')+
       '</td><td>'+fmt(r.damage)+'</td><td>'+r.kills+'</td></tr>').join('')+'</tbody></table></details>';
 }
@@ -2211,8 +2505,550 @@ function heroStep(dt){
   }
 }
 
+// Island strategy. All state lives in the existing profile or a battle checkpoint.
+// No dependencies on the model loader, camera, rig or animation systems.
+// The device clock needs no permission. Weather is opt-in per play session.
+// Exact location is rounded immediately. No coordinates go in storage or saves.
+const LocalSky=(()=>{
+  let position=null,forecast=null,request=0,refreshAt=0,controller=null;
+  let status='Local weather is off.',pending=false;
+  function phase(now,weather){
+    const t=now.getTime()/1000,day=new Date(now);
+    day.setHours(6,0,0,0);
+    const rise=weather?.rise??day.getTime()/1000;
+    day.setHours(18,0,0,0);
+    const set=weather?.set??day.getTime()/1000;
+    if(t<rise-2100||t>set+2100)return 'night';
+    if(t<rise+3300)return 'dawn';
+    return t<set-3300?'day':'dusk';
+  }
+  function condition(code){
+    if(code>=95)return 'storm';
+    if(code>=85||code>=71&&code<=77||code===56||code===57||code===66||code===67)return 'snow';
+    if(code>=51)return 'rain';
+    if(code>=45)return 'fog';
+    if(code>=2)return 'clouds';
+    return 'clear';
+  }
+  function parse(data){
+    const code=data?.current?.weather_code;
+    if(!Number.isInteger(code)||code<0||code>99)throw Error('No weather code');
+    const rise=data.daily?.sunrise?.[0],set=data.daily?.sunset?.[0];
+    return {kind:condition(code),received:Date.now(),...(Number.isFinite(rise)&&set>rise?{rise,set}:{})};
+  }
+  function paint(){
+    if(forecast&&Date.now()-forecast.received>45*60000)forecast=null;
+    const root=document.documentElement,period=phase(new Date(),forecast);
+    root.dataset.light=period;root.dataset.weather=forecast?.kind||'local';
+    const readout=$('skyNow');
+    if(readout)readout.textContent=label();
+  }
+  function label(){
+    const p=phase(new Date(),forecast);
+    return p[0].toUpperCase()+p.slice(1)+(forecast?' · '+forecast.kind:'')+' · '+status;
+  }
+  function panel(){
+    return '<div class="islandBook"><h3>Island skies</h3><article><h4 id="skyNow" aria-live="polite">'+label()+'</h4>'+
+      '<p>The sky follows the clock on this device. Local weather adds rain, snow, fog, cloud cover and storms. It also sets sunrise and sunset for your area. Battle rules stay the same.</p>'+
+      '<p>For this session, allow location to share an approximate area rounded to 0.1° with Open-Meteo. Weather refreshes every 20 minutes. Coordinates stay out of your saved game.</p>'+
+      '<button class="btn go" data-sky="'+(position||pending?'off':'on')+'">'+(position||pending?'Turn local weather off':'Use local weather')+'</button>'+
+      '<p>Weather data by <a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a></p></article></div>';
+  }
+  function sync(){
+    paint();
+    if(G?.menu&&LOB.open&&LOB.book==='sky')renderMenu();
+  }
+  function off(msg='Local weather is off.'){
+    request++;controller?.abort();controller=null;
+    status=msg;position=null;forecast=null;pending=false;sync();
+  }
+  async function refresh(){
+    if(!position||controller)return;
+    const current=request,job=controller=new AbortController();
+    const timer=setTimeout(()=>job.abort(),10000);
+    refreshAt=Date.now()+1200000;
+    try{
+      const url='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({...position,current:'weather_code',daily:'sunrise,sunset',forecast_days:'1',timeformat:'unixtime',timezone:'auto'});
+      const reply=await fetch(url,{signal:job.signal,referrerPolicy:'no-referrer',credentials:'omit'});
+      if(!reply.ok)throw Error('Weather unavailable');
+      const result=parse(await reply.json());
+      if(current!==request)return;
+      forecast=result;status='Updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+    }catch{
+      if(current!==request)return;
+      forecast=null;status='Weather unavailable. Using device time and retrying in 20 minutes.';
+    }finally{
+      clearTimeout(timer);
+      if(current===request){controller=null;pending=false;sync();}
+    }
+  }
+  function enable(){
+    if(position||pending)return;
+    const geo=navigator.geolocation;
+    if(!geo)return off('Location unavailable. Using device time.');
+    const token=++request;
+    status='Waiting for location…';pending=true;sync();
+    const denied=()=>{if(token===request)off('Location unavailable. Using device time.');};
+    try{
+      geo.getCurrentPosition(({coords})=>{
+        if(token!==request)return;
+        position={latitude:coords.latitude.toFixed(1),longitude:coords.longitude.toFixed(1)};
+        status='Checking weather…';paint();refresh();
+      },denied,{enableHighAccuracy:false,timeout:12000,maximumAge:1200000});
+    }catch{denied();}
+  }
+  function start(){
+    const tick=()=>{
+      if(document.hidden)return;
+      paint();
+      if(position&&Date.now()>=refreshAt)refresh();
+    };
+    paint();setInterval(tick,60000);document.addEventListener('visibilitychange',tick);
+  }
+  return {phase,condition,parse,panel,off,enable,start};
+})();
+
+const Strategy=(()=>{
+  const orders={near:'Nearest Spire',strong:'Strongest',fast:'Fastest',weak:'Weakest'};
+  const branches=[
+    ['Engineering',['Long sight','Towers reach 6% farther.'],['Clockwork','Towers fire 7% faster.'],['Siegebreaker','Towers deal 20% more damage to bosses.']],
+    ['Stewardship',['Trade winds','Start with 60 extra gold.'],['Toll house','Collect 15 extra gold after each wave.'],['Master smith','Evolutions cost 60 less gold.']],
+    ['Protection',['Stonework','Start with 100 more Spire health.'],['Restoration','Heal an extra 3% after each wave.'],['Bulwark','Reduce incoming Spire damage by 10%.']]
+  ];
+  const feats={
+    smith:['Starforger','Evolve a tower in a real defense.'],
+    guard:['Unbroken','Win a campaign island without taking Spire damage.'],
+    thrifty:['The Few','Win an island with at most five towers at any time.'],
+    rescue:['Harbor Light','Complete a bonus objective and win its island.'],
+    veteran:['Pathfinder','Clear three different campaign islands.'],
+    raider:['Gatecrasher','Win a raid after deploying through all three gates.'],
+    peak:['Warden’s End','Defeat the Daily Tower Warden.'],
+    straits:['Strait Runner','Clear the Twin Straits weekly challenge.'],
+    embers:['Ashwalker','Clear the Cinder Pass weekly challenge.'],
+    frost:['North Star','Clear the Polar Crown weekly challenge.']
+  };
+  const weeks=[
+    {name:'Twin Straits',lv:0,key:'straits',deck:['tide','solar','fan'],angles:[.25,Math.PI+.25],rule:'Two opposite entrances. No Archers.',boss:'boss'},
+    {name:'Cinder Pass',lv:1,key:'embers',deck:['archer','fan','solar'],angles:[.2,2.4,4.5],rule:'Three routes. No Tidecallers.',boss:'warden'},
+    {name:'Polar Crown',lv:2,key:'frost',deck:['archer','tide','solar'],angles:[.7,2.27,3.84,5.41],rule:'Four routes. No Wind Dancers.',boss:'fallen'}
+  ];
+  function weekPlan(key=weekKey()){
+    const [y,m,d]=key.split('-').map(Number),n=Math.floor(Date.UTC(y,m-1,d)/604800000);
+    return {...weeks[(n%3+3)%3],date:key,seed:1237*n};
+  }
+  function journal(){
+    if(!SAVE.journal){
+      const count=Math.min(LEVELS.length,Math.max(SAVE.lv||0,stv('lv')));
+      SAVE.journal={clears:Array.from({length:count},(_,i)=>i),bonus:[],learned:[0,0,0],titles:[],wear:'',week:''};
+    }
+    return SAVE.journal;
+  }
+  const points=()=>journal().clears.length-journal().learned.reduce((a,b)=>a+b,0);
+  function train(i){
+    if(i===-1)journal().learned=[0,0,0];
+    else if(branches[i]&&points()>0&&journal().learned[i]<3)journal().learned[i]++;
+    else return;
+    store();
+  }
+  function unlock(k){
+    if(G.cfg.sandbox||lesson?.saved||!feats[k]||journal().titles.includes(k))return;
+    journal().titles.push(k);
+    if(!journal().wear)journal().wear=k;
+    (G.notices??=[]).push('Title earned · '+feats[k][0]);
+    store();
+  }
+  function campaign(cfg){
+    return !(cfg.raid||cfg.daily||cfg.tower||cfg.weekly||cfg.sandbox||lesson?.saved);
+  }
+  // Freeze learned skills at the start of a new campaign battle.
+  function prepare(cfg){
+    cfg.skills=journal().learned.slice();
+    return cfg;
+  }
+  const skill=i=>G.cfg.skills?.[i]||0;
+  const cardSpot=t=>String.fromCharCode(65+t.c)+(t.r+1);
+  const rank=t=>t.up.some(Boolean);
+  const cost=()=>skill(1)>=3?100:160;
+  const recipes=[
+    ['archer','fan','Gale Archer','Fires two extra arrows per volley.',s=>{s.multi=(s.multi||1)+2;}],
+    ['solar','tide','Glacier Lance','Double-width shots chill and shatter enemies.',s=>{s.width*=2;s.chill=.50;s.shatter=(s.shatter||0)+.35;}],
+    ['fan','solar','Sunstorm','Piercing flames sweep a wider arc.',s=>{s.arcWidth+=65;s.pierce=true;s.burn=(s.burn||0)+16;}],
+    ['tide','archer','Tempest Well','Faster pulses stun and reach farther.',s=>{s.rate*=.62;s.range+=32;s.stun=Math.max(s.stun||0,.36);}],
+    ['frost','flame','Frostfire','Chilling arrows ignite two more targets.',s=>{s.burn=(s.burn||0)+26;s.multi=(s.multi||1)+2;}],
+    ['beam','storm','Prism Beacon','Two more beams pierce armor.',s=>{s.beams+=2;s.pierce=true;}]
+  ];
+  function recipe(t){return recipes.find(r=>r[0]===t.t);}
+  function donor(t,id){
+    const r=recipe(t);
+    if(!r||t.evo||!rank(t))return null;
+    return G.towers.filter(u=>u.t===r[1]&&!u.evo&&rank(u)&&(!id||u.id===id))
+      .sort((a,b)=>a.spent-b.spent||a.id-b.id)[0];
+  }
+  function evolve(id){
+    const t=G.sel;
+    if(!t||!G.towers.includes(t)||G.cfg.raid||G.active||G.pick||G.over||G.result||G.gold<cost())return false;
+    const u=donor(t,id);if(!u||u.id!==id)return false;
+    t.spent+=u.spent+cost();G.gold-=cost();t.evo=recipe(t)[2];
+    G.towers.splice(G.towers.indexOf(u),1);drop(u);
+    recalc();infoKey='';unlock('smith');saveRun();
+    toast(t.evo+' awakened · '+recipe(t)[3]);return true;
+  }
+  function modify(t,s){
+    if(pet('ray')&&s.rate)s.rate/=1.04;
+    if(pet('moth')&&s.dmg)s.dmg*=1.07;
+    if(skill(0)>0)s.range=Math.round(s.range*1.06);
+    if(skill(0)>1&&s.rate)s.rate/=1.07;
+    if(t.evo&&recipe(t)){recipe(t)[4](s);if(s.dmg)s.dmg*=1.55;}
+    return s;
+  }
+  function prioritize(a,order){
+    const value=order==='strong'?e=>-e.hp:order==='weak'?e=>e.hp:order==='fast'?e=>-e.spd*e.slow:e=>e.R.total-e.d;
+    return a.sort((x,y)=>value(x)-value(y)||(x.R.total-x.d)-(y.R.total-y.d));
+  }
+  const canAim=t=>!['shrine','pulse','choir'].includes(t.k);
+  function towerMenu(t){
+    const r=recipe(t),u=donor(t),current=t.order||(t.s.strong?'strong':'near');
+    const modes=canAim(t)?'<div class="priority" role="group" aria-label="Target priority">'+
+      Object.entries(orders).map(([key,label])=>'<button type="button" data-act="aim-'+key+'" aria-pressed="'+(current===key)+'">'+label+'</button>').join('')+'</div>':'';
+    if(!r)return modes;
+    if(t.evo)return modes+'<p class="evoNote"><b>✦ '+r[2]+'</b> · '+r[3]+'</p>';
+    const label=G.active?'Available between waves.':!rank(t)?'Upgrade this tower first.':!u?'Build and upgrade a '+T[r[1]].name+'.':'';
+    return modes+'<div class="evoNote"><b>✦ '+r[2]+'</b> · '+r[3]+'<br>'+
+      (label?label:'<button type="button" class="btn" data-act="evolve-'+u.id+'" '+(G.gold<cost()?'disabled':'')+'>Consume '+T[u.t].name+' '+cardSpot(u)+' · '+cost()+' gold</button>')+'</div>';
+  }
+  function order(key){
+    if(!G.sel||!canAim(G.sel)||!Object.hasOwn(orders,key)||G.cfg.raid||G.over||G.result||G.pick)return;
+    G.sel.order=key;infoKey='';saveRun();
+  }
+  function objective(){
+    const kind=['rescue','wards','scouts','rescue','scouts','wards','rescue','wards','scouts','wards'][LV.n];
+    const spots=[];
+    if(kind==='rescue'){
+      for(const sign of [-1,1]){
+        const choices=[...PLAY].map(k=>k.split(',').map(Number)).filter(([c,r])=>canBuild(c,r)&&sign*(c-7)>0);
+        choices.sort(([c,r],[x,y])=>Math.hypot(c-7-sign*2,r-7-sign)-Math.hypot(x-7-sign*2,y-7-sign));
+        const [c,r]=choices[0];spots.push({c,r,safe:false});
+      }
+    }
+    return {kind,spots,status:'open',west:3,east:3,count:0};
+  }
+  function begin(s){
+    const a=G.cfg;
+    G.ledger??={hits:{},high:G.towers.length,gates:0,partial:!!(s.wave||s.battle)};
+    if(campaign(a)&&!s.battle&&!s.wave)G.goal=objective();
+    if(a.sandbox)G.gold=Infinity;
+    if(!s.towers&&skill(1))G.gold+=60;
+  }
+  function goalText(o=G.goal){
+    if(!o)return '';
+    if(o.status==='done')return 'Objective secured · win the island';
+    if(o.status==='lost')return 'Bonus missed · keep defending the Spire';
+    if(o.kind==='wards')return 'Guard both wards through wave 6 · West '+o.west+'/3 · East '+o.east+'/3';
+    if(o.kind==='scouts')return 'Stop marked scouts before halfway · '+o.count+'/3 by wave 5';
+    return 'Rescue both villages by wave 5 · build on '+o.spots.map(t=>cardSpot(t)+(t.safe?' ✓':'')).join(' and ');
+  }
+  function settle(ok){
+    G.goal.status=ok?'done':'lost';infoKey='';toast(goalText());
+  }
+  function built(){
+    G.ledger.high=Math.max(G.ledger.high,G.towers.length);
+    const o=G.goal;if(o?.status!=='open'||o.kind!=='rescue')return;
+    for(const p of o.spots)if(towerAt(p.c,p.r))p.safe=true;
+    if(o.spots.every(p=>p.safe))settle(true);
+  }
+  function spawnTag(e,route){
+    if(route?.scout)e.scout=true;
+    if(G.cfg.raid)return;
+    if(e.type==='boss')e.shell=2.5;
+    if(e.type==='warden'||e.type==='fallen')e.cast=4;
+  }
+  function intercept(e){
+    const o=G.goal;
+    if(o?.status==='open'&&e.scout&&e.d<e.R.total*.5&&++o.count>=3)settle(true);
+  }
+  function approach(e){
+    const a=Math.atan2(e.R.sy-SP.y,e.R.sx-SP.x);
+    return G.cfg.raid?'Gate '+laneNames[e.lane]:compass[(8+Math.round(a*4/Math.PI))%8]+(Math.hypot(e.R.sx-SP.x,e.R.sy-SP.y)<LV.r*.69?' rift':'');
+  }
+  function breach(e,amount){
+    if(amount<=0)return;
+    const route=approach(e),key=e.type+'|'+route;
+    const row=G.ledger.hits[key]??={type:e.type,route,count:0,loss:0,wave:G.wave};
+    if(!e.counted){e.counted=true;row.count++;}
+    row.loss+=amount;
+  }
+  function analysis(){
+    const rows=Object.values(G.ledger.hits).sort((a,b)=>b.loss-a.loss);
+    const notices=(G.notices||[]).map(n=>'<p class="rewardLine">'+n+'</p>').join('');
+    const bonus=G.goal?'<p>'+ (G.goal.status==='done'?'Bonus objective completed':G.goal.status==='lost'?'Bonus objective missed':'Bonus objective unfinished')+'</p>':'';
+    const title=G.cfg.raid?'Breach report':'Spire damage';
+    const top=rows[0],body=top?'<details class="breach"><summary>'+title+' · '+top.route+' led with '+Math.ceil(top.loss)+' damage</summary>'+
+      '<table><thead><tr><th>Attackers</th><th>From</th><th>HP lost</th></tr></thead><tbody>'+
+      rows.map(r=>'<tr><td>'+r.count+' × '+ename(r.type,SIDE)+'</td><td>'+r.route+'</td><td>'+Math.ceil(r.loss)+'</td></tr>').join('')+'</tbody></table>'+
+      '<p>'+(G.cfg.raid?'Press the '+top.route.slice(-1)+' approach while its defenses are weak.':'Reinforce '+top.route+' with '+(E[top.type].armor?'piercing shots.':E[top.type].spd>=50?'fast shots or slows.':'a second line of towers.'))+'</p></details>':
+      '<p>'+(G.cfg.raid?'No squad damaged the Spire.':'No breach damage recorded.')+'</p>';
+    return notices+bonus+body;
+  }
+  // Boss effects use existing combat statuses. The sandbox can summon all three.
+  const tells={boss:'Shell · half damage for 2.5s. Soak or chill to break it.',
+    warden:'Seal · disables the busiest tower. Stun the Warden during its warning.',
+    fallen:'Rift · summons two shades. Stun during the warning to close it.'};
+  function tactics(dt){
+    if(G.cfg.raid||!G.active||lesson?.saved)return;
+    for(const e of G.enemies){
+      if(e.dead)continue;
+      const o=G.goal;
+      if(o?.status==='open'&&o.kind==='wards'&&!e.passed&&e.d>=e.R.total*.72){
+        e.passed=true;
+        const side=e.R.sx<SP.x?'west':'east';
+        if(--o[side]<=0)settle(false);else infoKey='';
+      }
+      if(e.shell>0){
+        if(e.soaked>0||e.chillT>0){e.shell=0;toast('Shell broken');}
+        else e.shell-=dt;
+      }
+      if(!(e.cast>0))continue;
+      const prev=e.cast;e.cast-=dt;
+      if(prev>2&&e.cast<=2){
+        if(e.type==='warden'){
+          const top=G.towers.slice().sort((a,b)=>(G.report[b.id]?.damage||0)-(G.report[a.id]?.damage||0))[0];
+          e.marked=top?.id;
+        }
+        e.casting=true;
+      }
+      if(e.casting&&e.stun>0){e.casting=false;e.cast=9;toast('Spell interrupted');continue;}
+      if(e.cast>0)continue;
+      e.casting=false;e.cast=e.type==='fallen'?10:8;
+      if(e.type==='warden'){
+        const target=G.towers.find(t=>t.id===e.marked);
+        if(target){target.off=target.jammed=3;toast('Sealed · '+cardSpot(target)+' for 3s');}
+      }else{
+        for(const offset of [-1.2,1.2]){
+          const a=e.R.ang+offset,r=Rad(a)*.94;
+          G.queue.push({type:'shade',at:G.clock+.6,route:{x:SP.x+r*Math.cos(a),y:SP.y+r*Math.sin(a),stop:4}});
+        }
+        G.queue.sort((a,b)=>a.at-b.at);toast('Rift opened · two shades incoming');
+      }
+    }
+  }
+  function clearGoal(){
+    const o=G.goal;
+    if(o?.status!=='open')return;
+    if(o.kind==='wards'){if(G.wave>=6)settle(true);}
+    else if(G.wave>=5)settle(false);
+  }
+  function finishIsland(){
+    const j=journal();
+    if(!j.clears.includes(LV.n)){
+      j.clears.push(LV.n);(G.notices??=[]).push('+1 skill point · spend at the Gate');
+    }
+    if(j.clears.length>=3)unlock('veteran');
+    if(!G.ledger.partial&&!Object.keys(G.ledger.hits).length)unlock('guard');
+    if(!G.ledger.partial&&G.ledger.high<=5)unlock('thrifty');
+    if(G.goal?.status==='done'){
+      unlock('rescue');
+      if(!j.bonus.includes(LV.n)){j.bonus.push(LV.n);SAVE.coins+=150;(G.notices??=[]).push('Island bonus · +150 coins');}
+    }
+    store();
+  }
+  function weeklyFinish(){
+    const w=G.cfg.weekly;
+    if(!w||G.wave!==8)return false;
+    const j=journal(),pay=w.date===weekKey()&&j.week!==w.date;
+    if(pay){j.week=w.date;SAVE.coins+=400;unlock(w.key);store();}
+    G.over=G.won=true;saveRun();
+    show(w.name+' cleared',pay?'You earned 400 coins.':'This week’s reward is unavailable.',[['Back to the lobby','restart',true]]);
+    return true;
+  }
+  // The two practice and event modes use suspended sessions. Sandbox progress
+  // is disposable. The weekly checkpoint expires on the next local Monday.
+  const drills={swarm:['Swarm','imp',18,.4],armor:['Armor','knight',8,.95],rush:['Sprint','hound',12,.52],
+    shield:['Shell boss','boss',1,1],seal:['Warden','warden',1,1],rift:['Fallen One','fallen',1,1]};
+  function waveList(w){
+    const d=drills[G.cfg.drill];
+    if(G.cfg.sandbox&&d)return Array.from({length:d[2]},(_,i)=>({type:d[1],at:i*d[3]}));
+    return null;
+  }
+  function startSpecial(mode){
+    if(!G.menu||!['weekly','sandbox'].includes(mode))return;
+    const weekly=mode==='weekly',w=weekPlan();
+    if(weekly&&journal().week===w.date)return;
+    const resume=weekly&&eventProgress('weekly'),cfg=newCfg();
+    if(weekly)Object.assign(cfg,{weekly:w,date:w.date,seed:w.seed,level:w.lv,diff:'normal',
+      deck:w.deck.slice(),stars:{},pet:null,boon:{}});
+    else Object.assign(cfg,{sandbox:true,drill:'swarm',deck:TKEYS.filter(t=>SAVE.owned[t])});
+    const data=resume||{cfg,auto:false,speed:1,towers:weekly?[{t:w.deck[0],c:6,r:6}]:[]};
+    suspendRun();LOB.view=loadSession(mode,data);
+    G.build=G.cfg.deck[0];G.paused=false;saveRun();closeLobby();
+    toast(weekly?w.name+' · '+w.rule:'Sandbox · unlimited gold · no rewards');
+  }
+  function afterDrill(){
+    G.auto=false;G.autoT=0;G.lives=G.maxHp;G.hurt=false;
+    $('auto').checked=false;G.wave=0;G.preview=null;G.sel=null;G.drillFinished=true;
+    G.mir=[0,0,0];G.rallyT=0;G.nanoT=0;
+    for(const shot of G.shots)drop(shot);
+    G.shots=[];G.pools=[];infoKey='';
+    toast('Drill complete · open the report to compare towers');
+  }
+  function chooseDrill(key){
+    if(!G.cfg.sandbox||G.active||G.over||!Object.hasOwn(drills,key))return;
+    G.cfg.drill=key;G.preview=null;infoKey='';
+  }
+  function resetDrill(){
+    if(!G.cfg.sandbox||G.active||G.over)return;
+    for(const t of G.towers)drop(t);
+    G.towers=[];G.sel=null;recalc();infoKey='';
+  }
+  function beforeWave(){
+    if(!G.cfg.sandbox)return;
+    G.report={};G.ledger={hits:{},high:G.towers.length,gates:0};G.drillFinished=false;
+    for(const t of G.towers)Object.assign(t,{cd:0,off:0,jammed:0,n:0,last:null,ramp:0,gr:0,kills:0});
+    G.spireCd=0;G.petCharge=0;
+  }
+  function forecastNote(plan){
+    const special=[...new Set(plan.queue.map(q=>tells[q.type]).filter(Boolean))];
+    if(G.goal?.status==='open'&&G.goal.kind==='wards')special.push('A ward loses one charge when an enemy passes the 72% mark on its side.');
+    if(PETS[G.cfg.pet])special.push(PETS[G.cfg.pet][0]+' · '+Lodge.talents[G.cfg.pet][0]+' in '+(Lodge.threshold()-(G.petCharge||0))+' kills.');
+    return special.length?'<br>'+special.join('<br>'):'';
+  }
+  function skillPanel(){
+    const j=journal();
+    return '<div class="islandBook"><h3>Campaign skills · '+points()+' available</h3>'+
+      '<p>Earn one point for each island you clear for the first time. Skills apply to your next new campaign defense. Each branch unlocks in order.</p>'+
+      '<div class="skillGrid">'+branches.map(([name,...nodes],i)=>'<article><h4>'+name+'</h4>'+
+        nodes.map(([title,body],k)=>'<button type="button" class="lessonNode" data-learn="'+i+'" '+
+          (k!==j.learned[i]||!points()?'disabled':'')+'><b>'+(k<j.learned[i]?'✓ ':k+1+' · ')+title+'</b><span>'+body+'</span><em>'+
+          (k<j.learned[i]?'Learned':k>j.learned[i]?'Requires '+nodes[k-1][0]:points()?'Spend 1 point':'Need 1 point')+'</em></button>').join('')+'</article>').join('')+
+      '</div><button type="button" class="btn" data-learn="-1" '+(j.learned.some(Boolean)?'':'disabled')+'>Refund all points · free</button></div>';
+  }
+  function titlePanel(){
+    const j=journal();
+    return '<div class="islandBook"><h3>Achievements · '+j.titles.length+' / '+Object.keys(feats).length+'</h3><p>Choose an earned title to display at the Gate and in battle reports.</p>'+
+      '<div class="awardGrid">'+Object.entries(feats).map(([id,[title,goal]])=>'<article><h4>'+title+'</h4><p>'+goal+'</p>'+
+       (j.titles.includes(id)?'<button type="button" class="btn" data-award="'+id+'" aria-pressed="'+(j.wear===id)+'">'+(j.wear===id?'✓ Equipped':'Equip title')+'</button>':'<small>Locked</small>')+'</article>').join('')+'</div></div>';
+  }
+  function specialPanel(page){
+    const j=journal();
+    if(page==='skills')return skillPanel();
+    if(page==='titles')return titlePanel();
+    if(page==='pets')return Lodge.panel();
+    if(page==='sky')return LocalSky.panel();
+    if(page==='sandbox')return '<div class="islandBook"><h3>Sandbox · '+LEVELS[SAVE.level].name+'</h3>'+
+      '<p>Try all '+Object.keys(SAVE.owned).length+' towers you own, including those outside your deck. Choose a swarm, armored enemies, a sprint or any of the three bosses.</p>'+
+      '<p>Use unlimited gold. Your campaign stays saved. Leaving discards the sandbox, with no rewards or quest progress.</p>'+
+      '<button class="btn go" data-special="sandbox">Enter sandbox</button><h3>Evolution recipes</h3>'+
+      '<p>Upgrade each tower at least once. Between waves, select the first tower and consume the second for 160 gold. The first keeps its upgrades. The second leaves the board.</p>'+
+      '<div class="awardGrid">'+recipes.map(([a,b,n,d])=>'<article><h4>✦ '+n+'</h4><b>'+T[a].name+' + '+T[b].name+'</b><p>+55% base damage. '+d+'</p></article>').join('')+'</div></div>';
+    const w=weekPlan(),won=j.week===w.date,resume=eventProgress('weekly');
+    return '<div class="islandBook"><h3>'+w.name+' · Weekly challenge</h3>'+
+      '<p>'+LEVELS[w.lv].name+' · Normal · 8 waves · changes Monday</p><article><h4>'+w.rule+'</h4>'+
+      '<p>Fixed deck · '+w.deck.map(t=>T[t].name).join(', ')+'. No campaign skills, pets, stars or boons.</p>'+
+      '<p>Final wave · '+ename(w.boss,SAVE.side)+' · '+tells[w.boss]+'</p></article>'+
+      '<p>First victory this week earns 400 coins and the '+feats[w.key][0]+' title.</p>'+
+      '<button class="btn go" data-special="weekly" '+(won?'disabled':'')+'>'+(won?'✓ Reward claimed':resume?'Continue weekly challenge':'Begin weekly challenge')+'</button></div>';
+  }
+  function routes(){
+    const j=journal();
+    return '<div class="routeTabs">'+[['skills','Skills · '+points()],['weekly','Weekly'],['sandbox','Sandbox'],['titles','Titles'],['pets','Pet Lodge'],['sky','Sky']].map(([id,n])=>
+      '<button type="button" class="btn" data-book="'+id+'">'+n+'</button>').join('')+'</div>'+
+      (feats[j.wear]?'<p class="playerBadge">✦ '+feats[j.wear][0]+'</p>':'');
+  }
+  function gate(body){
+    if(LOB.book)return '<div class="bookBack"><button class="btn" data-book="back">‹ Gate</button></div>'+specialPanel(LOB.book);
+    const side=BANDS[SAVE.faction];
+    return side?'<p class="bonusPlan"><b>'+side.name+'</b> · '+side.perk+'</p>'+body:body;
+  }
+  function menu(ds){
+    const page=ds.book;
+    if(ds.sky){if(ds.sky==='on')LocalSky.enable();else LocalSky.off();return true;}
+    if(page)LOB.book=page==='back'?'':page;
+    else if(ds.care)Lodge.care(ds.id,ds.care);
+    else if(ds.learn!=null)train(+ds.learn);
+    else if(ds.award&&journal().titles.includes(ds.award)){journal().wear=ds.award;store();}
+    else if(ds.special){LOB.book='';startSpecial(ds.special);return true;}
+    else{LOB.book='';return false;}
+    const scroll=page?0:$('menu').querySelector('.lobbody')?.scrollTop||0;
+    renderMenu();const body=$('menu').querySelector('.lobbody');
+    if(body)body.scrollTop=scroll;
+    return true;
+  }
+  function objectiveHint(n){
+    const goal=['Rescue the two marked villages by building on their tiles before wave 5 ends.',
+      'Keep both wards standing through wave 6. Stop enemies before they cross the ward line.',
+      'Defeat three marked scouts before they reach halfway by the end of wave 5.'];
+    return '<p class="bonusPlan"><b>Optional · '+(journal().bonus.includes(n)?'bonus claimed':'150 coins on victory')+'</b> · '+goal[[0,1,2,0,2,1,0,1,2,1][n]]+'</p>';
+  }
+  function badge(){
+    const name=feats[SAVE.journal?.wear]?.[0];
+    return name?'<p class="playerBadge">✦ '+name+'</p>':'';
+  }
+  function hud(){
+    const box=$('islandGoal'),lab=$('sandboxTools');
+    const hide=G.menu||G.over||G.pick||G.result||G.cfg.raid||lesson;
+    lab.hidden=!!hide||!G.cfg.sandbox;
+    if(!lab.hidden){
+      const key=[G.cfg.drill,G.active,G.drillFinished,G.towers.length].join('/');
+      if(lab.dataset.lab!==key){
+        lab.dataset.lab=key;
+        lab.innerHTML='<label>Drill <select id="drillType" '+(G.active?'disabled':'')+'>'+Object.entries(drills).map(([k,d])=>'<option value="'+k+'" '+(k===G.cfg.drill?'selected':'')+'>'+d[0]+'</option>').join('')+'</select></label>'+
+          '<button class="btn" data-act="emptyBoard" '+(G.active||!G.towers.length?'disabled':'')+'>Clear towers</button>'+
+          (G.drillFinished?'<details><summary>Drill report</summary>'+analysis()+battleSummary()+'</details>':'');
+        $('drillType').onchange=ev=>chooseDrill(ev.target.value);
+      }
+    }else lab.dataset.lab='';
+    if(hide){box.hidden=true;return;}
+    const boss=G.enemies.find(e=>!e.dead&&e.casting);
+    let message=goalText();
+    if(G.cfg.weekly)message=G.cfg.weekly.name+' · '+G.cfg.weekly.rule;
+    if(G.cfg.sandbox)message='Sandbox · unlimited gold · no rewards';
+    if(!G.active&&BANDS[G.cfg.faction])message=BANDS[G.cfg.faction].name+(message?' · '+message:'');
+    if(boss){
+      const target=G.towers.find(t=>t.id===boss.marked);
+      message=(target?'Seal on '+cardSpot(target):boss.type==='fallen'?'Rift opening':'Seal incoming')+' · stun in '+boss.cast.toFixed(1)+'s';
+    }else if(G.enemies.some(e=>!e.dead&&e.shell>0))message='Shell active · use chill or soak';
+    box.hidden=!message;box.classList.toggle('liveGoal',G.active);setText(box,message);
+  }
+  function marks(w,h,dpr){
+    if(G.over||G.pick||G.result||lesson)return;
+    lx.save();lx.textAlign='center';lx.textBaseline='middle';lx.font='bold '+12*dpr+'px sans-serif';
+    function pin(x,y,z,label){
+      tmp.set(x-HX,hAt(x,y)+z,y-HZ).project(cam);
+      if(tmp.z>1)return;
+      const px=(1+tmp.x)*w/2,py=(1-tmp.y)*h/2,width=lx.measureText(label).width+12*dpr;
+      lx.fillStyle='#12253eed';lx.fillRect(px-width/2,py-10*dpr,width,20*dpr);
+      lx.fillStyle='#ffdf94';lx.fillText(label,px,py);
+    }
+    if(G.cfg.faction==='outlaw')for(const e of G.enemies)if(!e.dead&&e.wanted)pin(e.x,e.y,e.size*3+8,'×2');
+    for(const t of G.towers)if(t.evo)pin(t.x,t.y,t.top+12,'✦');
+    const o=G.goal;
+    if(o?.status==='open'){
+      if(o.kind==='rescue')for(const p of o.spots)if(!p.safe)pin(p.c*CS+30,p.r*CS+30,6,'⌂ '+cardSpot(p));
+      if(o.kind==='scouts')for(const e of G.enemies)if(e.scout&&e.d<e.R.total*.5)pin(e.x,e.y,e.size*3+15,'Scout');
+      if(o.kind==='wards')for(const sign of [-1,1])pin(SP.x+sign*126,SP.y,10,sign<0?'W · '+o.west:'E · '+o.east);
+      if(o.kind!=='rescue'){
+        const routes=G.active?G.enemies.filter(e=>o.kind==='wards'||e.scout).map(e=>e.R):
+          planWave(G.wave+1).queue.filter(q=>o.kind==='wards'||q.route.scout).map(({route:r})=>{
+            const dx=SP.x-r.x,dy=SP.y-r.y;
+            return {sx:r.x,sy:r.y,ang:Math.atan2(dy,dx),total:Math.hypot(dx,dy)-48};
+          });
+        lx.strokeStyle='#ffe3a6';lx.lineWidth=2*dpr;
+        for(const r of routes){
+          const p=posAt(r,r.total*(o.kind==='wards'?.72:.5));
+          tmp.set(p.x-HX,hAt(p.x,p.y)+5,p.y-HZ).project(cam);
+          lx.beginPath();lx.arc((1+tmp.x)*w/2,(1-tmp.y)*h/2,3*dpr,0,Math.PI*2);lx.stroke();
+        }
+      }
+    }
+    lx.restore();
+  }
+  return {orders,train,points,journal,weekPlan,unlock,campaign,prepare,skill,modify,order,evolve,prioritize,towerMenu,
+    begin,built,spawnTag,intercept,breach,analysis,tactics,clearGoal,finishIsland,weeklyFinish,
+    waveList,startSpecial,afterDrill,chooseDrill,resetDrill,beforeWave,forecastNote,routes,gate,menu,objectiveHint,badge,hud,marks};
+})();
+
 function sendWave(){
   if(G.active||G.over||G.cfg.raid||G.pick||G.result||G.menu)return;
+  Strategy.beforeWave();
   for(const t of G.towers){t.salvoReady=true;t.ritesUsed=false;}sfx('horn');G.wave++;G.queue=planWave(G.wave).queue.slice();G.clock=0;G.active=true;G.paused=false;saveRun();}
 function spawn(type,lane=G.lane,route){
   const raid=G.cfg.raid,d=E[type],hp=Math.round(d.hp*hpMul(G.wave+(raid?0:LV.shift))*LV.hp*(raid?raidHealth()*(SIDE==='devil'?1.2:1):G.df.hp)*(G.cfg.daily==='tough'?1.4:1)),a=lesson&&lesson.saved?(.48+(lane-1)*.13):raid?LANES[lane]+(Math.random()-.5)*.16:LV.gateA?LV.gateA[Math.random()*LV.gateA.length|0]+(Math.random()-.5)*.24:Math.random()*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a);
@@ -2223,16 +3059,20 @@ function spawn(type,lane=G.lane,route){
     R={sx:route.x,sy:route.y,ang:Math.atan2(dy,dx),total:Math.hypot(dx,dy)-36-d.size*.6-route.stop};
   }else if(!raid&&LV.riftP&&LV.riftP.length&&!(d.cost>1)&&Math.random()<.34){const v=LV.riftP[Math.random()*LV.riftP.length|0],dx=SP.x-v.x,dy=SP.y-v.y;far=Math.hypot(dx,dy);R={sx:v.x,sy:v.y,ang:Math.atan2(dy,dx),total:far-36-d.size*.6-Math.random()*8};}
   G.enemies.push({type,R,d:0,hp,max:hp,lane,spd:d.spd*LV.spd*(raid&&SIDE==='warrior'?1.2:1)*(G.cfg.daily==='fast'?1.3:1),armor:d.armor||0,gold:d.gold,size:d.size,col:d.col,cost:d.cost||1,atk:(d.atk||4)*2*(raid?(SIDE==='angel'?1.15:1):G.df.atk),heal:d.heal||0,imm:d.imm||0,sap:d.sap?3:0,slow:1,chill:1,chillT:0,stun:0,burn:0,burnT:0,x:R.sx,y:R.sy,ang:R.ang});
+  Strategy.spawnTag(G.enemies.at(-1),route);
   G.fx.push({line:true,x:R.sx,y:R.sy,h:0,x2:R.sx,y2:R.sy,h2:d.size*5,t:0,dur:.5,col:foeCol(),w:d.size*.5,op:.7},{x:R.sx,y:R.sy,r:d.size*3,t:0,dur:.5,col:foeCol()});puff(R.sx,4,R.sy,10,foeCol(),40,70,.7,60);}
 function hurt(e,amt,source='terrain'){
   if(e.dead)return;
+  amt=sideDamage(e,amt,source);
+  if(e.shell>0&&!(e.soaked>0||e.chillT>0))amt*=.5;
+  if(e.cost>1&&source?.t&&Strategy.skill(0)>=3)amt*=1.2;
   const guarded=G.cfg.raid&&G.alertTime>0&&G.alertLane===e.lane;
   const amount=amt*(1+(e.vuln||0))*(guarded?(e.type==='hound'?1.25+LV.n*.08:e.armor?1:1.25):1),credit=source||'terrain';
   record(credit,Math.min(amount,e.hp),amount>=e.hp);
   e.unhit=0;e.hp-=amount;
   if(e.hp<=0&&credit.t&&!G.cfg.raid)qev('killT',1,credit.t);
-  if(e.hp<=0){e.dead=true;e.slain=true;if(!G.cfg.raid)SAVE.kills[e.type]=(SAVE.kills[e.type]||0)+1;if(E[e.type].split&&G.enemies.length<160)for(let i=0;i<E[e.type].split;i++){spawn('imp',e.lane);const q=G.enemies[G.enemies.length-1];q.R=Object.assign({},e.R);q.d=Math.max(0,e.d-6-i*9);q.x=e.x;q.y=e.y;q.ang=e.ang;}if(G.blooms)for(const b of G.blooms)if(!(b.off>0)&&(e.x-b.x)**2+(e.y-b.y)**2<=b.s.range**2)G.lives=Math.min(G.capHp,G.lives+b.s.bloom);if(!G.cfg.raid){const gg=Math.round(e.gold*(e.mark?2:1)*(1+.25*bn('gild')+.2*bl('greed')+(pet('wisp')?.1:0)+(SIDES[G.cfg.side]||SIDES.angel).g))+(G.cfg.perk==='gold'?1:0)+(G.soul||0);G.gold+=gg;if(!G.cfg.raid){qev('kill',1);qev('gold',gg);if(e.cost>1)qev('boss',1);}G.pops=G.pops||[];if(G.pops.length<8&&(gg>=10||!G.pops.length))G.pops.push({x:e.x,y:e.y,h:e.size*2.4,t:0,s:'+'+gg});bump('kills');if(e.cost>1)bump('boss');if(e.type==='fallen')bump('fallen');}G.fx.push({x:e.x,y:e.y,r:e.size*2.2,t:0,dur:.45,col:0xf5c451});G.fx.push({glow:true,x:e.x,y:e.y,h:e.size,r:e.size*4.5,col:foeCol(),t:0,dur:.35});puff(e.x,e.size,e.y,e.cost>1?90:14,foeCol(),80,90,.8,150);puff(e.x,e.size*1.5,e.y,5,0xffd070,40,70,.6,60);}}
-function hit(e,dmg,pierce,source){hurt(e,Math.max(1,dmg-(pierce?0:e.armor)),source);}
+  if(e.hp<=0){Strategy.intercept(e);e.dead=true;e.slain=true;Lodge.trigger();if(!G.cfg.raid&&!G.cfg.sandbox)SAVE.kills[e.type]=(SAVE.kills[e.type]||0)+1;if(E[e.type].split&&G.enemies.length<160)for(let i=0;i<E[e.type].split;i++){spawn('imp',e.lane);const q=G.enemies[G.enemies.length-1];q.R=Object.assign({},e.R);q.d=Math.max(0,e.d-6-i*9);q.x=e.x;q.y=e.y;q.ang=e.ang;}if(G.blooms)for(const b of G.blooms)if(!(b.off>0)&&(e.x-b.x)**2+(e.y-b.y)**2<=b.s.range**2)G.lives=Math.min(G.capHp,G.lives+b.s.bloom);if(!G.cfg.raid){const gg=Math.round(e.gold*(e.mark?2:1)*(1+.25*bn('gild')+.2*bl('greed')+(pet('wisp')?.1:0)+(FACTIONS[factionOf(G.cfg)]||SIDES.angel).g))+(G.cfg.perk==='gold'?1:0)+(G.soul||0);G.gold+=gg;if(!G.cfg.raid){qev('kill',1);qev('gold',gg);if(e.cost>1)qev('boss',1);}G.pops=G.pops||[];if(G.pops.length<8&&(gg>=10||!G.pops.length))G.pops.push({x:e.x,y:e.y,h:e.size*2.4,t:0,s:'+'+gg});bump('kills');if(e.cost>1)bump('boss');if(e.type==='fallen')bump('fallen');}G.fx.push({x:e.x,y:e.y,r:e.size*2.2,t:0,dur:.45,col:0xf5c451});G.fx.push({glow:true,x:e.x,y:e.y,h:e.size,r:e.size*4.5,col:foeCol(),t:0,dur:.35});puff(e.x,e.size,e.y,e.cost>1?90:14,foeCol(),80,90,.8,150);puff(e.x,e.size*1.5,e.y,5,0xffd070,40,70,.6,60);}}
+function hit(e,dmg,pierce,source){hurt(e,Math.max(1,dmg-(pierce?0:G.cfg.faction==='deep'?Math.max(0,e.armor-4):e.armor)),source);}
 /* a hit plus whatever the tower's stats add: fire, stun, chill, finishing blow */
 function strike(e,s,dmg,tw){
   if(e.dead)return;
@@ -2264,6 +3104,7 @@ function strike(e,s,dmg,tw){
   if(s.exec&&e.cost<=1&&e.hp<e.max*s.exec)hurt(e,e.hp+1,tw);}
 const soft=e=>Math.max(.35,1-e.armor*.08);
 function pick(tw,range,n,strong){const a=[];for(const e of G.enemies){if(e.dead)continue;const dx=e.x-tw.x,dy=e.y-tw.y;if(dx*dx+dy*dy<=range*range)a.push(e);}
+  if(tw.order)return Strategy.prioritize(a,tw.order).slice(0,n);
   a.sort(strong?(p,q)=>q.hp-p.hp||q.d-p.d:(p,q)=>(q.R.total-q.d<p.R.total-p.d?1:-1));return a.slice(0,n);}
 function drop(o){if(o.m){dyn.remove(o.m);if(o.own)o.m.material.dispose();o.m=null;}if(o.bm){o.bm.forEach(b=>dyn.remove(b));o.bm=null;}}
 
@@ -2298,6 +3139,7 @@ function sweep(tw,s,dmg){
 function step0(dt){if(G.rallyT>0)G.rallyT-=dt;if(G.nanoT>0){G.nanoT-=dt;G.lives=Math.min(G.capHp,G.lives+G.maxHp*.02*dt);}if(G.mir)for(let i=0;i<3;i++)if(G.mir[i]>0)G.mir[i]=Math.max(0,G.mir[i]-dt);
   G.time+=dt;levelTick(dt);
   if(G.active){G.clock+=dt;while(G.queue.length&&G.queue[0].at<=G.clock){const q=G.queue.shift();spawn(q.type,q.lane,q.route);}}
+  Strategy.tactics(dt);
   if(!G.cfg.raid)heroStep(dt);
   const choirs=G.towers.filter(t=>t.k==='choir'&&!(t.off>0));
   if(G.cfg.perk==='hp')G.lives=Math.min(G.capHp,G.lives+2*dt);
@@ -2307,7 +3149,9 @@ function step0(dt){if(G.rallyT>0)G.rallyT-=dt;if(G.nanoT>0){G.nanoT-=dt;G.lives=
     if(LV.regen&&!e.dead){e.unhit=(e.unhit||0)+dt;if(e.unhit>2&&e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*LV.regen*dt);if(Math.random()<.05)puff(e.x,e.size*2,e.y,1,0x9be06a,8,30,.5,-10);}}
     if(e.heal&&!e.dead){const amt=e.heal*hpMul(G.wave+LV.shift)*dt;for(const o of G.enemies){if(o===e||o.dead||o.hp>=o.max)continue;if((o.x-e.x)**2+(o.y-e.y)**2<8100){o.hp=Math.min(o.max,o.hp+amt);if(Math.random()<.04)puff(o.x,o.size*2,o.y,1,0x6fffb0,8,30,.5,-10);}}}
     if(e.imm){e.stun=0;e.slow=1;e.fear=0;}if(e.sap>0&&(e.sap-=dt)<=0){e.sap=4;for(const tw of G.towers)if(!tw.stead&&(tw.x-e.x)**2+(tw.y-e.y)**2<=8100)tw.off=Math.max(tw.off||0,2.2);G.fx.push({x:e.x,y:e.y,r:90,t:0,dur:.5,col:0xc8a020});}if(e.stun>0)e.stun-=dt;else if(e.fear>0&&!e.at){e.fear-=dt;e.d=Math.max(0,e.d-e.spd*.9*dt);}else if(e.d<e.R.total)e.d=Math.min(e.R.total,e.d+e.spd*e.slow*(G.cfg.raid&&G.alertTime>0&&G.alertLane===e.lane&&e.type==='hound'?(.86-.018*LV.n):1)*(G.gale?1.5:1)*(G.rush>0?2:1)*dt);
-    else if(!e.dead){e.at=true;G.hurt=true;G.lives=Math.max(0,G.lives-e.atk*e.slow*(1-(G.ward||0))*(1-(e.weak||0))*(e.disarm>0?0:1)*dt);if(G.lives<=0)G.razed=true;if(Math.random()<dt*4)puff(e.x+Math.cos(e.ang)*e.size,e.size*1.5,e.y+Math.sin(e.ang)*e.size,3,0xffb060,60,50,.35,120);
+    else if(!e.dead){e.at=true;G.hurt=true;
+      const lost=Math.min(G.lives,e.atk*e.slow*(1-(G.ward||0))*(1-(e.weak||0))*(e.disarm>0?0:1)*dt*(Strategy.skill(2)>=3?.9:1));
+      Strategy.breach(e,lost);G.lives-=lost;if(G.lives<=0)G.razed=true;if(Math.random()<dt*4)puff(e.x+Math.cos(e.ang)*e.size,e.size*1.5,e.y+Math.sin(e.ang)*e.size,3,0xffb060,60,50,.35,120);
       G.flashCd-=dt;if(G.flashCd<=0){G.flashCd=.45;G.fx.push({glow:true,x:SP.x,y:SP.y,h:50,r:170,col:0xff3a2a,t:0,dur:.4});}}
     const p=posAt(e.R,e.d);e.x=p.x;e.y=p.y;e.ang=p.ang;}
   G.spireCd-=dt;if(G.spireCd<=0){const wl=bn('wrath'),tgs=pick(SP,150,1+wl,false);if(tgs.length){const wr=G.cfg.perk==='bolt'?2:1;G.spireCd=.8/wr;for(const e of tgs){zap(SP.x,SP.y,125,e.x,e.y,e.size*1.4,0xffd76a);hit(e,(22+2*G.wave)*wr*(1+wl)*(1+.5*bl('bolt'))*(pet('drake')?1.4:1),true,'spire');}}}
@@ -2342,26 +3186,36 @@ function step0(dt){if(G.rallyT>0)G.rallyT-=dt;if(G.nanoT>0){G.nanoT-=dt;G.lives=
   G.enemies=G.enemies.filter(e=>{if(!e.dead)return true;if(e.slain&&e.m){G.fx.push({fall:true,m:e.m,t:0,dur:.6});e.m=null;}else drop(e);return false;});
   if(G.lives<=0&&!G.over&&bn('dawn')&&!G.cfg.dawnUsed){G.cfg.dawnUsed=true;G.lives=Math.round(G.maxHp*.5);for(const e of G.enemies)e.stun=Math.max(e.stun,3);G.fx.push({glow:true,x:SP.x,y:SP.y,h:70,r:520,col:0xffe9a8,t:0,dur:1.2});toast('Second Dawn: the Spire rises again.');}
   if(G.cfg.raid)return;
-  if(G.lives<=0&&!G.over){G.over=true;G.won=false;G.active=false;saveRun();if(!G.cfg.tower&&!G.cfg.daily)saveBest(G.wave-1);
+  if(G.lives<=0&&G.cfg.sandbox){
+    for(const e of G.enemies)drop(e);
+    G.enemies=[];G.queue=[];G.active=false;
+    Strategy.afterDrill();toast('Spire breached · adjust your towers and send another drill');return;
+  }
+  if(G.lives<=0&&!G.over){G.over=true;G.won=false;G.active=false;saveRun();if(Strategy.campaign(G.cfg))saveBest(G.wave-1);
     sfx('fall');show('The Spire has fallen','The devils of wave '+G.wave+' tore it down. You held back '+(G.wave-1)+'.',[['Choose a level','levels',true],['Back to the lobby','restart']]);return;}
-  if(G.active&&!G.queue.length&&!G.enemies.length){G.active=false;if(lesson&&lesson.saved)return;G.lives=Math.min(G.capHp,G.lives+G.maxHp*.1);G.gold+=40+6*G.wave+G.towers.reduce((a,t)=>a+(t.s.income||0),0);for(const t of G.towers){if(t.s.mend)G.lives=Math.min(G.capHp,G.lives+G.maxHp*t.s.mend);if(t.s.interest)G.gold+=Math.min(60,Math.floor(G.gold*t.s.interest));}if(!G.cfg.raid){bump('waves');peak('best',G.wave);qev('wave',1);qev('gold',40+6*G.wave);if(!G.hurt){bump('clean');qev('clean',1);}}if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hard',G.wave);if(G.cfg.diff==='nightmare')peak('nm',G.wave);G.hurt=false;store();checkTasks();
-    if(!G.cfg.tower&&!G.cfg.daily)saveBest(G.wave);G.autoT=1.2;if(G.cfg.side==='warrior')recalc();
+  if(G.active&&!G.queue.length&&!G.enemies.length){G.active=false;if(lesson&&lesson.saved)return;
+    if(G.cfg.sandbox){Strategy.afterDrill();return;}
+    Strategy.clearGoal();Lodge.train();
+    G.lives=Math.min(G.capHp,G.lives+G.maxHp*(Strategy.skill(2)>=2?.13:.1));
+    G.gold+=(Strategy.skill(1)>=2?15:0)+40+6*G.wave+G.towers.reduce((a,t)=>a+(t.s.income||0),0);for(const t of G.towers){if(t.s.mend)G.lives=Math.min(G.capHp,G.lives+G.maxHp*t.s.mend);if(t.s.interest)G.gold+=Math.min(60,Math.floor(G.gold*t.s.interest));}if(!G.cfg.raid){bump('waves');peak('best',G.wave);qev('wave',1);qev('gold',40+6*G.wave);if(!G.hurt){bump('clean');qev('clean',1);}}if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hard',G.wave);if(G.cfg.diff==='nightmare')peak('nm',G.wave);G.hurt=false;store();checkTasks();
+    if(Strategy.campaign(G.cfg))saveBest(G.wave);G.autoT=1.2;if(G.cfg.side==='warrior')recalc();
+    if(Strategy.weeklyFinish())return;
     if(G.cfg.daily&&!G.cfg.dailyWon&&G.wave>=12){G.cfg.dailyWon=1;SAVE.daily=G.cfg.date||dayKey();SAVE.coins+=300;G.over=true;G.won=true;store();saveRun();show('Daily challenge cleared','You earned 300 coins.',[['Back to the lobby','restart',true]]);return;}
-    if(G.wave%5===0&&!G.over&&!G.won&&G.wave<(G.cfg.tower?15:G.cfg.daily?12:LV.waves)&&typeof document!=='undefined')offerBless();
+    if(G.wave%5===0&&!G.over&&!G.won&&G.wave<(G.cfg.weekly?8:G.cfg.tower?15:G.cfg.daily?12:LV.waves)&&typeof document!=='undefined')offerBless();
     if(G.cfg.tower&&G.wave%3===0&&!G.won){const fl=G.wave/3,T2=SAVE.tower;if(T2.day!==dayKey()){T2.day=dayKey();T2.floor=0;}let got=0;if(fl>T2.floor){for(let f=T2.floor;f<fl;f++)got+=TFLOOR[f];T2.floor=fl;SAVE.coins+=got;store();}
-      if(fl>=5){G.won=true;G.over=true;G.paused=true;saveRun();show('The Daily Tower is conquered','The Warden has fallen'+(got?' and '+got+' coins are yours':'')+'. Come back tomorrow for a new climb.',[['Back to the lobby','restart',true]]);}
+      if(fl>=5){Strategy.unlock('peak');G.won=true;G.over=true;G.paused=true;saveRun();show('The Daily Tower is conquered','The Warden has fallen'+(got?' and '+got+' coins are yours':'')+'. Come back tomorrow for a new climb.',[['Back to the lobby','restart',true]]);}
       else toast('Floor '+fl+' cleared'+(got?' · +'+got+' coins':'')+'. Floor '+(fl+1)+' awaits.');}
-    if(!G.cfg.tower&&!G.cfg.daily&&G.wave===LV.waves&&!G.won){G.won=true;G.paused=true;peak('lv',LV.n+1);qev('win',1);{const sd=G.cfg.side||'angel',nx=Object.keys(SIDES).find(k=>SIDES[k].prev===sd),was=nx&&sideOpen(nx);SAVE.wins[sd]=(SAVE.wins[sd]||0)+1;if(nx&&!was&&sideOpen(nx))toast('New side unlocked: the '+SIDES[nx].name.replace('&#101;','e')+'. Choose it at the Mirror.');}if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hardwin',1);SAVE.lv=Math.max(SAVE.lv,Math.min(LEVELS.length-1,LV.n+1));store();checkTasks();const nx=LEVELS[LV.n+1];
+    if(Strategy.campaign(G.cfg)&&G.wave===LV.waves&&!G.won){Strategy.finishIsland();G.won=true;G.paused=true;peak('lv',LV.n+1);qev('win',1);sideVictory(G.cfg);if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hardwin',1);SAVE.lv=Math.max(SAVE.lv,Math.min(LEVELS.length-1,LV.n+1));store();checkTasks();const nx=LEVELS[LV.n+1];
       show(LV.final?'The Fallen One is cast down':'Level '+(LV.n+1)+' cleared: '+LV.name,nx?'The Spire stands. '+nx.name+' is now open.':'Every island is held. More devils are coming if you want to see how long the host can last.',(nx?[['Next level','next',true]]:[]).concat([['Choose a level','levels',!nx],['Keep going','resume'],['Back to the lobby','restart']]));}
     saveRun();
   }
   if(G.active&&Math.floor(G.clock/4)>Math.floor((G.clock-dt)/4))saveRun();
   if(!G.active&&G.auto&&!G.over&&G.wave>0&&!G.pick&&!G.result){G.autoT-=dt;if(G.autoT<=0)sendWave();}
 }
-function saveBest(w){if(lesson&&lesson.saved)return;if(w>best){best=w;try{localStorage.setItem('hallowgate.best',String(best));}catch(e){}}}
+function saveBest(w){if(lesson?.saved||G?.cfg?.sandbox)return;if(w>best){best=w;try{localStorage.setItem('hallowgate.best',String(best));}catch(e){}}}
 function show(title,text,btns,restoring=false){
   if(G.won&&!G.over)G.result=[title,text,btns];
-  $('report').innerHTML=battleSummary();
+  $('report').innerHTML=Strategy.badge()+Strategy.analysis()+battleSummary();
   if(!restoring&&btns.length&&G.live)playScene(G.won&&(G.cfg.raid||G.lives>0)?'win':'loss');
   $('ovTitle').textContent=tx(title);$('ovText').textContent=tx(text);
   $('ovBtns').innerHTML=btns.map(b=>'<button type="button" class="btn'+(b[2]?' go':'')+'" data-act="'+b[1]+'">'+b[0]+'</button>').join('');$('overlay').hidden=false;}
@@ -3894,7 +4748,7 @@ function buildHub(){const key=String(!!CFG.raid)+stv('raidlv')+SAVE.side+SAVE.eq
 function hubHero(){const key=SAVE.side+SAVE.hero+JSON.stringify(SAVE.look)+SAVE.pet;
   if(HUB.hero&&HUB.hkey===key){if(HUB.g&&HUB.hero.parent!==HUB.g)HUB.g.add(HUB.hero);return;}HUB.hkey=key;if(HUB.hero&&HUB.g){HUB.g.remove(HUB.hero);}HUB.hero=heroBuild(SAVE.hero,SAVE.side);if(PETS[SAVE.pet]){const pet=petMesh(SAVE.pet);HUB.hero.userData.pet=pet;HUB.hero.add(pet);}HUB.hero.scale.setScalar(1.88);HUB.hero.rotation.y=-HUB.face;if(HUB.g)HUB.g.add(HUB.hero);}
 function openStation(id){LOB.tab=id;LOB.open=true;LOB.arm=LOB.saved=false;LOB.msg='';HUB.tx=null;HUB.go=null;renderMenu();shiftView();}
-function closeCard(){LOB.open=false;LOB.drawn=[];LOB.best='';renderMenu();shiftView();}
+function closeCard(){LOB.book='';LOB.open=false;LOB.drawn=[];LOB.best='';renderMenu();shiftView();}
 function walkTo(id,open){const s=STN.find(q=>q.id===id);if(!s)return;const rr=(s.r||24)+8,d=Math.hypot(s.x,s.z)||1,ox=s.x?-s.x/d:0,oz=s.x||s.z?-s.z/d:1;HUB.tx=s.x+ox*rr;HUB.tz=s.z+oz*rr;HUB.go=open?id:null;
   if(open&&Math.hypot(HUB.x-s.x,HUB.z-s.z)<rr+30){HUB.tx=null;HUB.go=null;openStation(id);}}
 function hubTick(dt){const oldX=HUB.x,oldZ=HUB.z,k=HUB.keys;let dx=(k.d||k.arrowright?1:0)-(k.a||k.arrowleft?1:0),dz=(k.s||k.arrowdown?1:0)-(k.w||k.arrowup?1:0);if(HUB.joy){dx+=HUB.joy.x;dz+=HUB.joy.z;}if(LOB.open){dx=dz=0;HUB.joy=null;}
@@ -5516,7 +6370,7 @@ function fieldMarks(w,h,dpr){
 function labels(){const w=lb.width,h=lb.height,dpr=w/(lb.clientWidth||w);lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,w,h);
   if(movie)return;
   if(!G.menu&&G.cfg.raid)laneLabels(w,h,dpr);
-  else if(!G.menu)fieldMarks(w,h,dpr);
+  else if(!G.menu){fieldMarks(w,h,dpr);Strategy.marks(w,h,dpr);}
   if(!G.menu&&G.storm){lx.fillStyle='rgba(220,240,255,.16)';lx.fillRect(0,0,w,h);lx.fillStyle='#ece6f5';lx.font='900 '+18*dpr+'px "Spire Serif",Georgia,serif';lx.textAlign='center';lx.textBaseline='top';lx.fillText('Blizzard: towers slowed',w/2,10*dpr);}
   if(!G.menu&&G.pops&&G.pops.length){lx.textAlign='center';lx.textBaseline='middle';lx.font='700 '+13*dpr+'px "Spire Serif",Georgia,serif';
     G.pops=G.pops.filter(p=>{if(!G.paused)p.t+=.018;if(p.t>1)return false;tmp.set(p.x-HX,hAt(p.x,p.y)+p.h+p.t*36,p.y-HZ).project(cam);if(tmp.z<1){const sx=(tmp.x+1)/2*w,sy=(1-tmp.y)/2*h;lx.globalAlpha=Math.min(1,(1-p.t)*2);lx.fillStyle='rgba(12,8,24,.75)';lx.fillText(p.s,sx+dpr,sy+dpr);lx.fillStyle='#f5c451';lx.fillText(p.s,sx,sy);}return true;});lx.globalAlpha=1;}
@@ -5572,7 +6426,7 @@ function pathRow(tw,p){const d=paths(tw.t)[p],n=tw.up[p],nx=d.tiers[n],pips='●
   return '<button type="button" class="pc'+(open&&G.gold>=c?' can':'')+'"'+(open?' data-act="up'+p+'"':'')+(open&&G.gold>=c?'':' disabled')+' title="'+nx[0]+': '+nx[2]+(k?' (key '+k+')':'')+'"><b>'+d.name+'</b><span class="pips">'+pips+'</span><em>'+(open?c+'g':'closed')+'</em><small>'+(nx[0].indexOf(d.name+' ')===0?'Tier '+nx[0].slice(d.name.length+1):nx[0])+': '+tx(nx[2],G.cfg.side)+'</small></button>';}
 let hudRaid=null;
 function ui(){
-  battleControls();
+  battleControls();Strategy.hud();
   const siege=!!G.cfg.raid;
   if(hudRaid!==siege){
     if(!siege)setText($('shopH'),PHONE?'Hold to preview · Tap to build':'Raise a tower');
@@ -5582,9 +6436,9 @@ function ui(){
     for(const [k,v] of Object.entries(siege?{gold:'Supply',wave:'Time',best:'Sent',lives:'Enemy HP'}:{gold:'Gold',wave:'Wave',best:'Best',lives:'Spire'}))setText($(k).previousElementSibling,v);
     cv.setAttribute('aria-label',siege?'Choose gate A, B or C, or tap a defending tower to disable it.':'Select a tower. Hold to preview range, tap to build, or drag to rotate.');
   }
-  setText($('gold'),G.gold);setText($('lives'),Math.ceil(G.lives));const limit=G.cfg.tower?15:G.cfg.daily?12:LV.waves;
-  if(!siege){setText($('wave'),G.wave<=limit?G.wave+' / '+limit:G.wave);
-  setText($('lvname'),G.cfg.tower?'Daily Tower · Floor '+Math.min(5,Math.floor((G.wave-(G.active?1:0))/3)+1):G.cfg.daily?'Daily challenge':'Level '+(LV.n+1)+' · '+LV.name);setText($('best'),best);}
+  setText($('gold'),G.cfg.sandbox?'∞':G.gold);setText($('lives'),Math.ceil(G.lives));const limit=G.cfg.weekly?8:G.cfg.tower?15:G.cfg.daily?12:LV.waves;
+  if(!siege){setText($('wave'),G.cfg.sandbox?'Test':G.wave<=limit?G.wave+' / '+limit:G.wave);
+  setText($('lvname'),G.cfg.sandbox?'Sandbox':G.cfg.weekly?G.cfg.weekly.name:G.cfg.tower?'Daily Tower · Floor '+Math.min(5,Math.floor((G.wave-(G.active?1:0))/3)+1):G.cfg.daily?'Daily challenge':'Level '+(LV.n+1)+' · '+LV.name);setText($('best'),best);}
   $('lives').classList.toggle('low',G.lives<=G.maxHp*.3);
   if(siege)raidUI();
   else{const dk=SIDE+G.cfg.deck.join();if(dk!==shopKey){shopKey=dk;$('shop').innerHTML=G.cfg.deck.map(t=>'<button type="button" data-t="'+t+'" aria-pressed="false" title="'+tdesc(t,SIDE)+'" style="--rar:'+RAR[T[t].rar][2]+'">'+icon(towerFrame(t,SIDE),38)+'<b>'+tx(T[t].name)+'</b><em>'+T[t].cost+'</em></button>').join('');}
@@ -5592,17 +6446,19 @@ function ui(){
   if(!siege){const send=$('send');send.disabled=G.active||G.over||G.menu||!!G.pick||!!G.result;setText(send,G.pick?'Choose a blessing':G.active?'Wave '+G.wave+' is marching':'Send wave '+(G.wave+1));}
   setText($('pause'),G.paused?'Resume':'Pause');setText($('music'),SAVE.music?'Music on':'Music off');$('music').setAttribute('aria-pressed',String(SAVE.music));setText($('speed'),'Speed '+G.speed+'×');
   if(siege)return;
+  $('auto').parentElement.hidden=!!G.cfg.sandbox;
+  if(G.cfg.sandbox)setText($('send'),G.active?'Testing…':'Send drill');
   const s=G.sel,aff=p=>s&&s.up[p]<3?G.gold>=tcost(s.t,p,s.up[p]):0;
-  const key=s?[s.id,s.up,s.spec,G.gold>=60,s.buff,[0,1,2,3,4,5,6,7].map(aff)].join():'n'+G.build+G.wave+G.active+G.cfg.deck+G.cfg.diff;
+  const key=s?[s.id,s.up,s.spec,s.order,s.evo,G.active,G.gold>=160,G.gold>=100,G.towers.length,G.gold>=60,s.buff,[0,1,2,3,4,5,6,7].map(aff)].join():'n'+G.build+G.wave+G.active+G.cfg.deck+G.cfg.diff;
   if(key===infoKey)return;infoKey=key;$('shop').parentElement.hidden=!!G.sel;$('hintp').hidden=!!G.sel;const el=$('info'),wv=G.active?'<p>Chain three strikes (J) to interrupt. Dodge (K) just before a pulse for an instant finisher.</p>':'<p>'+forecast()+'</p>';
   if(!s){const d=G.build&&T[G.build];
     el.innerHTML=tx(d?'<h3>'+d.name+' · '+d.cost+'</h3><p><span style="color:'+RAR[d.rar][2]+'">'+RAR[d.rar][0]+' '+'★'.repeat((G.cfg.stars||{})[G.build]||1)+'</span> · '+tdesc(G.build,SIDE)+'</p><p><b style="color:var(--lamp)">'+pwOf(G.build,SIDE)[0]+'.</b> '+pwOf(G.build,SIDE)[1]+'</p><p>'+helpTower(G.build)+'</p>'+wv
       :'<h3>The host awaits</h3><p>Pick a tower to build, or click one on the board to upgrade it.</p>'+wv);return;}
-  el.innerHTML=tx('<h3>'+T[s.t].name+' <span style="font:500 13px var(--body);color:'+RAR[T[s.t].rar][2]+'">'+'★'.repeat((G.cfg.stars||{})[s.t]||1)+'</span><button type="button" class="btn" data-act="desel" style="float:right;margin-left:5px;padding:1px 8px;font:600 12px var(--body)">‹ Build</button><button type="button" class="btn sell" data-act="sell" style="float:right;padding:1px 8px;font:600 12px var(--body)">Sell '+Math.floor(s.spent*(bn('mason')?1:.8))+'</button></h3><p class="clamp2" title="'+statLine(s)+'">'+statLine(s)+'</p><p class="clamp2"><b style="color:var(--lamp)">'+pwOf(s.t,SIDE)[0]+'.</b> '+pwOf(s.t,SIDE)[1]+'</p>'+specialization(s)+'<div class="pgrid" title="'+(bn('design')?'Any three':'Any two')+' paths can go all the way; the others stop at tier two.">'+[0,1,2,3,4,5,6,7].map(q=>pathRow(s,q)).join('')+'</div>'+
+  el.innerHTML=tx('<h3>'+T[s.t].name+' <span style="font:500 13px var(--body);color:'+RAR[T[s.t].rar][2]+'">'+'★'.repeat((G.cfg.stars||{})[s.t]||1)+'</span><button type="button" class="btn" data-act="desel" style="float:right;margin-left:5px;padding:1px 8px;font:600 12px var(--body)">‹ Build</button><button type="button" class="btn sell" data-act="sell" style="float:right;padding:1px 8px;font:600 12px var(--body)">Sell '+Math.floor(s.spent*(bn('mason')?1:.8))+'</button></h3><p class="clamp2" title="'+statLine(s)+'">'+statLine(s)+'</p><p class="clamp2"><b style="color:var(--lamp)">'+pwOf(s.t,SIDE)[0]+'.</b> '+pwOf(s.t,SIDE)[1]+'</p>'+Strategy.towerMenu(s)+specialization(s)+'<div class="pgrid" title="'+(bn('design')?'Any three':'Any two')+' paths can go all the way; the others stop at tier two.">'+[0,1,2,3,4,5,6,7].map(q=>pathRow(s,q)).join('')+'</div>'+
     '');}
 function upgrade(p){const s=G.sel;if(G.pick||G.result||G.cfg.raid||!s||!canUp(s,p))return;const c=tcost(s.t,p,s.up[p]);if(G.gold<c)return;G.gold-=c;s.spent+=c;s.up[p]++;qev('up',1);recalc();saveRun();if(s.up[p]===3){bump('tier3');checkTasks();}}
 function sell(){const s=G.sel;if(G.pick||G.result||G.cfg.raid||!s)return;G.gold+=Math.floor(s.spent*(bn('mason')?1:.8));G.towers=G.towers.filter(t=>t!==s);drop(s);G.sel=null;recalc();saveRun();}
-function build(t,c,r){if(G.cfg.raid||!G.cfg.deck.includes(t)||!canBuild(c,r)||G.gold<T[t].cost)return false;G.gold-=T[t].cost;G.towers.push(mkTower(t,c,r));qev('build',1);recalc();saveRun();if(G.towers.length>stv('towers')){peak('towers',G.towers.length);checkTasks();}return true;}
+function build(t,c,r){if(G.cfg.raid||!G.cfg.deck.includes(t)||!canBuild(c,r)||G.gold<T[t].cost)return false;G.gold-=T[t].cost;G.towers.push(mkTower(t,c,r));Strategy.built();qev('build',1);recalc();saveRun();if(G.towers.length>stv('towers')){peak('towers',G.towers.length);checkTasks();}return true;}
 const LOB={tab:'play',focus:'archer',msg:'',arm:false,saved:false,drawn:[],best:'',view:null,ban:'classic'};
 const KI={archer:'<path d="M4 2c5 3 5 9 0 12M4 2v12M2 8h11M10.5 5.5 13 8l-2.5 2.5"/>',lance:'<path d="M2 14 12 4M8 4h4v4"/>',censer:'<path d="M3 9h10c0 3-2 5-5 5s-5-2-5-5zM8 7C6 5 9 4 8 2c2 1 3 3 0 5z"/>',choir:'<path d="M4 11c0-5 1-8 4-8s4 3 4 8zM3 11h10M8 13v1"/>',halo:'<ellipse cx="8" cy="8" rx="6" ry="3.5"/><ellipse cx="8" cy="8" rx="2.5" ry="1.2"/>',beam:'<circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/>',shrine:'<path d="M2 6 8 2l6 4zM4 6v7M8 6v7M12 6v7M2 13h12"/>'};
 const KNAME={pulse:'Pulse',rail:'Line',fan:'Sweep',archer:'Marksman',lance:'Piercer',censer:'Blaster',choir:'Aura',halo:'Chain',beam:'Beam',shrine:'Support'};
@@ -5615,19 +6471,21 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
   const live=G.live&&!G.over,hero=heroOf(SAVE.hero,SAVE.side),note=LOB.msg?'<p class="note">'+LOB.msg+'</p>':'',own=Object.keys(SAVE.owned).length,done=TASKS.filter(t=>t[0]!=='rep'&&SAVE.done[t[0]]).length;let b='';
   if(LOB.tab==='play'){
     b='<div class="seg modes"><button type="button" class="btn" data-mode="d" aria-pressed="'+!CFG.raid+'">Defend the Spire</button><button type="button" class="btn" data-mode="r" aria-pressed="'+!!CFG.raid+'">Raid the Spire</button></div>'+
+      (CFG.raid?'':Strategy.routes())+
       '<button type="button" class="btn" style="margin:7px 0 10px" data-menu="practice">Replay tutorial</button>'+
       (CFG.raid?raidPanel():live?'<h3>Your battle</h3><div class="resume"><div><b>Level '+(LV.n+1)+' · '+LV.name+' · wave '+G.wave+' of '+LV.waves+(G.active?', under way':'')+'</b><p>'+DIFF[G.cfg.diff].name+' · '+heroOf(G.cfg.hero,G.cfg.side).name+' · '+G.gold+' gold · '+G.towers.length+' towers</p>'+
         '<p class="meter"><span>Waves</span>'+bar(G.wave/LV.waves,'#c9a0ff')+'<em>'+(G.cfg.tower?'F'+Math.min(5,Math.floor((Math.max(1,G.wave)-1)/3)+1)+' · '+G.wave+' / 15':G.wave+' / '+LV.waves)+'</em></p><p class="meter"><span>Spire</span>'+bar(G.lives/G.maxHp,G.lives>G.maxHp*.3?'#f5c451':'#ff5544')+'<em>'+Math.ceil(G.lives)+' / '+G.maxHp+'</em></p></div>'+
         '<div class="stack"><button type="button" class="btn go big" data-menu="resume">Continue</button><button type="button" class="btn" data-menu="save">'+(LOB.saved?'Saved ✓':'Save')+'</button></div></div><p>Your battle is paused while you are here. Progress saves every few seconds during combat and after each wave.</p>':'')+
       '<h3>Level '+(CFG.level+1)+' · '+LEVELS[CFG.level].name+'</h3><p>'+LEVELS[CFG.level].blurb+'</p><p class="note">Choose a level below or select an island at the Gate.</p><div class="seg lvseg">'+LEVELS.map((l,i)=>{const open=islandOpen(i);return '<button type="button" class="btn" data-level="'+i+'" aria-pressed="'+(i===CFG.level)+'" aria-label="Level '+(i+1)+' '+l.name+'"'+(open?'':' disabled')+'>'+(i+1)+'</button>';}).join('')+'</div>'+
+      (CFG.raid?'':Strategy.objectiveHint(CFG.level))+
       '<h3>Difficulty</h3><div class="dcards">'+Object.keys(DIFF).map(k=>{const d=DIFF[k];return '<button type="button" class="dc" data-diff="'+k+'" aria-pressed="'+(k===CFG.diff)+'"><b>'+d.name+'</b>'+(CFG.raid?'<span>Keeper gold ×'+RDM[k]+'</span><span>Spire '+raidHP(CFG.level,k).toLocaleString()+' health</span>':'<span>Devil health ×'+d.hp+'</span><span>'+d.gold+' gold to start</span><span>Spire '+d.spire.toLocaleString()+' health</span>')+'</button>';}).join('')+'</div>'+
       (CFG.raid?'':'<div class="resume"><div class="who">'+portrait(SAVE.hero,SAVE.side,58)+'<p><b>'+hero.name+' '+hero.title+'</b><br>'+hero.text+'</p></div><button type="button" class="btn'+(live?'':' go big')+'" data-menu="new">'+(live?(LOB.arm?'Abandon this battle? Click again':'New game'):'Start new game')+'</button></div>'+
       '<h3>Taken into battle · '+SAVE.equip.length+' of '+deckMax()+'</h3><div class="deck six">'+TKEYS.filter(t=>SAVE.equip.includes(t)).map(tcard).join('')+'</div>')+note;}
   else if(LOB.tab==='hero'){
-    b='<h3>Choose your side</h3><div class="sides">'+Object.keys(SIDES).map(k=>{const S=SIDES[k],open=sideOpen(k),P=S.prev&&SIDES[S.prev];return '<button type="button" class="dc sd'+(open?'':' locked')+'" '+(open?'data-side="'+k+'"':'aria-disabled="true" data-menu="sidelock" data-id="'+k+'"')+' aria-pressed="'+(SAVE.side===k)+'" style="--rar:'+S.col+'"><b>'+(open?'':'🔒 ')+S.name+'</b><span>'+S.text+'</span><em>'+S.perk+'</em>'+(open?'':'<i>Win '+S.need+' battle'+(S.need>1?'s':'')+' as the '+P.name+' to unlock · '+Math.min(S.need,SAVE.wins[S.prev]||0)+' / '+S.need+'</i>')+'</button>';}).join('')+'</div>'+
+    b='<h3>Choose your side</h3><div class="sides">'+Object.keys(FACTIONS).map(k=>{const S=FACTIONS[k],open=sideOpen(k),P=S.prev&&SIDES[S.prev];return '<button type="button" class="dc sd'+(open?'':' locked')+'" '+(open?'data-side="'+k+'"':'aria-disabled="true" data-menu="sidelock" data-id="'+k+'"')+' aria-pressed="'+(factionOf(SAVE)===k)+'" style="--rar:'+S.col+'"><b>'+(open?'':'🔒 ')+S.name+'</b><span>'+S.text+'</span><em>'+S.perk+'</em>'+(open?'':'<i>Win '+S.need+' battle'+(S.need>1?'s':'')+' as the '+P.name+' to unlock · '+Math.min(S.need,SAVE.wins[S.prev]||0)+' / '+S.need+'</i>')+'</button>';}).join('')+'</div>'+
 
       '<h3>Choose your character</h3><div class="heroes">'+Object.keys(HEROES).map(k=>{const hd=heroOf(k,SAVE.side,true);return '<button type="button" class="hc" data-hero="'+k+'" aria-pressed="'+(k===SAVE.hero)+'" style="--rar:'+hd.acc+'">'+portrait(k,SAVE.side,84)+'<b>'+hd.name+'</b><em>'+hd.title+'</em><span>'+hd.text+'</span><q>'+hd.say+'</q></button>';}).join('')+'</div>'+
-      (LOB.msg?'<p class="note">'+LOB.msg+'</p>':'')+'<h3>Companion</h3><div class="pets">'+Object.keys(PETS).map(k=>{const P=PETS[k],own=SAVE.pets[k];return '<button type="button" data-menu="pet" data-id="'+k+'" aria-pressed="'+(SAVE.pet===k)+'" style="--c:#'+P[3].toString(16).padStart(6,'0')+'">'+icon(petFrame(k),50)+'<b>'+P[0]+'</b><span>'+P[1]+'</span><em>'+(SAVE.pet===k?'With you ✓':own?'Call':'● '+P[2].toLocaleString())+'</em></button>';}).join('')+'</div>'+
+      (LOB.msg?'<p class="note">'+LOB.msg+'</p>':'')+'<h3>Companion</h3><button class="btn" type="button" data-menu="lodge">Pet Lodge · '+(PETS[SAVE.pet]?.[0]||'Choose a pet')+'</button>'+
       '<h3>Customize</h3>'+['robe','hair','skin','acc'].map(f=>'<div class="lookrow"><span>'+{robe:'Robe',hair:'Hair',skin:'Skin',acc:'Trim'}[f]+'</span><div class="sws">'+LOOKS[f].map(v=>'<button type="button" class="sw" data-look="'+f+'" data-val="'+v+'" aria-pressed="'+(hero[f]===v)+'" aria-label="'+f+' '+v+'" style="background:'+v+'"></button>').join('')+'</div></div>').join('')+
       '<div class="lookrow"><span>Wings</span><div class="seg">'+[['angel','Feathered'],['bat','Bat'],['none','None']].map(q=>'<button type="button" class="btn" data-look="wings" data-val="'+q[0]+'" aria-pressed="'+(hero.wings===q[0])+'">'+q[1]+'</button>').join('')+'</div></div>'+
       '<div class="lookrow"><span>Head</span><div class="seg">'+[['halo','Halo'],['horns','Horns'],['none','Bare']].map(q=>'<button type="button" class="btn" data-look="top" data-val="'+q[0]+'" aria-pressed="'+(hero.top===q[0])+'">'+q[1]+'</button>').join('')+'</div></div>'+
@@ -5658,12 +6516,13 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
       (()=>{const mods={fast:['Swift Horde','D&#101;vils move 30% faster.'],tough:['Thick Hides','D&#101;vils have 40% more health.'],poor:['Empty Coffers','You start with half the gold.'],glass:['Cracked Spire','The Spire has half its health.']},id=dailyMod(),done=SAVE.daily===dk;return '<h3 class="qh">Daily challenge <span>clear 12 waves · reward ● 300</span></h3><ul class="quests"><li class="q weekly'+(done?' got':'')+'" style="background:linear-gradient(180deg,#b8492a,#7a2a18)"><span class="ic" aria-hidden="true">⚔</span><div><small>Today</small><b>'+mods[id][0]+'</b><span style="font-size:13px">'+mods[id][1]+' Played on your chosen level and difficulty.</span></div><div class="qr">'+(done?'<span class="ok">Beaten ✓</span>':'<button type="button" class="btn go" data-menu="daily">Start</button>')+'</div></li></ul>';})()+
       '<h3 class="qh">Quests <span>new daily quests in '+left(mid)+' · weekly in '+left(mon)+'</span></h3><ul class="quests">'+SAVE.q.daily.map((q,i)=>qcard(q,i,'daily')).join('')+SAVE.q.weekly.map((q,i)=>qcard(q,i,'weekly')).join('')+'</ul>'+
       '<details class="miles"><summary>Milestones · '+done+' of '+(TASKS.length-1)+' done</summary><ul class="tasks">'+TASKS.map(t=>[t,t[0]==='rep'?0:SAVE.done[t[0]]?1:0]).sort((x,y)=>x[1]-y[1]).map(([t,dn])=>{const v=Math.min(t[3],Math.max(0,t[4]()));return '<li'+(dn?' class="done"':'')+' style="--p:'+(dn?100:Math.round(v/t[3]*100))+'%"><span>'+t[1]+'</span><em>'+(dn?'done':v.toLocaleString()+' / '+t[3].toLocaleString())+'</em><b>'+(dn?'✓':'+'+t[2])+'</b></li>';}).join('')+'</ul></details>';}
+  if(LOB.tab==='play'&&!CFG.raid)b=Strategy.gate(b);
   const card='<div class="card"><div class="lobhead">'+portrait(SAVE.hero,SAVE.side,52)+'<div><h2>'+(STN.find(q=>q.id===LOB.tab)||{name:LOB.tab==='codex'?'The Library':'The Sanctum'}).name+'</h2><p>'+hero.name+' '+hero.title+' · best wave '+Math.max(best,stv('best'))+'</p></div><ul class="chips"><li>'+SEA.name+'</li><li class="mus"><button type="button" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button></li><li><b>'+SAVE.coins+'</b> coins</li><li><b>'+own+'</b> / '+TKEYS.length+' towers</li><li><b>'+done+'</b> / '+(TASKS.length-1)+' tasks</li><li class="mus"><button type="button" data-menu="close">Close ✕</button></li></ul></div><div class="tabs">'+
     [['play','Play'],['hero','Character'],['towers','Towers'],['summon','Summon'],['tasks','Tasks'],['tower','Tower'],['boons','Boons'],['codex','Codex']].map(([k,n])=>'<button type="button" class="tab" data-tab="'+k+'" aria-pressed="'+(k===LOB.tab)+'">'+n+(k==='tasks'?qDot():'')+'</button>').join('')+'</div><div class="lobbody">'+b+'</div></div>';
   const nav='<button type="button" data-go="hero" class="hero-tag" title="Open the Mirror">'+portrait(SAVE.hero,SAVE.side,106)+'<span><b>'+hero.name+'</b><em>'+hero.title+'</em></span></button><div class="hubnav">'+STN.map(s=>'<button type="button" class="btn'+(HUB.near===s?' go':'')+'" data-go="'+s.id+'">'+icon(['sanctum',STN.indexOf(s)],30)+s.name+(s.id==='tasks'?qDot():'')+'</button>').join('')+(live?'<button type="button" class="btn go" data-menu="resume">Resume defense</button>':'')+'<button type="button" class="btn" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button>'+(fsCan()?'<button type="button" class="btn" data-menu="full">'+(fsOn()?'Exit full screen':'Full screen')+'</button>':'')+'</div>'+
     '<p class="hubhint"><span class="touch-hint">Tap a station to visit it. Start at the Gate.</span><span class="key-hint">Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys, drag anywhere to steer, or click the ground. Walk up to a station and press <kbd>E</kbd>'+(live?'':'. Start at the Gate')+'.</span></p>';
   $('menu').classList.toggle('wishing',LOB.open&&LOB.tab==='summon');
-  $('menu').innerHTML=(LOB.open&&LOB.tab==='play'&&CFG.raid?card:tx(LOB.open?card:nav,SAVE.side));$('menu').classList.toggle('open',!!LOB.open);$('menu').classList.toggle('play',!!LOB.open&&LOB.tab==='play');buildHub();hubHero();setShow();
+  $('menu').innerHTML=(LOB.open&&LOB.tab==='play'&&CFG.raid?card:tx((LOB.open?card:nav).replace(/(data-(?:side|id)=")devil"/g,'$1__dark__"'),SAVE.side).replace(/__dark__/g,'devil'));$('menu').classList.toggle('open',!!LOB.open);$('menu').classList.toggle('play',!!LOB.open&&LOB.tab==='play');buildHub();hubHero();setShow();
   if(LOB.open&&LOB.tab==='summon'){
     const rail=$('menu').querySelector('.paths'),current=rail.querySelector('[aria-pressed=true]');
     rail.scrollLeft=current.offsetLeft-rail.offsetLeft-(rail.clientWidth-current.offsetWidth)*.5;
@@ -5672,10 +6531,10 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
 // A shot can outlive its tower, so retain the original damage and credit.
 function checkpoint(){
   const fields=['time','spireCd','flashCd','lt','bombT','ventT','pools','hurt','mir','rallyT',
-    'nanoT','pick','result','autoT','report','fighter','heat','alertLane','alertTime'];
+    'nanoT','pick','result','autoT','report','fighter','heat','alertLane','alertTime','ledger','goal','notices','petCharge'];
   const data=Object.fromEntries(fields.map(k=>[k,G[k]]));
   const links=['id','cd','ang','ramp','off','jammed','warn','gr','kills','n','nv','hg',
-    'salvoReady','ritesUsed','spec'];
+    'salvoReady','ritesUsed','spec','order','evo'];
   data.timers=G.towers.map(t=>({...Object.fromEntries(links.map(k=>[k,t[k]])),target:G.enemies.indexOf(t.last)}));
   if(!G.cfg.raid){
     data.active=G.active;data.clock=G.clock;data.queue=G.queue;
@@ -5709,17 +6568,18 @@ function runData(){
 }
 /* Limited-time modes have their own checkpoints. While this page is open,
    switching modes also preserves the exact live wave and its scene nodes. */
-const suspended={},eventKey=cfg=>cfg.raid?'raid':cfg.tower?'tower':cfg.daily?'daily':'run';
+const suspended={},eventKey=cfg=>cfg.sandbox?'sandbox':cfg.weekly?'weekly':cfg.raid?'raid':cfg.tower?'tower':cfg.daily?'daily':'run';
 function eventProgress(mode){
+  const valid=cfg=>mode==='raid'||(mode==='weekly'?cfg.weekly?.date===weekKey():cfg.date===dayKey());
   const saved=suspended[mode];
-  if(saved&&(mode==='raid'||saved.state.cfg.date===dayKey()))return saved.data;
+  if(saved&&valid(saved.state.cfg))return saved.data;
   try{
     const data=JSON.parse(localStorage.getItem('hallowgate.'+mode)||'null');
-    if(data&&data.cfg&&data.towers&&(mode==='raid'||data.cfg.date===dayKey())&&eventKey(data.cfg)===mode&&!data.won&&!data.cfg.dailyWon)return data;
+    if(data&&data.cfg&&data.towers&&valid(data.cfg)&&eventKey(data.cfg)===mode&&!data.won&&!data.cfg.dailyWon)return data;
   }catch(e){}
   return null;
 }
-function saveRun(){if(lesson&&lesson.saved)return;
+function saveRun(){if(lesson?.saved||G?.cfg?.sandbox)return;
   const mode=eventKey(G.cfg),key='hallowgate.'+mode;
   try{
     if(G.live&&!G.over)store();
@@ -5757,19 +6617,21 @@ function startEvent(mode){
 function returnFromEvent(){
   const mode=eventKey(G.cfg);
   if(mode==='run')return;
-  if(G.live&&!G.over&&!G.won&&!G.cfg.dailyWon)suspendRun();
+  if(mode!=='sandbox'&&G.live&&!G.over&&!G.won&&!G.cfg.dailyWon)suspendRun();
   else{saveRun();delete suspended[mode];}
   if(suspended.run)Object.assign(view,loadSession('run',suspended.run.data));
   else{fresh({cfg:newCfg()});Object.assign(view,VIEW);}
   G.menu=false;
 }
-function newCfg(raid=false){if(raid)return{raid:1,side:plan.side||SAVE.side,level:CFG.level||0,diff:CFG.diff,deck:raidDeck(CFG.level||0),stars:{},hero:SAVE.hero,perk:'none',boon:{},pet:null,bl:{}};return{side:SAVE.side,level:SAVE.level||0,diff:SAVE.diff,deck:TKEYS.filter(t=>SAVE.equip.includes(t)),stars:Object.assign({},SAVE.owned),hero:SAVE.hero,perk:HEROES[SAVE.hero].perk,boon:Object.assign({},SAVE.boon),pet:SAVE.pet,bl:{}};}
+function newCfg(raid=false){if(raid)return{raid:1,side:plan.side||SAVE.side,level:CFG.level||0,diff:CFG.diff,deck:raidDeck(CFG.level||0),stars:{},hero:SAVE.hero,perk:'none',boon:{},pet:null,bl:{}};return{side:SAVE.side,faction:SAVE.faction,level:SAVE.level||0,diff:SAVE.diff,deck:TKEYS.filter(t=>SAVE.equip.includes(t)),stars:Object.assign({},SAVE.owned),hero:SAVE.hero,perk:HEROES[SAVE.hero].perk,boon:Object.assign({},SAVE.boon),pet:SAVE.pet,petLevel:Lodge.rank(SAVE.pet),bl:{}};}
 function openLobby(tab){finishScene();if(!G.menu)returnFromEvent();$('bless').hidden=true;$('toast').hidden=true;$('overlay').hidden=true;if(G.menu){if(typeof tab==='string')openStation(tab);return;}G.menu=true;LOB.arm=LOB.saved=false;LOB.msg='';LOB.drawn=[];LOB.best='';LOB.view=Object.assign({},view);if(G.live&&!G.over)saveRun();
   LOB.open=typeof tab==='string';if(LOB.open)LOB.tab=tab;HUB.keys={};HUB.tx=null;buildHub();hubHero();renderMenu();$('menu').hidden=false;document.body.classList.add('lobby');shiftView();}
-function closeLobby(){if(!G.cfg.raid)switchMode(false);document.body.dataset.side=SIDE;if(G.pick)drawBlessings();if(G.result){G.paused=true;show(...G.result,true);}if(G.live&&!G.over&&!G.cfg.raid){G.cfg.deck=TKEYS.filter(t=>SAVE.equip.includes(t));G.cfg.stars=Object.assign({},SAVE.owned);if(!G.cfg.deck.includes(G.build))G.build=G.cfg.deck[0];recalc();infoKey='';}
+function closeLobby(){if(!G.cfg.raid)switchMode(false);document.body.dataset.side=SIDE;if(G.pick)drawBlessings();if(G.result){G.paused=true;show(...G.result,true);}if(G.live&&!G.over&&!G.cfg.raid&&!G.cfg.sandbox&&!G.cfg.weekly){G.cfg.deck=TKEYS.filter(t=>SAVE.equip.includes(t));G.cfg.stars=Object.assign({},SAVE.owned);if(!G.cfg.deck.includes(G.build))G.build=G.cfg.deck[0];recalc();infoKey='';}
   G.menu=false;LOB.open=false;setShow();$('menu').hidden=true;document.body.classList.remove('lobby');if(LOB.view)Object.assign(view,LOB.view);shiftView();placeCam();}
-function newGame(){if(CFG.raid){enterRaid(false);return;}fresh({cfg:newCfg(),speed:G.speed,auto:G.auto});G.live=true;G.menu=true;saveRun();LOB.view=Object.assign({},VIEW);closeLobby();playScene('start');}
+function newGame(){if(CFG.raid){enterRaid(false);return;}fresh({cfg:Strategy.prepare(newCfg()),speed:G.speed,auto:G.auto});G.live=true;G.menu=true;saveRun();LOB.view=Object.assign({},VIEW);closeLobby();playScene('start');}
 $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset,arm=LOB.arm;let sel='';LOB.arm=LOB.saved=false;LOB.msg='';
+  if(ds.menu==='lodge'){switchMode(false);LOB.book='pets';openStation('play');return;}
+  if(Strategy.menu(ds))return;
   if(ds.menu==='practice'){startLesson();return;}
   if(ds.go){openStation(ds.go);return;}
   if(ds.look){SAVE.look[ds.look]=ds.val;store();if(!G.live||G.over)setHero(SAVE.hero);sel='[data-look="'+ds.look+'"][data-val="'+ds.val+'"]';}
@@ -5779,8 +6641,8 @@ $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
   else if(ds.mode){switchMode(ds.mode==='r');sel='[data-mode="'+ds.mode+'"]';}
   else if(ds.army){plan.side=ds.army;sel='[data-army="'+ds.army+'"]';}
   else if(ds.menu==='raidresume'){enterRaid(true);return;}
-  else if(ds.menu==='sidelock'){const S=SIDES[ds.id];if(S)renderMenu('The '+S.name+' are locked. Win '+S.need+' battle'+(S.need>1?'s':'')+' as the '+SIDES[S.prev].name+' first ('+Math.min(S.need,SAVE.wins[S.prev]||0)+' of '+S.need+' so far).');return;}
-  else if(ds.side){if(!sideOpen(ds.side))return;SAVE.side=ds.side;SAVE.look={};store();if(!G.live||G.over){fresh({cfg:newCfg()});G.menu=true;}sel='[data-side="'+ds.side+'"]';}
+  else if(ds.menu==='sidelock'){const S=FACTIONS[ds.id];if(S)renderMenu('The '+S.name+' are locked. Win '+S.need+' battle'+(S.need>1?'s':'')+' as the '+SIDES[S.prev].name+' first ('+Math.min(S.need,SAVE.wins[S.prev]||0)+' of '+S.need+' so far).');return;}
+  else if(ds.side){if(!sideOpen(ds.side))return;chooseFaction(ds.side);SAVE.look={};store();if(!G.live||G.over){fresh({cfg:newCfg()});G.menu=true;}sel='[data-side="'+ds.side+'"]';}
   else if(ds.hero){SAVE.hero=ds.hero;SAVE.look={};store();if(!G.live||G.over)setHero(ds.hero);sel='[data-hero="'+ds.hero+'"]';}
   else if(ds.card&&!SAVE.owned[ds.card]){
     const banner=BANNERS.find(b=>b.units.some(([k])=>k===ds.card));
@@ -5796,8 +6658,6 @@ $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
     if(ds.menu==='qclaim'){if(q.p>=q.n&&!q.got){q.got=1;SAVE.coins+=q.r;store();sfx('chime');renderMenu('Quest reward: +'+q.r+' coins.');}}
     else if(SAVE.q.rr!==dayKey()&&q.p<q.n){L[+ds.i]=qGen(ds.set==='weekly',L.map(x=>x.k));SAVE.q.rr=dayKey();store();renderMenu('Quest swapped. You can swap again tomorrow.');}return;}
   else if(ds.menu==='boon'){const B=BOONS.find(q=>q[0]===ds.id);if(!B)return;const lv=boonLv(B[0]),c=B[2][lv];if(c==null)return;if(SAVE.coins<c){renderMenu('That boon costs '+c.toLocaleString()+' coins. You have '+SAVE.coins.toLocaleString()+'.');return;}SAVE.coins-=c;SAVE.boon[B[0]]=lv+1;store();sfx('chime');renderMenu(B[1]+' bought. It takes effect in your next new battle.');return;}
-  else if(ds.menu==='pet'){const k=ds.id,P=PETS[k];if(!P)return;if(SAVE.pets[k]){SAVE.pet=SAVE.pet===k?'':k;store();hubHero();renderMenu(SAVE.pet?P[0]+' will come with you. It helps from your next new battle.':P[0]+' stays home.');}
-    else if(SAVE.coins<P[2])renderMenu(P[0]+' costs '+P[2].toLocaleString()+' coins. You have '+SAVE.coins.toLocaleString()+'.');else{SAVE.coins-=P[2];SAVE.pets[k]=1;SAVE.pet=k;store();sfx('chime');hubHero();renderMenu(P[0]+' joins you. It helps from your next new battle.');}return;}
   else if(ds.menu==='tower'){startEvent('tower');return;}
   else if(ds.menu==='daily'){if(SAVE.daily!==dayKey())startEvent('daily');return;}
   else if(ds.menu==='gift'){if(giftReady()){const r=GIFTS[SAVE.gift.n%7];SAVE.coins+=r;SAVE.gift.n++;SAVE.gift.day=dayKey();store();sfx('chime');renderMenu('Daily gift: +'+r+' coins. Come back tomorrow for the next one.');}return;}
@@ -5817,6 +6677,9 @@ $('lobby').addEventListener('click',openLobby);
 $('music').addEventListener('click',()=>muSet(!SAVE.music));
 function resetView(){Object.assign(view,VIEW);placeCam();}
 function act(a){
+  if(a.startsWith('aim-')){Strategy.order(a.slice(4));return;}
+  if(a.startsWith('evolve-')){Strategy.evolve(+a.slice(7));return;}
+  if(a==='emptyBoard'){Strategy.resetDrill();return;}
   if(a==='dodge'||a==='strike'){fight(a);return;}
   if(G.pick&&!/^bl[0-2]$/.test(a))return;
   if(a==='power'||a==='reach'){specialize(a);return;}
@@ -5883,7 +6746,7 @@ $('pause').addEventListener('click',()=>{if(!G.over&&$('overlay').hidden)G.pause
 $('speed').addEventListener('click',()=>{G.speed=G.speed%3+1;});
 $('view').addEventListener('click',resetView);
 $('auto').addEventListener('change',ev=>{G.auto=ev.target.checked;G.autoT=.5;});
-document.addEventListener('keydown',ev=>{if(ev.metaKey||ev.ctrlKey||ev.altKey||!G)return;const key=ev.key.toLowerCase();
+document.addEventListener('keydown',ev=>{if(ev.metaKey||ev.ctrlKey||ev.altKey||!G||ev.target.tagName==='SELECT')return;const key=ev.key.toLowerCase();
   if($('arrival')||lesson)return;
   if(movie&&key!=='m'){if([' ','enter','escape'].includes(key)){ev.preventDefault();finishScene();}return;}
   if(key==='m'){muSet(!SAVE.music);return;}
@@ -5953,7 +6816,7 @@ const CUES={
 let movie=null;
 function sceneText(opening,won,raid,fallen,hero,army){
   const fort={angel:'Spire',devil:'Obsidian Spire',warrior:'citadel',cyborg:'signal tower'}[SIDE];
-  const who=hero.name,enemy=army.name,waves=G.cfg.tower?15:G.cfg.daily?12:LV.waves;
+  const who=hero.name,enemy=army.name,waves=G.cfg.weekly?8:G.cfg.tower?15:G.cfg.daily?12:LV.waves;
   if(opening){
     if(raid)return [
       [LV.name,'The '+army.target+' guard the '+fort+'. Your squads wait on the far ridge.'],
@@ -5964,7 +6827,7 @@ function sceneText(opening,won,raid,fallen,hero,army){
     return [
       [LV.name,G.cfg.tower?'Five floors rise above the clouds. The Warden waits at the top.':
         G.cfg.daily?'The watch changes at dawn. Today, the island is yours to defend.':
-        'The '+fort+' guides the '+army.target+' home through the clouds.'],
+        'The '+fort+' guides the '+(BANDS[G.cfg.faction]?.name||army.target)+' home through the clouds.'],
       ['Movement on the ridge','Scouts from the '+enemy+' are heading straight for the Spire.'],
       [who+' takes the watch','“'+hero.say+'”'],
       ['Defend the Spire',G.cfg.tower?'Build your defenses. Clear three waves per floor to reach the Warden.':
@@ -6002,7 +6865,7 @@ function playScene(kind){
   const fallen=!opening&&(raid?won:!won),quiet=!opening&&raid&&!G.sent;
   const hero=heroOf(G.cfg.hero,SIDE),army=ARMIES[SIDE],tone=pal();
   const lines=sceneText(opening,won,raid,fallen,hero,army);
-  const mode=raid?'Raid':G.cfg.tower?'Daily Tower':G.cfg.daily?'Daily challenge':'Defense';
+  const mode=raid?'Raid':G.cfg.weekly?'Weekly challenge':G.cfg.tower?'Daily Tower':G.cfg.daily?'Daily challenge':'Defense';
   $('cutMode').textContent=mode+'  /  '+LV.name;
   $('skipCut').textContent=opening?'Skip':'Results';
   const cut=$('cut');
@@ -6530,13 +7393,13 @@ document.addEventListener('keydown',e=>{
 },true);
 
 function chooseChampion(){
-  let chosen=SAVE.hero,side=SAVE.side;
+  let chosen=SAVE.hero,side=SAVE.side,faction=factionOf(SAVE);
   const sheet=document.createElement('section');
   sheet.id='arrival';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
   sheet.setAttribute('aria-labelledby','arrivalHeading');
-  const open=Object.keys(SIDES).filter(sideOpen);
+  const open=Object.keys(FACTIONS).filter(sideOpen);
   sheet.innerHTML='<div class="arrivalPage"><header></header><h2 id="arrivalHeading">Choose your character</h2>'+
-    (open.length>1?'<div class="arrivalSides">'+open.map(s=>'<button data-faction="'+s+'">'+SIDES[s].name+'</button>').join('')+'</div>':'')+
+    (open.length>1?'<div class="arrivalSides">'+open.map(s=>'<button data-faction="'+s+'">'+FACTIONS[s].name+'</button>').join('')+'</div>':'')+
     '<div class="roster"></div><p class="talent" aria-live="polite"></p><button type="button" class="enter">Enter the island</button></div>';
   sheet.querySelector('header').append(document.querySelector('.logotype').cloneNode(true));
   const roster=sheet.querySelector('.roster'),talent=sheet.querySelector('.talent');
@@ -6544,11 +7407,11 @@ function chooseChampion(){
     for(const b of roster.children)b.setAttribute('aria-pressed',String(b.dataset.pick===chosen));
     const h=heroOf(chosen,side,true);
     talent.textContent=tx(h.text,side);
-    if(G.live&&!G.over&&(G.cfg.hero!==chosen||G.cfg.side!==side))
+    if(G.live&&!G.over&&(G.cfg.hero!==chosen||factionOf(G.cfg)!==faction))
       talent.append(document.createElement('br'),'Your saved battle keeps '+heroOf(G.cfg.hero,G.cfg.side,true).name+'.');
   }
   function draw(){
-    for(const b of sheet.querySelectorAll('[data-faction]'))b.setAttribute('aria-pressed',String(b.dataset.faction===side));
+    for(const b of sheet.querySelectorAll('[data-faction]'))b.setAttribute('aria-pressed',String(b.dataset.faction===faction));
     roster.innerHTML=Object.keys(HEROES).map((k,i)=>{
       const h=heroOf(k,side,true);
       return '<button type="button" data-pick="'+k+'"><span class="cameo" aria-hidden="true" style="background-position:'+i*100/3+'% '+['angel','devil','warrior','cyborg'].indexOf(side)*100/3+'%"></span><strong>'+h.name+'</strong><em>'+h.title+'</em></button>';
@@ -6557,11 +7420,11 @@ function chooseChampion(){
   }
   sheet.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.faction){side=b.dataset.faction;draw();return;}
+    if(b.dataset.faction){faction=b.dataset.faction;side=BANDS[faction]?.kit||faction;draw();return;}
     if(b.dataset.pick){chosen=b.dataset.pick;highlight();return;}
     if(!b.classList.contains('enter'))return;
-    if(chosen!==SAVE.hero||side!==SAVE.side){
-      SAVE.look={};SAVE.hero=chosen;SAVE.side=side;store();
+    if(chosen!==SAVE.hero||faction!==factionOf(SAVE)){
+      SAVE.look={};SAVE.hero=chosen;chooseFaction(faction);store();
       if(!G.live||G.over){fresh({cfg:newCfg()});G.menu=true;}
       renderMenu();shiftView();
     }
@@ -6597,6 +7460,7 @@ window.__pose=(u,e,f)=>{const ph=f*Math.PI,sw=Math.sin(ph)*.6;if(u.legL){u.legL.
     const c=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,1,5000),d=cam&&cam.d||420;c.position.set(0,d*.45,d);c.lookAt(0,cam&&cam.y||18,gap*.5);Rn.setSize(innerWidth,innerHeight);document.body.appendChild(Rn.domElement);Rn.domElement.style.cssText="position:fixed;left:0;top:0;z-index:9999";Rn.render(sc,c);return n;};
 window.__hg={get calls(){return Rn.info.render.calls},E,raidBuy,keeper,get CFG(){return CFG},RUNIT,SEASON,summon,BANNERS,HUB,openStation,closeCard,hubTick,MU,muBoot,muSched,SAVE,newGame,openLobby,closeLobby,get G(){return G;},sendWave,step,build,select:t=>{G.sel=t;},upgrade};
   requestAnimationFrame(frame);}
+LocalSky.start();
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>G&&G.live&&!G.over&&!G.menu?runData():{});
 const painted=loadPaint();
