@@ -424,6 +424,60 @@ html:is([data-weather="fog"],[data-weather="clouds"],[data-weather="storm"]) #sk
 @media(prefers-reduced-motion:reduce){#reveal .rite,#reveal .rite *{animation:none!important}}
 @media(max-width:480px){#menu .sides{grid-template-columns:1fr}}
 </style>
+<style>
+#duel{position:absolute;inset:0;z-index:16;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#fff6de;background:linear-gradient(180deg,#030c22de,transparent 27%,transparent 51%,#030c2285 70%,#060e23f5 98%);text-align:center;font:600 16px/1.22 var(--body);text-shadow:0 2px 4px #010819,0 0 6px #010819;touch-action:manipulation;user-select:none;-webkit-user-select:none;pointer-events:auto}
+#duel[hidden],#duel [hidden]{display:none!important}
+.duelHead{display:grid;width:min(98%,960px);grid-template-columns:1fr auto 1fr;align-items:start;padding:clamp(8px,2.4vh,24px) 10px;gap:12px}
+.duelBar{display:flex;flex-direction:column;text-align:left;min-width:0}
+.duelBar.rival{text-align:right}
+.duelBar span{font:700 clamp(11px,1.5vw,15px)/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#9deaff}
+.duelBar.rival span{color:#ffd197}
+.duelBar strong{font:700 clamp(17px,2.7vw,29px)/1.1 var(--display);margin:3px 0 6px;overflow-wrap:anywhere}
+.duelMeter,#duelClock{position:relative;background:#071527;border:1px solid #fff1caad;box-shadow:0 2px 7px #0007;overflow:hidden;height:12px;transform:skewX(-12deg)}
+.duelMeter i,#duelClock i{display:block;height:100%;background:linear-gradient(100deg,#418ed4,#9effff);transform-origin:left}
+.rival .duelMeter i{background:linear-gradient(100deg,#ffe493,#ec7637);transform-origin:right}
+#duel .btn{touch-action:manipulation;line-height:1.05;min-height:40px}
+.duelMenu{display:flex;gap:6px}
+.duelMenu .btn{font:600 14px var(--body);padding:5px 12px}
+#duelNote{position:absolute;top:23%;font:700 clamp(17px,2.3vw,26px) var(--display);color:#fff2bd;max-width:94%;pointer-events:none}
+.duelPanel{width:min(96%,750px);margin:0 0 clamp(10px,3vh,32px);display:grid;justify-items:center;gap:7px}
+#duelCue{font:700 clamp(23px,3.7vw,40px)/1.05 var(--display);letter-spacing:-.025em}
+#duelHint{font-size:clamp(14px,1.65vw,18px);color:#ffedc4;line-height:1.2}
+#duelClock{width:min(84%,395px);height:13px}
+#duelClock b{position:absolute;inset:0 0 0 auto;border-left:3px solid white;background:#fff4}
+#duelClock i{background:linear-gradient(90deg,#df7b3d,#ffdc75)}
+#duelKeys{display:flex;gap:9px;margin-top:4px;align-items:stretch;justify-content:center;width:100%}
+#duelKeys button{min-width:min(27%,144px);max-width:45%;min-height:58px;padding:7px 11px;font-size:17px;letter-spacing:0}
+#duelKeys button b{display:block;font:700 clamp(16px,2vw,21px)/1.05 var(--display)}
+#duelKeys small{display:block;font:700 12px var(--body);margin-top:3px}
+#duelKeys button:disabled{opacity:.7;filter:saturate(.55);cursor:default}
+#duelKeys button.lit{background:#ffdc85;color:#18142a;box-shadow:0 0 20px #fdb34b80;outline:2px solid #fff7d5;outline-offset:1px}
+#duelKeys button:active:not(:disabled){transform:translateY(2px)}
+@media(max-width:600px){
+  .duelHead{gap:6px;padding:12px 5px}
+  .duelMenu{flex-direction:column}
+  .duelMenu .btn{padding:5px 9px;min-height:36px}
+  #duelKeys button{min-height:62px;padding:6px 4px;white-space:normal;flex:1}
+  #duelKeys small{font-size:11px}
+  .duelPanel{margin-bottom:4vh;gap:10px}
+}
+@media(max-height:490px){
+  .duelHead{padding:6px 8px;gap:10px;width:100%}
+  .duelBar strong{font-size:18px;margin:0 0 3px}
+  .duelMeter{height:7px}
+  .duelMenu .btn{min-height:34px}
+  #duelNote{top:17%;font-size:16px}
+  .duelPanel{gap:3px;margin-bottom:6px}
+  #duelKeys{margin-top:1px}
+  #duelKeys button{min-height:42px;padding:4px 11px}
+  #duelKeys button b{font-size:16px}
+  #duelKeys small{margin:1px 0 0;font-size:11px}
+  #duelCue{font-size:20px}#duelHint{font-size:13px}
+  #duelClock{height:8px}
+}
+body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
+
+</style>
 </head>
 <body><style>
 #islandCover{position:fixed;inset:0;z-index:99999;overflow:auto;color:#ffefd0;background:#0b162a;overscroll-behavior:contain;isolation:isolate;text-align:center}
@@ -482,7 +536,7 @@ html:is([data-weather="fog"],[data-weather="clouds"],[data-weather="storm"]) #sk
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.33</small>
+ <small>v1.34</small>
 </section>
 
 <main class="wrap">
@@ -1153,6 +1207,35 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <div id="toast" role="status" hidden></div>
     <div id="menu" hidden></div>
     <div id="reveal" hidden></div>
+    <section id="duel" hidden aria-label="Duel at the Spire">
+      <div class="duelHead">
+        <div class="duelBar"><span id="duelYou"></span><strong id="duelPlayer"></strong>
+          <div class="duelMeter"><i id="duelLife"></i></div></div>
+        <div class="duelMenu">
+          <button id="duelPause" data-duel="pause" class="btn">Pause</button>
+          <button id="duelSkip" data-duel="skip" class="btn">Skip</button>
+        </div>
+        <div class="duelBar rival"><span id="duelThem"></span><strong id="duelEnemy"></strong>
+          <div class="duelMeter"><i id="duelHP"></i></div></div>
+      </div>
+      <div id="duelNote" aria-live="polite"></div>
+      <div class="duelPanel">
+        <strong id="duelCue" role="status"></strong>
+        <div id="duelClock" hidden><i></i><b></b></div>
+        <div id="duelHint"></div>
+        <div id="duelKeys">
+          <button class="btn" data-duel="dodge" id="duelDodge"><b>Dodge</b><small>K</small></button>
+          <button class="btn" data-duel="strike" id="duelStrike"><b>Strike</b><small>J</small></button>
+          <button class="btn" data-duel="special" id="duelArt"><b></b><small></small></button>
+          <button class="btn go" data-duel="begin" id="duelBegin">Fight</button>
+          <button class="btn go" data-duel="retry" id="duelRetry">Retry duel</button>
+          <button class="btn" data-duel="continue" id="duelContinue">Results</button>
+          <button class="btn go" data-duel="pause" id="duelResume">Continue</button>
+          <button class="btn" data-duel="lobby" id="duelLobby">Save &amp; exit</button>
+        </div>
+      </div>
+    </section>
+
     <div id="cut" hidden>
       <div class="cutTop"><span id="cutMode"></span><button type="button" class="btn" id="skipCut">Skip  ›</button></div>
       <div id="cutVeil"></div><div id="cutTrack"><i></i><i></i><i></i><i></i></div>
@@ -1194,7 +1277,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.33</small>
+<small id="gameVersion" aria-label="Game version">v1.34</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -2318,7 +2401,7 @@ function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.s
   G.blooms=G.towers.filter(t=>t.s.bloom);}
 /* every path can reach tier two, and any two of the four can be finished */
 function canUp(tw,p){const n=tw.up[p];return n<3&&(n<2||tw.up.filter((v,i)=>i!==p&&v>2).length<2+bn('design'));}
-function fresh(s){finishScene();s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.children[0]);
+function fresh(s){if(typeof leaveArena==='function')leaveArena();finishScene();s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.children[0]);
   if(s.cfg&&s.cfg.level===undefined)s.cfg.level=5;const lvl=s.cfg?s.cfg.level:LV.n,sd=s.cfg?(SIDES[s.cfg.side]?s.cfg.side:'angel'):SIDE,next=s.cfg?factionOf(s.cfg):sd,turn=sd!==SIDE||DEFENDER!==next;DEFENDER=next;SIDE=sd;if(turn&&scene)buildSpire();if(lvl!==LV.n)setLevel(lvl);else if(turn&&scene)buildIsland();
   const cfg=s.cfg||{side:SIDE,level:LV.n,diff:'normal',deck:['archer','lance','censer','choir','halo','beam','shrine'],stars:{},perk:'none'},df=DIFF[cfg.diff]||DIFF.normal,bo=cfg.boon||{},maxHp=Math.round((df.spire+(cfg.pet==='hare'?120:0)+(cfg.skills?.[2]?100:0)+(cfg.perk==='hp'?300:0))*(1+.25*(bo.heart||0))*(cfg.daily==='glass'?.5:1));
   G={cfg,df,maxHp,capHp:Math.round(maxHp*(bo.over?1.5:1)),menu:false,live:false,gold:s.gold??df.gold+LV.bonus+(cfg.perk==='gold'?150:0)+100*(bo.chest||0),lives:s.hp??maxHp,flashCd:0,spireCd:0,wave:s.wave??0,towers:[],enemies:[],shots:[],fx:[],queue:[],clock:0,active:false,
@@ -2407,7 +2490,7 @@ function setupRaid(s){
   $('captain').innerHTML=icon(foeFrame('boss',DEFENDER),64)+'<div><b>'+army.name+'</b><em>Siege of '+LV.name+'</em></div>';
 }
 function raidBuy(k){
-  if(!G.cfg.raid||G.over||G.menu)return;
+  if(G.duel||!G.cfg.raid||G.over||G.menu)return;
   const squad=RUNIT.find(q=>q[0]===k);
   if(!squad||squad[3]>G.clock)return;
   if(G.gold<squad[1]){toast('You need '+(squad[1]-G.gold)+' more supply.');return;}
@@ -2455,8 +2538,9 @@ function raidStep(dt){
   }
   if(Math.floor(G.clock/5)>Math.floor((G.clock-dt)/5))saveRun();
 }
-function raidEnd(won){
+function raidEnd(won,decided=false){
   if(G.over)return;
+  if(!decided&&G.sent&&G.live){startDuel('raid');return;}
   G.over=true;G.active=false;G.won=won;saveRun();
   let coins=0;
   if(won){
@@ -2465,7 +2549,8 @@ function raidEnd(won){
     bump('raids');peak('raidlv',LV.n+1);store();checkTasks();sfx('chime');
   }else sfx('fall');
   show(won?'The Spire has fallen':'The Keeper held the Spire',
-    won?'The breach took '+raidClock(G.clock)+'. You earned '+coins+' coins.':'Time ran out with '+Math.ceil(G.lives)+' Spire health left.',
+    won?'Your commander beat the Keeper. You earned '+coins+' coins.':
+    decided?'The Keeper stopped your commander in the final duel.':'No squad reached the Spire.',
     [['Raid again','raidagain',true],['Choose an island','levels'],['Back to the lobby','restart']]);
 }
 function enterRaid(resume){
@@ -2476,7 +2561,7 @@ function enterRaid(resume){
   LOB.view=loadSession('raid',checkpoint||{cfg:newCfg(true),speed:1});
   plan.side=DEFENDER;CFG.level=LV.n;CFG.diff=G.cfg.diff;CFG.raid=true;
   G.paused=false;saveRun();closeLobby();
-  if(!checkpoint)playScene('start');
+  if(!checkpoint)startDuel('opening');
 }
 function raidPanel(){
   const s=eventProgress('raid'),sd=plan.side||factionOf(SAVE),a=ARMIES[sd];
@@ -3091,7 +3176,8 @@ const Strategy=(()=>{
     const data=resume||{cfg,auto:false,speed:1,towers:weekly?[{t:w.deck[0],c:6,r:6}]:[]};
     suspendRun();LOB.view=loadSession(mode,data);
     G.build=G.cfg.deck[0];G.paused=false;saveRun();closeLobby();
-    toast(weekly?w.name+' · '+w.rule:'Sandbox · unlimited gold · no rewards');
+    if(weekly&&!resume)startDuel('opening');
+    else toast(weekly?w.name+' · '+w.rule:'Sandbox · unlimited gold · no rewards');
   }
   function afterDrill(){
     G.auto=false;G.autoT=0;G.lives=G.maxHp;G.hurt=false;
@@ -3259,7 +3345,7 @@ const Strategy=(()=>{
 })();
 
 function sendWave(){
-  if(G.active||G.over||G.cfg.raid||G.pick||G.result||G.menu)return;
+  if(G.duel||G.active||G.over||G.cfg.raid||G.pick||G.result||G.menu)return;
   Strategy.beforeWave();
   for(const t of G.towers){t.salvoReady=true;t.ritesUsed=false;}sfx('horn');G.wave++;G.queue=planWave(G.wave).queue.slice();G.clock=0;G.active=true;G.paused=false;saveRun();}
 function spawn(type,lane=G.lane,route){
@@ -3325,7 +3411,236 @@ function pick(tw,range,n,strong){const a=[];for(const e of G.enemies){if(e.dead)
   a.sort(strong?(p,q)=>q.hp-p.hp||q.d-p.d:(p,q)=>(q.R.total-q.d<p.R.total-p.d?1:-1));return a.slice(0,n);}
 function drop(o){if(o.m){dyn.remove(o.m);if(o.own)o.m.material.dispose();o.m=null;}if(o.bm){o.bm.forEach(b=>dyn.remove(b));o.bm=null;}}
 
-function step(dt){if(G.cfg.raid)raidStep(dt);else step0(dt);}
+// The first clash and the last fight share their timing, inputs and saved state.
+// Entries are defender art, invading art, effect for each and the enemy's tempo.
+const duelistKits={
+  angel:    ['Dawn Mend','Hellfire','heal','burn',1.04],
+  warrior:  ['Shield Wall','War Cry','ward','fury',1],
+  outlaw:   ['Quick Draw','Lockstep','burst','ward',.97],
+  deep:     ['Crystal Cage','Second Shell','stun','ward',1.10],
+  tideborn: ['Spring Tide','Riptide','heal','drain',1.02],
+  frostfang:['Whiteout','Ember Roar','stun','burn',1.07],
+  devil:    ['Soul Feast','Judgment','drain','burst',.96],
+  cyborg:   ['Overclock','Mind Lock','fury','stun',.93]
+};
+const duelEffects={
+  heal:'Recover health',burn:'Scorch for 3 seconds',ward:'Block the next hit',
+  fury:'Double the next 3 strikes',burst:'Extra damage',drain:'Steal health',stun:'Interrupt and stun'
+};
+function duelKit(d,enemy=false){
+  const kit=duelistKits[d.side],n=Number(d.raid!==enemy);
+  return {name:kit[n],effect:kit[2+n],tempo:kit[4]};
+}
+function lastWave(){
+  return G.cfg.weekly?8:G.cfg.tower?15:G.cfg.daily?12:LV.waves;
+}
+function startDuel(kind){
+  if(G.duel||G.over||G.menu||!G.live||G.cfg.sandbox||lesson?.saved)return;
+  const raid=!!G.cfg.raid,opening=kind==='opening',rescue=kind==='rescue';
+  const ratio=Math.min(1,Math.max(0,G.lives/G.maxHp)),breach=raid&&ratio===0;
+  const strength=raid?1-ratio:ratio;
+  const boss=G.cfg.weekly?.boss||(G.cfg.tower?'warden':LV.final?'fallen':'boss');
+  const level=G.cfg.diff==='easy'?-.15:G.cfg.diff==='hard'?.12:G.cfg.diff==='nightmare'?.23:0;
+  const hp=opening?100:rescue?60:Math.round(raid?35+90*strength:65+60*strength);
+  const armor=raid?Math.round(100*ratio):0;
+  const max=opening?28:Math.round(((rescue?104:155)+LV.n*4+armor)*(1+level));
+  G.active=false;G.sel=null;G.paused=false;
+  G.duel={kind,raid,boss,side:DEFENDER,opening,rescue,breach,level,hp,startHP:hp,foe:max,max,
+    spire:Math.round(100*ratio),phase:'entry',left:opening?2.8:1.05,age:0,turn:0,charge:opening?0:G.duelEdge||0,combo:0,
+    chain:0,evade:0,cool:0,dodge:0,swing:0,reply:0,hit:0,hurt:0,rage:0,fire:0,guard:false,
+    marks:0,countered:0,pause:false,note:'',notice:0,seq:0,bonus:raid?20:25};
+  saveRun();
+}
+function duelNote(d,label){
+  d.note=label;d.notice=1.05;d.seq++;
+}
+function duelPhase(d,phase,seconds){
+  d.phase=phase;d.left=d.span=seconds;
+}
+function duelWind(d){
+  const n=d.turn++,tempo=duelKit(d,true).tempo;
+  d.pattern=d.opening?(d.countered?'break':'heavy'):n%3===2?'skill':n%3===1?'break':'heavy';
+  // Break a channel with two hits, or evade a single uninterruptible blow.
+  d.marks=0;d.combo=0;d.chain=0;d.slipped=false;
+  d.dodge=0;d.cool=0;
+  const quick=d.foe<=d.max*.42?.84:1;
+  const span=d.opening?2.15:d.pattern==='break'?1.95:(d.pattern==='skill'?1.85:1.53)*tempo*quick;
+  duelPhase(d,'wind',span);
+  d.notice=0;
+}
+function duelVerdict(d,win){
+  d.hp=Math.max(0,d.hp);d.foe=Math.max(0,d.foe);
+  d.won=win;d.notice=0;
+  duelPhase(d,'end',d.opening?1.6:.85);
+  sfx(win?'chime':'fall');saveRun();
+}
+function duelHit(d,damage,label){
+  d.foe=Math.max(0,d.foe-damage);
+  d.swing=.42;d.hit=.32;
+  duelNote(d,label+'  −'+damage);
+  if(!d.foe){
+    if(d.opening&&d.turn===1){
+      // The commander answers a clean opening counter with a second, breakable charge.
+      d.foe=d.max=22;duelPhase(d,'rest',1.1);return;
+    }
+    duelVerdict(d,true);
+  }
+}
+function duelImpact(d){
+  d.reply=.46;
+  if(d.pattern!=='break'&&d.slipped){
+    duelPhase(d,'counter',d.opening?2.1:1.38);
+    d.cool=0;d.notice=0;d.charge=Math.min(5,d.charge+1);
+    return;
+  }
+  const art=duelKit(d,true),skill=d.pattern==='skill';
+  let damage=d.opening?12:Math.round((skill?32:d.pattern==='break'?26:23)*(1+d.level));
+  if(d.opening&&d.countered){
+    duelVerdict(d,true);return;
+  }
+  if(d.guard){
+    d.guard=false;damage=0;
+  }else if(skill){
+    if(art.effect==='heal'||art.effect==='drain')d.foe=Math.min(d.max,d.foe+14);
+    if(art.effect==='ward')d.armor=2;
+    if(art.effect==='stun')d.cool=.95;
+    if(art.effect==='fury'||art.effect==='burst')damage+=9;
+    if(art.effect==='burn')d.hp=Math.max(0,d.hp-8);
+  }
+  d.hurt=damage?.36:0;d.hp=Math.max(0,d.hp-damage);d.combo=0;
+  duelNote(d,damage?(d.opening?'Dodge when the bar reaches the mark':(skill?art.name:'Hit')+'  −'+damage):'Blocked');
+  if(!d.hp){duelVerdict(d,false);return;}
+  duelPhase(d,'rest',d.opening?1.2:1.6);
+}
+function duelAction(action){
+  const d=G.duel;
+  if(!d||G.menu)return;
+  if(d.opening&&action==='skip'&&!d.pause){finishDuel();return;}
+  if(action==='pause'&&d.phase!=='end'){d.pause=!d.pause;saveRun();return;}
+  if(d.pause)return;
+  if(d.phase==='end'){
+    if(d.left>0)return;
+    if(action==='retry'&&!d.won&&!d.opening&&!d.rescue&&(!d.raid||d.breach)){
+      G.duel=null;startDuel(d.kind);
+    }else if(action==='continue')finishDuel();
+    return;
+  }
+  if(d.phase==='entry')return;
+  if(d.phase==='ready'){
+    if(action==='begin'||action==='strike'){duelWind(d);sfx('horn');}
+    return;
+  }
+  if(action==='dodge'){
+    if(d.dodge>0||d.phase!=='wind'||d.pattern==='break')return;
+    d.evade=d.opening?.94:.74;d.dodge=1.35;
+    // Judge at input time. A frame that crosses both deadlines must still evade.
+    d.slipped=d.left<=d.evade;
+    if(!d.slipped)duelNote(d,'Early dodge');
+    return;
+  }
+  if(d.cool>0)return;
+  if(action==='special'&&d.charge>=5&&!d.opening){
+    const art=duelKit(d);
+    d.charge=0;d.cool=.6;d.combo=0;d.flare=.7;
+    switch(art.effect){
+      case 'stun':duelPhase(d,'rest',2.9);break;
+      case 'heal':d.hp=Math.min(d.startHP,d.hp+26);break;
+      case 'burn':d.fire=3;break;
+      case 'drain':d.hp=Math.min(d.startHP,d.hp+14);break;
+      case 'ward':d.guard=true;break;
+      case 'fury':d.rage=3;break;
+    }
+    sfx('summon');duelHit(d,art.effect==='burst'?46:art.effect==='drain'?32:24,art.name);
+    return;
+  }
+  if(action!=='strike')return;
+  if(d.phase==='counter'){
+    d.cool=.45;d.countered++;d.combo=0;
+    d.charge=Math.min(5,d.charge+2);
+    duelPhase(d,'rest',1.55);
+    duelHit(d,29,'Counter');
+    return;
+  }
+  if(d.opening&&d.pattern!=='break')return;
+  if(d.phase==='wind'){
+    if(d.pattern!=='break')return;
+    d.marks++;d.cool=.41;
+    if(d.marks===2){
+      d.charge=Math.min(5,d.charge+2);
+      if(d.opening)d.edge=true;
+      duelPhase(d,'rest',1.95);duelHit(d,16,'Interrupted');
+    }else duelHit(d,6,'One more hit');
+    return;
+  }
+  if(d.phase!=='rest')return;
+  d.combo=d.chain>0?d.combo%3+1:1;d.chain=1.05;
+  d.cool=d.combo===3?.72:.39;
+  let dmg=d.combo===3?15:8;
+  if(d.rage){d.rage--;dmg*=2;}
+  if(d.armor){d.armor--;dmg=Math.round(dmg/2);}
+  d.charge=Math.min(5,d.charge+1);
+  duelHit(d,dmg,d.combo===3?'Finisher':'Strike '+d.combo);
+}
+function duelTick(dt){
+  const d=G.duel;
+  if(!d||d.pause||G.menu)return;
+  d.age+=dt;
+  for(const key of ['chain','cool','dodge','evade','swing','hit','hurt','reply','notice','flare'])
+    if(d[key]>0)d[key]=Math.max(0,d[key]-dt);
+  if(d.phase==='ready')return;
+  d.left=Math.max(0,d.left-dt);
+  if(d.phase==='end'){
+    if(d.opening&&!d.left)finishDuel();
+    return;
+  }
+  if(d.fire>0){
+    const before=Math.ceil(d.fire);d.fire=Math.max(0,d.fire-dt);
+    if(Math.ceil(d.fire)<before){
+      d.foe=Math.max(0,d.foe-7);
+      if(!d.foe){duelVerdict(d,true);return;}
+    }
+  }
+  if(d.left>0)return;
+  if(d.phase==='entry'){
+    if(d.opening)duelWind(d);else duelPhase(d,'ready',0);
+  }else if(d.phase==='wind')duelImpact(d);
+  else if(d.phase==='counter'||d.phase==='rest'){
+    if(d.opening&&d.turn>=2)duelVerdict(d,d.countered>0);
+    else duelWind(d);
+  }
+}
+function finishDuel(){
+  const d=G.duel;
+  if(!d)return;
+  G.duel=null;
+  if(d.opening){
+    if(d.countered)G.gold+=d.bonus;
+    if(d.edge)G.duelEdge=2;
+    saveRun();return;
+  }
+  G.duelResolved=true;
+  if(d.raid){
+    if(d.won)G.lives=0;
+    raidEnd(d.won,true);return;
+  }
+  if(!d.won){loseDefense(true);return;}
+  if(d.rescue){
+    G.duelResolved=false;G.duelEdge=0;G.rescued=true;G.razed=false;G.lives=Math.ceil(G.maxHp*.25);
+    for(const e of G.enemies){
+      e.at=false;e.d=Math.max(0,e.d-140);Object.assign(e,posAt(e.R,e.d));e.stun=Math.max(e.stun||0,3);
+    }
+    G.active=true;
+    toast('Last stand won · the Spire recovered 25% health');
+    saveRun();return;
+  }
+  finishWave();
+  G.duelResolved=false;
+}
+
+function step(dt){
+  if(G.duel){duelTick(dt);return;}
+  if(G.cfg.raid)raidStep(dt);else step0(dt);
+}
 /* Geometry and feedback use the same aim, reach and angular limits. Take
    a snapshot before strikes so a freshly split brood cannot be hit twice. */
 function sweep(tw,s,dmg){
@@ -3408,10 +3723,29 @@ function step0(dt){if(G.rallyT>0)G.rallyT-=dt;if(G.nanoT>0){G.nanoT-=dt;G.lives=
     G.enemies=[];G.queue=[];G.active=false;
     Strategy.afterDrill();toast('Spire breached · adjust your towers and send another drill');return;
   }
-  if(G.lives<=0&&!G.over){G.over=true;G.won=false;G.active=false;saveRun();if(Strategy.campaign(G.cfg))saveBest(G.wave-1);
-    sfx('fall');show('The Spire has fallen','The devils of wave '+G.wave+' tore it down. You held back '+(G.wave-1)+'.',[['Choose a level','levels',true],['Back to the lobby','restart']]);return;}
+  if(G.lives<=0&&!G.over){
+    if(G.live&&!G.won&&!G.rescued&&!lesson?.saved){
+      G.lives=0;startDuel('rescue');
+    }else loseDefense(false);
+    return;
+  }
   if(G.active&&!G.queue.length&&!G.enemies.length){G.active=false;if(lesson&&lesson.saved)return;
     if(G.cfg.sandbox){Strategy.afterDrill();return;}
+    if(G.live&&!G.won&&G.wave===lastWave()){startDuel('final');return;}
+    finishWave();
+  }
+  if(G.active&&Math.floor(G.clock/4)>Math.floor((G.clock-dt)/4))saveRun();
+  if(!G.active&&G.auto&&!G.over&&G.wave>0&&!G.pick&&!G.result){G.autoT-=dt;if(G.autoT<=0)sendWave();}
+}
+function loseDefense(inDuel){
+  G.over=true;G.won=false;G.active=false;saveRun();
+  if(Strategy.campaign(G.cfg))saveBest(Math.max(0,G.wave-1));
+  if(!inDuel)sfx('fall');
+  show(inDuel?'Duel lost':'The Spire has fallen',inDuel?'The enemy commander won the fight at the gate.':
+    'The devils of wave '+G.wave+' tore it down. You held back '+(G.wave-1)+'.',
+    [['Choose a level','levels',true],['Back to the lobby','restart']]);
+}
+function finishWave(){
     Strategy.clearGoal();Lodge.train();
     G.lives=Math.min(G.capHp,G.lives+G.maxHp*(Strategy.skill(2)>=2?.13:.1));
     G.gold+=(Strategy.skill(1)>=2?15:0)+40+6*G.wave+G.towers.reduce((a,t)=>a+(t.s.income||0),0);for(const t of G.towers){if(t.s.mend)G.lives=Math.min(G.capHp,G.lives+G.maxHp*t.s.mend);if(t.s.interest)G.gold+=Math.min(60,Math.floor(G.gold*t.s.interest));}if(!G.cfg.raid){bump('waves');peak('best',G.wave);qev('wave',1);qev('gold',40+6*G.wave);if(!G.hurt){bump('clean');qev('clean',1);}}if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hard',G.wave);if(G.cfg.diff==='nightmare')peak('nm',G.wave);G.hurt=false;store();checkTasks();
@@ -3426,14 +3760,11 @@ function step0(dt){if(G.rallyT>0)G.rallyT-=dt;if(G.nanoT>0){G.nanoT-=dt;G.lives=
       show(LV.final?'The Fallen One is cast down':'Level '+(LV.n+1)+' cleared: '+LV.name,nx?'The Spire stands. '+nx.name+' is now open.':'Every island is held. More devils are coming if you want to see how long the host can last.',(nx?[['Next level','next',true]]:[]).concat([['Choose a level','levels',!nx],['Keep going','resume'],['Back to the lobby','restart']]));}
     saveRun();
   }
-  if(G.active&&Math.floor(G.clock/4)>Math.floor((G.clock-dt)/4))saveRun();
-  if(!G.active&&G.auto&&!G.over&&G.wave>0&&!G.pick&&!G.result){G.autoT-=dt;if(G.autoT<=0)sendWave();}
-}
 function saveBest(w){if(lesson?.saved||G?.cfg?.sandbox)return;if(w>best){best=w;try{localStorage.setItem('hallowgate.best',String(best));}catch(e){}}}
 function show(title,text,btns,restoring=false){
   if(G.won&&!G.over)G.result=[title,text,btns];
   $('report').innerHTML=Strategy.badge()+Strategy.analysis()+battleSummary();
-  if(!restoring&&btns.length&&G.live)playScene(G.won&&(G.cfg.raid||G.lives>0)?'win':'loss');
+  if(!restoring&&btns.length&&G.live&&!G.duelResolved)playScene(G.won&&(G.cfg.raid||G.lives>0)?'win':'loss');
   $('ovTitle').textContent=tx(title);$('ovText').textContent=tx(text);
   $('ovBtns').innerHTML=btns.map(b=>'<button type="button" class="btn'+(b[2]?' go':'')+'" data-act="'+b[1]+'">'+b[0]+'</button>').join('');$('overlay').hidden=false;}
 
@@ -6896,7 +7227,7 @@ function sync(rdt){const t=G.time,a=performance.now()/1000;
   ghost.visible=ghostRing.visible=false;
   if(!G.menu&&G.build&&G.hover&&!G.over&&!drag.on){const{c,r}=G.hover;if(c>=0&&r>=0&&c<COLS&&r<ROWS&&!towerAt(c,r)){const ok=canBuild(c,r)&&G.gold>=T[G.build].cost,x=c*CS+30,y=r*CS+30;
     setRange(ghostRing,x,y,T[G.build].base.range,ok);if(canBuild(c,r)){ghost.visible=true;ghost.position.set(x-HX,8+hAt(x,y,25),y-HZ);tiltAt(ghost,x,y,25,.4);ghost.material.color.setHex(T[G.build].col);}}}
-  if(!G.menu&&!movie)faceSpire(rdt);
+  if(!G.menu&&!movie&&!G.duel)faceSpire(rdt);
   if(!still&&!G.paused){SPIRE.orbit.rotation.y=a*.9;
     SPIRE.lamp.rotation.y=a*1.5;SPIRE.lamp.scale.y=1+.04*Math.sin(a*2);
     (LV.riftM||[]).forEach((m,i)=>{m.rotation.y=a*(1.2+i*.3);});(LV.ventM||[]).forEach(m=>{const k=1+Math.max(0,((G.ventT||0)-6.5))*.35;m.children[1].scale.set(k,1,k);});FLAMES.forEach((m,i)=>{const k=1+Math.sin(a*9+i*1.7)*.16;m.scale.set(k,1+Math.sin(a*6.3+i)*.25,k);});}}
@@ -6997,7 +7328,7 @@ function fieldMarks(w,h,dpr){
 }
 
 function labels(){const w=lb.width,h=lb.height,dpr=w/(lb.clientWidth||w);lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,w,h);
-  if(movie)return;
+  if(movie||G.duel&&!G.menu)return;
   if(!G.menu&&G.cfg.raid)laneLabels(w,h,dpr);
   else if(!G.menu){fieldMarks(w,h,dpr);Strategy.marks(w,h,dpr);}
   if(!G.menu&&G.storm){lx.fillStyle='rgba(220,240,255,.16)';lx.fillRect(0,0,w,h);lx.fillStyle='#ece6f5';lx.font='900 '+18*dpr+'px "Spire Serif",Georgia,serif';lx.textAlign='center';lx.textBaseline='top';lx.fillText('Blizzard: towers slowed',w/2,10*dpr);}
@@ -7087,7 +7418,7 @@ function ui(){
     '');}
 function upgrade(p){const s=G.sel;if(G.pick||G.result||G.cfg.raid||!s||!canUp(s,p))return;const c=tcost(s.t,p,s.up[p]);if(G.gold<c)return;G.gold-=c;s.spent+=c;s.up[p]++;qev('up',1);recalc();saveRun();if(s.up[p]===3){bump('tier3');checkTasks();}}
 function sell(){const s=G.sel;if(G.pick||G.result||G.cfg.raid||!s)return;G.gold+=Math.floor(s.spent*(bn('mason')?1:.8));G.towers=G.towers.filter(t=>t!==s);drop(s);G.sel=null;recalc();saveRun();}
-function build(t,c,r){if(G.cfg.raid||!G.cfg.deck.includes(t)||!canBuild(c,r)||G.gold<T[t].cost)return false;G.gold-=T[t].cost;G.towers.push(mkTower(t,c,r));Strategy.built();qev('build',1);recalc();saveRun();if(G.towers.length>stv('towers')){peak('towers',G.towers.length);checkTasks();}return true;}
+function build(t,c,r){if(G.duel||G.cfg.raid||!G.cfg.deck.includes(t)||!canBuild(c,r)||G.gold<T[t].cost)return false;G.gold-=T[t].cost;G.towers.push(mkTower(t,c,r));Strategy.built();qev('build',1);recalc();saveRun();if(G.towers.length>stv('towers')){peak('towers',G.towers.length);checkTasks();}return true;}
 const LOB={tab:'play',focus:'archer',msg:'',arm:false,saved:false,drawn:[],best:'',view:null,ban:'classic'};
 const KI={archer:'<path d="M4 2c5 3 5 9 0 12M4 2v12M2 8h11M10.5 5.5 13 8l-2.5 2.5"/>',lance:'<path d="M2 14 12 4M8 4h4v4"/>',censer:'<path d="M3 9h10c0 3-2 5-5 5s-5-2-5-5zM8 7C6 5 9 4 8 2c2 1 3 3 0 5z"/>',choir:'<path d="M4 11c0-5 1-8 4-8s4 3 4 8zM3 11h10M8 13v1"/>',halo:'<ellipse cx="8" cy="8" rx="6" ry="3.5"/><ellipse cx="8" cy="8" rx="2.5" ry="1.2"/>',beam:'<circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/>',shrine:'<path d="M2 6 8 2l6 4zM4 6v7M8 6v7M12 6v7M2 13h12"/>'};
 const KNAME={pulse:'Pulse',rail:'Line',fan:'Sweep',archer:'Marksman',lance:'Piercer',censer:'Blaster',choir:'Aura',halo:'Chain',beam:'Beam',shrine:'Support'};
@@ -7160,7 +7491,7 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
 // A shot can outlive its tower, so retain the original damage and credit.
 function checkpoint(){
   const fields=['time','spireCd','flashCd','lt','bombT','ventT','pools','hurt','mir','rallyT',
-    'nanoT','pick','result','autoT','report','fighter','heat','alertLane','alertTime','ledger','goal','notices','petCharge'];
+    'nanoT','pick','result','autoT','report','fighter','heat','alertLane','alertTime','ledger','goal','notices','petCharge','duel','rescued','duelEdge'];
   const data=Object.fromEntries(fields.map(k=>[k,G[k]]));
   const links=['id','cd','ang','ramp','off','jammed','warn','gr','kills','n','nv','hg',
     'salvoReady','ritesUsed','spec','order','evo'];
@@ -7189,6 +7520,7 @@ function restoreBattle(data){
   G.shots=shots.map(({unit,owner,...s})=>({...s,e:G.enemies[unit],tw:owners.get(owner.id)||owner}));
   for(const k of Object.keys(G.report))if(/^\d+$/.test(k))uid=Math.max(uid,+k+1);
   G.paused=!!G.result;
+  if(G.duel&&G.duel.phase!=='end')G.duel.pause=true;
 }
 function runData(){
   return {aiGold:G.aiGold,siege:G.cfg.raid?raidData():undefined,cfg:G.cfg,gold:G.gold,
@@ -7241,7 +7573,7 @@ function startEvent(mode){
   if(!progress&&cfg.daily==='poor')G.gold=Math.round(G.gold/2);
   G.paused=false;saveRun();closeLobby();
 
-  if(!progress)playScene('start');else toast(tower?'Daily Tower · Floor '+Math.min(5,Math.floor((G.wave-(G.active?1:0))/3)+1)+' of 5 · Defend the Spire for 15 waves.':'Daily challenge · Clear 12 waves to win 300 coins.');
+  if(!progress)startDuel('opening');else toast(tower?'Daily Tower · Floor '+Math.min(5,Math.floor((G.wave-(G.active?1:0))/3)+1)+' of 5 · Defend the Spire for 15 waves.':'Daily challenge · Clear 12 waves to win 300 coins.');
 }
 function returnFromEvent(){
   const mode=eventKey(G.cfg);
@@ -7253,11 +7585,11 @@ function returnFromEvent(){
   G.menu=false;
 }
 function newCfg(raid=false){const army=plan.side||factionOf(SAVE);if(raid)return{raid:1,side:BANDS[army]?.kit||army,faction:BANDS[army]?army:null,level:CFG.level||0,diff:CFG.diff,deck:raidDeck(CFG.level||0),stars:{},hero:SAVE.hero,perk:'none',boon:{},pet:null,bl:{}};return{side:SAVE.side,faction:SAVE.faction,level:SAVE.level||0,diff:SAVE.diff,deck:TKEYS.filter(t=>SAVE.equip.includes(t)),stars:Object.assign({},SAVE.owned),hero:SAVE.hero,perk:HEROES[SAVE.hero].perk,boon:Object.assign({},SAVE.boon),pet:SAVE.pet,petLevel:Lodge.rank(SAVE.pet),bl:{}};}
-function openLobby(tab){finishScene();if(!G.menu)returnFromEvent();$('bless').hidden=true;$('toast').hidden=true;$('overlay').hidden=true;if(G.menu){if(typeof tab==='string')openStation(tab);return;}G.menu=true;LOB.arm=LOB.saved=false;LOB.msg='';LOB.drawn=[];LOB.best='';LOB.view=Object.assign({},view);if(G.live&&!G.over)saveRun();
+function openLobby(tab){if(G.duel){G.duel.pause=G.duel.phase!=='end';leaveArena();}finishScene();if(!G.menu)returnFromEvent();$('bless').hidden=true;$('toast').hidden=true;$('overlay').hidden=true;if(G.menu){if(typeof tab==='string')openStation(tab);return;}G.menu=true;LOB.arm=LOB.saved=false;LOB.msg='';LOB.drawn=[];LOB.best='';LOB.view=Object.assign({},view);if(G.live&&!G.over)saveRun();
   LOB.open=typeof tab==='string';if(LOB.open)LOB.tab=tab;HUB.keys={};HUB.tx=null;buildHub();hubHero();renderMenu();$('menu').hidden=false;document.body.classList.add('lobby');shiftView();}
 function closeLobby(){if(!G.cfg.raid)switchMode(false);document.body.dataset.side=SIDE;if(G.pick)drawBlessings();if(G.result){G.paused=true;show(...G.result,true);}if(G.live&&!G.over&&!G.cfg.raid&&!G.cfg.sandbox&&!G.cfg.weekly){G.cfg.deck=TKEYS.filter(t=>SAVE.equip.includes(t));G.cfg.stars=Object.assign({},SAVE.owned);if(!G.cfg.deck.includes(G.build))G.build=G.cfg.deck[0];recalc();infoKey='';}
   G.menu=false;LOB.open=false;setShow();$('menu').hidden=true;document.body.classList.remove('lobby');if(LOB.view)Object.assign(view,LOB.view);shiftView();placeCam();}
-function newGame(){if(CFG.raid){enterRaid(false);return;}fresh({cfg:Strategy.prepare(newCfg()),speed:G.speed,auto:G.auto});G.live=true;G.menu=true;saveRun();LOB.view=Object.assign({},VIEW);closeLobby();playScene('start');}
+function newGame(){if(CFG.raid){enterRaid(false);return;}fresh({cfg:Strategy.prepare(newCfg()),speed:G.speed,auto:G.auto});G.live=true;G.menu=true;saveRun();LOB.view=Object.assign({},VIEW);closeLobby();startDuel('opening');}
 $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset,arm=LOB.arm;let sel='';LOB.arm=LOB.saved=false;LOB.msg='';
   if(ds.menu==='lodge'){switchMode(false);LOB.book='pets';openStation('play');return;}
   if(Strategy.menu(ds))return;
@@ -7306,6 +7638,7 @@ $('lobby').addEventListener('click',openLobby);
 $('music').addEventListener('click',()=>muSet(!SAVE.music));
 function resetView(){Object.assign(view,VIEW);placeCam();}
 function act(a){
+  if(G.duel&&!G.menu)return;
   if(a.startsWith('aim-')){Strategy.order(a.slice(4));return;}
   if(a.startsWith('evolve-')){Strategy.evolve(+a.slice(7));return;}
   if(a==='emptyBoard'){Strategy.resetDrill();return;}
@@ -7377,6 +7710,12 @@ $('view').addEventListener('click',resetView);
 $('auto').addEventListener('change',ev=>{G.auto=ev.target.checked;G.autoT=.5;});
 document.addEventListener('keydown',ev=>{if(ev.metaKey||ev.ctrlKey||ev.altKey||!G||ev.target.tagName==='SELECT')return;const key=ev.key.toLowerCase();
   if($('arrival')||lesson)return;
+  if(G.duel&&!G.menu&&key!=='m'){
+    const a={j:'strike',k:'dodge',l:'special',p:'pause',escape:'pause'}[key]||
+      (key==='enter'&&G.duel.phase==='ready'&&!G.duel.pause?'begin':null);
+    if(a){ev.preventDefault();if(!ev.repeat)duelAction(a);}
+    return;
+  }
   if(movie&&key!=='m'){if([' ','enter','escape'].includes(key)){ev.preventDefault();finishScene();}return;}
   if(key==='m'){muSet(!SAVE.music);return;}
   if(!$('reveal').hidden)return;
@@ -7700,6 +8039,7 @@ function finishScene(){
 $('cut').addEventListener('click',finishScene);
 
 function scoreMode(){
+  if(G.duel&&!G.menu)return G.duel.phase==='end'?(G.duel.won?'win':'over'):'boss';
   if(movie)return movie.opening?(movie.raid?'raid':G.cfg.tower?'tower':'play'):movie.kind==='win'?'win':'over';
   if(G.menu)return LOB.open&&CUES[LOB.tab]?LOB.tab:'lobby';
   if(G.over||!$('overlay').hidden)return G.won?'win':'over';
@@ -7853,15 +8193,227 @@ function portalPaint(shader){
 }
 
 let last=0;
+// Present the duel on the live island. Keep WebGL objects out of the checkpoint.
+let arena=null;
+function enterArena(d){
+  const h=SPIRE.hero,b=devilMesh({type:d.boss}),group=new THREE.Group();
+  const host=heroOf(G.cfg.hero,SIDE,true),raw=ename(d.boss,d.side),boss=raw.charAt(0).toUpperCase()+raw.slice(1);
+  const you=d.raid?boss:host.name,foe=d.raid?host.name:boss;
+  const accent=houses[d.side].light,blue=0x84edff,gold=0xffaf54;
+  const marker=c=>part(tor(19,.59),glow(c),0,0,0,Math.PI/2);
+  const mine=marker(blue),theirs=marker(gold),ring=marker(0xffeca1);
+  const orb=spr(gold,38,0,0,0,1.12),burst=spr(accent,52,0,0,0,1.44);
+  const cut=part(tor(23,1.4,Math.PI*1.12),glow(blue));
+  const swipe=part(tor(26,1.4,Math.PI*.97),glow(gold));
+  group.add(b,mine,theirs,ring,orb,cut,swipe,burst);
+  scene.add(group);
+  const home=h&&{p:h.position.clone(),q:h.quaternion.clone(),s:h.scale.clone(),on:h.visible};
+  arena={d,group,h,home,b,you,foe,mine,theirs,ring,orb,burst,cut,swipe,visible:dyn.visible,near:cam.near,seq:d.seq};
+  b.scale.setScalar(65/(E[d.boss].size*2.8));
+  arena.loadingBoss=!BANDS[d.side]&&!foePicture(d.boss);
+  if(h){h.visible=true;h.scale.setScalar(1.12);h.userData.gait=null;h.rotation.y=d.raid?-Math.PI+.32:-.32;}
+  G.hover=null;dyn.visible=false;
+  $('duel').hidden=false;$('toast').hidden=true;
+  document.body.classList.add('cinema');
+  setText($('duelPlayer'),you);setText($('duelEnemy'),foe);
+  fit();sfx('horn');
+}
+function leaveArena(){
+  if(!arena)return;
+  const {group,h,home,visible}=arena;
+  scene.remove(group);dyn.visible=visible;
+  if(h){
+    h.position.copy(home.p);h.quaternion.copy(home.q);h.scale.copy(home.s);h.visible=home.on;
+    h.userData.gait=null;h.userData.top.rotation.z=0;
+  }
+  cam.near=arena.near;cam.updateProjectionMatrix();
+  arena=null;$('duel').hidden=true;
+  document.body.classList.remove('cinema');fit();placeCam();faceSpire();
+}
+function duelHUD(a){
+  const {d,you,foe}=a,wind=d.phase==='wind',end=d.phase==='end',opening=d.opening;
+  const smash=d.pattern==='break',ready=d.phase==='ready',counter=d.phase==='counter';
+  const dodgeNow=wind&&!smash&&d.left<=(opening?.94:.74);
+  const player=duelKit(d),other=duelKit(d,true);
+  const prize='+'+d.bonus+(d.raid?' supply':' gold');
+  const allowRetry=!opening&&!d.won&&!d.rescue&&(!d.raid||d.breach);
+  let title='',hint='';
+  if(d.pause){
+    title='Paused';hint=opening?'Dodge the hit, then strike back.':'Your duel will resume from here.';
+  }else if(end){
+    if(opening){
+      title=d.won?'Counter landed  ·  '+prize:'The battle begins';
+      hint=(d.edge?'+2 duel power · ':'')+(d.raid?'Choose a gate and send a squad.':'Build a tower and send the first wave.');
+    }else{
+      title=d.won?(d.rescue?'The gate holds':you+' wins'):foe+' wins';
+      hint=d.won?(d.rescue?'Recover 25% Spire health and push enemies back.':
+        d.raid?'The Keeper yields the Spire.':'You held the island.'):(allowRetry?'Try again from the start of the duel.':'Your last stand is over.');
+    }
+  }else if(d.phase==='entry'){
+    title=opening?LV.name:d.rescue?'Last stand':'Final duel';
+    hint=opening?(d.raid?'Lead the '+ARMIES[d.side].name+' against '+foe+'.':'The '+ARMIES[d.side].name+' charge '+houses[d.side].fort+'.'):
+      you+' faces '+foe;
+  }else if(ready){
+    title=d.rescue?'Save the Spire':(d.raid?'Defeat the Keeper':'Defeat '+foe);
+    hint=d.rescue?'Win to repair 25% of the Spire and resume this wave.':
+      (d.raid?(d.breach?'Spire breached · full strength':'Spire at '+d.spire+'% · one chance to break through'):
+       'Spire at '+d.spire+'% · '+d.startHP+' starting HP')+' · Dodge, counter and break charged attacks.';
+  }else if(wind){
+    if(smash){
+      title=d.marks?'Strike once more!':'Strike twice!';
+      hint=opening?'Break the charge to start your next duel with 2 power.':'Interrupt the charged attack before the bar fills.';
+    }else{
+      title=dodgeNow?(d.slipped?'Evading…':'Dodge now!'):
+        (d.pattern==='skill'?other.name:foe+' winds up');
+      hint=opening?'Dodge at the mark, then counter for '+prize:
+        (d.pattern==='skill'?'Special attack':'Heavy attack')+' · Dodge at the white mark.';
+    }
+  }else if(counter){
+    title='Counter now!';hint=opening?'Tap Counter or press J for '+prize:'Strike before '+foe+' recovers.';
+  }else if(opening){
+    title=d.countered?'Counter landed  ·  '+prize:d.turn===1?'One more try':'Ready your forces';
+    hint=d.countered?'One more attack! Get ready to strike twice.':d.turn===1?'Wait for “Dodge now!”':'The island battle begins next.';
+  }else{
+    title=d.charge>=5?player.name+' ready':'Strike while they recover!';
+    hint=d.charge>=5?duelEffects[player.effect]+' · Tap the special or press L.':'Three quick strikes land a finisher.';
+  }
+  setText($('duelCue'),title);setText($('duelHint'),hint);
+  setText($('duelNote'),d.notice>0&&!end&&!d.pause?d.note:'');
+  setText($('duelYou'),(d.raid?'You · Boss':'You · Hero')+(opening?'':'  '+d.hp+' HP'));
+  setText($('duelThem'),(d.raid?'Keeper':'Boss')+(opening?'':'  '+d.foe+' HP'));
+  $('duelLife').style.transform='scaleX('+d.hp/d.startHP+')';
+  $('duelHP').style.transform='scaleX('+d.foe/d.max+')';
+  const clock=$('duelClock');
+  clock.hidden=d.pause||!(wind||counter||d.phase==='rest'&&!opening);
+  if(!clock.hidden){
+    clock.firstElementChild.style.transform='scaleX('+(wind?1-d.left/d.span:d.left/d.span)+')';
+    clock.lastElementChild.hidden=!wind||smash;
+    clock.lastElementChild.style.width=(opening?.94:.74)/d.span*100+'%';
+  }
+  const controls=!d.pause&&!end&&!ready;
+  const evade=$('duelDodge'),strike=$('duelStrike'),art=$('duelArt');
+  evade.hidden=strike.hidden=!controls;art.hidden=!controls||opening;
+  evade.disabled=!wind||smash||d.dodge>0;
+  strike.disabled=d.cool>0||!(counter||wind&&smash||!opening&&d.phase==='rest');
+  art.disabled=d.charge<5||d.cool>0;
+  evade.classList.toggle('lit',dodgeNow&&!evade.disabled);
+  strike.classList.toggle('lit',!strike.disabled&&(counter||wind&&smash));
+  art.classList.toggle('lit',!art.disabled);
+  setText(strike.firstElementChild,counter?'Counter':'Strike');
+  setText(evade.lastElementChild,d.dodge>0&&wind?'K · '+d.dodge.toFixed(1)+'s':'K');
+  setText(art.firstElementChild,player.name);
+  setText(art.lastElementChild,'L · '+(d.charge>=5?'Ready':d.charge+' / 5'));
+  $('duelPause').hidden=d.pause||end;
+  $('duelSkip').hidden=!opening||d.pause;
+  setText($('duelSkip'),d.countered?'Continue':'Skip');
+  $('duelResume').hidden=$('duelLobby').hidden=!d.pause;
+  $('duelBegin').hidden=!ready||d.pause;
+  $('duelRetry').hidden=!end||!allowRetry||d.left>0;
+  $('duelContinue').hidden=!end||opening||d.left>0;
+  setText($('duelContinue'),d.won?(d.rescue?'Resume wave':'Claim victory'):(allowRetry?'Accept defeat':'Results'));
+}
+function drawArena(dt){
+  const d=G.duel;
+  if(!arena)enterArena(d);
+  const a=arena;
+  // On a cold load the painted rig can arrive during the approach.
+  // Keep the existing figure on screen until its replacement texture is ready.
+  if(a.loadingBoss&&foePicture(d.boss)){
+    a.loadingBoss=false;
+    const model=devilMesh({type:d.boss});
+    model.scale.copy(a.b.scale);
+    const image=model.children.find(o=>o.isSkinnedMesh)?.material.map?.image;
+    const swap=()=>{
+      if(arena!==a)return;
+      a.group.remove(a.b);a.group.add(model);a.b=model;
+    };
+    if(image?.decode)image.decode().then(swap,()=>{});else swap();
+  }
+  const {b,h,mine,theirs,orb,burst,ring,cut,swipe}=a;
+  duelHUD(a);
+  dyn.visible=false;ghost.visible=ghostRing.visible=selRing.visible=false;
+  const t=d.age,clamp=v=>Math.max(0,Math.min(1,v)),ease=x=>{x=clamp(x);return x*x*(3-2*x);};
+  const entry=d.phase==='entry',over=d.phase==='end',approach=still||!entry?0:1-ease(t/(d.opening?2.8:1.05));
+  const wind=d.phase==='wind'?clamp(1-d.left/d.span):0;
+  const pulse=(v,span)=>!v||still?0:Math.sin(Math.PI*clamp(v/span));
+  const attack=pulse(d.swing,.42),evade=pulse(d.evade,d.opening?.94:.74),enemy=pulse(d.reply,.46);
+  const hurt=pulse(d.hurt,.36),hit=pulse(d.hit,.32),flare=pulse(d.flare,.7);
+  const defeat=over&&!still?ease(1-d.left/(d.opening?1.6:.85)):0;
+  const split=43+approach*61;
+  const px=-split+attack*42-evade*20-hurt*11-(d.won?0:defeat*26);
+  const ox=split-enemy*42+wind*7+hit*10+(d.won?defeat*26:0);
+  const z=112,heroX=d.raid?ox:px,bossX=d.raid?px:ox,heroZ=z+(d.raid?0:evade*15),bossZ=z+(d.raid?evade*15:0);
+  const face=d.raid?-1:1;
+  if(h){
+    const swing=d.raid?enemy:attack,lean=d.raid?hit:hurt;
+    setGuard(h,heroX,heroZ,groundY(terrain,heroX,heroZ)+.8,face,.29,still?0:Math.sin(t*3.6),d.pause?0:dt);
+    const u=h.userData;
+    u.top.rotation.y+=swing*.92;
+    u.top.rotation.z=lean*.27-swing*.2-(d.raid?0:evade*.54);
+    u.armL.rotation.z-=swing*1.35;
+    settleShade(h);
+  }
+  const u=b.userData,sw=d.raid?attack:enemy,back=d.raid?hurt:hit;
+  const pace=still?0:Math.min(1,approach*3+sw*.6+(d.raid?evade:0)),phase=t*10;
+  b.position.set(bossX,groundY(terrain,bossX,bossZ)+.8,bossZ);
+  b.rotation.set(0,-Math.atan2(.27,-face),.21*back-.2*sw-(d.raid?.38*evade:0),'YXZ');
+  if(u.legL){
+    const step=pace*Math.sin(phase);
+    u.legL.rotation.z=step*.54;u.legR.rotation.z=-step*.54;legBend(u,phase,pace);
+    u.armL.rotation.z=.32*step+sw*1.43-.46*(d.raid?0:wind);
+    u.armR.rotation.z=-.32*step-.35+sw*1.1;
+  }
+  if(u.leg0){u.leg0.rotation.z=u.leg3.rotation.z=.5*pace*Math.sin(phase);u.leg1.rotation.z=u.leg2.rotation.z=-u.leg0.rotation.z;}
+  if(u.wingL&&!still){u.wingL.rotation.x=(u.wingL.userData.tilt||0)+.23*Math.sin(t*5);u.wingR.rotation.x=-u.wingL.rotation.x;}
+  const mark=(o,x,w)=>o.position.set(x,groundY(terrain,x,w)+1,w);
+  mark(mine,px,z+evade*15);mark(theirs,ox,z);
+  ring.visible=wind>0;
+  mark(ring,ox,z);ring.scale.setScalar(1+(1-wind)*.9);
+  orb.visible=wind>0;orb.position.set(ox-11,39,z+14);orb.scale.setScalar(13+wind*37);
+  burst.visible=!!(d.hit||d.hurt||flare);
+  burst.position.set(d.hurt?px+15:ox-15,30,z+15);burst.scale.setScalar(8+53*Math.max(hit,hurt)+flare*90);
+  cut.visible=attack>.06;swipe.visible=enemy>.06;
+  cut.position.set(px+17,29,z+6);cut.rotation.set(.54,.48,-1.55+attack);
+  swipe.position.set(ox-18,29,z+6);swipe.rotation.set(-.6,-.7,2.1-enemy);
+  if(a.seq!==d.seq){
+    a.seq=d.seq;
+    if(!still&&(d.hit||d.hurt))puffW(d.hurt?px+10:ox-10,29,z+4,d.flare?28:11,d.hurt?0xff9454:0xabf7ff,84,85,.38,40);
+    if(SAVE.music&&MU.ctx?.state==='running')drumAt(MU.ctx.currentTime+.01,!!(d.hurt||d.flare),.56);
+  }
+  // Pull back for the approach, then lock onto both fighters for readable timing.
+  const dist=Math.max(innerHeight<490?245:196,222/cam.aspect);
+  const range=dist*(1+approach*1.08),turn=approach*.42;
+  // Keep foreground trees out of the fight without changing the island.
+  const clip=range-Math.min(92,56+Math.max(0,dist-198)*.2)-66*approach;
+  if(cam.near!==clip){cam.near=clip;cam.updateProjectionMatrix();}
+  cam.position.set(Math.sin(turn)*range,57+range*.105+Math.max(0,dist-222)*.16+approach*133,z+Math.cos(turn)*range);
+  cam.lookAt(0,24-Math.min(16,Math.max(0,(dist-196)*.055))+approach*14,z-approach*36);
+}
+$('duel').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-duel]');
+  if(!btn||btn.disabled||!G.duel)return;
+  if(btn.dataset.duel==='lobby'){saveRun();openLobby('play');return;}
+  duelAction(btn.dataset.duel);
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&G?.duel&&!G.menu&&G.duel.phase!=='end'){
+    G.duel.pause=true;saveRun();
+  }
+});
+
 function frame(ts){if(window.__stop)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  if(!movie&&!G.paused&&!G.over&&!G.menu&&!lesson?.hold)for(let i=0;i<G.speed&&!movie&&!G.over&&!G.paused;i++)step(dt);
+  if(G.duel&&!G.menu){if(!document.hidden&&arena?.d===G.duel)duelTick(dt);}
+  else if(!movie&&!G.paused&&!G.over&&!G.menu&&!lesson?.hold)
+    for(let i=0;i<G.speed&&!G.duel&&!movie&&!G.over&&!G.paused;i++)step(dt);
+  if(arena&&(!G.duel||G.menu||G.duel!==arena.d))leaveArena();
   MU.want=scoreMode();
   if(G.menu){hubTick(dt);placeCam();camEase(dt);showTick(dt);}
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').hidden=true;}if(!G.menu&&(G.tick=(G.tick||0)+1)%90===0)checkTasks();
   if(!still)portalTime.value=ts*.001;
   ambient();tickParticles(dt);sync(dt);birdTick();quality(dt);mirUI();if(!G.menu&&SPIRE.hero)settleShade(SPIRE.hero);if(movie)cinemaTick(ts);
+  if(G.duel&&!G.menu)drawArena(dt);
   if(!Rn.shadowMap.autoUpdate){
-    const moving=movie||(!G.menu&&G.active)||(G.menu&&(HUB.hero?.userData.gait?.moving>=0||HUB.tx!==null||HUB.joy||LOB.open));
+    const moving=movie||(!G.menu&&(G.active||G.duel))||(G.menu&&(HUB.hero?.userData.gait?.moving>=0||HUB.tx!==null||HUB.joy||LOB.open));
     if(moving||ts-(quality.shadowTime||0)>112){
       quality.shadowTime=ts;Rn.shadowMap.needsUpdate=true;
     }

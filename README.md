@@ -2,13 +2,32 @@
 
 [Play Skybound](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
 
-Skybound v1.33 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
+Skybound v1.34 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
 
 The first time you enter the island, a skippable tutorial lets you choose a tower, pair it with a second one, pick an upgrade and practice a dodge and counter. Select **Skip tutorial** at any step, or choose **The Gate → Replay tutorial** to practice again. Practice uses separate gold and leaves your saved battle intact.
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-## Sides in v1.33
+## Playable duels in v1.34
+
+On all eight sides you control your hero in defense and the attacking boss in a raid. You can tap the buttons or use the keyboard. Duel timing runs at normal speed even when the island battle is set to 2× or 3×.
+
+- **First clash** gives you two chances to dodge and counter. A counter earns 25 gold in defense or 20 supply in a raid. Land it on the first try and you can interrupt a follow-up attack for two points of power in your next duel. Skip at any time to keep playing with what you have earned. Missing costs nothing.
+- **Final duel** decides the outcome after you clear the last wave. More Spire health gives your defender more health. Daily challenges, the Daily Tower and weekly challenges also end with a duel. The tutorial and Sandbox stay separate.
+- **Raid** ends with your boss against the Keeper. A breach gives you maximum health and a retry if you lose. When time expires after you deploy a squad, you get one attempt. The more damage you dealt, the more health you start with and the less the Keeper has.
+- **Last stand** gives you one rescue attempt if your Spire falls during defense. Win to restore 25% of its health, push the attackers back and resume the wave. A rescue does not award the island victory.
+
+| Cue | Action |
+| --- | --- |
+| Dodge now | Tap **Dodge** or press **K** when the bar reaches the white mark. |
+| Counter now | Tap **Counter** or press **J** before the enemy recovers. |
+| Strike twice | Use **Strike** or **J** twice to interrupt a charged attack. |
+| Enemy recovering | Chain three strikes to land a finisher. |
+| Power full | Tap your special move or press **L**. Heroes and bosses have different moves on each side. |
+
+Use **Pause** or **P** to pause a duel. **Save & exit** returns to the lobby. Resume the same mode to continue the fight. If you lose after clearing the last wave or breaching the Spire, choose **Retry duel** to keep your island progress. Win the duel and claim victory to collect the final rewards.
+
+## Sides
 
 **Choose a side at the Mirror.** Start with the Angels. Win one campaign battle with each side to unlock the next, even if you replay the first island. Earlier saves keep their unlocked sides. Raids, practice and daily challenges do not advance this path.
 
@@ -63,7 +82,7 @@ Chill or soak a shielded boss to break its shell. Stun a casting Warden before i
 
 - Choose **The Gate → Raid the Spire** to lead any of the eight enemy armies. Choose a gate and deploy a squad to start the two-minute siege. Supply refills over time. Repeated deployments at one gate draw guards. Switch gates or send armored troops while the gate is guarded. Tap a defending tower to temporarily disable it, and use Charge to speed up your troops. Raids save separately from defense.
 - The four heroes on each side wear clothing and gear based on their selection art. Moving shadows follow the terrain, and the Mirror lets you inspect and customize your hero.
-- Your hero turns smoothly and plants each boot on the island. The six stations, companions, towers, enemies and eight faction Spires have 3D models. Drag the battle view to look around the island and zoom in to inspect towers and the Spire. The 15-second opening and 16-second ending show the island, the approaching army, the defender, and the outcome. Click the scene or press Escape to skip. Reduced motion shows one still for about five seconds.
+- Your hero turns smoothly and plants each boot on the island. The six stations, companions, towers, enemies and eight faction Spires have 3D models. Drag the battle view to look around the island and zoom in to inspect towers and the Spire. Reduced motion keeps combat prompts active and limits camera movement.
 - At the Summoning Dais, choose a banner and select any tower to preview its art, ability, and odds. Ten summons cost the same as nine singles. Select a revealed tower to inspect it in the Armory.
 - Pick from 50 towers across seven summon banners and the starting Archer. Tidecaller, Wind Dancer and Sunlance are also available from the start. They strike a circle, a fan and a line respectively.
 - Equip eight towers, or ten with Wider Banner. Select a tower and an open tile to build. Click a placed tower to upgrade or sell it.
