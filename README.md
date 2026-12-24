@@ -2,15 +2,30 @@
 
 [Play Skybound](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
 
-Skybound v1.30 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
+Skybound v1.33 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
 
 The first time you enter the island, a skippable tutorial lets you choose a tower, pair it with a second one, pick an upgrade and practice a dodge and counter. Select **Skip tutorial** at any step, or choose **The Gate → Replay tutorial** to practice again. Practice uses separate gold and leaves your saved battle intact.
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-## What’s new in v1.29
+## Sides in v1.33
 
-**Choose a side at the Mirror.** One campaign win as the Angels unlocks the Warriors and the four new sides. Each side has three active powers. The new sides use existing hero and building sets, so the same characters, models and animations are available.
+**Choose a side at the Mirror.** Start with the Angels. Win one campaign battle with each side to unlock the next, even if you replay the first island. Earlier saves keep their unlocked sides. Raids, practice and daily challenges do not advance this path.
+
+| Order | Side | Spire | Enemy army | Summon |
+| --- | --- | --- | --- | --- |
+| 1 | Angels | Sunspire | Devils | Dawn Chorus |
+| 2 | Warriors | Bronze Citadel | Raiders | March of Shields |
+| 3 | Outlaws | High Noon Fort | Crown Guard | Bounty Rain |
+| 4 | Deepkin | Amethyst Forge | Hollow Swarm | Crystal Bloom |
+| 5 | Tideborn | Pearl Beacon | Abyss Fleet | Rising Tide |
+| 6 | Frostfangs | Mammoth Cairn | Ember Clan | Glacial Crown |
+| 7 | Devils | Obsidian Spire | Angels | Infernal Eclipse |
+| 8 | Cyborgs | Signal Core | Aliens | Circuit Cascade |
+
+Each side has its own names for the 50 tower slots. Tower ownership, stars and your equipped deck carry over when you change sides. The four new sides have their own 3D tower models and enemy armies. Each army has 14 unit types including three bosses. Open the Bestiary to review the current enemy army and the move its bosses use at half health. Select **Skip** during a summon to go straight to the reward.
+
+### Tactics for the new sides
 
 | Side | How to play |
 | --- | --- |
@@ -46,9 +61,9 @@ Chill or soak a shielded boss to break its shell. Stun a casting Warden before i
 
 ## Raids and progression
 
-- Choose **The Gate → Raid the Spire** to attack as Devils, Angels, Raiders or Aliens. Choose a gate and deploy a squad to start the two-minute siege. Supply refills over time. Repeated deployments at one gate draw guards. Switch gates or send armored troops while the gate is guarded. Tap a defending tower to temporarily disable it, and use Charge to speed up your troops. Raids save separately from defense.
-- All 16 heroes wear clothing and gear based on their selection art. Moving shadows follow the terrain, and the Mirror lets you inspect and customize your hero.
-- Your hero turns smoothly and plants each boot on the island. The six stations, companions, towers, enemies and four faction Spires have 3D models. Drag the battle view to look around the island and zoom in to inspect towers and the Spire. The 15-second opening and 16-second ending show the island, the approaching army, the defender, and the outcome. Click the scene or press Escape to skip. Reduced motion shows one still for about five seconds.
+- Choose **The Gate → Raid the Spire** to lead any of the eight enemy armies. Choose a gate and deploy a squad to start the two-minute siege. Supply refills over time. Repeated deployments at one gate draw guards. Switch gates or send armored troops while the gate is guarded. Tap a defending tower to temporarily disable it, and use Charge to speed up your troops. Raids save separately from defense.
+- The four heroes on each side wear clothing and gear based on their selection art. Moving shadows follow the terrain, and the Mirror lets you inspect and customize your hero.
+- Your hero turns smoothly and plants each boot on the island. The six stations, companions, towers, enemies and eight faction Spires have 3D models. Drag the battle view to look around the island and zoom in to inspect towers and the Spire. The 15-second opening and 16-second ending show the island, the approaching army, the defender, and the outcome. Click the scene or press Escape to skip. Reduced motion shows one still for about five seconds.
 - At the Summoning Dais, choose a banner and select any tower to preview its art, ability, and odds. Ten summons cost the same as nine singles. Select a revealed tower to inspect it in the Armory.
 - Pick from 50 towers across seven summon banners and the starting Archer. Tidecaller, Wind Dancer and Sunlance are also available from the start. They strike a circle, a fan and a line respectively.
 - Equip eight towers, or ten with Wider Banner. Select a tower and an open tile to build. Click a placed tower to upgrade or sell it.
@@ -67,6 +82,7 @@ Run the gameplay regression checks with `node tests/gameplay.cjs`. They use the 
 
 ## Art credits
 
+- `art/fronts.webp` contains tower and enemy portraits rendered from the game's 3D models for the four new sides.
 - `art/people.js`: heads, hands and bodies adapted from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), (c) 2020 Microsoft, MIT License (full text in the file).
 - `art/hero/*.js` and `art/foe/*.js`: 3D shapes built from this game's own hero and enemy paintings with [TripoSR](https://github.com/VAST-AI-Research/TripoSR) (MIT License), then repainted from the same paintings. Files load only when needed. The hero and enemy picture sheets were enlarged with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD 3-Clause).
 - `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Outlaw, Deepkin, Tideborn and Frostfang castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`).

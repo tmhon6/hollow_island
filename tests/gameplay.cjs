@@ -143,8 +143,8 @@ e.hp=4;strike(e,{},100,solar);
 assert.equal(G.report[solar.id].damage,33);assert.equal(G.report[solar.id].kills,1);
 console.log('Passed boss tactics, counter, stagger, combo, Shatter and damage accounting');
 
-for(const faction of Object.keys(SIDES))for(const order of [0,1])for(const path of [0,1]){
-  reset(faction);lesson={saved:true,step:'watch'};G.towers=[];G.live=false;
+for(const faction of orderOfSides)for(const order of [0,1])for(const path of [0,1]){
+  reset(BANDS[faction]?.kit||faction);if(BANDS[faction]){SAVE.kept=[faction];chooseFaction(faction);fresh({cfg:newCfg()});}lesson={saved:true,step:'watch'};G.towers=[];G.live=false;
   build(order?'tide':'solar',9,8);build(order?'solar':'tide',8,8);
   G.sel=G.towers.find(t=>t.t==='solar');upgrade(path);
   sendWave();G.queue=practiceWave();
@@ -153,7 +153,7 @@ for(const faction of Object.keys(SIDES))for(const order of [0,1])for(const path 
   fight('strike');assert.equal(G.fighter.combo,3);until(()=>!G.active);
   assert.ok(G.lives>0);lesson=null;
 }
-console.log('Passed both tower and upgrade choices across all four factions');
+console.log('Passed both tower and upgrade choices across all eight factions');
 
 function raid(level,random,mixed){
   reset('angel','seraphine',level,'normal',true,random);
@@ -282,7 +282,7 @@ console.log('Passed all three weekly challenges with normal starting gold and th
 
 for(const k of Object.keys(BANDS)){
   reset();chooseFaction(k);assert.equal(factionOf(SAVE),'angel');
-  SAVE.wins.angel=1;chooseFaction(k);
+  SAVE.kept=legacyAccess({wins:{angel:1}});chooseFaction(k);
   fresh({cfg:newCfg()});G.live=true;assert.equal(factionOf(G.cfg),k);
   assert.equal(mirs().length,3);
   for(const m of mirs())assert.ok(miracleIcon(k,m)>=0&&miracleIcon(k,m)<12);
@@ -345,6 +345,90 @@ assert.throws(()=>LocalSky.parse({current:{}}));
 const sunset=LocalSky.parse({current:{weather_code:3},daily:{sunrise:[20000],sunset:[45000]}});
 assert.equal(LocalSky.phase(new Date(45000000),sunset),'dusk');
 console.log('Passed day, night, sunrise, sunset and weather codes');
+// v1.33. A first-time player can unlock the whole roster on the first island.
+// Use the available starting gold and starter deck, without injecting wins.
+reset();
+const path=['angel','warrior','outlaw','deep','tideborn','frostfang','devil','cyborg'];
+assert.deepEqual(Object.keys(FACTIONS),path);
+assert.deepEqual(path.filter(sideOpen),['angel']);
+for(const [i,k] of path.entries()){
+  assert.deepEqual(path.filter(sideOpen),path.slice(0,i+1));
+  chooseFaction(k);
+  fresh({cfg:newCfg()});G.live=true;
+  assert.equal(DEFENDER,k);assert.equal(factionOf(G.cfg),k);
+  const spots=[[7,6],[8,7],[7,8],[6,7],[8,8],[6,8],[8,6]];
+  for(let w=1;w<=10;w++){
+    if(G.pick)takeBless(0);
+    while(spots.length&&build(['solar','fan','tide','solar','fan','archer','solar'][G.towers.length-1],...spots[0]))spots.shift();
+    for(const tower of G.towers){G.sel=tower;upgrade(2);specialize('power');if(tower.up[2]===3)upgrade(0);}
+    wave();
+    assert.ok(!G.over,k+' lost on wave '+w);
+  }
+  assert.ok(G.won,k+' did not finish');
+  assert.equal(SAVE.wins[k],1);
+  assert.equal(JSON.parse(localStorage.getItem('hallowgate.save')).sidePath,1);
+  assert.deepEqual(path.filter(sideOpen),path.slice(0,i+2));
+  assert.deepEqual(legacyAccess(SAVE),[]);
+}
+console.log('Passed eight complete campaign wins, sequential unlocks and new-profile persistence');
+reset();
+assert.deepEqual(legacyAccess({wins:{angel:1}}),path.slice(1,6));
+assert.deepEqual(legacyAccess({wins:{angel:1,warrior:2,devil:3}}),path.slice(1));
+assert.deepEqual(legacyAccess({sidePath:1,kept:['warrior','outlaw'],wins:{angel:1}}),['warrior','outlaw']);
+assert.deepEqual(legacyAccess({wins:{}}),[]);
+SAVE.kept=legacyAccess({wins:{angel:1}});
+chooseFaction('frostfang');assert.equal(factionOf(SAVE),'frostfang');
+assert.deepEqual(legacyAccess(SAVE),path.slice(1,6));
+fresh({cfg:newCfg()});G.live=true;
+sendWave();saveRun();chooseFaction('deep');reload();
+assert.equal(DEFENDER,'frostfang');assert.equal(factionOf(SAVE),'deep');
+assert.equal(tx('Archer'),'Flint Bow');assert.equal(tx('Archer',SAVE.side,'deep'),'Shard Bow');
+console.log('Passed v1.29 through v1.32 access migration and independent saved battle identities');
+const towerSets=new Set(),armies=new Set(),seals=new Set(),forts=new Set(),bosses=new Set();
+assert.deepEqual(new Set(rosterKeys),new Set(TKEYS));
+assert.deepEqual(new Set(enemyKeys),new Set(Object.keys(E)));
+for(const k of path){
+  reset();SAVE.kept=path.slice();chooseFaction(k);fresh({cfg:newCfg()});G.live=true;
+  const names=TKEYS.map(t=>tx(T[t].name)),enemies=enemyKeys.map(type=>ename(type,k));
+  assert.equal(new Set(names).size,50,k+' tower list');
+  assert.equal(new Set(enemies).size,14,k+' enemy list');
+  assert.ok(names.every(n=>n&&!n.includes('undefined')));
+  if(BANDS[k])assert.deepEqual(names,TKEYS.map(t=>houseTowers[k][t]));
+  towerSets.add(names.join());armies.add(enemies.join());seals.add(invocation(k));forts.add(houses[k].fort);
+  for(const t of TKEYS){
+    const st=stats(mkTower(t,7,6));assert.ok(st.range>0&&Number.isFinite(st.range));
+    assert.ok(tdesc(t,k));assert.ok(paths(t,G.cfg.side).length);
+  }
+  for(const type of ['boss','warden','fallen']){
+    bosses.add(ename(type,k));spawn(type);const e=G.enemies.at(-1);
+    e.hp=e.max*.45;e.stun=1;bossTurn(e,k);assert.ok(!e.rallied);
+    e.stun=0;bossTurn(e,k);assert.ok(e.rallied);
+    const once=JSON.stringify(e);bossTurn(e,k);assert.equal(JSON.stringify(e),once);
+  }
+  plan.side=k;fresh({cfg:newCfg(true)});G.live=true;
+  assert.equal(DEFENDER,k);assert.equal(ARMIES[k].target,FACTIONS[k].name.replace('&#101;','e'));
+  raidBuy('hound');step(.4);saveRun();reload();
+  assert.equal(DEFENDER,k);assert.equal(factionOf(G.cfg),k);
+}
+for(const set of [towerSets,armies,seals,forts])assert.equal(set.size,8);
+assert.equal(bosses.size,24);
+console.log('Passed all eight Armory sets, summons, Spires, 24 boss identities and eight raid saves');
+reset();SAVE.kept=path.slice();
+for(const k of path){
+  chooseFaction(k);fresh({cfg:newCfg()});G.live=true;
+  assert.equal(SAVE.fieldNotes[k],undefined);
+  spawn('hound');hurt(G.enemies.at(-1),999999);
+  assert.deepEqual(SAVE.fieldNotes[k],{hound:1});
+}
+store();assert.equal(SAVE.kills.hound,8);
+assert.deepEqual(JSON.parse(localStorage.getItem('hallowgate.save')).fieldNotes,SAVE.fieldNotes);
+for(const k of ['angel','tideborn']){
+  plan.side=k;fresh({cfg:newCfg(true)});G.live=true;
+  spawn('hound');const e=G.enemies.at(-1);
+  assert.equal(e.atk,E.hound.atk*2*(k==='angel'?1.15:1));
+  hurt(e,999999);assert.equal(SAVE.fieldNotes[k].hound,1);
+}
+console.log('Passed independent enemy journals and army-specific raid damage');
 `;
 new Function('document','localStorage','memory','console','assert',setup+rules+common+tests)(document,localStorage,memory,console,require('node:assert/strict'));
 
