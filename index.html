@@ -445,7 +445,7 @@ html:is([data-weather="fog"],[data-weather="clouds"],[data-weather="storm"]) #sk
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.29</small>
+ <small>v1.30</small>
 </section>
 
 <main class="wrap">
@@ -1156,7 +1156,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.29</small>
+<small id="gameVersion" aria-label="Game version">v1.30</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -5552,7 +5552,7 @@ function heroMesh(n,d){
     m.onBeforeCompile=sh=>{sh.uniforms.backMap={value:back};
       sh.vertexShader='attribute vec2 uvB;attribute vec4 sideC;attribute float frontW;varying vec2 vB;varying vec4 vS;varying float vF;varying vec3 vPN;\n'+sh.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvPN=transformedNormal;vB=uvB;vS=sideC;vF=frontW;');
       sh.fragmentShader='uniform sampler2D backMap;varying vec2 vB;varying vec4 vS;varying float vF;varying vec3 vPN;\n'+sh.fragmentShader
-        .replace('#include <map_fragment>','diffuseColor.rgb=mix(mix(vS.rgb,texture2D(backMap,vB).rgb,vS.a),texture2D(map,vUv).rgb,vF);')
+        .replace('#include <map_fragment>','diffuseColor.rgb=mix(mix(vS.rgb,texture2D(map,vUv,-.7).rgb,smoothstep(.35,.65,vF)),texture2D(backMap,vB,-.7).rgb,smoothstep(.35,.65,vS.a));')
         .replace('#include <envmap_fragment>',`float hs=1.;
           #ifdef USE_SHADOWMAP
             hs=getShadowMask();
@@ -6171,18 +6171,66 @@ function castHound(o){
   return b;
 }
 
+/* Painted enemies in 3D: the same treatment as the heroes, one file per side.
+   The joints below are empty; the game swings them and the painted solid follows. */
+const foeAsked={},foeKit={};window.foeReady=()=>{};
+function needFoes(sd){if(foeAsked[sd]||window.FOE3D&&FOE3D[sd])return;foeAsked[sd]=1;
+  const s=document.createElement('script');s.src='art/foe/'+sd+'.js';document.head.appendChild(s);}
+function foePicture(type){const [,i]=foeFrame(type,SIDE),sd=i<14?'angel':i<24?'devil':i<30?'warrior':'cyborg';
+  needFoes(sd);return window.FOE3D&&FOE3D[sd]&&FOE3D[sd][i]?[i,FOE3D[sd][i]]:null;}
+const unpack=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);};
+// One painted sheet, plus colour for the places no picture shows.
+function paintedSolid(d,skin){
+  const q=unpack(d.p,Int16Array),p=new Float32Array(q.length),g=new THREE.BufferGeometry();for(let i=0;i<q.length;i++)p[i]=q[i]*d.s;
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(unpack(d.i,Uint16Array),1));
+  g.setAttribute('uv',new THREE.BufferAttribute(unpack(d.f,Uint16Array),2,true));g.setAttribute('sideC',new THREE.BufferAttribute(unpack(d.c,Uint8Array),4,true));
+  if(skin){g.setAttribute('skinIndex',new THREE.BufferAttribute(unpack(d.bi,Uint8Array),4));g.setAttribute('skinWeight',new THREE.BufferAttribute(unpack(d.bw,Uint8Array),4,true));}
+  g.computeVertexNormals();
+  const im=new Image(),t=new THREE.Texture(im);t.flipY=false;t.anisotropy=PHONE?4:8;im.onload=()=>{t.needsUpdate=true;};im.src=d.t;
+  const m=new THREE.MeshLambertMaterial({map:t,skinning:!!skin});m.customProgramCacheKey=()=>'solid'+(skin?1:0);
+  m.onBeforeCompile=sh=>{
+    sh.vertexShader='attribute vec4 sideC;varying vec4 vS;varying vec3 vPN;\n'+sh.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvPN=transformedNormal;vS=sideC;');
+    sh.fragmentShader='varying vec4 vS;varying vec3 vPN;\n'+sh.fragmentShader
+      .replace('#include <map_fragment>','diffuseColor.rgb*=mix(vS.rgb,texture2D(map,vUv,-.6).rgb,smoothstep(.35,.65,vS.a));')
+      .replace('#include <envmap_fragment>',`float hs=1.;
+        #ifdef USE_SHADOWMAP
+          hs=getShadowMask();
+        #endif
+        vec3 hn=normalize(vPN);float key=.5+.5*dot(hn,normalize((viewMatrix*vec4(-.49,.75,-.33,0.)).xyz)),top=.5+.5*dot(hn,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz));
+        outgoingLight=diffuseColor.rgb*mix(vec3(.80,.82,.92),vec3(1.12,1.08,1.02),smoothstep(.15,.95,key*.6+top*.4))*mix(.84,1.,hs)+totalEmissiveRadiance;
+        #include <envmap_fragment>`);};
+  return{g,m};}
+function foeRig(kind){const b=new THREE.Group(),names=kind==='quad'?['leg0','leg1','leg2','leg3']:['legL','legR','shinL','shinR','armL','armR'];
+  for(const n of[...names,'wingL','wingR']){const j=new THREE.Group();j.name=n;j.userData.tilt=0;b.add(j);}return b;}
+function foeSolid(i,d,g,size){
+  if(!foeKit[i]){foeKit[i]=paintedSolid(d,true);const J=foeKit[i].J={};for(const k in d.j)J[k]=new THREE.Vector3(...d.j[k]);}
+  const kit=foeKit[i],J=kit.J,u=g.userData,bones=Array.from({length:11},()=>({matrixWorld:new THREE.Matrix4()})),B=bones.map(b=>b.matrixWorld),mesh=new THREE.SkinnedMesh(kit.g,kit.m);
+  mesh.bindMode='detached';mesh.bind(new THREE.Skeleton(bones,bones.map(()=>new THREE.Matrix4())),new THREE.Matrix4());mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=!PHONE;mesh.scale.setScalar(size);
+  const id=new THREE.Matrix4(),seed=i*1.7+Math.random()*0,{q,e}=HB,turn=(o,p,j,x,y,z)=>{e.set(x,y,z);q.setFromEuler(e);turnBone(B[o],p,j,q);};
+  const base=mesh.updateMatrixWorld;mesh.updateMatrixWorld=function(f){
+    const t=still?0:performance.now()/1000,flap=u.wingL?u.wingL.rotation.x*.7:0;
+    if(d.kind==='quad'){const a=u.leg0.rotation.z;B[0].copy(id);turn(1,id,J.hips,0,0,a*.06);turn(2,B[1],J.neck,0,a*.1,-a*.12);turn(3,B[1],J.neck,0,0,0);B[4].copy(B[1]);
+      for(let k=0;k<4;k++)turn(5+k,B[1],J['q'+k],0,0,u['leg'+k].rotation.z*(k<2?.6:.55));
+    }else{const sw=u.legL.rotation.z,aL=u.armL.rotation.z,aR=u.armR.rotation.z+.35,sway=d.kind==='float'?.07*Math.sin(t*1.9+seed):0;
+      turn(0,id,J.hips,sway,0,sway*.8);turn(1,id,J.hips,sway*.5,sw*.13,.03*Math.sin(t*2+seed)-Math.abs(sw)*.06);turn(2,B[1],J.neck,0,-sw*.12,Math.abs(sw)*.05);
+      turn(3,B[1],J.aA,0,0,aR*.55);turn(4,B[1],J.aB,0,0,aL*.55);
+      if(J.h5){turn(5,id,J.h5,0,0,u.legR.rotation.z*.62);turn(6,B[5],J.k5,0,0,u.shinR.rotation.z*.5);turn(7,id,J.h7,0,0,u.legL.rotation.z*.62);turn(8,B[7],J.k7,0,0,u.shinL.rotation.z*.5);}
+      else for(let k=5;k<9;k++)B[k].copy(B[0]);}
+    for(let k=0;k<2;k++)if(J['w'+k])turn(9+k,B[1],J['w'+k],k?flap:-flap,0,0);else B[9+k].copy(B[1]);
+    base.call(this,f);};
+  mesh.raycast=()=>{};g.add(mesh);}
 function devilProto(type){
-  const key=type+SIDE,hit=protoD[key];if(hit)return hit;
+  const pic=foePicture(type),key=type+SIDE+(pic?'3d':''),hit=protoD[key];if(hit)return hit;
   const d=E[type],s=d.size,g=new THREE.Group(),o=(CAST[SIDE]||CAST.angel)[type]||CAST.angel.fiend;
-  const body=type==='hound'?castHound(o):castFigure(o,type);body.scale.setScalar(s);g.add(body);
-  inkify(batchParts(body),.0115);
+  const body=pic?foeRig(pic[1].kind):type==='hound'?castHound(o):castFigure(o,type);body.scale.setScalar(s);g.add(body);
+  if(!pic)inkify(batchParts(body),.0115);
   if((d.look||type)==='boss')g.add(spr(SIDE==='devil'?0xffe08a:0xff3a1e,s*5,0,s*1.2,0,.45));
   if(d.heal){g.add(spr(0x4fffa0,s*4,0,s*2.9,0,.9));g.add(part(sph(s*.13,10,8),glow(0x8fffc0),s*.14,s*2.75,0));}
   for(const[nm,col,y]of[['slow',0x7fe0c4,1.5],['burn',0xff9a4d,s*.9]]){const t=new THREE.Mesh(tor(s+5,1.2),glow(col));t.rotation.x=Math.PI/2;t.position.y=y;t.name=nm;t.visible=false;g.add(t);}
   return protoD[key]=g;
 }
 function devilMesh(e){
-  const g=devilProto(e.type).clone();g.userData=named(g,['legL','legR','shinL','shinR','footL','footR','armL','armR','wingL','wingR','leg0','leg1','leg2','leg3','tail','slow','burn']);return g;}
+  const g=devilProto(e.type).clone();g.userData=named(g,['legL','legR','shinL','shinR','footL','footR','armL','armR','wingL','wingR','leg0','leg1','leg2','leg3','tail','slow','burn']);const pic=foePicture(e.type);if(pic&&(g.userData.legL||g.userData.leg0))foeSolid(pic[0],pic[1],g,E[e.type].size);return g;}
 
 function legBend(u,ph,walk){if(!u.shinL)return;const c=Math.cos(ph)*walk,kL=Math.max(0,c),kR=Math.max(0,-c);
   u.legL.rotation.z+=kL*.22;u.legR.rotation.z+=kR*.22;u.shinL.rotation.z=-(.1*walk+kL*1.05);u.shinR.rotation.z=-(.1*walk+kR*1.05);
