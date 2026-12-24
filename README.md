@@ -2,11 +2,39 @@
 
 [Play Skybound](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
 
-Skybound v1.28 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
+Skybound v1.29 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
 
 The first time you enter the island, a skippable tutorial lets you choose a tower, pair it with a second one, pick an upgrade and practice a dodge and counter. Select **Skip tutorial** at any step, or choose **The Gate → Replay tutorial** to practice again. Practice uses separate gold and leaves your saved battle intact.
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
+
+## What’s new in v1.29
+
+**Choose a side at the Mirror.** One campaign win as the Angels unlocks the Warriors and the four new sides. Each side has three active powers. The new sides use existing hero and building sets, so the same characters, models and animations are available.
+
+| Side | How to play |
+| --- | --- |
+| Outlaws | Mark the five toughest enemies with **Wanted** for double gold. Set towers to Weakest to finish wounded enemies faster. |
+| Deepkin | These underground miners ignore four points of armor on hits. **Cave In** removes six more and interrupts enemy spells. |
+| Tideborn | **Undertow** pulls enemies back and soaks them. Follow up with piercing attacks for extra damage. |
+| Frostfangs | Stone Age hunters chill enemies on first contact and deal extra damage to chilled targets. **Mammoth Rush** freezes the front line. |
+
+**Visit the Gate** for the following options.
+
+- **Pet Lodge** lets you adopt a free Cloud Ray or spend coins on a Wisp, Owl, Drakeling, Ember Moth or Snow Hare. The Mirror also opens the Lodge. Call one pet for your next defense. Each campaign wave grants one bond, and a free treat grants two per pet each day. At levels 1 through 5, automatic powers trigger every 15 down to 11 kills. Existing pets stay yours.
+- **Sky** follows your device clock. Choose **Use local weather** for the current session to add conditions and local sunrise and sunset. The browser asks for location access. Only latitude and longitude rounded to 0.1° are sent to [Open-Meteo](https://open-meteo.com/) for each forecast, refreshed every 20 minutes. Coordinates stay out of your saves. Switch weather off at the Gate. If location or weather is unavailable, the clock still works. Weather data is provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and mapped to visual effects.
+- **Skills** grants one point per distinct campaign island cleared, including earlier clears. Choose Engineering, Stewardship or Protection. Refund points for free. Changes apply to new campaign runs.
+- **Weekly** rotates every Monday between Twin Straits, Cinder Pass and Polar Crown. Each uses a different set of routes on an existing island, a fixed three-tower deck and a boss on wave eight. Clear it for 400 coins once a week and a title. Skills, pets, star bonuses and boons sit out.
+- **Sandbox** offers unlimited gold and all your owned towers. Choose from six drills, including each boss, and compare damage reports. Leaving discards the practice board and restores your campaign.
+- **Titles** lists ten achievements. Equip a title to display at the Gate and on battle reports.
+
+### During a defense
+
+Select an aimed tower to prioritize enemies nearest the Spire, strongest, fastest or weakest. To evolve a tower, upgrade both ingredients at least once and select the first between waves. The second tower is consumed. Evolution costs 160 gold or 100 with Master Smith. See **Sandbox** for the six recipes.
+
+Each campaign island offers an optional objective. Rescue villages, protect two wards or intercept marked scouts. Complete the objective and win that island for a one-time 150-coin bonus. Check the end-of-battle report for the routes and enemies that dealt the most damage.
+
+Chill or soak a shielded boss to break its shell. Stun a casting Warden before it seals a tower or interrupt the Fallen One before it opens a rift.
 
 ## Defending the island
 

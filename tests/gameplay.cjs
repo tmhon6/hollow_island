@@ -178,5 +178,203 @@ const wins=mixed=>[1,2,3,4].reduce((n,seed)=>n+raid(9,seed,mixed),0);
 assert.ok(wins(true)>wins(false),'mixed raiding should outperform one-gate spam on the last island');
 console.log('Passed raid checkpoints, lane defenses and mixed assaults');
 
+// v1.29. Use live rules and a small scene stub for switching sessions.
+dyn={children:[],add(){},remove(){}};
+reset();
+const dummy=(hp,spd,left)=>({x:SP.x,y:SP.y,hp,spd,slow:1,d:10,R:{total:10+left}});
+G.enemies=[dummy(60,30,10),dummy(120,25,60),dummy(50,60,45),dummy(12,35,90)];
+G.sel=G.towers[0];
+for(const [i,key] of ['near','strong','fast','weak'].entries()){
+  act('aim-'+key);assert.equal(pick(G.sel,200,1,false)[0],G.enemies[i]);
+}
+reload();assert.equal(G.towers[0].order,'weak');
+reset();G.gold=1200;
+assert.ok(build('fan',7,6));const a=G.towers[0],u=G.towers[1];G.sel=a;upgrade(0);
+assert.ok(!Strategy.evolve(u.id));
+G.sel=u;upgrade(1);G.sel=a;
+const costBefore=G.gold,rangeBefore=a.s.multi;
+assert.ok(Strategy.evolve(u.id));assert.equal(G.towers.length,1);assert.equal(G.gold,costBefore-160);
+assert.equal(a.s.multi,rangeBefore+2);assert.equal(a.evo,'Gale Archer');
+assert.ok(Strategy.journal().titles.includes('smith'));reload();
+assert.equal(G.towers[0].evo,'Gale Archer');assert.equal(G.towers[0].s.multi,rangeBefore+2);
+assert.ok(!Strategy.evolve(u.id));
+for(const [t1,t2] of [['solar','tide'],['fan','solar'],['tide','archer'],['frost','flame'],['beam','storm']]){
+  reset();G.cfg.deck.push(t1,t2);G.gold=2000;
+  build(t1,6,7);build(t2,8,7);const x=towerAt(6,7),y=towerAt(8,7);
+  for(const tw of [x,y]){G.sel=tw;upgrade(0);}
+  G.sel=x;assert.ok(Strategy.evolve(y.id));assert.ok(x.evo);
+  wave();assert.ok(Number.isFinite(G.lives));
+}
+console.log('Passed target orders, six evolutions, costs and save restoration');
+
+reset();spawn('boss');const shield=G.enemies[0],max=shield.hp;
+hurt(shield,100);assert.equal(shield.hp,max-50);shield.soaked=1;
+hurt(shield,100);assert.equal(shield.hp,max-150);
+G.active=true;spawn('warden');const warden=G.enemies.at(-1);
+Strategy.tactics(2.1);assert.ok(warden.casting);warden.stun=1;Strategy.tactics(.01);
+assert.ok(!warden.casting);warden.stun=0;Strategy.tactics(7.1);Strategy.tactics(2);
+assert.equal(G.towers[0].off,3);
+spawn('fallen');Strategy.tactics(2.2);Strategy.tactics(2.2);
+assert.equal(G.queue.filter(q=>q.type==='shade').length,2);
+reset();sendWave();G.queue=[];spawn('hound',0,{x:SP.x+300,y:SP.y,stop:5});
+const hound=G.enemies[0];hound.d=hound.R.total;step(.05);step(.05);
+assert.equal(G.ledger.hits['hound|E'].count,1);
+assert.ok(Math.abs(G.maxHp-G.lives-G.ledger.hits['hound|E'].loss)<1e-6);
+saveRun();reload();assert.match(Strategy.analysis(),/hellhound/);assert.match(Strategy.analysis(),/E led/);
+console.log('Passed three boss powers, interrupts, breach direction and damage');
+
+reset();
+for(const p of G.goal.spots)assert.ok(build('archer',p.c,p.r));
+assert.equal(G.goal.status,'done');const startCoins=SAVE.coins;Strategy.finishIsland();Strategy.finishIsland();
+assert.equal(SAVE.coins,startCoins+150);assert.equal(Strategy.points(),1);assert.ok(Strategy.journal().titles.includes('rescue'));
+Strategy.train(0);Strategy.train(1);assert.deepEqual(Strategy.journal().learned,[1,0,0]);
+const before=G.towers[0].s.range,skillCfg=Strategy.prepare(newCfg());
+Strategy.train(-1);assert.equal(Strategy.points(),1);assert.equal(skillCfg.skills[0],1);
+fresh({cfg:skillCfg});assert.ok(G.towers[0].s.range>before);
+reset('angel','seraphine',1);G.active=true;
+for(let i=0;i<3;i++){spawn('imp',0,{x:SP.x-310,y:SP.y,stop:0});const e=G.enemies.at(-1);e.d=.73*e.R.total;Strategy.tactics(.02);}
+assert.equal(G.goal.status,'lost');assert.ok(!G.over);
+reset('angel','seraphine',2);
+for(let n=1;n<=3;n++){
+  const q=planWave(n).queue[0];assert.ok(q.route.scout);spawn(q.type,0,q.route);hurt(G.enemies.at(-1),1e6);
+}
+assert.equal(G.goal.status,'done');
+console.log('Passed three objective types, one-time rewards, skill limits and campaign snapshots');
+
+reset();sendWave();step(.1);const campaignState=G;
+G.menu=true;Strategy.startSpecial('sandbox');assert.equal(G.gold,Infinity);
+const playerBefore=JSON.stringify(SAVE),campaignSave=localStorage.getItem('hallowgate.run');
+for(const [c,r] of [[7,6],[8,7],[7,8],[6,7]]){build('solar',c,r);G.sel=towerAt(c,r);upgrade(2);upgrade(2);}
+Strategy.chooseDrill('rush');assert.equal(planWave(1).queue.length,12);
+wave();assert.equal(G.wave,0);assert.ok(G.drillFinished);assert.equal(G.gold,Infinity);
+Strategy.chooseDrill('seal');assert.equal(planWave(1).queue[0].type,'warden');
+assert.equal(JSON.stringify(SAVE),playerBefore);assert.equal(localStorage.getItem('hallowgate.run'),campaignSave);
+assert.equal(localStorage.getItem('hallowgate.sandbox'),null);
+returnFromEvent();assert.equal(G,campaignState);assert.ok(G.active);
+console.log('Passed sandbox gold, drills, reward isolation and live campaign recovery');
+
+reset();G.menu=true;Strategy.startSpecial('weekly');const weekly=G.cfg.weekly;
+assert.deepEqual(G.cfg.deck,weekly.deck);assert.ok(!G.cfg.skills);
+sendWave();step(.2);saveRun();reload();
+assert.equal(G.cfg.weekly.date,weekKey());assert.ok(G.active);
+assert.ok(planWave(8).queue.some(q=>q.type===weekly.boss));
+assert.equal(planWave(8).groups.length,weekly.angles.length);
+assert.ok(eventProgress('weekly'));G.wave=8;const coinTotal=SAVE.coins;
+Strategy.weeklyFinish();Strategy.weeklyFinish();
+assert.equal(SAVE.coins,coinTotal+400);assert.equal(SAVE.lv,0);
+assert.ok(Strategy.journal().titles.includes(weekly.key));assert.ok(!eventProgress('weekly'));
+returnFromEvent();
+console.log('Passed weekly routes, fixed decks, checkpoints and reward limit');
+for(const date of ['2026-12-21','2026-12-14','2026-12-7']){
+  const w=Strategy.weekPlan(date);
+  reset('angel','seraphine',w.lv,'normal',false,1,{weekly:w,deck:w.deck,seed:w.seed,date,stars:{},boon:{}});
+  fresh({cfg:G.cfg,towers:[{t:w.deck[0],c:6,r:6}]});G.live=true;
+  const spots=[[7,6],[8,7],[7,8],[6,7],[8,8],[6,8],[8,6]];
+  for(let i=0;i<8&&!G.over;i++){
+    if(G.pick)takeBless(0);
+    while(spots.length&&build(w.deck[G.towers.length%3],...spots[0]))spots.shift();
+    for(let p=0;p<3;p++)for(const t of G.towers){G.sel=t;upgrade(2);specialize('power');if(t.up[2]===3)upgrade(0);}
+    wave();
+  }
+  assert.ok(G.won,w.name);assert.equal(G.wave,8);
+}
+console.log('Passed all three weekly challenges with normal starting gold and the required decks');
+
+for(const k of Object.keys(BANDS)){
+  reset();chooseFaction(k);assert.equal(factionOf(SAVE),'angel');
+  SAVE.wins.angel=1;chooseFaction(k);
+  fresh({cfg:newCfg()});G.live=true;assert.equal(factionOf(G.cfg),k);
+  assert.equal(mirs().length,3);
+  for(const m of mirs())assert.ok(miracleIcon(k,m)>=0&&miracleIcon(k,m)<12);
+  miracle(0);assert.equal(G.mir[0],0);sendWave();spawn('knight');
+  const target=G.enemies[0],t=G.towers[0];
+  Object.assign(target,{hp:5000,max:5000,armor:10,d:100});
+  if(k==='deep'){hit(target,20,false,t);assert.equal(target.hp,4986);}
+  miracle(0);assert.ok(G.mir[0]>0);
+  if(k==='outlaw'){
+    assert.ok(target.mark&&target.wanted);target.hp=100;hurt(target,10,t);assert.equal(target.hp,86);
+  }else if(k==='deep'){
+    assert.equal(target.armor,4);assert.ok(target.stun>0);
+  }else if(k==='tideborn'){
+    assert.equal(target.d,18);assert.equal(target.soaked,6);
+    hurt(target,10,t);assert.equal(target.hp,4987);
+  }else{
+    assert.ok(target.stun>0&&target.chillT===4);
+    target.chillT=0;hurt(target,10,t);assert.ok(target.flint&&target.chillT===2);
+    const hp=target.hp;hurt(target,20,t);assert.equal(hp-target.hp,25);
+  }
+  saveRun();chooseFaction('angel');reload();assert.equal(factionOf(G.cfg),k);
+  assert.ok(G.mir[0]>0);sideVictory(G.cfg);
+  assert.equal(SAVE.wins[k],1);assert.equal(SAVE.wins.warrior||0,0);
+}
+console.log('Passed new side unlocks, powers, cooldowns, saved battles and independent victory counts');
+
+reset();Lodge.care('drake','equip');assert.equal(SAVE.coins,300);assert.equal(SAVE.pet,'');
+for(const k of Object.keys(PETS)){
+  reset();SAVE.coins=5000;
+  Lodge.care(k,'equip');assert.equal(SAVE.pet,k);assert.equal(SAVE.coins,5000-PETS[k][2]);
+  Lodge.care(k,'feed');Lodge.care(k,'feed');assert.equal(SAVE.bond[k].xp,2);
+  fresh({cfg:newCfg()});G.live=true;G.wave=1;
+  Lodge.train();Lodge.train();assert.equal(SAVE.bond[k].xp,3);
+  G.wave=2;Lodge.train();G.wave=3;Lodge.train();
+  assert.equal(Lodge.rank(k),2);assert.equal(G.cfg.petLevel,1);
+  fresh({cfg:newCfg()});G.live=true;assert.equal(Lodge.threshold(),14);
+  sendWave();spawn('fiend');const enemy=G.enemies[0];
+  G.lives=G.maxHp-100;const gold=G.gold;enemy.d=85;G.petCharge=13;saveRun();reload();
+  const foe=G.enemies[0];assert.equal(G.petCharge,13);
+  Lodge.trigger();assert.equal(G.petCharge,0);
+  if(k==='moth')assert.ok(foe.burnT);
+  if(k==='hare')assert.ok(foe.chillT&&G.maxHp===1120);
+  if(k==='owl')assert.ok(foe.curseT);
+  if(k==='drake')assert.equal(G.lives,G.maxHp-40);
+  if(k==='ray')assert.equal(foe.d,53);
+  if(k==='wisp')assert.equal(G.gold,gold+20);
+  G.cfg.sandbox=true;G.wave=4;Lodge.train();assert.equal(SAVE.bond[k].xp,5);
+  G.lives=0;step(.04);assert.ok(!G.over&&!G.active&&G.lives===G.maxHp);
+}
+console.log('Passed six pet abilities, adoption, bond, daily treats, snapshot, sandbox defeat and recovery');
+
+reset();
+for(const [hour,phase] of [[1,'night'],[6,'dawn'],[12,'day'],[18,'dusk'],[20,'night']]){
+  assert.equal(LocalSky.phase(new Date(2026,5,15,hour)),phase);
+}
+for(const [code,kind] of [[0,'clear'],[3,'clouds'],[45,'fog'],[61,'rain'],[75,'snow'],[82,'rain'],[86,'snow'],[95,'storm']]){
+  assert.equal(LocalSky.parse({current:{weather_code:code}}).kind,kind);
+}
+assert.throws(()=>LocalSky.parse({current:{}}));
+const sunset=LocalSky.parse({current:{weather_code:3},daily:{sunrise:[20000],sunset:[45000]}});
+assert.equal(LocalSky.phase(new Date(45000000),sunset),'dusk');
+console.log('Passed day, night, sunrise, sunset and weather codes');
 `;
 new Function('document','localStorage','memory','console','assert',setup+rules+common+tests)(document,localStorage,memory,console,require('node:assert/strict'));
+
+// Exercise the opt-in flow with a synthetic position and an isolated forecast.
+// No geolocation or network calls are made by the tests.
+async function skyTest(){
+  const assert=require('node:assert/strict'),document={documentElement:{dataset:{}},addEventListener(){}};
+  const city={coords:{latitude:12.34567,longitude:-45.6789}};
+  let calls=0,denied=false,fail=false,late,locate;
+  const navigator={geolocation:{getCurrentPosition(yes,no){locate=()=>denied?no():yes(city);}}};
+  const fetch=async (url,options)=>{
+    calls++;
+    assert.equal(options.credentials,'omit');assert.equal(options.referrerPolicy,'no-referrer');
+    const req=new URL(url);
+    assert.equal(req.origin,'https://api.open-meteo.com');
+    assert.equal(req.searchParams.get('latitude'),'12.3');assert.equal(req.searchParams.get('longitude'),'-45.7');
+    if(fail)throw Error('offline');
+    return {ok:true,json:()=>new Promise(r=>{late=()=>r({current:{weather_code:63}});})};
+  };
+  const make=new Function('document','navigator','fetch','setInterval',
+    'const G=null,$=()=>null;'+between('const LocalSky=','const Strategy=')+'return LocalSky;');
+  const sky=make(document,navigator,fetch,()=>{}),data=document.documentElement.dataset;
+  const wait=()=>new Promise(r=>setImmediate(r));
+  sky.start();assert.equal(calls,0);assert.equal(data.weather,'local');
+  denied=true;sky.enable();locate();assert.equal(calls,0);assert.match(sky.panel(),/Location unavailable/);
+  denied=false;sky.enable();sky.off();locate();assert.equal(calls,0);
+  sky.enable();locate();await wait();late();await wait();assert.equal(data.weather,'rain');
+  sky.off();assert.equal(data.weather,'local');
+  sky.enable();locate();await wait();sky.off();late();await wait();assert.equal(data.weather,'local');
+  fail=true;sky.enable();locate();await wait();assert.equal(data.weather,'local');assert.match(sky.panel(),/Weather unavailable/);
+  console.log('Passed weather consent, coarse coordinates, cancellation, offline fallback and late replies');
+}
+skyTest().catch(error=>{console.error(error);process.exitCode=1;});
