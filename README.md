@@ -8,24 +8,34 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-## Playable duels in v1.34
+## Real-time fights in v1.38
 
-On all eight sides you control your hero in defense and the attacking boss in a raid. You can tap the buttons or use the keyboard. Duel timing runs at normal speed even when the island battle is set to 2× or 3×.
+On all eight sides you control your hero in defense and the attacking boss in a raid. You move freely and fight in real time.
 
-- **First clash** gives you two chances to dodge and counter. A counter earns 25 gold in defense or 20 supply in a raid. Land it on the first try and you can interrupt a follow-up attack for two points of power in your next duel. Skip at any time to keep playing with what you have earned. Missing costs nothing.
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move | WASD or arrow keys | Drag anywhere on the left |
+| Strike, hold for a three-hit combo | J or Space | Strike |
+| Heavy attack, breaks shields and stops healing | U | The hero's own heavy button |
+| Dodge | K | Dodge |
+| Special, when the power ring is full | L | The special button |
+
+- Red ground shows where the next blow will land. Dodge at the last moment for slow motion and a double-damage counter.
+- Emptying the rival's guard bar stuns them, and every hit hurts more until they recover.
+- Each hero fights differently: a bow, a shield, magic bolts or a fast blade. Each side's boss has its own order of attacks and its own special.
+- **Pets fight too.** Yours attacks on its own. The boss brings one as well, which you can dodge or knock out for a while.
+- **First clash** is a short warm-up. Win it for 25 gold in defense or 20 supply in a raid. A perfect dodge or a broken guard also gives two points of power in your next fight. You cannot lose anything, and you can skip it.
 - **Final duel** decides the outcome after you clear the last wave. More Spire health gives your defender more health. Daily challenges, the Daily Tower and weekly challenges also end with a duel. The tutorial and Sandbox stay separate.
-- **Raid** ends with your boss against the Keeper. A breach gives you maximum health and a retry if you lose. When time expires after you deploy a squad, you get one attempt. The more damage you dealt, the more health you start with and the less the Keeper has.
-- **Last stand** gives you one rescue attempt if your Spire falls during defense. Win to restore 25% of its health, push the attackers back and resume the wave. A rescue does not award the island victory.
-
-| Cue | Action |
-| --- | --- |
-| Dodge now | Tap **Dodge** or press **K** when the bar reaches the white mark. |
-| Counter now | Tap **Counter** or press **J** before the enemy recovers. |
-| Strike twice | Use **Strike** or **J** twice to interrupt a charged attack. |
-| Enemy recovering | Chain three strikes to land a finisher. |
-| Power full | Tap your special move or press **L**. Heroes and bosses have different moves on each side. |
+- **Last stand** starts once per run if the Spire falls. Win it to repair 25% of the Spire.
 
 Use **Pause** or **P** to pause a duel. **Save & exit** returns to the lobby. Resume the same mode to continue the fight. If you lose after clearing the last wave or breaching the Spire, choose **Retry duel** to keep your island progress. Win the duel and claim victory to collect the final rewards.
+
+## Heroes, team moves and endless mode
+
+- **Hero levels.** Waves and boss fights earn experience for the hero you play, up to level 10. Each level adds 6% hero damage and a new ability. At level 4 the hero gains a power button in battle (H). See your progress at the Mirror.
+- **Team moves.** Build two towers of matching kinds side by side and they learn a move together. Each side has three, and the tower panel tells you which neighbor it needs.
+- **Boss tricks.** Each of the 24 bosses has its own trick, such as flying over your towers, splitting up or digging under the ground.
+- **Endless mode.** After you clear an island, choose **Endless mode** to keep going. Every extra wave pays coins, and the game remembers your best run.
 
 ## Sides
 
@@ -38,8 +48,8 @@ Use **Pause** or **P** to pause a duel. **Save & exit** returns to the lobby. Re
 | 3 | Outlaws | High Noon Fort | Crown Guard | Bounty Rain |
 | 4 | Deepkin | Amethyst Forge | Hollow Swarm | Crystal Bloom |
 | 5 | Tideborn | Pearl Beacon | Abyss Fleet | Rising Tide |
-| 6 | Frostfangs | Mammoth Cairn | Ember Clan | Glacial Crown |
-| 7 | Devils | Obsidian Spire | Angels | Infernal Eclipse |
+| 6 | Devils | Obsidian Spire | Angels | Infernal Eclipse |
+| 7 | Starfarers | Star Station | Void Horde | Big Bang |
 | 8 | Cyborgs | Signal Core | Aliens | Circuit Cascade |
 
 Each side has its own names for the 50 tower slots. Tower ownership, stars and your equipped deck carry over when you change sides. The four new sides have their own 3D tower models and enemy armies. Each army has 14 unit types including three bosses. Open the Bestiary to review the current enemy army and the move its bosses use at half health. Select **Skip** during a summon to go straight to the reward.
@@ -51,11 +61,11 @@ Each side has its own names for the 50 tower slots. Tower ownership, stars and y
 | Outlaws | Mark the five toughest enemies with **Wanted** for double gold. Set towers to Weakest to finish wounded enemies faster. |
 | Deepkin | These underground miners ignore four points of armor on hits. **Cave In** removes six more and interrupts enemy spells. |
 | Tideborn | **Undertow** pulls enemies back and soaks them. Follow up with piercing attacks for extra damage. |
-| Frostfangs | Stone Age hunters chill enemies on first contact and deal extra damage to chilled targets. **Mammoth Rush** freezes the front line. |
+| Starfarers | A tower's first hit floats ordinary enemies and leaves the target taking extra damage. **Black Hole** drags the front line back. |
 
 **Visit the Gate** for the following options.
 
-- **Pet Lodge** lets you adopt a free Cloud Ray or spend coins on a Wisp, Owl, Drakeling, Ember Moth or Snow Hare. The Mirror also opens the Lodge. Call one pet for your next defense. Each campaign wave grants one bond, and a free treat grants two per pet each day. At levels 1 through 5, automatic powers trigger every 15 down to 11 kills. Existing pets stay yours.
+- **Pet Lodge** lets you adopt a free Cloud Ray or spend coins on a Wisp, Owl, Drakeling, Ember Moth, Snow Hare or Dreadquill. The Mirror also opens the Lodge. Call one pet for your next defense. Each campaign wave grants one bond, and a free treat grants two per pet each day. At levels 1 through 5, automatic powers trigger every 15 down to 11 kills. Existing pets stay yours. Your pet stands by the hero in battle and goes out to use its power. Bosses arrive with a pet that protects them until you beat it.
 - **Sky** follows your device clock. Choose **Use local weather** for the current session to add conditions and local sunrise and sunset. The browser asks for location access. Only latitude and longitude rounded to 0.1° are sent to [Open-Meteo](https://open-meteo.com/) for each forecast, refreshed every 20 minutes. Coordinates stay out of your saves. Switch weather off at the Gate. If location or weather is unavailable, the clock still works. Weather data is provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and mapped to visual effects.
 - **Skills** grants one point per distinct campaign island cleared, including earlier clears. Choose Engineering, Stewardship or Protection. Refund points for free. Changes apply to new campaign runs.
 - **Weekly** rotates every Monday between Twin Straits, Cinder Pass and Polar Crown. Each uses a different set of routes on an existing island, a fixed three-tower deck and a boss on wave eight. Clear it for 400 coins once a week and a title. Skills, pets, star bonuses and boons sit out.
@@ -103,7 +113,7 @@ Run the gameplay regression checks with `node tests/gameplay.cjs`. They use the 
 
 - `art/bandfoes.webp` holds the armies of the four new sides, painted with LCM Dreamshaper v7 (MIT License) from this game's own enemy pictures.
 - `art/bandtowers.webp`, `art/prop/tower/*_set*.js` and `art/prop/base_*.js`: the 200 towers of the four new sides and the tower buildings of all eight, painted with LCM Dreamshaper v7 (MIT License) from this game's own art, then made 3D.
-- `art/fronts.webp` holds the earlier tower and enemy portraits for the four new sides. The game no longer loads it.
 - `art/people.js`: heads, hands and bodies adapted from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), (c) 2020 Microsoft, MIT License (full text in the file).
 - `art/hero/*.js` and `art/foe/*.js`: 3D shapes built from this game's own hero and enemy paintings with [TripoSR](https://github.com/VAST-AI-Research/TripoSR) (MIT License), then repainted from the same paintings. Files load only when needed. The hero and enemy picture sheets were enlarged with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD 3-Clause).
-- `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Outlaw, Deepkin, Tideborn and Frostfang castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`).
+- `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Outlaw, Deepkin, Tideborn and Starfarer castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`). `art/champions.webp` was repainted in anime style the same way.
+- `art/prop/pet_horn.js`: Dreadquill, sculpted from the author's own brick-built creature.

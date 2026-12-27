@@ -29,19 +29,37 @@ function reset(sd='angel',hero='seraphine',level=0,diff='normal',raid=false,rand
   CFG.diff=diff;CFG.level=level;CFG.raid=raid;plan.side=sd;reseed(random);qSync();
   fresh({cfg:Object.assign(newCfg(raid),extra)});G.live=true;
 }
+// A plain player: walk in, hold Strike, step out of the red, spend the special.
+function duelBot(d){
+  const m=d.me,o=d.it,gap=duelGap(d),away=Math.atan2(m.z-o.z,m.x-o.x);
+  duelInput.x=duelInput.z=0;duelInput.hold=false;
+  let danger=o.st==='wind'&&o.t<.12&&o.move!=='volley'&&!(o.move==='art'&&['heal','ward'].includes(o.art));
+  danger||=o.st==='go'&&o.move==='art'&&['fury','drain'].includes(o.art)&&gap<52;
+  danger||=!!d.rival&&d.rival.st==='go'&&!d.rival.hit&&!(d.rival.down>0)&&Math.hypot(d.rival.x-m.x,d.rival.z-m.z)<48;
+  danger||=d.zones.some(z=>!z.own&&(z.t>0&&z.t<.14||z.hot>0)&&Math.hypot(z.x-m.x,z.z-m.z)<z.r+4);
+  danger||=d.waves.some(w=>!w.own&&!w.hit&&Math.abs(Math.hypot(w.x-m.x,w.z-m.z)-w.r)<9);
+  danger||=d.shots.some(s=>!s.own&&Math.hypot(s.x-m.x,s.z-m.z)<26);
+  if(danger&&m.dodge<=0){
+    const side=m.z>0?-1:1;duelInput.x=Math.cos(away)*.3;duelInput.z=side;duelAction('dodge');return;
+  }
+  if(d.charge>=5&&gap<80)return duelAction('special');
+  if((o.guard>0||o.st==='wind'&&o.move==='art'&&o.art==='heal')&&m.st==='idle')return duelAction('heavy');
+  if(gap>40){duelInput.x=-Math.cos(away);duelInput.z=-Math.sin(away);}
+  duelInput.hold=true;
+}
 function playDuel(){
   const d=G.duel;
   if(!d)return;
   if(d.pause)duelAction('pause');
-  for(let i=0;i<3600&&G.duel===d;i++){
+  for(let i=0;i<14400&&G.duel===d;i++){
     if(d.phase==='ready')duelAction('begin');
     else if(d.phase==='end')duelAction('continue');
-    else if(d.phase==='wind'&&d.pattern!=='break'&&d.left<.46)duelAction('dodge');
-    else if(d.phase==='rest'&&d.charge>=5)duelAction('special');
-    else if(d.phase==='counter'||d.phase==='rest'||(d.phase==='wind'&&d.pattern==='break'))duelAction('strike');
+    else if(d.phase==='fight')duelBot(d);
     if(G.duel===d)step(1/60);
   }
-  assert.ok(!G.duel&&d.won,'the player can win '+d.kind+' for '+d.side);
+  duelInput.x=duelInput.z=0;duelInput.hold=false;
+  assert.ok(!G.duel&&d.won,'the player can win '+d.kind+' for '+d.side+' '+Math.round(d.hp)+'/'+Math.round(d.foe));
+  (globalThis.fights??=[]).push([d.kind,d.side,duelStyle(d),+d.clock.toFixed(1),Math.round(d.hp/d.startHP*100)]);
   return d;
 }
 
@@ -227,9 +245,12 @@ for(const [t1,t2] of [['solar','tide'],['fan','solar'],['tide','archer'],['frost
 console.log('Passed target orders, six evolutions, costs and save restoration');
 
 reset();spawn('boss');const shield=G.enemies[0],max=shield.hp;
+// The boss's pet guards it until somebody takes the pet down.
+const mate=G.enemies[1];assert.ok(mate.petOf&&mate.type==='hound');
+hurt(shield,100);assert.equal(shield.hp,max-40);shield.hp=max;mate.dead=true;
 hurt(shield,100);assert.equal(shield.hp,max-50);shield.soaked=1;
 hurt(shield,100);assert.equal(shield.hp,max-150);
-G.active=true;spawn('warden');const warden=G.enemies.at(-1);
+G.active=true;spawn('warden');const warden=G.enemies.find(e=>e.type==='warden');
 Strategy.tactics(2.1);assert.ok(warden.casting);warden.stun=1;Strategy.tactics(.01);
 assert.ok(!warden.casting);warden.stun=0;Strategy.tactics(7.1);Strategy.tactics(2);
 assert.equal(G.towers[0].off,3);
@@ -318,8 +339,9 @@ for(const k of Object.keys(BANDS)){
     assert.equal(target.d,18);assert.equal(target.soaked,6);
     hurt(target,10,t);assert.equal(target.hp,4987);
   }else{
-    assert.ok(target.stun>0&&target.chillT===4);
-    target.chillT=0;hurt(target,10,t);assert.ok(target.flint&&target.chillT===2);
+    assert.ok(target.stun>0);assert.ok(target.d<100);
+    target.stun=0;target.curse=0;target.curseT=0;target.lift=false;hurt(target,10,t);
+    assert.ok(target.lift&&target.stun===.7&&target.curseT===3&&target.curse===.25);
     const hp=target.hp;hurt(target,20,t);assert.equal(hp-target.hp,25);
   }
   saveRun();chooseFaction('angel');reload();assert.equal(factionOf(G.cfg),k);
@@ -367,7 +389,7 @@ console.log('Passed day, night, sunrise, sunset and weather codes');
 // v1.33. A first-time player can unlock the whole roster on the first island.
 // Use the available starting gold and starter deck, without injecting wins.
 reset();
-const path=['angel','warrior','outlaw','deep','tideborn','frostfang','devil','cyborg'];
+const path=['angel','warrior','outlaw','deep','tideborn','devil','starfarer','cyborg'];
 assert.deepEqual(Object.keys(FACTIONS),path);
 assert.deepEqual(path.filter(sideOpen),['angel']);
 for(const [i,k] of path.entries()){
@@ -385,24 +407,39 @@ for(const [i,k] of path.entries()){
   }
   assert.ok(G.won,k+' did not finish');
   assert.equal(SAVE.wins[k],1);
-  assert.equal(JSON.parse(localStorage.getItem('hallowgate.save')).sidePath,1);
+  assert.equal(JSON.parse(localStorage.getItem('hallowgate.save')).sidePath,2);
   assert.deepEqual(path.filter(sideOpen),path.slice(0,i+2));
   assert.deepEqual(legacyAccess(SAVE),[]);
 }
 console.log('Passed eight complete campaign wins, sequential unlocks and new-profile persistence');
 reset();
-assert.deepEqual(legacyAccess({wins:{angel:1}}),path.slice(1,6));
-assert.deepEqual(legacyAccess({wins:{angel:1,warrior:2,devil:3}}),path.slice(1));
+assert.deepEqual(legacyAccess({wins:{angel:1}}),['warrior','outlaw','deep','tideborn','starfarer']);
+assert.deepEqual(legacyAccess({wins:{angel:1,warrior:2,devil:3}}).sort(),path.slice(1).sort());
 assert.deepEqual(legacyAccess({sidePath:1,kept:['warrior','outlaw'],wins:{angel:1}}),['warrior','outlaw']);
 assert.deepEqual(legacyAccess({wins:{}}),[]);
 SAVE.kept=legacyAccess({wins:{angel:1}});
-chooseFaction('frostfang');assert.equal(factionOf(SAVE),'frostfang');
-assert.deepEqual(legacyAccess(SAVE),path.slice(1,6));
+chooseFaction('starfarer');assert.equal(factionOf(SAVE),'starfarer');
+assert.deepEqual(legacyAccess(SAVE),path.filter(k=>['warrior','outlaw','deep','tideborn','starfarer'].includes(k)));
 fresh({cfg:newCfg()});G.live=true;
 sendWave();saveRun();chooseFaction('deep');reload();
-assert.equal(DEFENDER,'frostfang');assert.equal(factionOf(SAVE),'deep');
-assert.equal(tx('Archer'),'Flint Bow');assert.equal(tx('Archer',SAVE.side,'deep'),'Shard Bow');
+assert.equal(DEFENDER,'starfarer');assert.equal(factionOf(SAVE),'deep');
+assert.equal(tx('Archer'),'Star Blaster');assert.equal(tx('Archer',SAVE.side,'deep'),'Shard Bow');
 console.log('Passed v1.29 through v1.32 access migration and independent saved battle identities');
+// Saves from before the Starfarers keep every side their owner had opened.
+{
+  const put=(k,v)=>localStorage.setItem('hallowgate.'+k,JSON.stringify(v)),get=k=>JSON.parse(localStorage.getItem('hallowgate.'+k));
+  const old=(wins,kept=[])=>{put('save',{sidePath:1,kept,wins,faction:'frostfang',side:'warrior',coins:77,fieldNotes:{frostfang:{imp:4}}});boardTheStarship();return get('save');};
+  let v=old({angel:1,warrior:1,outlaw:1,deep:1,tideborn:1,frostfang:0});
+  assert.deepEqual(v.kept,['starfarer']);assert.equal(v.faction,'starfarer');assert.equal(v.side,'cyborg');assert.equal(v.coins,77);
+  assert.equal(v.fieldNotes.starfarer.imp,4);assert.equal(v.sidePath,2);
+  v=old({tideborn:1,frostfang:2,devil:1},['warrior']);
+  assert.deepEqual(v.kept.slice().sort(),['cyborg','devil','starfarer','warrior']);assert.equal(v.wins.starfarer,2);
+  const once=JSON.stringify(v);boardTheStarship();assert.equal(JSON.stringify(get('save')),once);
+  put('run',{cfg:{side:'warrior',faction:'frostfang'},towers:[{t:'archer'}]});boardTheStarship();
+  assert.deepEqual(get('run').cfg,{side:'cyborg',faction:'starfarer'});
+  memory.clear();
+  console.log('Passed the move from the Ice Age side to the Starfarers without losing sides, wins or battles');
+}
 const towerSets=new Set(),armies=new Set(),seals=new Set(),forts=new Set(),bosses=new Set();
 assert.deepEqual(new Set(rosterKeys),new Set(TKEYS));
 assert.deepEqual(new Set(enemyKeys),new Set(Object.keys(E)));
@@ -419,7 +456,7 @@ for(const k of path){
     assert.ok(tdesc(t,k));assert.ok(paths(t,G.cfg.side).length);
   }
   for(const type of ['boss','warden','fallen']){
-    bosses.add(ename(type,k));spawn(type);const e=G.enemies.at(-1);
+    bosses.add(ename(type,k));spawn(type);const e=G.enemies.findLast(e=>e.type===type);
     e.hp=e.max*.45;e.stun=1;bossTurn(e,k);assert.ok(!e.rallied);
     e.stun=0;bossTurn(e,k);assert.ok(e.rallied);
     const once=JSON.stringify(e);bossTurn(e,k);assert.equal(JSON.stringify(e),once);
@@ -459,11 +496,11 @@ function lastFight(){
   assert.equal(G.duel.kind,'final');assert.ok(!G.won&&!G.over);
 }
 function attackDuel(){
-  arrive('ready');duelAction('begin');assert.equal(G.duel.phase,'wind');
+  arrive('ready');duelAction('begin');assert.equal(G.duel.phase,'fight');
 }
 function loseDuel(){
-  attackDuel();until(()=>G.duel.phase==='end');assert.equal(G.duel.won,false);
-  step(.9);
+  attackDuel();until(()=>G.duel.phase==='end',14000);assert.equal(G.duel.won,false);
+  step(1.2);
 }
 const abilities=new Set();
 for(const id of path)for(const raidMode of [false,true]){
@@ -474,7 +511,7 @@ for(const id of path)for(const raidMode of [false,true]){
   abilities.add(duelKit(G.duel).name);
   assert.notEqual(duelKit(G.duel,true).name,duelKit(G.duel).name);
   const opening=playDuel();
-  assert.equal(opening.countered,1);assert.ok(opening.edge);
+  assert.ok(opening.countered&&opening.edge);
   assert.equal(G.gold,gold+(raidMode?20:25));assert.equal(G.duelEdge,2);
   duelAction('skip');assert.equal(G.gold,gold+(raidMode?20:25));
   if(raidMode){
@@ -490,7 +527,7 @@ for(const id of path)for(const raidMode of [false,true]){
   reload();assert.equal(JSON.stringify(G.duel),frozen);
   assert.equal(G.clock,stamp);assert.equal(DEFENDER,id);
   assert.equal(SAVE.wins[id]||0,0);
-  const final=playDuel();assert.ok(final.countered>0);
+  const final=playDuel();assert.ok(final.countered+final.broken>0);
   assert.ok(G.won&&G.duel===null);
   const paid=SAVE.coins;
   assert.equal(SAVE.wins[id]||0,raidMode?0:1);
@@ -505,24 +542,20 @@ startDuel('opening');duelAction('skip');
 assert.equal(G.gold,budget);assert.equal(G.duel,null);
 startDuel('opening');until(()=>!G.duel);
 assert.equal(G.gold,budget);assert.ok(!G.over);
-startDuel('opening');arrive('wind');duelAction('dodge');
-arrive('rest');assert.equal(G.duel.countered,0);
-arrive('wind');until(()=>G.duel.left<.5);duelAction('dodge');arrive('counter');duelAction('strike');
-until(()=>!G.duel);assert.equal(G.gold,budget+25);assert.ok(!G.duelEdge);
-clash('outlaw');startDuel('opening');arrive('wind');until(()=>G.duel.left<.4);
-duelAction('dodge');arrive('counter');duelAction('strike');
-duelAction('skip');assert.equal(G.gold,budget+25);assert.ok(!G.duelEdge);
-console.log('Passed skip, missed openings, recovery on the second attempt and optional interrupt bonus');
+// Standing still in the warm-up can never end the run or cost the bonus twice.
+startDuel('opening');arrive('fight');until(()=>!G.duel);assert.equal(G.gold,budget);assert.ok(!G.duelEdge&&!G.over);
+startDuel('opening');playDuel();assert.equal(G.gold,budget+25);
+console.log('Passed skip, idle warm-ups and the optional opening bonus');
 clash('deep');G.lives=.2*G.maxHp;lastFight();
-assert.equal(G.duel.startHP,77);const prizeBefore=SAVE.coins;
+assert.equal(G.duel.startHP,87);const prizeBefore=SAVE.coins;
 loseDuel();assert.ok(!G.over&&!G.result&&!G.won);assert.equal(SAVE.coins,prizeBefore);
-duelAction('retry');assert.equal(G.duel.hp,77);assert.equal(G.duel.foe,G.duel.max);
+duelAction('retry');assert.equal(G.duel.hp,87);assert.equal(G.duel.foe,G.duel.max);
 assert.equal(G.duel.charge,0);playDuel();assert.equal(SAVE.wins.deep,1);
-clash('frostfang');lastFight();loseDuel();duelAction('continue');
-assert.ok(G.over&&!G.won);assert.ok(!SAVE.wins.frostfang);
+clash('starfarer');lastFight();loseDuel();duelAction('continue');
+assert.ok(G.over&&!G.won);assert.ok(!SAVE.wins.starfarer);
 assert.equal(localStorage.getItem('hallowgate.run'),null);
 clash('devil',true);raidBuy('fiend');G.lives=.8*G.maxHp;G.clock=RAID_TIME;step(.02);
-assert.equal(G.duel.hp,53);assert.equal(G.duel.foe,235);
+assert.equal(G.duel.hp,63);assert.equal(G.duel.foe,720);
 loseDuel();duelAction('retry');assert.equal(G.duel.phase,'end');duelAction('continue');
 assert.ok(!G.won&&G.over);
 clash('cyborg',true);raidBuy('fiend');G.lives=0;step(.025);
@@ -542,18 +575,99 @@ for(const extra of [{tower:true,date:dayKey()},{daily:'fast',date:dayKey()},{wee
   assert.ok(!G.won&&!G.result);playDuel();assert.ok(G.won);
 }
 console.log('Passed single last stand, daily, weekly, Tower and final island boss selection');
-clash('cyborg');lastFight();attackDuel();
-step(G.duel.left-.731);duelAction('dodge');step(.75);
-assert.equal(G.duel.phase,'counter');assert.equal(G.duel.hp,G.duel.startHP);
-const during=G.duel.left;saveRun();reload();step(.5);
-assert.equal(G.duel.left,during);assert.equal(G.duel.phase,'counter');
-duelAction('pause');duelAction('strike');assert.ok(G.duel.foe<G.duel.max);
+// One exact exchange: a last-moment dodge takes no damage and doubles the reply.
+clash('warrior',false,0,{hero:'uriel'});lastFight();attackDuel();
+{
+  const d=G.duel,o=d.it,m=d.me;
+  m.x=0;m.z=0;o.x=30;o.z=0;o.turn=1;o.st='stalk';o.t=0;step(1/60);
+  assert.equal(o.move,'swipe');assert.equal(o.st,'wind');
+  while(o.st==='wind')step(1/60);
+  duelInput.x=-.02;duelAction('dodge');assert.equal(m.st,'dodge');step(.12);
+  assert.equal(d.hp,d.startHP);assert.ok(m.counter>0&&m.perfect);
+  const saved=JSON.stringify(d);saveRun();reload();assert.ok(G.duel.pause||JSON.stringify(G.duel)===saved);
+}
+// The same blow lands on somebody who just stands there.
+clash('warrior',false,0,{hero:'uriel'});lastFight();attackDuel();
+{
+  const d=G.duel,o=d.it,m=d.me;m.x=0;o.x=30;o.turn=1;o.st='stalk';o.t=0;
+  for(let i=0;i<90;i++)step(1/60);
+  assert.ok(d.hp<d.startHP);
+  // Shields shrug off quick strikes until a heavy blow cracks them.
+  o.guard=1;d.age+=9;const before=d.foe;duelHit(d,10,1);assert.equal(before-d.foe,4);duelHit(d,10,1,'',true);assert.equal(o.guard,0);
+  // Emptying the guard bar leaves the rival open for half again the damage.
+  o.st='stalk';o.poise=1;duelHit(d,1,2);assert.equal(o.st,'stun');const open=d.foe;duelHit(d,10,1);assert.equal(open-d.foe,15);
+}
+// Fights saved by the older, turn-based version start again instead of breaking.
+clash('warrior');lastFight();G.duel={kind:'final',phase:'wind',hp:4,foe:9};step(.02);assert.equal(G.duel.v,3);assert.equal(G.duel.kind,'final');
+for(const hero of ['seraphine','aldric','mira','uriel']){clash('angel',false,0,{hero});lastFight();playDuel();}
 clash('warrior');startDuel('opening');step(3);duelAction('pause');duelAction('skip');
 assert.ok(G.duel.pause);duelAction('pause');duelAction('skip');assert.ok(!G.duel);
-console.log('Passed narrow dodge timing and resume during the counter window');
+console.log('Passed perfect dodges, shields, guard breaks and four hero fighting styles');
+// Heroes earn experience in ordinary battles, keep it, and unlock one power each.
+for(const hero of ['seraphine','aldric','mira','uriel']){
+  reset('angel',hero);assert.equal(Hero.level(hero),1);assert.equal(Hero.now(),1);
+  Hero.gain(39);assert.equal(Hero.level(hero),1);Hero.gain(1);assert.equal(Hero.level(hero),2);assert.equal(G.cfg.heroLv,2);
+  assert.equal(JSON.parse(localStorage.getItem('hallowgate.save')).heroXP[hero],40);
+  SAVE.heroXP[hero]=180;fresh({cfg:newCfg()});G.live=true;assert.equal(G.cfg.heroLv,4);
+  build('archer',7,6);sendWave();G.queue=[];spawn('brute');const e=G.enemies[0];e.d=e.R.total-40;Object.assign(e,posAt(e.R,e.d));e.hp=e.max=9000;
+  G.lives=G.maxHp*.5;const hp=e.hp,gold=G.gold,life=G.lives;Hero.power();
+  if(hero==='seraphine')assert.ok(e.hp<hp);
+  if(hero==='aldric')assert.ok(e.stun===2&&G.lives>life);
+  if(hero==='mira')assert.ok(e.chillT===4&&G.gold===gold+40);
+  if(hero==='uriel'){const t=G.towers[0];const a=e.hp;hurt(e,100,t);assert.equal(Math.round(a-e.hp),135);}
+  assert.equal(G.fighter.power,40);const after=e.hp;Hero.power();assert.equal(e.hp,after);
+}
+reset();SAVE.heroXP={seraphine:1080};fresh({cfg:newCfg()});G.live=true;lastFight();
+assert.equal(G.duel.lv,10);assert.ok(G.duel.charge>=1.5);attackDuel();
+G.duel.hp=1;G.duel.me.inv=0;duelHurt(G.duel,30);assert.ok(G.duel.second&&G.duel.hp>1);
+G.duel.hp=1;G.duel.me.inv=0;duelHurt(G.duel,30);assert.equal(G.duel.phase,'end');
+console.log('Passed hero levels, four hero powers and boss fight abilities');
+// Team moves: 24 names, no repeats, every pair of roles really fires.
+{
+  const names=Object.values(Teams.moves).flat().map(m=>m[2]);
+  assert.equal(names.length,24);assert.equal(new Set(names).size,24);assert.deepEqual(Object.keys(Teams.moves).sort(),path.slice().sort());
+  const sample=r=>TKEYS.find(t=>Teams.role[T[t].kind]===r);
+  for(const k of path)for(const m of Teams.moves[k]){
+    clash(k);G.gold=9999;G.towers=[];
+    const a=mkTower(sample(m[0]),7,6),b=mkTower(sample(m[1]),8,6);G.towers.push(a,b);recalc();
+    assert.equal(Teams.list().length,1,k+' '+m[2]);assert.equal(Teams.list()[0].move[2],m[2]);
+    assert.match(Teams.note(a),new RegExp(m[2]));
+    G.active=true;for(let i=0;i<4;i++){spawn('brute');const e=G.enemies.at(-1);e.d=e.R.total-60;Object.assign(e,posAt(e.R,e.d));e.hp=e.max=9e4;}
+    const hp=G.enemies.reduce((s,e)=>s+e.hp,0),money=G.gold;G.lives=G.maxHp*.5;const life=G.lives;
+    a.teamT=0;Teams.tick(.01);assert.equal(a.teamT,11);
+    const f=m[4],e=G.enemies;
+    if(f.d)assert.ok(e.reduce((s,e)=>s+e.hp,0)<hp);
+    if(f.stun)assert.ok(e.some(e=>e.stun>=f.stun));if(f.push)assert.ok(e.some(e=>e.d<e.R.total-60-f.push*.5));
+    if(f.heal)assert.ok(G.lives>life);if(f.gold)assert.equal(G.gold,money+20);if(f.rally)assert.equal(G.rallyT,4);
+    if(f.soak)assert.ok(e.some(e=>e.soaked>0));if(f.curse)assert.ok(e.some(e=>e.curse===.3));if(f.crack)assert.ok(e.every(e=>e.armor<=Math.max(0,E.brute.armor||0)));
+  }
+  clash('angel');G.towers=[];G.towers.push(mkTower(sample('shooter'),4,4),mkTower(sample('piercer'),9,9));recalc();assert.equal(Teams.list().length,0);
+}
+console.log('Passed 24 team moves across eight sides');
+// Boss tricks: 24 names, and each one leaves the battle in a sane state.
+{
+  const names=path.flatMap(k=>Object.values(bossTricks[k]).map(t=>t[1]));assert.equal(new Set(names).size,24);
+  for(const k of path)for(const type of ['boss','warden','fallen']){
+    clash(k);G.towers.push(mkTower('archer',7,6));recalc();G.active=true;spawn(type);const e=G.enemies.find(e=>e.type===type);
+    e.d=e.R.total*.45;Object.assign(e,posAt(e.R,e.d));if(bossTricks[k][type][0]==='split')e.hp=e.max*.5;
+    const spd=e.spd,armor=e.armor;for(let i=0;i<60*9;i++)bossTrick(e,1/60);
+    assert.ok(e.tricked,k+' '+type);assert.ok(Math.abs(e.spd-spd)<1e-6&&e.armor===armor,k+' '+type+' returns to normal');
+    assert.ok(G.enemies.length<12&&G.enemies.every(o=>o.d>=0&&o.d<=o.R.total&&Number.isFinite(o.hp)));
+  }
+}
+console.log('Passed 24 boss tricks');
+// Endless waves pay coins, remember the best run and never pay for a retry of the same wave.
+{
+  reset();G.won=true;G.wave=LV.waves+1;finishWave();G.wave=LV.waves+3;const coins=SAVE.coins;finishWave();
+  assert.equal(SAVE.coins,coins+19);assert.equal(SAVE.endless[0],3);
+  G.wave=LV.waves+2;finishWave();assert.equal(SAVE.endless[0],3);
+  G.wave=LV.waves+90;finishWave();const c2=SAVE.coins;finishWave();assert.equal((SAVE.coins-c2)%100,60);
+}
+console.log('Passed endless rewards');
+if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
 
 `;
-new Function('document','localStorage','memory','console','assert',setup+rules+common+tests)(document,localStorage,memory,console,require('node:assert/strict'));
+new Function("document","localStorage","memory","console","assert",setup+rules+common+tests)(document,localStorage,memory,console,require('node:assert/strict'));
 
 // Exercise the opt-in flow with a synthetic position and an isolated forecast.
 // No geolocation or network calls are made by the tests.
