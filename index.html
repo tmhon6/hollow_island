@@ -386,7 +386,7 @@ body:is(.cinema,.lobby,.learning) #islandGoal,#islandGoal[hidden],.stage:has(#fo
 #reveal .rite strong{position:absolute;bottom:7%;font:700 clamp(18px,4cqmin,36px) var(--display);letter-spacing:.09em;color:#fff2d2;text-shadow:0 2px 9px #030818}
 #reveal .offeringMote{display:block;position:absolute;left:50%;top:50%;height:7cqmin;width:1.6cqmin;box-shadow:0 0 9px var(--shine);background:var(--shine);border-radius:95% 8% 85% 5%;animation:feathers 1.18s var(--wait) both;pointer-events:none}
 #reveal .warrior .offeringMote{animation-name:shieldwall;height:17cqmin;clip-path:polygon(50% 0,100% 20%,65% 24%,65% 100%,35% 100%,35% 24%,0 20%)}
-#reveal .outlaw .offeringMote{animation-name:coins;border:2px solid #fff0a3;border-radius:50%;width:4cqmin;height:4cqmin;background:#ef9b2a}
+#reveal .timekeeper .offeringMote{animation-name:coins;border:2px solid #fff0a3;border-radius:50%;width:4cqmin;height:4cqmin;background:#ef9b2a}
 #reveal .deep .offeringMote{animation-name:crystals;height:19cqmin;width:4cqmin;clip-path:polygon(50% 0,100% 22%,70% 90%,50% 100%,15% 80%,0 25%);background:linear-gradient(110deg,#fff,var(--shine),#6534c5)}
 #reveal .tideborn .offeringMote{animation-name:waves;height:24cqmin;width:24cqmin;border-radius:50%;background:none;border:3px solid var(--shine);border-width:4px 0 1px 4px;box-shadow:none}
 #reveal .starfarer .offeringMote{animation-name:freeze;clip-path:polygon(0 50%,39% 39%,50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%);width:8cqmin;height:8cqmin}
@@ -425,6 +425,7 @@ body:is(.cinema,.lobby,.learning) #islandGoal,#islandGoal[hidden],.stage:has(#fo
 #quickSetup #quickBack{min-width:84px}
 #quickSetup .qSides,#quickSetup .qDiff{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 #quickSetup .qSides button,#quickSetup .qDiff button{font-size:clamp(14px,1.7vw,16px);padding:5px 1px}
+#quickSetup .qSides button{letter-spacing:-.02em;font-size:clamp(13px,1.55vw,15px)}
 #quickSetup :is(.qSides,.qDiff) button[aria-pressed=true]{background:#ffe1a3;color:#1c1930;border-color:white;box-shadow:inset 0 -3px #bf792b}
 #quickSetup .qCards{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(17px,4vw,40px);width:min(100%,660px);margin:auto}
 #quickSetup .qCard{position:relative;min-width:0;display:flex}
@@ -541,7 +542,7 @@ body:is(.cinema,.lobby,.learning) #islandGoal,#islandGoal[hidden],.stage:has(#fo
 #duel .fieldYou{position:absolute;left:0;top:0;background:#97f4ff;border:2px solid #15293d;border-radius:8px;color:#101e34;padding:2px 6px;font:800 12px/1 var(--body);text-shadow:none;letter-spacing:.06em;z-index:2}
 #duel .fieldYou::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#97f4ff;filter:drop-shadow(0 2px 1px #172b42)}
 #duel .duelMeter,#duel .duelThin{border-radius:9px}
-#duel #duelPops span{font-weight:800;paint-order:stroke fill;-webkit-text-stroke:2.5px #1f182e;text-shadow:0 2px 1px #14102e}
+#duel #duelPops span{font-weight:800;text-shadow:0 1px 2px #14102e,0 0 6px #14102ecc}
 #quickSetup button:not(.qArrow),#duel .btn,#menu .btn,.top .btn,#arrival .enter,.hubnav .btn{border-radius:10px}
 #duel #fieldPicks button,#quickSetup #quickStart,#duel .btn.go,#menu .btn.go,#arrival .enter{box-shadow:inset 0 2px 0 #ffffff5e,0 3px 0 #12112b80}
 #duel .btn.go:active,#menu .btn.go:active,#arrival .enter:active{transform:translateY(2px)}
@@ -723,7 +724,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.42</small>
+ <small>v1.43</small>
 </section>
 
 <main class="wrap">
@@ -1054,6 +1055,8 @@ body{background:linear-gradient(145deg,#142940 0,#0b1425 65%,#102337)}
 .hero-tag .portrait,#captain .portrait{border:0;clip-path:polygon(0 0,100% 0,89% 92%,97% 78%,93% 100%,0 100%)}
 #captain{flex:none}
 #info{background:linear-gradient(145deg,#1b2e48,#121e35);padding:12px}
+@media(min-height:600px){.side:not(:has(#info button)) #info{flex:0 1 auto;min-height:120px;overflow-y:auto;scrollbar-width:thin}.side:not(:has(#info button))>*:not(#info){flex-shrink:0}}
+@media(max-height:599px) and (orientation:landscape){.side:not(:has(#info button)) #info{max-height:172px;overflow-y:auto;scrollbar-width:none;flex-shrink:0}}
 #info h3{color:var(--lamp)}
 #miracles button,#zoomer button{border-radius:4px;background:linear-gradient(150deg,#293f60,#0c142c);border:1px solid #ecc888;box-shadow:0 2px 4px #06112e8f}
 #miracles small{color:var(--ink)}
@@ -1467,7 +1470,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.42</small>
+<small id="gameVersion" aria-label="Game version">v1.43</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -1855,9 +1858,9 @@ const SIDES={angel:{name:'Angels',one:'Angel',col:'#f5c451',r:1.08,d:1,g:0,h:0,p
   cyborg:{name:'Cyborgs',one:'Cyborg',col:'#4ae0ff',r:1.1,d:1.2,g:.1,h:.12,pw:'c',prev:'devil',need:3,text:'Steel, circuitry and cold blue light. Machines that never tire.',perk:'Reach +10%, damage +20%, gold +10%, attacks 12% faster. Hardened: towers ignore storms and cannot be knocked out.'}};
 // A battle saves its faction separately from the existing art and upgrade set.
 const BANDS={
-  outlaw:{name:'Outlaws',kit:'warrior',col:'#fabe65',r:1.05,d:1,g:.18,h:0,
-    text:'Bounty hunters from the lawless western isles. Finish weakened enemies for a quick payday.',
-    perk:'+18% kill gold. Towers deal 40% more damage below 35% health. Wanted marks five targets for double gold.'},
+  timekeeper:{name:'Timekeepers',kit:'warrior',col:'#86dc7c',r:1.05,d:1.05,g:0,h:0,
+    text:'Clockmakers who guard every age of history. When a fight goes wrong, they wind it back.',
+    perk:'Time slip! The first time an ordinary enemy drops below half health, it slides back along its path. Towers deal 25% more damage to slowed or stunned enemies. The Rewind power heals what the Spire just lost.'},
   deep:{name:'Deepkin',kit:'warrior',col:'#c49bf9',r:1.04,d:1.10,g:0,h:0,
     text:'Miners who carved a city below the Spire. Their picks split even the thickest plates.',
     perk:'+10% damage. Hits ignore up to 4 armor. Cave In cracks armor and stuns enemies.'},
@@ -1869,7 +1872,7 @@ const BANDS={
     perk:'Zero gravity! A tower’s first hit floats ordinary enemies for 0.7s, and the target takes 25% more damage for 3s. Black Hole drags the front line back and crushes it.'}
 };
 // Identity is independent of the hero wardrobe. A saved battle always keeps its own side.
-const orderOfSides=['angel','warrior','outlaw','deep','tideborn','devil','starfarer','cyborg'];
+const orderOfSides=['angel','warrior','timekeeper','deep','tideborn','devil','starfarer','cyborg'];
 const FACTIONS=Object.fromEntries(orderOfSides.map((id,i)=>{
   const side=SIDES[id]||BANDS[id];
   side.prev=orderOfSides[i-1];side.need=i?1:0;
@@ -1906,7 +1909,12 @@ function sideVictory(cfg){
 function sideDamage(e,amt,source){
   if(!source?.t||G.cfg.raid||lesson?.saved)return amt;
   switch(G.cfg.faction){
-    case 'outlaw':return e.hp<.35*e.max?amt*1.4:amt;
+    case 'timekeeper':
+      if(!e.rewound&&e.cost<=1&&!e.imm&&e.hp<.5*e.max){
+        e.rewound=true;e.d=Math.max(0,e.d-70);e.at=false;Object.assign(e,posAt(e.R,e.d));
+        G.fx.push({x:e.x,y:e.y,r:e.size*3,t:0,dur:.5,col:0x9dffa0});
+      }
+      return e.stun>0||e.chillT>0?amt*1.25:amt;
     case 'tideborn':return e.soaked>0?amt*1.3:amt;
     case 'starfarer':
       if(!e.lift){
@@ -1932,8 +1940,8 @@ const rosterKeys='archer slinger lance censer choir thorn halo shrine frost flam
 const enemyKeys='imp fiend hound brute knight boss wraith jugg warlock brood shade sapper warden fallen'.split(' ');
 const catalogue=(keys,names)=>Object.fromEntries(names.split('|').map((name,i)=>[keys[i],name]));
 const houseTowers={
-  outlaw:catalogue(rosterKeys,
-    'Quickdraw|Rock Skipper|Deadeye|Powder Keg|Dust Devil|Caltrops|Trick Shot|Hideout|Cold Steel|Firebrand|Dinner Bell|Long Rifle|Sun Lens|Chain Gang|Dynamite|Vault|Lookout|High Noon|Ace High|Last Call|Twin Pistols|Gunsmith|Harpoon Gun|Oil Lamp|Scattergun|Saloon|Rope Dart|Iron Horse|Cardsharp|Blasting Cap|Sheriff|Black Flag|Gatling Nest|Rail Spike|Wildfire|Lucky Seven|Dust Bowl|Buckshot|Silver Bullet|Coin Toss|Dragon Breath|Buffalo Gun|Money Tree|Stampede|Night Rider|Widowmaker|Fast Hands|Razor Deck|Smoke Bomb|Ghost Train'),
+  timekeeper:catalogue(rosterKeys,
+    'Clock Archer|Cog Slinger|Minute Hand|Sand Pot|Time Warp|Gear Trap|Gear Chalice|Clock House|Time Freezer|Steam Burner|Midnight Bell|Big Spring|Sundial|Tesla Clock|Boom Engine|Time Capsule|Clock Guard|High Noon|Time Knight|Alarm Horn|Twin Tickers|Clock Watch|Hour Hand|Gas Lamp|Steam Cannon|Metronome|Cog Thrower|Time Train|Future Seer|Brass Raptor|Clock Shield|Golden Chimes|Wind-Up Birds|Lost Obelisk|Reborn Bird|Time Crystal|Sand Dish|Cuckoo Clock|Dawn Cannon|Gear Bloom|Brass Dragon|Wind-Up Wolf|Tree of Ages|Bronze Beast|Father Time|Clockwork Crab|Giant Hourglass|Gear Dancer|Time Portal|Infinity Snake'),
   deep:catalogue(rosterKeys,
     'Shard Bow|Ore Sling|Auger|Slag Pot|Echo Cavern|Spike Pit|Arc Crystal|Mine Lift|Ice Pick|Coal Kiln|Anvil|Tunnel Bore|Geode Lens|Magnetite|Magma Vent|Crystal Bank|Drill Head|Gem Array|Vein Hunter|Fault Line|Nail Gun|Pit Lamp|Iron Tooth|Glowcap|Blast Mine|Forge|Rock Saw|Pile Driver|Gem Reader|Stone Hurler|Rune Guard|Mine Standard|Burrow|Basalt Pillar|Furnace|Lodestone|Shock Drum|Shard Fan|Diamond Drill|Quartz Bloom|Molten Spray|Core Sample|Root Cellar|Cave Breaker|Obsidian Saw|Borer|Fossil Clock|Crystal Teeth|Sinkhole|Earth Wyrm'),
   tideborn:catalogue(rosterKeys,
@@ -1944,10 +1952,10 @@ const houseTowers={
 const houses={
   angel:{fort:'Sunspire',sigil:'Dawn Chorus',ink:0x234989,light:0xffdc75,metal:0xffc449,stone:0xf5f2ee,skill:'Inferno · the boss enrages and hits 15% harder.'},
   warrior:{fort:'Bronze Citadel',sigil:'March of Shields',ink:0x862837,light:0xffbd58,metal:0xcb783e,stone:0xc5a182,skill:'War cry · the boss rallies its marching allies.'},
-  outlaw:{fort:'High Noon Fort',sigil:'Bounty Rain',ink:0x793026,light:0xffcc48,metal:0xd78238,stone:0xc59766,
-    army:'Crown Guard',word:'guardsman',line:'The sheriff wants that fort before sundown.',
-    skill:'Lockstep · the boss grants 3 armor to nearby guards.',
-    roster:catalogue(enemyKeys,'deputy|guardsman|bloodhound|bailiff|iron marshal|High Sheriff|outrider|riot guard|surgeon|jailer|spy|engineer|Prison Governor|Crown Regent')},
+  timekeeper:{fort:'Grand Clocktower',sigil:'Midnight Strike',ink:0x123f33,light:0x9dffa0,metal:0xd09a44,stone:0xf0e6cf,
+    army:'Lost Ages',word:'time bandit',line:'Break the clock! No clock, no tomorrow!',
+    skill:'Fast forward · the boss and its pack skip ahead.',
+    roster:catalogue(enemyKeys,'cog bug|time bandit|ancient tiger|cave giant|bronze guard|Pharaoh Queen|pterodactyl|clockwork titan|plague doctor|dino rider|time shadow|gremlin|Gladiator Champion|Lord Paradox')},
   deep:{fort:'Amethyst Forge',sigil:'Crystal Bloom',ink:0x39275b,light:0xe395ff,metal:0x9951d5,stone:0x68738e,
     army:'Hollow Swarm',word:'burrower',line:'The crystals sing. Break through the vault!',
     skill:'Molting · the boss grows a second shell. Chill or soak it.',
@@ -1964,7 +1972,7 @@ const houses={
   cyborg:{fort:'Signal Core',sigil:'Circuit Cascade',ink:0x162c4c,light:0x4afaff,metal:0x479cca,stone:0x8499ad,skill:'Overdrive · the boss accelerates by 20%.'}
 };
 const sideTraits={
-  outlaw:['Quickdraw · first shots deal 30% extra damage.','Stolen goods · support towers earn 4 gold per wave.'],
+  timekeeper:['Perfect timing · first shots deal 30% extra damage.','Time is money · support towers earn 4 gold per wave.'],
   deep:['Bore · strikes strip 1 armor.','Deep veins · support towers gain 12% range.'],
   tideborn:['Sea spray · strikes soak targets for 1.5s.','Undercurrent · support towers reach 12% farther.'],
   starfarer:['Comet tips · strikes deal 15% extra damage to floating, chilled or soaked targets.','Repair drones · support towers heal 1% of the Spire per wave.']
@@ -1974,17 +1982,17 @@ function tuneTower(id,t,s){
   if(T[t].kind==='beam'){s.dmg*=1.08;return;}
   const support=['shrine','choir'].includes(T[t].kind);
   if(support){
-    if(id==='outlaw')s.income=(s.income||0)+4;
+    if(id==='timekeeper')s.income=(s.income||0)+4;
     else if(id==='starfarer')s.mend=(s.mend||0)+.01;
     else s.range=Math.round(s.range*1.12);
-  }else if(id==='outlaw')s.ambush=Math.max(1.3,s.ambush||1);
+  }else if(id==='timekeeper')s.ambush=Math.max(1.3,s.ambush||1);
   else if(id==='deep')s.sunder=(s.sunder||0)+1;
   else if(id==='tideborn')s.spray=true;
   else if(id==='starfarer')s.shatter=(s.shatter||0)+.15;
 }
 function houseEnemy(e,id){
   if(e.cost>1||lesson?.saved)return;
-  if(id==='outlaw'&&['knight','brute','jugg'].includes(e.type))e.armor+=2;
+  if(id==='timekeeper'&&['knight','brute','jugg'].includes(e.type))e.armor+=2;
   if(id==='deep'&&['imp','fiend','hound'].includes(e.type))e.spd*=1.12;
   if(id==='tideborn'&&['warlock','brood'].includes(e.type))e.heal=(e.heal||0)+2;
   if(id==='starfarer'&&['fiend','hound','brute'].includes(e.type))e.atk*=1.12;
@@ -1996,7 +2004,7 @@ function bossTurn(e,id){
   switch(id){
     case 'angel':e.atk*=1.15;break;
     case 'warrior':for(const o of allies)o.spd*=1.2;break;
-    case 'outlaw':for(const o of allies)if(Math.hypot(o.x-e.x,o.y-e.y)<160)o.armor+=3;break;
+    case 'timekeeper':for(const o of [e,...allies])if(!o.at&&!(o.stun>0)&&!(o.chillT>0))o.d=Math.min(o.R.total,o.d+24);break;
     case 'deep':e.shell=3;break;
     case 'tideborn':if(!(e.soaked>0))e.d=Math.min(e.R.total,e.d+36);break;
     case 'starfarer':
@@ -2160,6 +2168,15 @@ function boardTheStarship(){
   }catch(e){}
 }
 boardTheStarship();
+/* The Outlaws became the Timekeepers. They hold the same place in line, so every
+   saved win, unlock and battle simply takes the new name. */
+function windTheClocks(){
+  for(const k of ['save','run','raid','tower','daily','weekly','endless'])try{
+    const key='hallowgate.'+k,raw=localStorage.getItem(key);
+    if(raw?.includes('"outlaw"'))localStorage.setItem(key,raw.split('"outlaw"').join('"timekeeper"'));
+  }catch(e){}
+}
+windTheClocks();
 let SAVE={sidePath:2,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
 try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){
   SAVE.arenaBest=Math.max(0,v.arenaBest|0);
@@ -2211,16 +2228,21 @@ const MIRS={angel:[['smite','⚡','Smite','Lightning strikes the five devils nea
   devil:[['hellfire','♨','Hellfire','Every devil on the island is set burning for 4 seconds.',30],['terror','☠','Terror','Every ordinary devil turns and flees for 2 seconds.',44],['pact','⛧','Blood Pact','The Spire gives up 8% of its health for 250 gold.',50]],
   cyborg:[['orbital','⌖','Orbital Laser','A beam from orbit hits the two toughest devils very hard.',30],['emp','◎','EMP','Every devil is frozen in place for 2.5 seconds.',46],['nano','⬢','Nanobots','Heals the Spire 10% now and 2% a second for 5 seconds.',58]]};
 const bandPowers={
-  outlaw:[['wanted','★','Wanted','Mark the five toughest enemies for double gold.',32],MIRS.warrior[1],MIRS.warrior[2]],
+  timekeeper:[['rewind','↺','Rewind','Send every enemy back and heal what the Spire lost in the last 10 seconds.',34],MIRS.warrior[1],MIRS.angel[1]],
   deep:[['cave','◆','Cave In','Remove 6 armor and stun enemies for 2s. Bosses recover in 1s.',34],MIRS.warrior[0],MIRS.angel[2]],
   tideborn:[['undertow','≈','Undertow','Pull enemies back and soak them for 6s.',32],MIRS.angel[1],MIRS.angel[2]],
   starfarer:[['blackhole','●','Black Hole','Drag the ten enemies closest to the Spire back and crush them.',30],MIRS.cyborg[0],MIRS.angel[1]]
 };
 function bandCast(k,live,near,bolt){
-  if(k==='wanted'){
-    const group=live.slice().sort((a,b)=>b.hp-a.hp).slice(0,5);
-    for(const e of group)e.mark=e.wanted=true;
-    toast('Wanted · '+group.length+' bounties placed');
+  if(k==='rewind'){
+    for(const e of live){
+      G.fx.push({x:e.x,y:e.y,r:e.size*3,t:0,dur:.6,col:0x9dffa0});
+      if(!e.imm){e.d=Math.max(0,e.d-(e.cost>1?40:110));e.at=false;Object.assign(e,posAt(e.R,e.d));}
+    }
+    const back=Math.max(0,Math.max(G.lives,...(G.past||[]))-G.lives);
+    G.lives=Math.min(G.capHp,G.lives+back);G.past=[G.lives];
+    G.fx.push({glow:true,x:SP.x,y:SP.y,h:70,r:240,col:0x9dffa0,t:0,dur:.9});
+    toast('Rewind'+(back>=1?' · the Spire regains '+Math.round(back)+' health':' · every enemy slides back'));
   }else if(k==='cave'){
     for(const e of live){
       e.armor=Math.max(0,e.armor-6);
@@ -2246,10 +2268,10 @@ function bandCast(k,live,near,bolt){
 const charmFrames=Object.values(MIRS).flat();
 function miracleIcon(id,power){
   const frame=charmFrames.indexOf(power);
-  return frame>=0?frame:{outlaw:8,deep:10,tideborn:1,starfarer:3}[id];
+  return frame>=0?frame:{timekeeper:12,deep:10,tideborn:1,starfarer:3}[id];
 }
 const mirs=()=>bandPowers[G?.cfg?.faction]||MIRS[(G&&G.cfg&&G.cfg.side)||'angel']||MIRS.angel;
-function miracle(i){if(G.pick||G.result)return;const M=mirs()[i];if(!M||G.cfg.raid||G.menu||G.over||!G.mir||G.mir[i]>0)return;const live=G.enemies.filter(e=>!e.dead),near=n=>live.slice().sort((a,b)=>(a.R.total-a.d)-(b.R.total-b.d)).slice(0,n),k=M[0],need=['wanted','cave','undertow','blackhole','smite','volley','hellfire','terror','orbital','emp','frost'].includes(k);
+function miracle(i){if(G.pick||G.result)return;const M=mirs()[i];if(!M||G.cfg.raid||G.menu||G.over||!G.mir||G.mir[i]>0)return;const live=G.enemies.filter(e=>!e.dead),near=n=>live.slice().sort((a,b)=>(a.R.total-a.d)-(b.R.total-b.d)).slice(0,n),k=M[0],need=['rewind','cave','undertow','blackhole','smite','volley','hellfire','terror','orbital','emp','frost'].includes(k);
   if(need&&!live.length){toast('Nothing to strike yet.');return;}G.mir[i]=M[4]*Math.pow(.8,bl('zeal'));sfx('chime');const bolt=(e,dmg,col)=>{zap(e.x,e.y,420,e.x,e.y,e.size*1.4,col);G.fx.push({x:e.x,y:e.y,r:46,t:0,dur:.4,col,fill:true});hurt(e,dmg,'miracle');};
   if(bandCast(k,live,near,bolt)){saveRun();return;}
   if(k==='smite')for(const e of near(5)){if(!e.imm)e.stun=Math.max(e.stun,1);bolt(e,(110+16*G.wave)*(e.cost>1?1.5:1),0xfff2b0);}
@@ -2543,7 +2565,7 @@ function starlight(){
 const emblems={
   angel:'M50 85 38 66Q12 65 6 30L37 45 26 25 47 42 50 14 53 42 74 25 63 45 94 30Q88 65 62 66ZM50 40 42 54 50 67 58 54Z',
   warrior:'M23 18 36 23 71 70 79 65 82 70 74 76 81 86 73 89 66 81 58 87 55 81 63 75 24 32ZM77 18 64 23 29 70 21 65 18 70 26 76 19 86 27 89 34 81 42 87 45 81 37 75 76 32ZM50 25 71 34 67 55 50 74 33 55 29 34ZM50 35 42 40 50 61 58 40Z',
-  outlaw:'M50 8 60 32 88 29 71 51 88 72 60 69 50 93 40 69 12 72 29 51 12 29 40 32ZM50 34A16 16 0 1 0 50 66 16 16 0 1 0 50 34M50 40 56 51 50 61 44 51Z',
+  timekeeper:'M50 6A44 44 0 1 0 50 94 44 44 0 1 0 50 6ZM50 17A33 33 0 1 1 50 83 33 33 0 1 1 50 17ZM45 25H55V46L71 59 64 67 45 53Z',
   deep:'M50 6 67 34 50 88 33 34ZM50 18 44 34 50 64 56 34ZM12 32 30 41 43 83 19 62ZM88 32 70 41 57 83 81 62ZM21 78 50 90 79 78 76 88 50 96 24 88Z',
   tideborn:'M12 63Q26 13 73 17 49 27 62 39 82 51 92 31 93 61 67 63 34 59 42 37 25 40 12 63ZM8 74Q27 46 49 63 70 80 90 62 77 89 52 79 25 64 8 74ZM31 81 51 88 71 85Q58 97 31 81Z',
   starfarer:'M50 26A24 24 0 1 0 50 74 24 24 0 1 0 50 26ZM50 33A17 17 0 1 1 50 67 17 17 0 1 1 50 33ZM74 38Q96 26 93 36 88 52 50 65 12 77 7 68 6 60 26 54L27 60Q15 65 17 67 24 69 49 59 79 48 84 38 82 36 75 43ZM80 10 83 18 91 21 83 24 80 32 77 24 69 21 77 18Z',
@@ -2703,7 +2725,7 @@ const ARMIES={
   warrior:{name:'Raiders',target:'Warriors',perk:'20% faster march',line:'Over the ridge, before the horns sound!'},
   cyborg:{name:'Aliens',target:'Cyborgs',perk:'25% more income',line:'Silence their signal. Take the core.'}
 };
-for(const [id,perk] of Object.entries({outlaw:'Armored guards',deep:'12% faster runners',tideborn:'Extra healing from medics and carriers',starfarer:'12% more damage from raiders, hounds and golems'})){
+for(const [id,perk] of Object.entries({timekeeper:'Extra armor on guards, giants and titans',deep:'12% faster runners',tideborn:'Extra healing from medics and carriers',starfarer:'12% more damage from raiders, hounds and golems'})){
   const h=houses[id];
   ARMIES[id]={name:h.army,target:FACTIONS[id].name,perk,line:h.line};
 }
@@ -3129,7 +3151,7 @@ const Teams=(()=>{
   const moves={
     angel:[['shooter','piercer','Heaven’s Volley','Six arrows of light',{n:6,d:1}],['blaster','helper','Sunburst Choir','Blinds a whole group for 1s',{n:9,d:.6,stun:1}],['piercer','helper','Guardian Light','Strikes three enemies and mends the Spire',{n:3,d:1.2,heal:.025}]],
     warrior:[['shooter','piercer','Phalanx Rush','Shoves five enemies back',{n:5,d:.9,push:45}],['shooter','blaster','Fire Arrows','Sets six enemies on fire',{n:6,d:.5,burn:1}],['piercer','helper','War March','All towers hit harder for 4s',{n:0,d:0,rally:4}]],
-    outlaw:[['shooter','piercer','Crossfire','Two huge shots at the toughest enemies',{n:2,d:2.6,tough:1}],['shooter','blaster','Dynamite Toss','A big blast that stuns',{n:7,d:.9,stun:.8}],['blaster','helper','Payday','Hits four enemies and finds 20 gold',{n:4,d:.7,gold:20}]],
+    timekeeper:[['shooter','piercer','Clock Strike','Both hands hit the two toughest enemies',{n:2,d:2.6,tough:1}],['shooter','blaster','Frozen Second','A big blast that stops time for a group',{n:7,d:.9,stun:.8}],['blaster','helper','Overtime','Hits four enemies and finds 20 gold',{n:4,d:.7,gold:20}]],
     deep:[['piercer','blaster','Drill Blast','Cracks 3 armor on four enemies',{n:4,d:1.3,crack:3}],['shooter','piercer','Crystal Rain','Crystals fall on eight enemies',{n:8,d:.75}],['blaster','helper','Echo Slam','A shock wave stuns eight enemies',{n:8,d:.3,stun:1.4}]],
     tideborn:[['shooter','piercer','Riptide Shot','Drags five enemies back',{n:5,d:.7,push:62}],['shooter','blaster','Tidal Crash','Soaks and hits eight enemies',{n:8,d:.7,soak:5}],['piercer','helper','Healing Rain','Chills enemies and mends the Spire',{n:6,d:.4,chill:3,heal:.03}]],
     devil:[['shooter','blaster','Hellstorm','Fire rains on eight enemies',{n:8,d:.4,burn:1.2}],['piercer','blaster','Soul Spear','One giant spear at the toughest enemy',{n:1,d:4.4,tough:1}],['blaster','helper','Blood Feast','Bites five enemies and feeds the Spire',{n:5,d:.8,heal:.02}]],
@@ -3198,7 +3220,7 @@ const Teams=(()=>{
 const bossTricks={
   angel:{boss:['fly','Wing Leap'],warden:['quake','Chain Slam'],fallen:['split','Shattered Self']},
   warrior:{boss:['roar','War Horn'],warden:['armor','Iron Hide'],fallen:['charge','Ram Rush']},
-  outlaw:{boss:['steal','Royal Tax'],warden:['call','Call the Guard'],fallen:['armor','Crown Shield']},
+  timekeeper:{boss:['steal','Royal Tribute'],warden:['call','Arena Crowd'],fallen:['blink','Time Skip']},
   deep:{boss:['call','Hatch Eggs'],warden:['burrow','Dig Under'],fallen:['split','Swarm Split']},
   tideborn:{boss:['drench','Tidal Wave'],warden:['mend','Sea Song'],fallen:['blink','Whirlpool Step']},
   devil:{boss:['mend','Holy Light'],warden:['silence','Hush Bell'],fallen:['fly','Sky Dive']},
@@ -3713,7 +3735,7 @@ const Strategy=(()=>{
       lx.fillStyle='#12253eed';lx.fillRect(px-width/2,py-10*dpr,width,20*dpr);
       lx.fillStyle='#ffdf94';lx.fillText(label,px,py);
     }
-    if(G.cfg.faction==='outlaw')for(const e of G.enemies)if(!e.dead&&e.wanted)pin(e.x,e.y,e.size*3+8,'×2');
+
     for(const t of G.towers)if(t.evo)pin(t.x,t.y,t.top+12,'✦');
     const o=G.goal;
     if(o?.status==='open'){
@@ -3823,7 +3845,7 @@ function drop(o){if(o.m){dyn.remove(o.m);if(o.own)o.m.material.dispose();o.m=nul
 const duelistKits={
   angel:    ['Dawn Mend','Hellfire','heal','burn',1.04],
   warrior:  ['Shield Wall','War Cry','ward','fury',1],
-  outlaw:   ['Quick Draw','Lockstep','burst','ward',.97],
+  timekeeper:['Time Slash','Stopped Clock','burst','ward',1],
   deep:     ['Crystal Cage','Second Shell','stun','ward',1.10],
   tideborn: ['Spring Tide','Riptide','heal','drain',1.02],
   devil:    ['Soul Feast','Judgment','drain','burst',.96],
@@ -3844,7 +3866,7 @@ const duelStyles={
 };
 const duelOrders={
   angel:['swipe','lunge','art','slam'],warrior:['lunge','swipe','art','swipe','slam'],
-  outlaw:['volley','lunge','art','swipe'],deep:['slam','swipe','art','volley'],
+  timekeeper:['volley','lunge','art','swipe'],deep:['slam','swipe','art','volley'],
   tideborn:['volley','slam','art','lunge'],starfarer:['volley','swipe','art','lunge'],
   devil:['swipe','slam','art','lunge'],cyborg:['volley','lunge','art','slam']
 };
@@ -4536,6 +4558,7 @@ function step0(dt){if(G.rallyT>0)G.rallyT-=dt;if(G.nanoT>0){G.nanoT-=dt;G.lives=
   Strategy.tactics(dt);
   if(!G.cfg.raid)heroStep(dt);
   Lodge.tick(dt);Teams.tick(dt);
+  if(G.cfg.faction==='timekeeper'&&(G.pastT=(G.pastT||0)-dt)<=0){G.pastT=1;(G.past??=[]).push(G.lives);if(G.past.length>10)G.past.shift();}
   const choirs=G.towers.filter(t=>t.k==='choir'&&!(t.off>0));
   if(G.cfg.perk==='hp')G.lives=Math.min(G.capHp,G.lives+2*dt);
   if(G.pools){for(const q of G.pools)q.t-=dt;G.pools=G.pools.filter(q=>q.t>0);}
@@ -5033,12 +5056,7 @@ const REALGL=`
 `;
 // Use the same light bands on painted units, pets and props.
 const paintedBands=`
-  float lightMix=key*.6+top*.4;
-  float band=mix(smoothstep(.15,.95,lightMix),.58*smoothstep(.4,.48,lightMix)+.42*smoothstep(.72,.79,lightMix),.48);
-  vec3 basePaint=diffuseColor.rgb;
-  basePaint=mix(vec3(dot(basePaint,vec3(.299,.587,.114))),basePaint,1.07);
-  vec3 shaded=basePaint*mix(vec3(.76,.79,.94),vec3(1.15,1.1,1.025),band)*mix(.84,1.,hs);
-  vec3 paintedColor=mix(shaded,vec3(.085,.065,.17),.40*(1.-smoothstep(.01,.24,abs(hn.z))));
+  vec3 paintedColor=diffuseColor.rgb*mix(vec3(.80,.82,.92),vec3(1.12,1.08,1.02),smoothstep(.15,.95,key*.6+top*.4))*mix(.84,1.,hs);
 `;
 function celPaint(shader){
   paintedFinish(shader);
@@ -5051,7 +5069,7 @@ function celPaint(shader){
   fs='varying vec3 vNat;varying vec3 vNatN;varying vec3 vNatP;\n'+REALGL+fs.replace('#include <envmap_fragment>',`
     {
       vec3 N=normalize(vNatN);if(!gl_FrontFacing)N=-N;
-      vec3 V=normalize(-vNatP),alb=toLin(diffuseColor.rgb);alb=mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,${metal?'.9':'.96'})*.89;
+      vec3 V=normalize(-vNatP),alb=toLin(diffuseColor.rgb);alb=mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,${metal?'.8':'.84'})*.86;
       ${fine?`float far=smoothstep(.55,.12,length(fwidth(vNat)));
       if(far>0.){float gr=vnoise(vNat*${skin?'3.4':'2.6'})*.6+vnoise(vNat*${skin?'8.':'7.'})*.4;N=relief(N,vNatP,gr,far*${metal?'.018':skin?'.015':'.04'});alb*=1.+far*(gr-.5)*${skin?'.1':metal?'.22':'.3'};}`:''}
       float sh=1.;
@@ -5065,7 +5083,7 @@ function celPaint(shader){
         for(int i=0;i<NUM_DIR_LIGHTS;i++){vec3 L=directionalLights[i].direction,C=directionalLights[i].color;float nl=dot(N,L),s=i==0?sh:1.;
           float w=max(0.,(nl+${skin?'.32':'.08'})/${skin?'1.32':'1.08'});
           vec3 warm=${skin?'mix(vec3(1.25,.72,.6),vec3(1.),smoothstep(0.,.5,w))':'vec3(1.)'};
-          w=mix(w,.6*smoothstep(.12,.24,w)+.4*smoothstep(.63,.77,w),.29);
+
           irr+=C*w*s*warm*(i==0?2.5:.55);
           vec3 H=normalize(L+V);float nh=max(dot(N,H),0.);
           spec+=C*s*max(nl,0.)*${metal?'pow(nh,46.)*2.6':skin?'pow(nh,18.)*.16':'pow(nh,14.)*.09'};}
@@ -5074,7 +5092,7 @@ function celPaint(shader){
       ${metal?`vec3 R=inverseTransformDirection(reflect(-V,N),viewMatrix),Nw=inverseTransformDirection(N,viewMatrix);
       vec3 env=mix(skyAt(normalize(R+Nw*.25)),skyAt(Nw),.28)*(.55+.45*sh),F=alb+(1.-alb)*fr*.6;
       vec3 col=alb*irr*.2+env*F*1.5+spec*(F+.04);`:`vec3 col=alb*irr+spec+skyAt(inverseTransformDirection(N,viewMatrix))*fr*.12;`}
-      outgoingLight=mix(film(col),vec3(.075,.055,.15),.38*(1.-smoothstep(0.,.19,nv)))+totalEmissiveRadiance*${skin?'0.':'.6'};
+      outgoingLight=film(col)+totalEmissiveRadiance*${skin?'0.':'.6'};
     }
     #include <envmap_fragment>`);
   shader.fragmentShader=fs;
@@ -5136,7 +5154,7 @@ function puffW(wx,wy,wz,n,col,spread,up,life,grav){if(!pGeo)return;const R=(col>
     pPos[j]=wx+(Math.random()-.5)*4;pPos[j+1]=wy;pPos[j+2]=wz+(Math.random()-.5)*4;
     pVel[j]=(Math.random()-.5)*spread;pVel[j+1]=up*(.4+Math.random()*.8);pVel[j+2]=(Math.random()-.5)*spread;
     pBase[j]=R*b;pBase[j+1]=Gc*b;pBase[j+2]=B*b;pLife[i]=pMax[i]=life*(.6+Math.random()*.6);pGrav[i]=grav||0;}}
-// A short, ink-edged spark on decisive hits. All sparks share one texture.
+// A short, soft flare on decisive hits. All sparks share one texture.
 let impactMap,impactIndex=0;
 const impacts=[];
 function impact(x,y,z,size){
@@ -5144,14 +5162,16 @@ function impact(x,y,z,size){
   if(!impactMap){
     const c=document.createElement('canvas');c.width=c.height=128;
     const p=c.getContext('2d');p.translate(64,64);
-    p.beginPath();
-    for(let i=0;i<20;i++){
-      const a=i*Math.PI/10,r=i%2?18:i%4?40:60;
-      p.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+    p.globalCompositeOperation='lighter';
+    let r=p.createRadialGradient(0,0,0,0,0,40);
+    r.addColorStop(0,'#fffbe6f0');r.addColorStop(.3,'#ffd98a90');r.addColorStop(1,'#ff9a4000');
+    p.fillStyle=r;p.fillRect(-64,-64,128,128);
+    // Eight thin streaks of light, each fading towards its tip.
+    for(let i=0;i<8;i++){
+      const len=i%2?34:60;p.save();p.rotate(i*Math.PI/4+.2);
+      r=p.createLinearGradient(0,0,len,0);r.addColorStop(0,'#fff3c8d0');r.addColorStop(1,'#ffb45a00');
+      p.fillStyle=r;p.beginPath();p.moveTo(0,-2.6);p.lineTo(len,0);p.lineTo(0,2.6);p.fill();p.restore();
     }
-    p.closePath();p.lineJoin='round';p.strokeStyle='#411f43';p.lineWidth=6;p.stroke();
-    p.fillStyle='#ffac42';p.fill();p.scale(.68,.68);p.fillStyle='#fff6b0';p.fill();
-    p.scale(.6,.6);p.fillStyle='#fff';p.fill();
     impactMap=new THREE.CanvasTexture(c);
   }
   const i=impactIndex++%8;
@@ -5397,7 +5417,7 @@ function paintedTree(parent,x,y,z,k,leaf,snowy,seed,stand){
   const g=stand||new THREE.Group();g.position.set(x,y-2.5*k,z);paintProp(g,'trees',treeKind(leaf,snowy),(snowy?62:52)*k,Math.sin(seed*7.3)*.9);if(!stand)parent.add(g);return g;
 }
 const BANDSTONE={
-  outlaw:{marble:0xb98a5a,stone:0x8a5a34,roof:0x7a3f22,ray:0xffa040},deep:{marble:0x6a5a86,stone:0x453a5e,roof:0x4f2f8a,ray:0xb070ff},
+  timekeeper:{marble:0xf0e6cf,stone:0xb79a68,roof:0x1f6b4a,ray:0x9dffa0},deep:{marble:0x6a5a86,stone:0x453a5e,roof:0x4f2f8a,ray:0xb070ff},
   tideborn:{marble:0xf0d5cc,stone:0xcfa79f,roof:0x2f9a9a,ray:0x5ff0e0},starfarer:{marble:0xe6e9f5,stone:0x8a90b8,roof:0x34307c,ray:0xb7c2ff}};
 function paintCastle(c,kind){
   needProps('spire_'+kind,()=>{const d=PROP3D['spire_'+kind];if(!d)return;
@@ -7201,7 +7221,7 @@ function paintHero(g,id,side,look=side){
     const J={};for(const k in d.j)J[k]=new THREE.Vector3(...d.j[k]);J.hips=J[11].clone().add(J[12]).multiplyScalar(.5);
     const pose={k:0,sw:0,t:performance.now(),yaw:null,bank:0},B=bones.map(b=>b.matrixWorld),u=g.userData;
     const dirs=[[12,14,16],[11,13,15]].map(([a,b,c])=>[J[b].clone().sub(J[a]).normalize(),J[c].clone().sub(J[b]).normalize()]);
-    const base=mesh.updateMatrixWorld;if(BANDS[look])side=id==='uriel'?look==='outlaw'?'warrior':'cyborg':'devil'; // whose weapon grip this picture shares
+    const base=mesh.updateMatrixWorld;if(BANDS[look])side=id==='uriel'?look==='timekeeper'?'warrior':'cyborg':'devil'; // whose weapon grip this picture shares
     mesh.updateMatrixWorld=function(f){bendHero(g,u,J,B,dirs,pose,id,side);base.call(this,f);};
     g.add(mesh);
     if(d.halo){const r=new THREE.Mesh(tor(3.5,.2),glow(0xffdf8a));r.name='painted';r.matrixAutoUpdate=false;const at=new THREE.Matrix4().makeTranslation(J.neck.x+.6,d.top+2.3,J.neck.z).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2+.12));
@@ -7372,18 +7392,16 @@ function frontTower(t,up,id,bare){
   const d=T[t],h=26+2*n,trim=0xffe1a1,iron=0x253146,gem=glow(d.col);
   add(cyl(24,28,44,10),dark,0,-22,0,0,0,0,'found');
   add(cyl(22,26,4,10),base,0,2,0);hoop(22,4,metal,1.2);
-  if(id==='outlaw'){
-    const wood=0x7b4126;
-    add(box(22,h-5,22),wood,0,h/2+2,0);
-    for(const a of [-1,1])for(const b of [-1,1]){
-      add(box(4,h,4),base,14*a,h/2,14*b);
-      add(box(3,3,31),metal,14*a,7,0);
-      add(box(2,3,34),base,15*a,h*.5,0,.53*b);
-      add(box(32,2,3),base,0,h*.5,15*a,0,0,.5*b);
-    }
-    for(let i=0;i<5;i++)add(box(26,2,25),i%2?base:0xb2703c,0,h-3-i*2,0);
-    add(box(39,4,39),dark,0,h-1,0);add(box(36,1.6,36),metal,0,h+1,0);
-    ring(4,13,(x,z,a)=>{add(box(8,4,1.6),iron,x,h-7,z,0,a);add(box(6,1.6,2),light,x,h-7,z,0,a);});
+  if(id==='timekeeper'){
+    // A little ivory clocktower: brass corners, a dial on each wall and cogs round the foot.
+    add(box(25,h-4,25),base,0,h/2+1,0);
+    for(const a of [-1,1])for(const b of [-1,1])add(cyl(2.4,2.9,h,8),metal,13*a,h/2,13*b);
+    ring(4,13,(x,z,a)=>{
+      add(cyl(8,8,1.6,20),metal,x,h*.56,z,Math.PI/2,0,-a);add(cyl(6.7,6.7,2.3,20),0xfff6dc,x*1.02,h*.56,z*1.02,Math.PI/2,0,-a);
+      add(box(1.1,5,1),dark,x*1.12,h*.56+2,z*1.12,0,a);add(box(4,1.1,1),dark,x*1.12+Math.cos(a)*1.7,h*.56,z*1.12-Math.sin(a)*1.7,0,a);
+    });
+    ring(8,20,(x,z,a,i)=>add(cyl(4.6,4.6,2,9),i%2?metal:0x8a5c2c,x,5,z,Math.PI/2,0,-a));
+    add(box(33,3,33),dark,0,h-3,0);add(cyl(21,18,4,12),dark,0,h-1,0);add(cyl(20,21,1.8,12),metal,0,h+1,0);
   }else if(id==='deep'){
     add(cyl(13,20,h-3,8),dark,0,h/2+2,0);
     ring(8,16,(x,z,a,i)=>{
@@ -7426,7 +7444,7 @@ function frontTower(t,up,id,bare){
         if(rail)b(box(length*.8,1.1,1),light,6,18,z*3);
         else b(box(3,3,14),ivory,4,15,z*8,0,-z*.42);
       }
-      if(id==='outlaw'||rail){
+      if(id==='timekeeper'||rail){
         axle(7,20,0,3,length,iron);axle(7+length*.48,20,0,3.6,4,metal);axle(9+length*.48,20,0,2,1,gem);
       }else{
         axle(5,19,0,1.1,length,pole);
@@ -7566,15 +7584,15 @@ function frontUnit(type,id){
       add(cone(.061,.22,6),bone,1.3,.94,d*.17,0,0,Math.PI);
       if(id==='tideborn')add(cone(.34,.92,4),metal,0,1,d*.64,-d*1.12,0,.26);
     }
-    if(id==='outlaw')add(cyl(.48,.5,.18,9),metal,.54,1.08,0,0,0,-1.2);
+    if(id==='timekeeper')add(cyl(.48,.5,.18,9),metal,.54,1.08,0,0,0,-1.2);
     if(id==='deep')for(let i=-1;i<=1;i++)crystal(i*.38,1.4,0,.2,.48,h.light,.38);
     if(id==='tideborn')add(cone(.34,.88,4),metal,0,1.52,0,0,0,.36);
     const tail=joint('tail',-.72,1,0);
     tail(cone(.18,1,6),metal,-.37,.18,0,0,0,1.06);
   }else{
     const w=heavy?.54:type==='imp'?.31:.39;
-    const fur=false,diver=id==='tideborn',guard=id==='outlaw',miner=id==='deep';
-    const coat=guard?0x243768:diver?0x174457:fur?0x963520:0x392a51;
+    const fur=false,diver=id==='tideborn',guard=id==='timekeeper',miner=id==='deep';
+    const coat=guard?0x1d4a3a:diver?0x174457:fur?0x963520:0x392a51;
     add(cyl(w*.88,w,.85,8),coat,0,1.39,0);
     add(cyl(w*1.08,w*.9,.48,9),heavy?metal:cloth,0,1.67,0);
     add(cyl(w*1.05,w*1.03,.13,10),gold,0,1.24,0);
@@ -7670,8 +7688,8 @@ function frontUnit(type,id){
 /* The painted figure on a tower's roof, in 3D. Pictures aim left or right; the
    ones listed here have no weapon to point and keep still. */
 const STILL3D={factions:[2,4,5,6,9,11,15,16,17,18,22,23,28,29,30,35],guardians:[3,5,6,7,10,13,14,15,17,21,23,25,31,32,33,34,35],legends:[3,6,10,14,15],
-  outlaw:[4,5,7,10,12,13,15,16,17,19,21,23,25,31,33,34,35,39,42,46],deep:[4,5,6,7,9,10,12,13,15,17,19,21,23,25,31,32,33,34,35,36,39,41,42,46],tideborn:[5,6,7,8,9,10,12,13,14,15,17,18,21,23,25,31,33,34,35,39,42,46],starfarer:[4,5,6,7,10,12,13,15,17,21,23,25,31,33,34,35,39,42,46,48]};
-const RIGHT3D={outlaw:[20,26,37,38],deep:[20,22,37,38],tideborn:[2,38],starfarer:[20,26,37,38]};
+  timekeeper:[4,5,6,7,10,12,13,14,15,17,21,23,25,31,33,34,35,36,37,39,42,46,48],deep:[4,5,6,7,9,10,12,13,15,17,19,21,23,25,31,32,33,34,35,36,39,41,42,46],tideborn:[5,6,7,8,9,10,12,13,14,15,17,18,21,23,25,31,33,34,35,39,42,46],starfarer:[4,5,6,7,10,12,13,15,17,21,23,25,31,33,34,35,39,42,46,48]};
+const RIGHT3D={timekeeper:[20,26,38],deep:[20,22,37,38],tideborn:[2,38],starfarer:[20,26,37,38]};
 const TOWER_BITS=['art','pivot','pennant','wingL','wingR','flame','bell','ring1','ring2','spin','spin2','orbit','crown'];
 function towerFigure(sheet,n,shown){
   const {g,m}=propSolid('t_'+sheet+'_'+n),o=new THREE.Mesh(g,m);o.name='painted';o.castShadow=true;
