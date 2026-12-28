@@ -2,11 +2,27 @@
 
 [Play Skybound](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
 
-Skybound v1.37 opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
+Skybound opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
 
 The first time you enter the island, a skippable tutorial lets you choose a tower, pair it with a second one, pick an upgrade and practice a dodge and counter. Select **Skip tutorial** at any step, or choose **The Gate → Replay tutorial** to practice again. Practice uses separate gold and leaves your saved battle intact.
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
+
+## Quick Duel in v1.39
+
+Open **The Gate → Quick Duel** or [jump straight to the fighter picker](https://tmhon6.github.io/hollow_island/?duel) for a three-round practice series. Choose any side, tap the hero or boss you want to control, and use the selectors on either portrait to change the starting matchup. Pick a difficulty and press **Start series**. Trying a locked side in practice leaves campaign unlocks untouched.
+
+- Play as a hero against three bosses, or as a boss against three different heroes. You keep your fighter through the series. Each round uses the real-time combat controls below.
+- Your equipped pet joins your hero. If you have no pet equipped, you borrow an Owl. Bosses bring a hound.
+- Win a round to carry power forward and recover up to 20 HP. Losing ends the series. **Play again** starts at round one.
+- Select **Pause → Leave series** or **Fighters** at the end, then **Back to Gate**. Your existing island stays paused. Practice grants no coins, XP or other campaign rewards and starts fresh after reloading.
+
+## Island time
+
+Open **Settings** in the lobby, at the Gate, during a defense or from a paused duel. Pick Dawn, Noon, Dusk or Night, drag the slider, or type a precise time. Keep **Cycle through day and night** on to continue from that time. Turn it off to hold the sky still. Select **Save settings** to keep the choice in this browser.
+
+One in-game day takes 12 minutes of play. The sky runs independently of your device clock. The game never requests your location. Island time has no effect on daily rewards, weekly challenges or wave timers.
+
 
 ## Real-time fights in v1.38
 
@@ -66,7 +82,6 @@ Each side has its own names for the 50 tower slots. Tower ownership, stars and y
 **Visit the Gate** for the following options.
 
 - **Pet Lodge** lets you adopt a free Cloud Ray or spend coins on a Wisp, Owl, Drakeling, Ember Moth, Snow Hare or Dreadquill. The Mirror also opens the Lodge. Call one pet for your next defense. Each campaign wave grants one bond, and a free treat grants two per pet each day. At levels 1 through 5, automatic powers trigger every 15 down to 11 kills. Existing pets stay yours. Your pet stands by the hero in battle and goes out to use its power. Bosses arrive with a pet that protects them until you beat it.
-- **Sky** follows your device clock. Choose **Use local weather** for the current session to add conditions and local sunrise and sunset. The browser asks for location access. Only latitude and longitude rounded to 0.1° are sent to [Open-Meteo](https://open-meteo.com/) for each forecast, refreshed every 20 minutes. Coordinates stay out of your saves. Switch weather off at the Gate. If location or weather is unavailable, the clock still works. Weather data is provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and mapped to visual effects.
 - **Skills** grants one point per distinct campaign island cleared, including earlier clears. Choose Engineering, Stewardship or Protection. Refund points for free. Changes apply to new campaign runs.
 - **Weekly** rotates every Monday between Twin Straits, Cinder Pass and Polar Crown. Each uses a different set of routes on an existing island, a fixed three-tower deck and a boss on wave eight. Clear it for 400 coins once a week and a title. Skills, pets, star bonuses and boons sit out.
 - **Sandbox** offers unlimited gold and all your owned towers. Choose from six drills, including each boss, and compare damage reports. Leaving discards the practice board and restores your campaign.
