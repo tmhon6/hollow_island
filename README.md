@@ -8,9 +8,31 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-## Quick Duel in v1.39
+## Battle Arena in v1.42
 
-Open **The Gate → Quick Duel** or [jump straight to the fighter picker](https://tmhon6.github.io/hollow_island/?duel) for a three-round practice series. Choose any side, tap the hero or boss you want to control, and use the selectors on either portrait to change the starting matchup. Pick a difficulty and press **Start series**. Trying a locked side in practice leaves campaign unlocks untouched.
+Open **The Gate → Battle Arena** or [start here](https://tmhon6.github.io/hollow_island/?duel). Choose a side, then tap the hero or boss you want to control. Use the arrows to choose both fighters. Your campaign stays paused and its unlocks stay intact.
+
+### Battle
+
+Lead two melee fighters, two ranged fighters and your pet. Your fighter has a **YOU** marker. The opposing army has its own commander, troops and pet.
+
+1. Drag to move or use WASD. Stand in each gold ring for 1.25 seconds. You keep partial progress when you move away. **Power** fills your special attack and **Heal** restores up to 42 HP.
+2. Capture both banners to stop the enemy’s supply of troops and break the commander’s protection. Hold **Strike** for combos and dodge incoming attacks. Your special also hits enemy soldiers.
+3. At half health the commander calls in reinforcements. Break their shield with a heavy attack. Tap **Rally** or press **R** to revive and heal your squad and speed up their attacks for six seconds. Rally recharges in 18 seconds.
+4. Defeat the commander for 30 coins on Normal. Choose **Play again** for another match or **Fighters** to change the matchup.
+
+### Endless arena
+
+[Start Endless](https://tmhon6.github.io/hollow_island/?endless) to face one army after another. Opponents rotate and get stronger. Watch for incoming volleys from wave three and an elite battle every fifth wave.
+
+- **Rewards** go straight to your profile. Normal pays 14 coins on the first win, then 3 more per wave up to 50, with an extra 50 on every fifth win. Both arena modes apply the difficulty multiplier.
+- **Between waves** you recover up to 35 HP and keep your power. Choose Vitality for 24 more maximum and current HP, Might for 15% more attack damage, or Guard to block one more hit in each battle. Upgrades stack for this run.
+- **Finish run** keeps your coins and best wave. Defeat, leaving or reloading ends the current run. The Endless Clock at the Gate is a separate tower-defense challenge with its own record and checkpoint.
+
+### Quick Duel practice
+
+Pick **Quick Duel** for the original three-round practice series. Choose a difficulty and press **Start series**. You can try any of the eight sides here.
+
 
 - Play as a hero against three bosses, or as a boss against three different heroes. You keep your fighter through the series. Each round uses the real-time combat controls below.
 - Your equipped pet joins your hero. If you have no pet equipped, you borrow an Owl. Bosses bring a hound.
