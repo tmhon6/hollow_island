@@ -719,6 +719,89 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   console.log('Passed practice defeat, restart, pause and isolation of defense, raid, Tower, daily, weekly and final duel');
 }
 {
+  const selection={side:'angel',hero:'seraphine',asBoss:false,diff:'normal',boss:'boss',mode:'battle'};
+  function startField(options={}){
+    clash('angel');sendWave();step(.05);G.menu=true;saveRun();
+    const before={game:G,gold:SAVE.coins,profile:JSON.stringify(SAVE),wave:memory.get('hallowgate.run')};
+    startQuick({...selection,...options});attackDuel();return before;
+  }
+  // Simulate holding each objective using movement input, then engage normally.
+  function playField(d){
+    for(let i=0;i<14400&&d.phase==='fight';i++){
+      const flag=d.field.flags.find(v=>v.fill<1);
+      if(flag){
+        const x=flag.x-d.me.x,z=flag.z-d.me.z,len=Math.hypot(x,z);
+        duelInput.x=len>7?x/len:0;duelInput.z=len>7?z/len:0;duelInput.hold=false;
+      }else duelBot(d);
+      step(1/60);
+    }
+    if(process.env.FIGHTS)console.log('Field',d.side,duelStyle(d),d.round,d.phase,d.hp,d.foe,d.clock.toFixed(2),d.field.downs);
+    return d.won;
+  }
+  for(const side of path)for(const asBoss of [false,true]){
+    const before=startField({side,asBoss,hero:Object.keys(HEROES)[path.indexOf(side)%4]});
+    const d=G.duel,f=d.field;
+    assert.equal(f.troops.length,8);assert.ok(!f.endless);
+    duelHit(d,9999,999,'',true);assert.equal(d.foe,d.max);
+    duelAction('pause');const now=JSON.stringify(f);step(1);assert.equal(JSON.stringify(f),now);duelAction('pause');
+    const won=playField(d);
+    assert.equal(f.taken,2);assert.ok(won,'battle '+side+' '+duelStyle(d));
+    assert.ok(f.troops.some(u=>u.hp<u.max));assert.equal(SAVE.coins,before.gold+30);
+    duelVerdict(d,true);fieldResult(d);assert.equal(SAVE.coins,before.gold+30);
+    assert.equal(JSON.parse(memory.get('hallowgate.save')).coins,SAVE.coins);
+    step(1.3);duelAction('continue');assert.equal(G,before.game);
+    assert.equal(memory.get('hallowgate.run'),before.wave);
+    assert.equal(JSON.stringify({...SAVE,coins:before.gold}),before.profile);
+  }
+  console.log('Passed 16 squad battles with both roles, real captures, shield, payouts and checkpoint recovery');
+  {
+    // Rally revives a fallen fighter, then respects cooldown and pause.
+    const old=startField({mode:'endless',asBoss:true,diff:'hard'});
+    const d=G.duel,f=d.field;fieldDamage(d,f.troops[0],1000);
+    assert.equal(f.troops[0].hp,0);duelAction('rally');
+    assert.equal(f.troops[0].hp,f.troops[0].max);assert.equal(f.boost,6);
+    fieldDamage(d,f.troops[0],10);duelAction('rally');
+    assert.equal(f.troops[0].hp,f.troops[0].max-10);
+    duelAction('pause');step(1);assert.equal(f.rally,18);duelAction('lobby');
+    assert.equal(SAVE.coins,old.gold);assert.equal(G,old.game);
+    assert.equal(fieldPrize('battle',1,'nightmare'),60);
+    assert.equal(fieldPrize('endless',20,'normal'),100);
+    assert.equal(fieldPrize('endless',21,'normal'),50);
+    assert.equal(fieldPrize('endless',1,'easy'),11);
+    assert.equal(fieldPrize('endless',1,'hard'),21);
+    console.log('Passed Rally, cooldowns, defeat-free exits and difficulty multipliers');
+  }
+  const before=startField({mode:'endless'});
+  SAVE.endless.clock=12;
+  const clockCheckpoint=JSON.stringify({cfg:{endless:true,level:10},wave:12});
+  memory.set('hallowgate.endless',clockCheckpoint);
+  let coins=before.gold,prior=0;
+  for(let i=1;i<=6;i++){
+    const d=G.duel,f=d.field;
+    assert.equal(d.round,i);assert.ok(d.max>prior);prior=d.max;
+    assert.equal(f.elite,i===5);assert.ok(playField(d),'wave '+i);
+    coins+=14+3*(i-1)+(i===5?50:0);
+    assert.equal(SAVE.coins,coins);assert.equal(SAVE.arenaBest,i);
+    const balance=JSON.parse(memory.get('hallowgate.save'));
+    assert.equal(balance.coins,coins);assert.equal(balance.arenaBest,i);
+    assert.equal(balance.endless.clock,12);assert.equal(memory.get('hallowgate.endless'),clockCheckpoint);
+    assert.equal(f.bank,coins-before.gold);assert.equal(memory.get('hallowgate.run'),before.wave);
+    step(1.2);duelAction('retry');assert.equal(G.duel,d);
+    const pick=['heart','edge','guard'][(i-1)%3];
+    duelAction(pick);const next=G.duel;assert.notEqual(next,d);
+    assert.equal(next.field.perks[pick],f.perks[pick]+1);
+    assert.equal(next.me.guard,next.field.perks.guard);
+    assert.equal(next.hp,Math.min(next.startHP,d.hp+35+(pick==='heart'?24:0)));
+    assert.equal(next.charge,d.charge);assert.equal(next.field.taken,0);attackDuel();
+  }
+  G.duel.me.guard=0;duelHurt(G.duel,99999);step(1.2);assert.equal(G.duel.won,false);assert.equal(SAVE.coins,coins);
+  duelAction('retry');assert.equal(G.duel.round,1);assert.equal(G.duel.field.bank,0);
+  duelAction('pause');duelAction('lobby');assert.equal(G,before.game);
+  assert.equal(SAVE.coins,coins);assert.equal(SAVE.arenaBest,6);
+  assert.equal(memory.get('hallowgate.run'),before.wave);
+  console.log('Passed escalating Endless waves, elite bonus, upgrades, loss, restart, coins and record');
+}
+{
   const clock=IslandClock;
   clock.setTime(1439,true);clock.advance(.5);
   assert.equal(clock.minute,0);
