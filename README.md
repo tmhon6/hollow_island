@@ -51,7 +51,7 @@ Use **Pause** or **P** to pause a duel. **Save & exit** returns to the lobby. Re
 - **Hero levels.** Waves and boss fights earn experience for the hero you play, up to level 10. Each level adds 6% hero damage and a new ability. At level 4 the hero gains a power button in battle (H). See your progress at the Mirror.
 - **Team moves.** Build two towers of matching kinds side by side and they learn a move together. Each side has three, and the tower panel tells you which neighbor it needs.
 - **Boss tricks.** Each of the 24 bosses has its own trick, such as flying over your towers, splitting up or digging under the ground.
-- **Endless mode.** After you clear an island, choose **Endless mode** to keep going. Every extra wave pays coins, and the game remembers your best run.
+- **The Endless Clock.** Endless mode has an island of its own: a giant clock face with gears turning underneath, sweeping hands and a clock tower on every hour. It opens at the Gate once you clear Level 1. The waves never stop, and every 24 seconds the clock strikes and enemies freeze for a moment. Each wave pays coins, every 12th pays 100 extra, and your run and best wave are saved separately from your levels.
 
 ## Sides
 
@@ -131,4 +131,5 @@ Run the gameplay regression checks with `node tests/gameplay.cjs`. They use the 
 - `art/people.js`: heads, hands and bodies adapted from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), (c) 2020 Microsoft, MIT License (full text in the file).
 - `art/hero/*.js` and `art/foe/*.js`: 3D shapes built from this game's own hero and enemy paintings with [TripoSR](https://github.com/VAST-AI-Research/TripoSR) (MIT License), then repainted from the same paintings. Files load only when needed. The hero and enemy picture sheets were enlarged with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD 3-Clause).
 - `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Outlaw, Deepkin, Tideborn and Starfarer castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`). `art/champions.webp` was repainted in anime style the same way.
+- `art/clock.webp`, `art/clocksky.webp`, `art/clockwork.webp` and `art/prop/clockwork.js`: the Endless Clock's dial, sky, metal textures and floating props.
 - `art/prop/pet_horn.js`: Dreadquill, sculpted from the author's own brick-built creature.

@@ -261,6 +261,7 @@ body:is(.learning,.lobby,.cinema) :is(#forecast,#combat),#forecast[hidden],#comb
 #combat{display:flex;gap:6px;bottom:10px;right:10px}
 body:not(.lobby,.siege) #zoomer{bottom:auto;top:10px}
 #combat button{color:#fff1d4;cursor:pointer;display:grid;gap:1px;place-content:center;width:78px;height:61px;padding:0;border:1px solid #edce8e;border-radius:10px;background:linear-gradient(#315073,#0e1a32);box-shadow:0 3px 6px #08122f88;touch-action:manipulation}
+#combat #heroPower[hidden]{display:none}
 #combat #heroPower{background:linear-gradient(#7a5a1c,#33240f)}#combat #heroPower b{font-size:13px;white-space:normal}
 #menu .sides .sd>*{display:block}#menu .sides .sd>:not(b){margin-top:3px}
 .heroLevel{display:grid;gap:4px;margin:10px 0 2px;padding:9px 11px;border:1px solid #edce8e66;background:#0d1a3480}.heroLevel b{font:700 17px var(--display)}.heroLevel progress{width:100%;height:9px;accent-color:#ffcf57}.heroLevel span,.heroLevel summary,.heroLevel li{font-size:14px;line-height:1.35}.heroLevel ul{margin:4px 0 0;padding-left:18px}
@@ -662,7 +663,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.39</small>
+ <small>v1.40</small>
 </section>
 
 <main class="wrap">
@@ -957,6 +958,9 @@ body{background:linear-gradient(145deg,#142940 0,#0b1425 65%,#102337)}
 .stage[data-level="6"]{--island-filter:hue-rotate(-31deg) brightness(1.17)}
 .stage[data-level="7"]{--island-filter:sepia(.54) saturate(1.33)}
 .stage[data-level="8"]{--island-filter:hue-rotate(52deg)}
+.stage[data-level="10"]{--island-filter:none}
+.stage[data-level="10"] .islandSky{background-image:url("art/clocksky.webp")}
+.stage[data-level="10"] .islandSky:is(*)::before,.stage[data-level="10"] .islandSky:is(*)::after{content:none}
 #labels{box-shadow:inset 0 -42px 92px -32px #0c1a448c,inset 0 0 36px #11275230}
 .top h1{font-weight:900;letter-spacing:-.035em;text-shadow:0 2px #080d18}
 .top h1 span{font-style:italic}
@@ -1401,7 +1405,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.39</small>
+<small id="gameVersion" aria-label="Game version">v1.40</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -2097,7 +2101,7 @@ boardTheStarship();
 let SAVE={sidePath:2,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
 try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){
   if(v.journal&&['clears','learned','bonus','titles'].every(k=>Array.isArray(v.journal[k])))SAVE.journal=v.journal;
-  if(v.q&&Array.isArray(v.q.daily)&&Array.isArray(v.q.weekly))SAVE.q=v.q;if(v.gift)SAVE.gift={day:''+(v.gift.day||''),n:v.gift.n|0};if(v.boon)for(const k in v.boon)SAVE.boon[k]=Math.max(0,v.boon[k]|0);if(v.kills&&typeof v.kills==='object')for(const k in v.kills)SAVE.kills[k]=v.kills[k]|0;if(v.bond&&typeof v.bond==='object')SAVE.bond=v.bond;if(v.endless&&typeof v.endless==='object')for(const k in v.endless)if(+k>=0&&+k<10)SAVE.endless[k]=Math.max(0,v.endless[k]|0);if(v.heroXP&&typeof v.heroXP==='object')for(const k in HEROES)SAVE.heroXP[k]=Math.max(0,Math.min(1080,v.heroXP[k]|0));if(v.pets&&typeof v.pets==='object')for(const k in v.pets)SAVE.pets[k]=1;if(typeof v.pet==='string'&&SAVE.pets[v.pet])SAVE.pet=v.pet;SAVE.daily=''+(v.daily||'');if(v.tower&&typeof v.tower==='object')SAVE.tower={day:''+(v.tower.day||''),floor:Math.max(0,Math.min(5,v.tower.floor|0))};SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,BASE_SLOTS+Math.min(2,SAVE.boon.slot||0));if(!SAVE.equip.length)SAVE.equip=['archer'];
+  if(v.q&&Array.isArray(v.q.daily)&&Array.isArray(v.q.weekly))SAVE.q=v.q;if(v.gift)SAVE.gift={day:''+(v.gift.day||''),n:v.gift.n|0};if(v.boon)for(const k in v.boon)SAVE.boon[k]=Math.max(0,v.boon[k]|0);if(v.kills&&typeof v.kills==='object')for(const k in v.kills)SAVE.kills[k]=v.kills[k]|0;if(v.bond&&typeof v.bond==='object')SAVE.bond=v.bond;if(v.endless&&typeof v.endless==='object')for(const k in v.endless)if(k==='clock'||+k>=0&&+k<10)SAVE.endless[k]=Math.max(0,v.endless[k]|0);if(v.heroXP&&typeof v.heroXP==='object')for(const k in HEROES)SAVE.heroXP[k]=Math.max(0,Math.min(1080,v.heroXP[k]|0));if(v.pets&&typeof v.pets==='object')for(const k in v.pets)SAVE.pets[k]=1;if(typeof v.pet==='string'&&SAVE.pets[v.pet])SAVE.pet=v.pet;SAVE.daily=''+(v.daily||'');if(v.tower&&typeof v.tower==='object')SAVE.tower={day:''+(v.tower.day||''),floor:Math.max(0,Math.min(5,v.tower.floor|0))};SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,BASE_SLOTS+Math.min(2,SAVE.boon.slot||0));if(!SAVE.equip.length)SAVE.equip=['archer'];
   if(!v.expanded)for(const t of STARTERS.slice(1)){
     if(SAVE.equip.length<BASE_SLOTS+Math.min(2,SAVE.boon.slot||0)&&!SAVE.equip.includes(t))SAVE.equip.push(t);
   }
@@ -3269,7 +3273,7 @@ const Strategy=(()=>{
     store();
   }
   function campaign(cfg){
-    return !(cfg.raid||cfg.daily||cfg.tower||cfg.weekly||cfg.sandbox||lesson?.saved);
+    return !(cfg.raid||cfg.daily||cfg.tower||cfg.weekly||cfg.sandbox||cfg.endless||lesson?.saved);
   }
   // Freeze learned skills at the start of a new campaign battle.
   function prepare(cfg){
@@ -3333,7 +3337,7 @@ const Strategy=(()=>{
     G.sel.order=key;infoKey='';saveRun();
   }
   function objective(){
-    const kind=['rescue','wards','scouts','rescue','scouts','wards','rescue','wards','scouts','wards'][LV.n];
+    const kind=['rescue','wards','scouts','rescue','scouts','wards','rescue','wards','scouts','wards'][LV.n%10];
     const spots=[];
     if(kind==='rescue'){
       for(const sign of [-1,1]){
@@ -3483,8 +3487,21 @@ const Strategy=(()=>{
     if(G.cfg.sandbox&&d)return Array.from({length:d[2]},(_,i)=>({type:d[1],at:i*d[3]}));
     return null;
   }
+  function startEndless(){
+    if(stv('lv')<1&&!SAVE.lv)return;
+    const resume=eventProgress('endless'),cfg=prepare(Object.assign(newCfg(),{endless:true,level:10}));
+    suspendRun();LOB.view=loadSession('endless',resume||{cfg,auto:false,speed:G.speed||1});
+    G.paused=false;saveRun();closeLobby();
+    toast(resume?'The Endless Clock · wave '+G.wave:'The Endless Clock · how long can you last?');
+  }
+  function endlessPanel(){
+    const open=stv('lv')>=1||SAVE.lv>0,best=SAVE.endless?.clock||0,run=open&&eventProgress('endless');
+    return '<div class="islandBook"><h3>The Endless Clock'+(best?' · best wave '+best:'')+'</h3><p>'+CLOCK.blurb+' Each wave pays coins, and every 12th pays 100 extra.</p>'+
+      '<button class="btn go" data-special="endless" '+(open?'':'disabled')+'>'+(!open?'Clear Level 1 to unlock':run?'Continue · wave '+run.wave:'Start endless')+'</button></div>';
+  }
   function startSpecial(mode){
-    if(!G.menu||!['weekly','sandbox'].includes(mode))return;
+    if(!G.menu||!['weekly','sandbox','endless'].includes(mode))return;
+    if(mode==='endless')return startEndless();
     const weekly=mode==='weekly',w=weekPlan();
     if(weekly&&journal().week===w.date)return;
     const resume=weekly&&eventProgress('weekly'),cfg=newCfg();
@@ -3547,6 +3564,7 @@ const Strategy=(()=>{
     const j=journal();
     if(page==='skills')return skillPanel();
     if(page==='titles')return titlePanel();
+    if(page==='endless')return endlessPanel();
     if(page==='pets')return Lodge.panel();
     if(page==='sandbox')return '<div class="islandBook"><h3>Sandbox · '+LEVELS[SAVE.level].name+'</h3>'+
       '<p>Try all '+Object.keys(SAVE.owned).length+' towers you own, including those outside your deck. Choose a swarm, armored enemies, a sprint or any of the three bosses.</p>'+
@@ -3564,7 +3582,7 @@ const Strategy=(()=>{
   }
   function routes(){
     const j=journal();
-    return '<div class="routeTabs">'+[['skills','Skills · '+points()],['weekly','Weekly'],['sandbox','Sandbox'],['titles','Titles'],['pets','Pet Lodge']].map(([id,n])=>
+    return '<div class="routeTabs">'+[['skills','Skills · '+points()],['endless','Endless'],['weekly','Weekly'],['sandbox','Sandbox'],['titles','Titles'],['pets','Pet Lodge']].map(([id,n])=>
       '<button type="button" class="btn" data-book="'+id+'">'+n+'</button>').join('')+'</div>'+
       (feats[j.wear]?'<p class="playerBadge">✦ '+feats[j.wear][0]+'</p>':'');
   }
@@ -3657,7 +3675,7 @@ const Strategy=(()=>{
   }
   return {orders,train,points,journal,weekPlan,unlock,campaign,prepare,skill,modify,order,evolve,prioritize,towerMenu,
     begin,built,spawnTag,intercept,breach,analysis,tactics,clearGoal,finishIsland,weeklyFinish,
-    waveList,startSpecial,afterDrill,chooseDrill,resetDrill,beforeWave,forecastNote,routes,gate,menu,objectiveHint,badge,hud,marks};
+    waveList,startEndless,startSpecial,afterDrill,chooseDrill,resetDrill,beforeWave,forecastNote,routes,gate,menu,objectiveHint,badge,hud,marks};
 })();
 
 function sendWave(){
@@ -4344,7 +4362,7 @@ function loseDefense(inDuel){
   if(!inDuel)sfx('fall');
   show(inDuel?'Duel lost':'The Spire has fallen',inDuel?'The enemy commander won the fight at the gate.':
     'The devils of wave '+G.wave+' tore it down. You held back '+(G.wave-1)+'.',
-    [['Choose a level','levels',true],['Back to the lobby','restart']]);
+    (G.cfg.endless?[['Play again','endless',true]]:[['Choose a level','levels',true]]).concat([['Back to the lobby','restart']]));
 }
 function finishWave(){
     Strategy.clearGoal();Lodge.train();Hero.gain(6+LV.n);
@@ -4357,6 +4375,11 @@ function finishWave(){
     if(G.cfg.tower&&G.wave%3===0&&!G.won){const fl=G.wave/3,T2=SAVE.tower;if(T2.day!==dayKey()){T2.day=dayKey();T2.floor=0;}let got=0;if(fl>T2.floor){for(let f=T2.floor;f<fl;f++)got+=TFLOOR[f];T2.floor=fl;SAVE.coins+=got;store();}
       if(fl>=5){Strategy.unlock('peak');G.won=true;G.over=true;G.paused=true;saveRun();show('The Daily Tower is conquered','The Warden has fallen'+(got?' and '+got+' coins are yours':'')+'. Come back tomorrow for a new climb.',[['Back to the lobby','restart',true]]);}
       else toast('Floor '+fl+' cleared'+(got?' · +'+got+' coins':'')+'. Floor '+(fl+1)+' awaits.');}
+    if(G.cfg.endless){
+      const w=G.wave,coins=clockCoins(w),best=(SAVE.endless??={}).clock||0;
+      SAVE.coins+=coins;if(w>best)SAVE.endless.clock=w;saveBest(w);store();
+      toast((w%12?'Endless wave '+w:'Midnight! Wave '+w)+' · +'+coins+' coins'+(w>best?' · new best!':' · best '+best));
+    }
     if(Strategy.campaign(G.cfg)&&G.won&&G.wave>LV.waves){
       // Endless: every extra wave pays more than the last, up to a cap.
       const extra=G.wave-LV.waves,coins=Math.min(60,10+3*extra),best=(SAVE.endless??={})[LV.n]||0;
@@ -4364,7 +4387,7 @@ function finishWave(){
       toast('Endless '+extra+' · +'+coins+' coins'+(extra>best?' · new best!':' · best '+best));
     }
     if(Strategy.campaign(G.cfg)&&G.wave===LV.waves&&!G.won){Strategy.finishIsland();G.won=true;G.paused=true;peak('lv',LV.n+1);qev('win',1);sideVictory(G.cfg);if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hardwin',1);SAVE.lv=Math.max(SAVE.lv,Math.min(LEVELS.length-1,LV.n+1));store();checkTasks();const nx=LEVELS[LV.n+1];
-      show(LV.final?'The Fallen One is cast down':'Level '+(LV.n+1)+' cleared: '+LV.name,nx?'The Spire stands. '+nx.name+' is now open.':'Every island is held. More devils are coming if you want to see how long the host can last.',(nx?[['Next level','next',true]]:[]).concat([['Choose a level','levels',!nx],['Endless mode · win coins','resume'],['Back to the lobby','restart']]));}
+      show(LV.final?'The Fallen One is cast down':'Level '+(LV.n+1)+' cleared: '+LV.name,nx?'The Spire stands. '+nx.name+' is now open.':'Every island is held. More devils are coming if you want to see how long the host can last.',(nx?[['Next level','next',true]]:[]).concat([['Choose a level','levels',!nx],['Endless Clock · win coins','endless'],['Back to the lobby','restart']]));}
     saveRun();
   }
 function saveBest(w){if(lesson?.saved||G?.cfg?.sandbox)return;if(w>best){best=w;try{localStorage.setItem('hallowgate.best',String(best));}catch(e){}}}
@@ -4463,7 +4486,106 @@ function paintCourtyard(evil){
   return canvas;
 }
 
-function drawBg(){const S=PHONE?1.5:2;bg.width=bg.height=TX*2*S;const c=bx,r=rng(11),x0=HX-TX,y0=HZ-TX;c.setTransform(S,0,0,S,-x0*S,-y0*S);
+// The dial is painted once, then the building tiles are inlaid as thin gold frames.
+let clockArt=null;
+function clockFloor(c){
+  const R=LV.r*1.004;
+  c.save();c.fillStyle='#4a3020';c.fillRect(HX-TX,HZ-TX,TX*2,TX*2);
+  if(!clockArt){
+    clockArt=new Image();
+    clockArt.onload=()=>{clockArt.ready=true;if(LV.clock)drawBg();};
+    clockArt.src='art/clock.webp';
+  }
+  c.imageSmoothingQuality='high';
+  if(clockArt.ready)c.drawImage(clockArt,HX-R,HZ-R,2*R,2*R);
+  else{c.fillStyle='#e8dcba';c.beginPath();c.arc(HX,HZ,R*.94,0,7);c.fill();}
+  const shade=c.createRadialGradient(HX,HZ,40,HX,HZ,R);shade.addColorStop(0,'rgba(28,24,60,.05)');shade.addColorStop(1,'rgba(28,24,60,.3)');c.fillStyle=shade;c.fillRect(HX-R,HZ-R,2*R,2*R);
+  for(const key of PLAY){
+    if(PATH.has(key))continue;
+    const [col,row]=key.split(',').map(Number),x=col*CS+4,y=row*CS+4,w=CS-8;
+    c.beginPath();for(const [a,b] of [[7,0],[w-7,0],[w,7],[w,w-7],[w-7,w],[7,w],[0,w-7],[0,7]])c.lineTo(x+a,y+b);c.closePath();
+    c.fillStyle=(col+row)%2?'rgba(255,236,190,.1)':'rgba(24,34,84,.13)';c.fill();
+    c.strokeStyle='rgba(48,30,18,.5)';c.lineWidth=3;c.stroke();c.strokeStyle='rgba(255,220,140,.75)';c.lineWidth=1.3;c.stroke();
+  }
+  c.restore();if(tex)tex.needsUpdate=true;
+}
+function brassSkin(){
+  if(mats.clockBrass)return [mats.clockBrass,mats.clockBlue];
+  const load=(x,color)=>{
+    const m=new THREE.MeshPhongMaterial({color,shininess:42,specular:x?0x223052:0x59401c});
+    const im=new Image();im.onload=()=>{const cv2=document.createElement('canvas');cv2.width=cv2.height=512;cv2.getContext('2d').drawImage(im,x*512,0,512,512,0,0,512,512);
+      const t=new THREE.CanvasTexture(cv2);t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;t.anisotropy=4;m.map=t;m.color.set(0xffffff);m.needsUpdate=true;};
+    im.src='art/clockwork.webp';return m;
+  };
+  mats.clockBrass=load(0,0xc08a3e);mats.clockBlue=load(1,0x2c4480);
+  return [mats.clockBrass,mats.clockBlue];
+}
+function gearShape(R,teeth,hole){
+  const s=new THREE.Shape(),step=Math.PI*2/teeth,at=(a,r,m)=>s[m](Math.cos(a)*r,Math.sin(a)*r);
+  for(let i=0;i<teeth;i++){const a=i*step;at(a-step*.3,R*.9,i?'lineTo':'moveTo');at(a-step*.19,R,'lineTo');at(a+step*.19,R,'lineTo');at(a+step*.3,R*.9,'lineTo');}
+  s.closePath();
+  for(let i=0;i<hole;i++){
+    const a0=i*Math.PI*2/hole+.12,a1=(i+1)*Math.PI*2/hole-.12,h=new THREE.Path();
+    h.absarc(0,0,R*.72,a0,a1,false);h.absarc(0,0,R*.3,a1-.12,a0+.12,true);s.holes.push(h);
+  }
+  return s;
+}
+function clockworks(){
+  const big=[],[brass,blue]=brassSkin(),TAU=Math.PI*2,R=LV.r,spin=[],bob=[];
+  const add=(g,m,x=0,y=0,z=0,parent=ISLE)=>{big.push(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o;};
+  const wrap=(g,u,v)=>{const p=g.attributes.uv;for(let i=0;i<p.count;i++)p.setXY(i,p.getX(i)*u,p.getY(i)*v);return g;};
+  // The case: a rolled brass bezel over a drum of blue enamel.
+  const bezel=[[R*.985,-22],[R*1.0,-10],[R*1.025,-6],[R*1.05,-14],[R*1.058,-30],[R*1.04,-46],[R*1.0,-52]].map(p=>new THREE.Vector2(...p));
+  const rim=add(wrap(new THREE.LatheGeometry(bezel,128),36,1),brass);rim.material.side=THREE.DoubleSide;rim.receiveShadow=true;
+  add(wrap(new THREE.CylinderGeometry(R*1.0,R*.9,96,96,1,true),24,1),blue,0,-98);
+  for(const [y,r,t] of [[-52,1.01,7],[-98,.965,5],[-146,.91,9]]){const o=add(wrap(new THREE.TorusGeometry(R*r,t,10,96),36,1),brass,0,y);o.rotation.x=Math.PI/2;}
+  // The works below turn against each other.
+  const wheel=(r,teeth,hole,depth,x,y,z,speed,parent=ISLE,flat=true)=>{
+    const g=new THREE.ExtrudeGeometry(gearShape(r,teeth,hole),{depth,bevelEnabled:r>60,bevelThickness:3,bevelSize:3,bevelSegments:1,curveSegments:10});
+    const p=g.attributes.uv;for(let i=0;i<p.count;i++)p.setXY(i,p.getX(i)/170,p.getY(i)/170);
+    const hub=new THREE.Group(),o=add(g,brass,0,0,0,hub);if(flat){o.rotation.x=Math.PI/2;}else o.position.z=-depth/2;
+    hub.position.set(x,y,z);parent.add(hub);spin.push([hub,speed,flat]);return hub;
+  };
+  wheel(R*.96,44,7,26,0,-158,0,.05);
+  wheel(210,28,6,24,150,-206,60,-.1);wheel(150,20,5,24,-170,-214,90,.14);wheel(118,18,5,24,20,-250,150,-.18);
+  add(wrap(new THREE.CylinderGeometry(46,30,330,24),4,4),blue,0,-330);add(wrap(new THREE.CylinderGeometry(60,60,16,32),6,1),brass,0,-262);add(wrap(new THREE.CylinderGeometry(44,44,16,32),6,1),brass,0,-420);
+  add(wrap(new THREE.ConeGeometry(34,120,24),4,2),brass,0,-552).rotation.x=Math.PI;
+  // A pendulum swings below the front of the case.
+  const pend=new THREE.Group();pend.position.set(0,-150,R*.86);ISLE.add(pend);
+  add(new THREE.CylinderGeometry(5,5,250,10),brass,0,-125,0,pend);
+  add(wrap(new THREE.CylinderGeometry(58,58,14,40),8,1),brass,0,-270,0,pend).rotation.x=Math.PI/2;
+  add(new THREE.CylinderGeometry(44,44,17,40),blue,0,-270,0,pend).rotation.x=Math.PI/2;
+  // Two hands sweep the dial, flat enough for everyone to walk over.
+  const hand=(len,w,y,speed)=>{
+    const s=new THREE.Shape();s.moveTo(-w*.5,-34);s.lineTo(w*.5,-34);s.lineTo(w*.36,len*.52);s.quadraticCurveTo(w*1.7,len*.64,w*.3,len*.78);s.lineTo(0,len);s.lineTo(-w*.3,len*.78);s.quadraticCurveTo(-w*1.7,len*.64,-w*.36,len*.52);s.closePath();
+    const g=new THREE.ShapeGeometry(s,10),o=add(g,mats.clockHand||(mats.clockHand=new THREE.MeshLambertMaterial({color:0x1d2a58,side:THREE.DoubleSide,transparent:true,opacity:.82,polygonOffset:true,polygonOffsetFactor:-3})),0,y,0);
+    const edge=add(new THREE.EdgesGeometry(g),0);edge.visible=false;o.rotation.x=-Math.PI/2;o.receiveShadow=true;spin.push([o,speed,'hand']);
+  };
+  hand(R*.52,17,1.5,-TAU/720);hand(R*.8,11,1.9,-TAU/60);
+  // A lamp on every hour, and lost time drifting all around.
+  for(let i=0;i<12;i++){
+    const a=i*TAU/12,q=R*.925,g=new THREE.Group();g.position.set(Math.cos(a)*q,-2,Math.sin(a)*q);
+    paintProp(g,'clockwork','clk_tower',66,-Math.PI/2-a,0);ISLE.add(g);
+    
+  }
+  const drift=(name,h,a,d,y,turn)=>{const g=new THREE.Group();g.position.set(Math.cos(a)*d,y,Math.sin(a)*d);paintProp(g,'clockwork',name,h,turn,-h*.5);ISLE.add(g);bob.push([g,y,a*3]);};
+  drift('clk_tower',330,-2.2,R+330,-40,.5);drift('clk_tower',250,-.75,R+400,-110,-.5);drift('clk_hourglass',190,-1.5,R+300,10,0);drift('clk_hourglass',150,.45,R+190,-150,-.7);
+  drift('clk_hourglass',170,2.65,R+220,-160,.7);drift('clk_tower',240,-2.9,R+330,-120,.4);if(!PHONE){drift('clk_hourglass',130,3.5,R+260,-30,.6);drift('clk_tower',210,.05,R+470,-170,-.8);}
+  for(const [r,a,d,y,s] of [[74,-1.95,R+190,120,.2],[46,-1.72,R+170,190,-.32],[88,-1.05,R+260,90,-.16],[52,-.3,R+230,40,.3],[60,3.2,R+200,20,-.26]]){
+    const h=wheel(r,16,5,16,Math.cos(a)*d,y,Math.sin(a)*d,s,ISLE,false);h.rotation.y=Math.PI/2-a+.4;bob.push([h,y,a*5]);
+  }
+  cloudSea(ISLE,-420,R*.9,R+1250,PHONE?14:26,0x7fb6c8);
+  if(BIRDG)BIRDG.visible=false;
+  terrain.onBeforeRender=()=>{
+    if(still)return;
+    const t=performance.now()/1000;
+    for(const [o,v,flat] of spin)if(flat==='hand')o.rotation.z=v*t;else if(flat)o.rotation.y=v*t;else o.children[0].rotation.z=v*t;
+    for(const [g,y,p] of bob)g.position.y=y+Math.sin(t*.6+p)*9;
+    pend.rotation.z=.3*Math.sin(t*1.5);
+  };
+  return big;
+}
+function drawBg(){if(LV.clock){const S=PHONE?1.5:2;bg.width=bg.height=TX*2*S;bx.setTransform(S,0,0,S,-(HX-TX)*S,-(HZ-TX)*S);clockFloor(bx);return;}const S=PHONE?1.5:2;bg.width=bg.height=TX*2*S;const c=bx,r=rng(11),x0=HX-TX,y0=HZ-TX;c.setTransform(S,0,0,S,-x0*S,-y0*S);
   const [LH,LS]=STONE[LV.n],lv=fireRGB().join(',');c.fillStyle='hsl('+LH+','+LS+'%,28%)';c.fillRect(x0,y0,TX*2,TX*2);
   if(ART.garden){gardenFloor(c,false,SIDE==='devil');paintTiles(c);gradeGround(c);if(tex)tex.needsUpdate=true;return;}
   for(let i=0;i<1700;i++){c.fillStyle=r()<.5?'rgba(255,255,255,.035)':'rgba(10,5,30,.07)';c.beginPath();c.arc(x0+r()*TX*2,y0+r()*TX*2,8+r()*36,0,7);c.fill();}
@@ -4525,6 +4647,10 @@ const LEVELS=[
   {name:'Starfall Deep',waves:40,r:400,lobes:[[.09,2,2.9],[.09,5,.2],[.05,7,1.8]],ha:60,hf:1.1,ph:3.9,hue:284,sat:38,lava:[210,120,255],sky:['#06030f','#170a30','#38165e','#7a2f9a'],shift:15,hp:1.2,spd:1,bonus:2300,blurb:'Steep, starlit ground. Rifts let devils out near the Spire, blizzards slow your towers, and devils left alone heal.',rifts:1,storm:1,regen:.03},
   {name:"World's End",waves:50,r:415,lobes:[[.11,2,.7],[.08,3,2.4],[.06,6,0],[.03,11,1]],ha:38,hf:1.25,ph:.9,hue:350,sat:30,lava:[255,50,90],sky:['#0c0306','#2a0812','#5c1024','#a02a3a'],shift:10,hp:1.26,spd:1.05,bonus:1500,final:true,blurb:'The last island, and the longest fight: fifty waves through six gates, with gales, falling ash and rifts all at once.',gates:6,gale:1,bombs:1,rifts:1}];
 LEVELS.forEach((l,i)=>{l.n=i;});
+// Endless mode has an island of its own: a clock the size of a town, adrift where time runs out.
+const CLOCK={name:'The Endless Clock',n:10,clock:true,waves:1e9,r:372,lobes:[],ha:0,hf:1,ph:0,hue:222,sat:34,lava:[255,196,92],sky:['#0b1030','#1c2a5c','#2f5f7c','#b98a4c'],shift:1,hp:1,spd:1,bonus:120,
+  blurb:'The waves never stop. Every 24 seconds the clock strikes and enemies freeze for a moment.'};
+const clockCoins=w=>Math.min(50,6+2*w)+(w%12?0:100);
 let LV=LEVELS[5],ISLE=null;
 function Rad(a){let k=1;for(const l of LV.lobes)k+=l[0]*Math.sin(l[1]*a+l[2]);return LV.r*k;}
 function hW(x,z){const d=Math.hypot(x,z),k=Math.min(1,Math.max(0,(d-70)/130)),s=k*k*(3-2*k),f=LV.hf,q=LV.ph;
@@ -4540,15 +4666,20 @@ function levelFeatures(){LV.gateA=null;LV.ventP=null;LV.riftP=null;const cellAt2
   if(LV.vents){LV.ventP=[];for(const g of LV.gateA)for(const o of[-.46,.46]){const v=cellAt2(g+o,.6);if(PLAY.has(v.c+','+v.r)&&!PATH.has(v.c+','+v.r)){LV.ventP.push(v);PATH.add(v.c+','+v.r);}}}
   if(LV.rifts){LV.riftP=[];for(const a of[.95,3.05,5.15]){const v=cellAt2(a,.52);if(PLAY.has(v.c+','+v.r)&&!PATH.has(v.c+','+v.r)){LV.riftP.push(v);PATH.add(v.c+','+v.r);}}}}
 function levelTick(dt){if(!G.active){G.storm=false;G.gale=false;return;}G.lt=(G.lt||0)+dt;
+  if(LV.clock&&Math.floor(G.lt/24)>Math.floor((G.lt-dt)/24)){
+    // The strike of the hour. Everyone on the dial stands still for a beat.
+    for(const e of G.enemies)if(!e.dead&&!e.imm)e.stun=Math.max(e.stun,e.cost>1?.5:1.6);
+    G.fx.push({x:SP.x,y:SP.y,r:LV.r*.9,t:0,dur:.9,col:0xffd98a});(G.pops??=[]).push({x:SP.x,y:SP.y,h:150,t:0,s:'Time stops!'});sfx('chime');
+  }
   G.gale=!!LV.gale&&G.lt%20>15;if(G.gale&&!still)for(let i=0;i<2;i++)puffW((Math.random()-.5)*900,20+Math.random()*90,(Math.random()-.5)*900,1,0xcfeee8,260,10,.7,30);
   if(LV.ventP){G.ventT=(G.ventT||0)+dt;if(G.ventT>=8){G.ventT=0;for(const v of LV.ventP){G.fx.push({x:v.x,y:v.y,r:80,t:0,dur:.5,col:fireHex(),fill:true},{x:v.x,y:v.y,r:80,t:0,dur:.55,col:fireHex()});puff(v.x,6,v.y,26,fireHex(),90,170,.9,170);
         for(const e of G.enemies){if(e.dead)continue;if((e.x-v.x)**2+(e.y-v.y)**2<=6400){hurt(e,e.max*(e.cost>1?.04:.15));if(!e.dead){e.burnBy='terrain';e.burn=Math.max(e.burn,6);e.burnT=3;}}}}}}
   if(LV.storm){G.storm=G.lt%22>15.5;if(G.storm&&!still)for(let i=0;i<3;i++)puffW((Math.random()-.5)*1000,150+Math.random()*140,(Math.random()-.5)*1000,1,0xffffff,70,-110,1.5,70);}
   if(LV.bombs){G.bombT=(G.bombT||0)+dt;if(G.bombT>=6.5){G.bombT=0;const c=G.towers.filter(t=>!(t.off>0)&&!(t.warn>0));if(c.length){const t=c[Math.random()*c.length|0];t.warn=1.6;G.fx.push({x:t.x,y:t.y,r:36,t:0,dur:1.6,col:0xff5544},{line:true,x:t.x,y:t.y,h:420,x2:t.x,y2:t.y,h2:30,t:0,dur:1.6,col:0xff5544,w:1.2,op:.5});}}
     for(const t of G.towers)if(t.warn>0){t.warn-=dt;if(t.warn<=0){t.warn=0;t.off=4.5;G.fx.push({x:t.x,y:t.y,r:50,t:0,dur:.5,col:0xff8a3a,fill:true});puff(t.x,30,t.y,24,0x9a9a9a,90,70,1.2,50);}}}}
-function setLevel(i){LV=LEVELS[i]||LEVELS[5];PLAY.clear();BRZ.length=0;PATH.clear();PATH.add('7,7');
+function setLevel(i){LV=i===10?CLOCK:LEVELS[i]||LEVELS[5];PLAY.clear();BRZ.length=0;PATH.clear();PATH.add('7,7');
   for(let c=0;c<COLS;c++)for(let r=0;r<ROWS;r++){const x=c*CS+30-HX,z=r*CS+30-HZ;if(Math.hypot(x,z)<Rad(Math.atan2(z,x))*.86-12)PLAY.add(c+','+r);}
-  for(const a of[.6,2.3,3.9,5.4]){const q=Rad(a)*.84,x=SP.x+Math.cos(a)*q,y=SP.y+Math.sin(a)*q;BRZ.push([x,y]);PATH.add(Math.floor(x/CS)+','+Math.floor(y/CS));}
+  if(!LV.clock)for(const a of[.6,2.3,3.9,5.4]){const q=Rad(a)*.84,x=SP.x+Math.cos(a)*q,y=SP.y+Math.sin(a)*q;BRZ.push([x,y]);PATH.add(Math.floor(x/CS)+','+Math.floor(y/CS));}
   levelFeatures();if(scene)buildIsland();}
 setLevel(CFG.level??0);
 function mat(col,o){const key=col+(o?JSON.stringify(o):'');return mats[key]||(mats[key]=new THREE.MeshLambertMaterial(Object.assign({color:col},o)));}
@@ -5455,7 +5586,7 @@ function inkHit({object:o}){
   return o.isMesh&&!o.userData.inkM&&o.visible&&o.material.visible&&!o.material.transparent;
 }
 const seasonIndex=['winter','spring','summer','autumn'].indexOf(SEASON);
-const winterHere=()=>LV.n===2||(SEASON==='winter'&&![1,4,7,9].includes(LV.n));
+const winterHere=()=>!LV.clock&&(LV.n===2||(SEASON==='winter'&&![1,4,7,9].includes(LV.n)));
 const islandArt=[12,13,14,12,13,15,14,12,15,13];
 function paintedCliffs(ug,N,K){
   if(!ART.crag)return new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:6});
@@ -6179,7 +6310,8 @@ function buildIsland(){if(ISLE){scene.remove(ISLE);(ISLE.userData.big||[]).forEa
   for(let j=0;j<N;j++)idx.push(0,1+(j+1)%N,1+j);
   for(let i=1;i<M;i++)for(let j=0;j<N;j++){const a=1+(i-1)*N+j,b=1+(i-1)*N+(j+1)%N;idx.push(a,b,a+N,b,b+N,a+N);}
   const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));tg.setIndex(idx);tg.computeVertexNormals();
-  terrain=new THREE.Mesh(tg,paintedGround(tex));terrain.userData.grid={rows:M,segments:N};terrain.receiveShadow=true;ISLE.add(terrain);
+  terrain=new THREE.Mesh(tg,paintedGround(tex));terrain.userData.grid={rows:M,segments:N};terrain.receiveShadow=true;ISLE.add(terrain);if(BIRDG)BIRDG.visible=true;
+  if(LV.clock){ISLE.userData.big=[tg,...clockworks()];return;}
   const K=32,up=[],uc=[],ui=[],hs=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)-.5;},col=new THREE.Color();let low=0;
   for(let k=0;k<=K;k++)for(let j=0;j<N;j++){const a=j/N*TAU,t=k/K,dep=470+130*Math.sin(3*a+1)+70*Math.sin(7*a+2)+40*Math.sin(13*a),
     q=Rad(a)*(1-Math.pow(t,1.5)*.9)*(1+(k?hs(j,k)*.16*Math.min(1,t*3):0)),y=rimY[j]-dep*Math.pow(t,1.15)+(k?hs(k,j)*30:0);low=Math.min(low,y);
@@ -8044,8 +8176,8 @@ function ui(){
     cv.setAttribute('aria-label',siege?'Choose gate A, B or C, or tap a defending tower to disable it.':'Select a tower. Hold to preview range, tap to build, or drag to rotate.');
   }
   setText($('gold'),G.cfg.sandbox?'∞':G.gold);setText($('lives'),Math.ceil(G.lives));const limit=G.cfg.weekly?8:G.cfg.tower?15:G.cfg.daily?12:LV.waves;
-  if(!siege){setText($('wave'),G.cfg.sandbox?'Test':G.wave<=limit?G.wave+' / '+limit:G.wave);
-  setText($('lvname'),G.cfg.sandbox?'Sandbox':G.cfg.weekly?G.cfg.weekly.name:G.cfg.tower?'Daily Tower · Floor '+Math.min(5,Math.floor((G.wave-(G.active?1:0))/3)+1):G.cfg.daily?'Daily challenge':'Level '+(LV.n+1)+' · '+LV.name);setText($('best'),best);}
+  if(!siege){setText($('wave'),G.cfg.sandbox?'Test':G.cfg.endless?G.wave+' / ∞':G.wave<=limit?G.wave+' / '+limit:G.wave);
+  setText($('lvname'),G.cfg.sandbox?'Sandbox':G.cfg.endless?CLOCK.name:G.cfg.weekly?G.cfg.weekly.name:G.cfg.tower?'Daily Tower · Floor '+Math.min(5,Math.floor((G.wave-(G.active?1:0))/3)+1):G.cfg.daily?'Daily challenge':'Level '+(LV.n+1)+' · '+LV.name);setText($('best'),best);}
   $('lives').classList.toggle('low',G.lives<=G.maxHp*.3);
   if(siege)raidUI();
   else{const dk=DEFENDER+G.cfg.deck.join();if(dk!==shopKey){shopKey=dk;$('shop').innerHTML=G.cfg.deck.map(t=>'<button type="button" data-t="'+t+'" aria-pressed="false" title="'+tdesc(t,DEFENDER)+'" style="--rar:'+RAR[T[t].rar][2]+'">'+icon(towerFrame(t,DEFENDER),38)+'<b>'+tx(T[t].name,SIDE,DEFENDER)+'</b><em>'+T[t].cost+'</em></button>').join('');}
@@ -8176,9 +8308,9 @@ function runData(){
 }
 /* Limited-time modes have their own checkpoints. While this page is open,
    switching modes also preserves the exact live wave and its scene nodes. */
-const suspended={},eventKey=cfg=>cfg.sandbox?'sandbox':cfg.weekly?'weekly':cfg.raid?'raid':cfg.tower?'tower':cfg.daily?'daily':'run';
+const suspended={},eventKey=cfg=>cfg.endless?'endless':cfg.sandbox?'sandbox':cfg.weekly?'weekly':cfg.raid?'raid':cfg.tower?'tower':cfg.daily?'daily':'run';
 function eventProgress(mode){
-  const valid=cfg=>mode==='raid'||(mode==='weekly'?cfg.weekly?.date===weekKey():cfg.date===dayKey());
+  const valid=cfg=>mode==='raid'||mode==='endless'||(mode==='weekly'?cfg.weekly?.date===weekKey():cfg.date===dayKey());
   const saved=suspended[mode];
   if(saved&&valid(saved.state.cfg))return saved.data;
   try{
@@ -8358,7 +8490,7 @@ function act(a){
   if(a==='dodge'||a==='strike'){fight(a);return;}
   if(G.pick&&!/^bl[0-2]$/.test(a))return;
   if(a==='power'||a==='reach'){specialize(a);return;}
-  if(a==='desel'){G.sel=null;return;}if(a==='raidagain'){enterRaid(false);return;}if(/^bl[0-2]$/.test(a)){takeBless(+a[2]);return;}if(/^mir[0-2]$/.test(a)){miracle(+a[3]);return;}if(a==='zin'){zoomTo(view.dist*.8);return;}if(a==='zout'){zoomTo(view.dist*1.25);return;}if(a==='up0')upgrade(0);else if(a==='up1')upgrade(1);else if(a==='up2')upgrade(2);else if(a==='up3')upgrade(3);else if(/^up[4-7]$/.test(a))upgrade(+a[2]);else if(a==='sell')sell();else if(a==='restart'){saveRun();openLobby();}else if(a==='levels'){saveRun();openLobby('play');}else if(a==='resume'){G.result=null;G.paused=false;$('overlay').hidden=true;saveRun();}else if(a==='next'){switchMode(false);CFG.level=SAVE.level=Math.min(LEVELS.length-1,LV.n+1);store();newGame();}}
+  if(a==='desel'){G.sel=null;return;}if(a==='raidagain'){enterRaid(false);return;}if(/^bl[0-2]$/.test(a)){takeBless(+a[2]);return;}if(/^mir[0-2]$/.test(a)){miracle(+a[3]);return;}if(a==='zin'){zoomTo(view.dist*.8);return;}if(a==='zout'){zoomTo(view.dist*1.25);return;}if(a==='up0')upgrade(0);else if(a==='up1')upgrade(1);else if(a==='up2')upgrade(2);else if(a==='up3')upgrade(3);else if(/^up[4-7]$/.test(a))upgrade(+a[2]);else if(a==='sell')sell();else if(a==='restart'){saveRun();openLobby();}else if(a==='levels'){saveRun();openLobby('play');}else if(a==='resume'){G.result=null;G.paused=false;$('overlay').hidden=true;saveRun();}else if(a==='endless'){openLobby('play');Strategy.startEndless();return;}if(a==='next'){switchMode(false);CFG.level=SAVE.level=Math.min(LEVELS.length-1,LV.n+1);store();newGame();}}
 function cellAt(ev){const r=cv.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,1-(ev.clientY-r.top)/r.height*2);ray.setFromCamera(ndc,cam);
   const hitP=ray.intersectObject(terrain)[0],p=hitP&&hitP.point;return p?{c:Math.floor((p.x+HX)/CS),r:Math.floor((p.z+HZ)/CS)}:null;}
 function tap(ev){if(G.over)return;const h=cellAt(ev);

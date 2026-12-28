@@ -653,6 +653,22 @@ console.log('Passed 24 boss tricks');
   G.wave=LV.waves+90;finishWave();const c2=SAVE.coins;finishWave();assert.equal((SAVE.coins-c2)%100,60);
 }
 console.log('Passed endless rewards');
+// The Endless Clock has its own island, checkpoint, rewards and best wave.
+{
+  assert.ok(!LEVELS.includes(CLOCK));assert.equal(clockCoins(1),8);assert.equal(clockCoins(12),130);assert.equal(clockCoins(90),50);
+  reset();const cfg=Object.assign(newCfg(),{endless:true,level:10});
+  fresh({cfg});G.live=true;assert.equal(LV,CLOCK);assert.equal(G.towers.length,1);assert.ok(PLAY.size>60);
+  assert.equal(eventKey(G.cfg),'endless');assert.ok(!Strategy.campaign(G.cfg));assert.equal(BRZ.length,0);
+  for(const [x,z] of [[0,0],[120,40],[-200,90]])assert.equal(hG(x,z),0);
+  G.wave=11;G.active=true;const coins=SAVE.coins,lv=SAVE.lv;finishWave();
+  assert.equal((SAVE.coins-coins)%50,28);assert.equal(SAVE.endless.clock,11);assert.ok(!G.won&&!G.over);assert.equal(SAVE.lv,lv);
+  const saved=JSON.parse(localStorage.getItem('hallowgate.endless'));assert.equal(saved.wave,11);assert.equal(saved.cfg.level,10);
+  // Time stops on the strike, and only for a moment.
+  fresh({cfg});G.live=true;G.active=true;spawn('brute');G.lt=23.99;levelTick(.02);assert.equal(G.enemies[0].stun,1.6);G.enemies[0].stun=0;levelTick(.02);assert.equal(G.enemies[0].stun,0);
+  for(const w of [1,10,30,60]){const q=buildWave(w);assert.ok(q.length&&q.every(e=>E[e.type]&&Number.isFinite(e.at)));}
+  setLevel(0);
+}
+console.log('Passed the Endless Clock island, rewards and checkpoint');
 if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
 {
   // Run a full series with the shipped combat bot and no direct enemy damage.
