@@ -363,31 +363,8 @@ body:is(.cinema,.lobby,.learning) #islandGoal,#islandGoal[hidden],.stage:has(#fo
 @container (max-width:455px){#menu .islandBook .awardGrid{grid-template-columns:1fr}}
 </style>
 <style>
-/* Only the sky behind the 3D canvas changes. */
-html[data-light="dawn"]{--local-scene:url("art/dawn.webp");--tone:sepia(.23) brightness(.98);--horizon:#ffb3786b}
-html[data-light="day"]{--local-scene:url("art/dawn.webp");--tone:saturate(1.15) brightness(1.1);--horizon:#ccf7ff20}
-html[data-light="dusk"]{--local-scene:url("art/eclipse.webp");--tone:sepia(.24) saturate(1.25);--horizon:#fa815a5e}
-html[data-light="night"]{--local-scene:var(--night);--tone:brightness(.8) saturate(1.18);--horizon:#33377459}
-html[data-light] .stage::before{--sky:var(--local-scene);--sun:var(--horizon);--dusk:var(--haze,transparent);filter:var(--tone) var(--sky-filter,brightness(1));transition:filter 2s ease}
-html[data-light] #arrival:before{background-image:linear-gradient(#0e1020bd,#12112070 47%,#0d0c16fc),var(--local-scene);filter:var(--tone) var(--sky-filter,brightness(1))}
-html[data-weather="clouds"]{--sky-filter:saturate(.6) brightness(.88);--haze:#b0c5dcb8}
-html[data-weather="fog"]{--sky-filter:contrast(.46) saturate(.5);--haze:#d5e1eff0}
-html[data-weather="rain"]{--sky-filter:brightness(.72) saturate(.66)}
-html[data-weather="storm"]{--sky-filter:brightness(.53) saturate(.6)}
-html[data-weather="snow"]{--sky-filter:saturate(.55) brightness(1.13);--haze:#e5ffffb3}
-html[data-weather]:not([data-weather="local"]) .stage::after{display:none}
-#skyVeil{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-#skyVeil::before,#skyVeil::after{position:absolute;inset:-100px;pointer-events:none}
-html:is([data-weather="rain"],[data-weather="storm"]) #skyVeil::before{content:"";background:linear-gradient(100deg,transparent 47%,#e4f2ff8a 49%,transparent 54%) 0 0/29px 24px repeat-x,linear-gradient(100deg,transparent 44%,#dbebff88 48%,transparent 52%) 0 0/51px 55px;animation:rainfall .64s linear infinite}
-html[data-weather="storm"] #skyVeil::before{animation-duration:.36s}
-html[data-weather="snow"] #skyVeil::before{content:"";background:radial-gradient(#fff 1.4px,transparent 2px) 0 0/45px 54px,radial-gradient(#fff9 1px,transparent 1.9px) 0 0/30px 36px;animation:flurry 5s linear infinite}
-html:is([data-weather="fog"],[data-weather="clouds"],[data-weather="storm"]) #skyVeil::after{content:"";background:radial-gradient(ellipse 55% 29% at 34% 35%,#e4eafd70,transparent),radial-gradient(ellipse 70% 39% at 70% 80%,#bec9e451,transparent);animation:mist 20s ease-in-out infinite alternate}
-@keyframes rainfall{to{transform:translate(-51px,165px)}}
-@keyframes flurry{to{transform:translate(90px,108px)}}
-@keyframes mist{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
-@media(prefers-reduced-motion:reduce){html[data-weather] #skyVeil::before,html[data-weather] #skyVeil::after{animation:none!important}}
 #menu .islandBook a{color:#a8dfff}
-.routeTabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.routeTabs{grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr))}
 @media(max-width:520px){.routeTabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style>
@@ -428,6 +405,134 @@ html:is([data-weather="fog"],[data-weather="clouds"],[data-weather="storm"]) #sk
 @media(max-width:480px){#menu .sides{grid-template-columns:1fr}}
 </style>
 <style>
+/* Quick Duel uses the island's own art and type. */
+#quickSetup{--sun:#ffda8c;--edge:#f7dea959;--pic:clamp(144px,min(28vw,24vh),230px);
+  width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:0;
+  background:linear-gradient(180deg,#0811259c,#0a132946 34%,#091526ef 94%),var(--night) center/cover;
+  color:#fff6de;overscroll-behavior:contain;text-align:center;font:600 16px/1.25 var(--body)}
+#quickSetup::backdrop{background:#071226}
+#quickSetup[open]{display:flex}
+#quickSetup .qPage{display:grid;gap:clamp(10px,1.8vh,22px);margin:auto;width:min(100%,840px);
+  padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#quickSetup header{display:flex;justify-content:space-between;align-items:center;padding:0;background:none;border:0}
+#quickSetup .logotype{width:clamp(139px,22vw,188px);display:block}
+#quickSetup h2{margin:0;font:700 clamp(32px,6.3vh,60px)/1.04 var(--display);letter-spacing:-.04em;text-shadow:0 3px 12px #0c091e}
+#quickSetup p{margin:6px 0 0;text-shadow:0 2px 4px #081124}
+#quickSetup button{border:1px solid var(--edge);background:#0b1a33e8;color:#fff2d6;border-radius:7px;touch-action:manipulation;min-height:44px;padding:7px 10px;font-weight:600}
+#quickSetup button:focus-visible{outline:3px solid #a7f6ff;outline-offset:3px}
+#quickSetup button:hover{border-color:#fff4d4}
+#quickSetup #quickBack{min-width:84px}
+#quickSetup .qSides,#quickSetup .qDiff{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#quickSetup .qSides button,#quickSetup .qDiff button{font-size:clamp(14px,1.7vw,16px);padding:5px 1px}
+#quickSetup :is(.qSides,.qDiff) button[aria-pressed=true]{background:#ffe1a3;color:#1c1930;border-color:white;box-shadow:inset 0 -3px #bf792b}
+#quickSetup .qCards{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(17px,4vw,40px);width:min(100%,660px);margin:auto}
+#quickSetup .qCard{position:relative;min-width:0;display:flex}
+#quickSetup .qPick{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;background:radial-gradient(ellipse at 50% 47%,#64b8df85,transparent 66%),linear-gradient(160deg,#102e4de8,#0d1834f5);padding:12px 6px 15px;border-radius:14px;border:2px solid #98b8d977}
+#quickSetup .boss .qPick{background:radial-gradient(ellipse at 50% 47%,#ed884284,transparent 65%),linear-gradient(205deg,#512038ed,#19162bf5)}
+#quickSetup .qPick[aria-pressed=true]{border-color:var(--sun);box-shadow:inset 0 0 0 3px #1a162f,inset 0 0 0 4px #ffdd9060,0 3px 28px #11162d78}
+#quickSetup .qLabel{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#f9ece3}
+#quickSetup .qPick[aria-pressed=true] .qLabel{color:var(--sun)}
+#quickSetup .qPortrait{display:block;aspect-ratio:1;width:var(--pic);max-width:92%;margin:auto;background-size:400% 400%;background-repeat:no-repeat;filter:drop-shadow(0 5px 4px #070917af)}
+#quickSetup .qPortrait .cel{display:block;width:100%;height:100%;filter:none}
+#quickSetup .qPick strong{font:700 clamp(18px,3vw,27px)/1.06 var(--display);overflow-wrap:anywhere}
+#quickSetup .qPick small{font-size:15px;color:#bdeafa}
+#quickSetup .boss small{color:#ffcb97}
+#quickSetup .qArrow{position:absolute;top:45%;transform:translateY(-50%);width:44px;padding:0;background:#08152ca1;border:0;border-radius:50%;font:400 33px/1 var(--body)}
+#quickSetup .qArrow[data-step="-1"]{left:2px}
+#quickSetup .qArrow[data-step="1"]{right:2px}
+#quickSetup .qCards em{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) rotate(-8deg);font:italic 700 28px var(--display);text-shadow:0 1px 9px #000;color:var(--sun);pointer-events:none;z-index:1}
+#quickSetup .qOptions{display:grid;justify-items:center;gap:clamp(8px,1.55vh,16px)}
+#quickSetup .qDiff{width:min(100%,500px);grid-template-columns:repeat(4,minmax(0,1fr))}
+#quickSetup .qOptions p{margin:0}
+#quickSetup .qFine{font-size:14px;color:#cfdded}
+#quickSetup #quickStart{padding:12px 40px;min-width:min(100%,280px);background:linear-gradient(#ffeab3,#f5bc52);border-color:#fff0cd;font:700 22px/1.1 var(--display);color:#241b29;box-shadow:0 3px #966329}
+#quickSetup #quickStart:active{transform:translateY(2px)}
+#quickRound{color:#ffdfa2;font-size:14px;line-height:1.3}
+.duelMenu:has(#quickRound:not([hidden])){flex-direction:column;align-items:center}
+@media(max-width:750px){
+  #quickSetup .qSides{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #quickSetup .qPage{padding-inline:10px;gap:clamp(9px,1.8vh,15px)}
+  #quickSetup .qCards{gap:14px}
+  #quickSetup .qCards em{font-size:21px}
+  #quickSetup .qArrow{background:transparent;text-shadow:0 1px 7px #000,0 2px 4px #000;min-height:62px}
+  #quickSetup .qArrow[data-step="-1"]{text-align:left;padding-left:6px}
+  #quickSetup .qArrow[data-step="1"]{text-align:right;padding-right:6px}
+  #quickSetup .qTitle p,#quickSetup .qOptions{font-size:15px}
+  #quickSetup .qPick{padding:10px 5px}
+  #quickSetup .qLabel{font-size:11px}
+  #quickSetup .qPick small{font-size:13px}
+  #quickSetup :is(.qSides,.qDiff) button{font-size:clamp(12px,3.65vw,15px)}
+}
+@media(max-height:720px){
+  #quickSetup{--pic:clamp(90px,17vh,128px)}
+  #quickSetup .qPage{gap:8px;padding-block:9px}
+  #quickSetup h2{font-size:31px}
+  #quickSetup .qTitle p{margin-top:3px}
+  #quickSetup .qFine{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #quickSetup{--pic:min(29vh,20vw)}
+  #quickSetup .qPage{grid-template-columns:1.2fr 1fr;gap:8px 15px;width:min(100%,960px);align-items:center;padding:8px max(13px,env(safe-area-inset-right)) 8px max(13px,env(safe-area-inset-left))}
+  #quickSetup header{grid-column:1/-1}
+  #quickSetup .qTitle{position:absolute;top:12px;left:50%;transform:translateX(-50%)}
+  #quickSetup .qTitle p{display:none}
+  #quickSetup .qSides{grid-column:1/-1;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+  #quickSetup :is(.qSides,.qDiff) button{font-size:clamp(11px,1.8vw,15px)}
+  #quickSetup .qCards{gap:12px}
+  #quickSetup .qPick{padding:8px 4px;gap:1px}
+  #quickSetup .qPick strong{font-size:18px}
+  #quickSetup .qOptions{gap:7px;font-size:14px}
+  #quickSetup .qFine{font-size:12px}
+  #quickSetup #quickStart{padding:6px 16px;font-size:19px;min-width:min(100%,205px)}
+  #quickSetup .qCards em{font-size:21px}
+}
+
+/* Match lighting to an in-game clock. Keep the playable canvas above the sky. */
+:root{--moon:0;--sunset:0;--day-art:url("art/dawn.webp");--evening-art:url("art/eclipse.webp")}
+.islandSky,.timeArt{background:var(--day-art) center/cover no-repeat}
+.islandSky,.islandSky::before,.islandSky::after,.timeArt::before,.timeArt::after{position:absolute;inset:0;pointer-events:none}
+.islandSky{z-index:-1;inset:-3%;filter:var(--island-filter,saturate(1.1));animation:skyDrift 70s ease-in-out infinite alternate}
+.islandSky::before,.timeArt::before{content:"";background:var(--evening-art) center/cover;opacity:var(--sunset)}
+.islandSky::after,.timeArt::after{content:"";background:var(--night) center/cover;opacity:var(--moon)}
+@media(prefers-reduced-motion:reduce){.islandSky{animation:none}}
+#timeSettings{width:min(94vw,420px);max-height:94dvh;border:1px solid #daba80;border-radius:14px;padding:18px 20px;
+ background:#101e36;color:#fff2d1;font:500 16px/1.32 var(--body);box-shadow:0 10px 50px #0007;overflow:auto}
+#timeSettings[open]{display:grid;gap:12px}
+#timeSettings::backdrop{background:#06091bad}
+#timeSettings header,#timeSettings .timeLine{display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;padding:0}
+#timeSettings .timeLine:has([type=checkbox]){justify-content:flex-start;cursor:pointer}
+#timeSettings h2{font:700 26px var(--display);margin:0}
+#timeSettings .timeArt{isolation:isolate;position:relative;min-height:clamp(72px,15vh,128px);border-radius:8px;overflow:hidden;display:grid;place-items:center}
+#timeSettings .timeArt b{z-index:1;text-shadow:0 1px 6px #000;font:700 28px var(--display);background:#06132c95;padding:5px 16px;border-radius:6px}
+#timeSettings .timeStops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#timeSettings .btn{min-height:43px;padding:5px 8px;font-size:16px}
+#timeSettings .btn[aria-pressed=true]{background:#ffe2a5;color:#111729}
+#timeSettings input{accent-color:#ffd57f;margin:0;cursor:pointer}
+#timeSettings input[type=time]{font:600 18px var(--body);background:#203654;color:white;border:1px solid #8395b2;border-radius:5px;padding:5px 10px;min-height:42px}
+#timeSettings input[type=range]{width:100%;height:30px;touch-action:pan-y}
+#timeSettings input[type=checkbox]{width:22px;height:22px}
+#timeSettings p{color:#cbdbef;font-size:15px;margin:0}
+#quickSetup header .qTools{display:flex;gap:7px;align-items:center}
+@media(max-width:420px){
+ #timeSettings{padding:12px}
+ #quickSetup .logotype{width:115px}
+ #quickSetup .qTools button{font-size:14px;padding-inline:7px;min-width:0}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #timeSettings{width:min(94vw,700px);grid-template-columns:1fr 1fr;gap:6px 16px;padding:10px 16px}
+ #timeSettings header{grid-column:1/-1}
+ #timeSettings .timeArt{grid-row:2/5;grid-column:1}
+ #timeSettings .timeLine:has([type=checkbox]){grid-column:1}
+ #timeSettings p{grid-column:1;grid-row:6;font-size:14px}
+ #timeSettings [data-save]{grid-column:2;grid-row:5/7;align-self:center}
+ #quickSetup .qTools button{padding:6px;font-size:14px}
+}
+@media(max-width:610px) and (orientation:landscape){#quickSetup .qTitle{position:static;transform:none;grid-column:1/-1}}
+@media(max-width:505px){
+ #duel .duelChoices{width:100%;justify-content:center;gap:6px}
+ #duel .duelChoices .btn{min-width:0;max-width:47%;padding:6px 9px;flex:1;font-size:16px;white-space:normal;line-height:1.1}
+}
+
 #duel{position:absolute;inset:0;z-index:16;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#fff6de;background:linear-gradient(180deg,#030c22d8,transparent 24%,transparent 64%,#060e23a8 100%);text-align:center;font:600 16px/1.22 var(--body);text-shadow:0 2px 4px #010819,0 0 6px #010819;touch-action:none;user-select:none;-webkit-user-select:none;pointer-events:auto}
 #duel[hidden],#duel [hidden]{display:none!important}
 .duelHead{display:grid;width:min(98%,960px);grid-template-columns:1fr auto 1fr;align-items:start;padding:clamp(8px,2.4vh,24px) 10px;gap:12px}
@@ -557,7 +662,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.38</small>
+ <small>v1.39</small>
 </section>
 
 <main class="wrap">
@@ -841,24 +946,17 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px;color:var(--ink)}
   .board{grid-template-columns:minmax(0,1fr) 228px;gap:8px}.side{gap:5px}.keys{display:none}.shop button{padding:3px 7px}.side h2{display:none}#info{padding:5px 8px}#info p{font-size:12.5px;margin-bottom:3px}.ctl .go{padding:5px 10px;font-size:14px}.btn{padding:4px 9px}
   #menu{padding:6px}#menu .card{padding:8px 12px}.hubnav{left:6px;top:6px;right:6px;gap:4px}#menu p.hubhint{display:none}}
 #full[hidden]{display:none}
-/* Ink, gold leaf and enamel. The horizon is a separate layer so differences
-   in weather and time of day never shift the colours of the playing pieces. */
-
 body{background:linear-gradient(145deg,#142940 0,#0b1425 65%,#102337)}
 .stage{isolation:isolate;border-color:#af905d;background:linear-gradient(#258acc,#eab696 54%,#536eb0)}
-.stage::before{content:"";position:absolute;inset:-2.5%;background:radial-gradient(ellipse at 14% 22%,var(--sun,#ffe9a866),transparent 42%),radial-gradient(ellipse at 88% 78%,var(--dusk,#ff9ac83d),transparent 48%),var(--sky,url("art/dawn.webp")) 50% 46%/cover no-repeat;filter:var(--weather,saturate(1.12));pointer-events:none;animation:skyDrift 70s ease-in-out infinite alternate;will-change:transform}
 @keyframes skyDrift{from{transform:translate(-1.6%,.8%) scale(1.02)}to{transform:translate(1.6%,-.8%) scale(1.06)}}
-@media(prefers-reduced-motion:reduce){.stage::before{animation:none}}
-.stage[data-level="1"],.stage[data-level="4"],.stage[data-level="9"]{--sky:url("art/eclipse.webp")}
-.stage[data-level="2"],.stage[data-level="5"],.stage[data-level="6"],.stage[data-level="8"]{--sky:var(--night)}
-.stage[data-level="1"]{--weather:brightness(1.08) hue-rotate(12deg)}
-.stage[data-level="2"]{--weather:brightness(1.18) saturate(.78)}
-.stage[data-level="3"]{--weather:hue-rotate(23deg) saturate(.95)}
-.stage[data-level="4"]{--weather:saturate(.46) brightness(.79)}
-.stage[data-level="5"]{--weather:hue-rotate(26deg) brightness(.88)}
-.stage[data-level="6"]{--weather:hue-rotate(-31deg) brightness(1.17)}
-.stage[data-level="7"]{--weather:sepia(.54) saturate(1.33)}
-.stage[data-level="8"]{--weather:hue-rotate(52deg)}
+.stage[data-level="1"]{--island-filter:brightness(1.08) hue-rotate(12deg)}
+.stage[data-level="2"]{--island-filter:brightness(1.18) saturate(.78)}
+.stage[data-level="3"]{--island-filter:hue-rotate(23deg) saturate(.95)}
+.stage[data-level="4"]{--island-filter:saturate(.46) brightness(.79)}
+.stage[data-level="5"]{--island-filter:hue-rotate(26deg) brightness(.88)}
+.stage[data-level="6"]{--island-filter:hue-rotate(-31deg) brightness(1.17)}
+.stage[data-level="7"]{--island-filter:sepia(.54) saturate(1.33)}
+.stage[data-level="8"]{--island-filter:hue-rotate(52deg)}
 #labels{box-shadow:inset 0 -42px 92px -32px #0c1a448c,inset 0 0 36px #11275230}
 .top h1{font-weight:900;letter-spacing:-.035em;text-shadow:0 2px #080d18}
 .top h1 span{font-style:italic}
@@ -974,10 +1072,7 @@ body{background:linear-gradient(145deg,#142940 0,#0b1425 65%,#102337)}
 #menu .q .ic{width:40px;height:42px}
 #menu .boons li{border-left:3px solid #e7c382}
 #menu .banners{grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr))}
-.winter .stage::after{content:'';position:absolute;inset:-140px 0 0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,#ffffffcf 0.8px,transparent 1.6px),radial-gradient(circle,#fff9 1.2px,transparent 2.4px);background-size:83px 107px,149px 133px;animation:flurries 16s linear infinite}
 #sea{z-index:1}#labels{z-index:2}
-@keyframes flurries{to{background-position:83px 214px,-149px 266px}}
-@media(prefers-reduced-motion:reduce){.winter .stage::after{animation:none}}
 @media(max-width:1230px){#menu .hubnav .cel{display:none}.hubnav .btn{font-size:13px;padding:4px 8px;min-height:34px}}
 @media(max-width:960px),(max-height:680px){
   #shop .cel{--sz:28px!important}
@@ -1211,7 +1306,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
 </style>
 <div class="board">
   <div class="stage">
-    <div id="skyVeil" aria-hidden="true"></div>
+    <div class="islandSky" aria-hidden="true"></div>
     <canvas id="sea" aria-label="3D battlefield. Click an open tile to build the selected tower. Drag to turn the view."></canvas>
     <canvas id="labels" aria-hidden="true"></canvas>
     <div id="miracles"></div>
@@ -1234,6 +1329,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
         <div class="duelBar"><strong id="duelPlayer"></strong>
           <div class="duelMeter"><i id="duelLife"></i></div><div class="duelThin power"><i id="duelPower"></i></div><span id="duelYou"></span></div>
         <div class="duelMenu">
+          <span id="quickRound" hidden></span>
           <button id="duelPause" data-duel="pause" class="btn">Pause</button>
           <button id="duelSkip" data-duel="skip" class="btn">Skip</button>
         </div>
@@ -1251,6 +1347,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
           <button class="btn go" data-duel="retry" id="duelRetry">Try again</button>
           <button class="btn" data-duel="continue" id="duelContinue">Results</button>
           <button class="btn go" data-duel="pause" id="duelResume">Continue</button>
+          <button class="btn" id="duelSettings" hidden data-time-settings>Settings</button>
           <button class="btn" data-duel="lobby" id="duelLobby">Save &amp; exit</button>
         </div>
       </div>
@@ -1295,6 +1392,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
       <button type="button" class="btn" id="speed">Speed 1×</button>
       <button type="button" class="btn" id="view">Reset view</button>
       <button type="button" class="btn" id="lobby">Lobby</button>
+      <button type="button" class="btn" data-time-settings>Settings</button>
       <button type="button" class="btn" id="music" aria-pressed="true">Music on</button>
       <button type="button" class="btn" id="full" hidden>Full screen</button>
       <label for="auto"><input type="checkbox" id="auto"> Auto-send</label>
@@ -1303,7 +1401,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.38</small>
+<small id="gameVersion" aria-label="Game version">v1.39</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -3074,105 +3172,51 @@ function bossTrick(e,dt){
 }
 // Island strategy. All state lives in the existing profile or a battle checkpoint.
 // No dependencies on the model loader, camera, rig or animation systems.
-// The device clock needs no permission. Weather is opt-in per play session.
-// Exact location is rounded immediately. No coordinates go in storage or saves.
-const LocalSky=(()=>{
-  let position=null,forecast=null,request=0,refreshAt=0,controller=null;
-  let status='Local weather is off.',pending=false;
-  function phase(now,weather){
-    const t=now.getTime()/1000,day=new Date(now);
-    day.setHours(6,0,0,0);
-    const rise=weather?.rise??day.getTime()/1000;
-    day.setHours(18,0,0,0);
-    const set=weather?.set??day.getTime()/1000;
-    if(t<rise-2100||t>set+2100)return 'night';
-    if(t<rise+3300)return 'dawn';
-    return t<set-3300?'day':'dusk';
+// A 12-minute game day. Only elapsed play time advances the sky.
+const IslandClock=(()=>{
+  const key='hallowgate.skyTime',wrap=v=>((v%1440)+1440)%1440;
+  let minute=480,running=true,dirty=false,previous=-1;
+  try{
+    const state=JSON.parse(localStorage.getItem(key));
+    if(Number.isFinite(state?.minute)&&typeof state.running==='boolean'){
+      minute=wrap(state.minute);running=state.running;
+    }
+  }catch{}
+  function storeTime(){
+    try{localStorage.setItem(key,JSON.stringify({minute,running}));dirty=false;}catch{}
   }
-  function condition(code){
-    if(code>=95)return 'storm';
-    if(code>=85||code>=71&&code<=77||code===56||code===57||code===66||code===67)return 'snow';
-    if(code>=51)return 'rain';
-    if(code>=45)return 'fog';
-    if(code>=2)return 'clouds';
-    return 'clear';
+  function setTime(v,cycle){
+    if(!Number.isFinite(v))return;
+    minute=wrap(v);running=!!cycle;dirty=true;previous=-1;
   }
-  function parse(data){
-    const code=data?.current?.weather_code;
-    if(!Number.isInteger(code)||code<0||code>99)throw Error('No weather code');
-    const rise=data.daily?.sunrise?.[0],set=data.daily?.sunset?.[0];
-    return {kind:condition(code),received:Date.now(),...(Number.isFinite(rise)&&set>rise?{rise,set}:{})};
+  function advance(dt){
+    if(!running||!(dt>0))return;
+    minute=wrap(minute+dt*2);dirty=true;
+  }
+  function light(m){
+    const ramp=(a,b)=>{const r=Math.max(0,Math.min(1,(m-a)/(b-a)));return r*r*(3-2*r);};
+    const night=1-ramp(270,365)+ramp(1125,1230);
+    const day=ramp(365,460)-ramp(1010,1125);
+    return {night,day,twilight:Math.max(0,1-night-day)};
   }
   function paint(){
-    if(forecast&&Date.now()-forecast.received>45*60000)forecast=null;
-    const root=document.documentElement,period=phase(new Date(),forecast);
-    root.dataset.light=period;root.dataset.weather=forecast?.kind||'local';
-    const readout=$('skyNow');
-    if(readout)readout.textContent=label();
-  }
-  function label(){
-    const p=phase(new Date(),forecast);
-    return p[0].toUpperCase()+p.slice(1)+(forecast?' · '+forecast.kind:'')+' · '+status;
-  }
-  function panel(){
-    return '<div class="islandBook"><h3>Island skies</h3><article><h4 id="skyNow" aria-live="polite">'+label()+'</h4>'+
-      '<p>The sky follows the clock on this device. Local weather adds rain, snow, fog, cloud cover and storms. It also sets sunrise and sunset for your area. Battle rules stay the same.</p>'+
-      '<p>For this session, allow location to share an approximate area rounded to 0.1° with Open-Meteo. Weather refreshes every 20 minutes. Coordinates stay out of your saved game.</p>'+
-      '<button class="btn go" data-sky="'+(position||pending?'off':'on')+'">'+(position||pending?'Turn local weather off':'Use local weather')+'</button>'+
-      '<p>Weather data by <a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a></p></article></div>';
-  }
-  function sync(){
-    paint();
-    if(G?.menu&&LOB.open&&LOB.book==='sky')renderMenu();
-  }
-  function off(msg='Local weather is off.'){
-    request++;controller?.abort();controller=null;
-    status=msg;position=null;forecast=null;pending=false;sync();
-  }
-  async function refresh(){
-    if(!position||controller)return;
-    const current=request,job=controller=new AbortController();
-    const timer=setTimeout(()=>job.abort(),10000);
-    refreshAt=Date.now()+1200000;
-    try{
-      const url='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({...position,current:'weather_code',daily:'sunrise,sunset',forecast_days:'1',timeformat:'unixtime',timezone:'auto'});
-      const reply=await fetch(url,{signal:job.signal,referrerPolicy:'no-referrer',credentials:'omit'});
-      if(!reply.ok)throw Error('Weather unavailable');
-      const result=parse(await reply.json());
-      if(current!==request)return;
-      forecast=result;status='Updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-    }catch{
-      if(current!==request)return;
-      forecast=null;status='Weather unavailable. Using device time and retrying in 20 minutes.';
-    }finally{
-      clearTimeout(timer);
-      if(current===request){controller=null;pending=false;sync();}
+    const tick=Math.floor(minute*4);if(previous===tick)return;
+    previous=tick;
+    const {day,night,twilight}=light(minute),style=document.documentElement.style;
+    // The upper layer fades against one fully opaque layer at each transition.
+    style.setProperty('--sunset',twilight.toFixed(4));
+    style.setProperty('--moon',night.toFixed(4));
+    if(SUN){
+      SUN.intensity=.98*day+.84*twilight+.58*night;
+      SUN.color.setRGB(1-.44*night, .74-.24*twilight-.08*night, .62+.38*night-.28*twilight);
     }
   }
-  function enable(){
-    if(position||pending)return;
-    const geo=navigator.geolocation;
-    if(!geo)return off('Location unavailable. Using device time.');
-    const token=++request;
-    status='Waiting for location…';pending=true;sync();
-    const denied=()=>{if(token===request)off('Location unavailable. Using device time.');};
-    try{
-      geo.getCurrentPosition(({coords})=>{
-        if(token!==request)return;
-        position={latitude:coords.latitude.toFixed(1),longitude:coords.longitude.toFixed(1)};
-        status='Checking weather…';paint();refresh();
-      },denied,{enableHighAccuracy:false,timeout:12000,maximumAge:1200000});
-    }catch{denied();}
+  function tick(dt){
+    if(document.hidden||$('timeSettings')?.open||G?.duel?.pause||(!G?.menu&&G?.paused))return;
+    advance(dt);paint();
   }
-  function start(){
-    const tick=()=>{
-      if(document.hidden)return;
-      paint();
-      if(position&&Date.now()>=refreshAt)refresh();
-    };
-    paint();setInterval(tick,60000);document.addEventListener('visibilitychange',tick);
-  }
-  return {phase,condition,parse,panel,off,enable,start};
+  return {get minute(){return minute;},get running(){return running;},setTime,advance,light,paint,tick,
+    save:()=>{if(dirty)storeTime();}};
 })();
 
 const Strategy=(()=>{
@@ -3504,7 +3548,6 @@ const Strategy=(()=>{
     if(page==='skills')return skillPanel();
     if(page==='titles')return titlePanel();
     if(page==='pets')return Lodge.panel();
-    if(page==='sky')return LocalSky.panel();
     if(page==='sandbox')return '<div class="islandBook"><h3>Sandbox · '+LEVELS[SAVE.level].name+'</h3>'+
       '<p>Try all '+Object.keys(SAVE.owned).length+' towers you own, including those outside your deck. Choose a swarm, armored enemies, a sprint or any of the three bosses.</p>'+
       '<p>Use unlimited gold. Your campaign stays saved. Leaving discards the sandbox, with no rewards or quest progress.</p>'+
@@ -3521,7 +3564,7 @@ const Strategy=(()=>{
   }
   function routes(){
     const j=journal();
-    return '<div class="routeTabs">'+[['skills','Skills · '+points()],['weekly','Weekly'],['sandbox','Sandbox'],['titles','Titles'],['pets','Pet Lodge'],['sky','Sky']].map(([id,n])=>
+    return '<div class="routeTabs">'+[['skills','Skills · '+points()],['weekly','Weekly'],['sandbox','Sandbox'],['titles','Titles'],['pets','Pet Lodge']].map(([id,n])=>
       '<button type="button" class="btn" data-book="'+id+'">'+n+'</button>').join('')+'</div>'+
       (feats[j.wear]?'<p class="playerBadge">✦ '+feats[j.wear][0]+'</p>':'');
   }
@@ -3532,7 +3575,6 @@ const Strategy=(()=>{
   }
   function menu(ds){
     const page=ds.book;
-    if(ds.sky){if(ds.sky==='on')LocalSky.enable();else LocalSky.off();return true;}
     if(page)LOB.book=page==='back'?'':page;
     else if(ds.care)Lodge.care(ds.id,ds.care);
     else if(ds.learn!=null)train(+ds.learn);
@@ -3735,10 +3777,12 @@ function lastWave(){
 }
 function startDuel(kind){
   if(G.duel||G.over||G.menu||!G.live||G.cfg.sandbox||lesson?.saved)return;
-  const raid=!!G.cfg.raid,opening=kind==='opening',rescue=kind==='rescue';
+  createDuel(kind,!!G.cfg.raid,G.cfg.weekly?.boss||(G.cfg.tower?'warden':LV.final?'fallen':'boss'));
+}
+function createDuel(kind,raid,boss){
+  const opening=kind==='opening',rescue=kind==='rescue';
   const ratio=Math.min(1,Math.max(0,G.lives/G.maxHp)),breach=raid&&ratio===0;
   const strength=raid?1-ratio:ratio;
-  const boss=G.cfg.weekly?.boss||(G.cfg.tower?'warden':LV.final?'fallen':'boss');
   const level=G.cfg.diff==='easy'?-.2:G.cfg.diff==='hard'?.15:G.cfg.diff==='nightmare'?.35:0;
   const hp=opening?100:rescue?80:Math.round(raid?45+90*strength:75+60*strength);
   const armor=raid?Math.round(200*ratio):0;
@@ -3848,6 +3892,7 @@ function duelShot(d,own,from,angle,speed,dmg,poise=1,size=1,heavy=false){
 function duelAction(action){
   const d=G.duel;
   if(!d||G.menu)return;
+  if(d.kind==='quick'&&action==='lobby'&&d.pause){leaveQuick();return;}
   if(d.opening&&action==='skip'&&!d.pause){finishDuel();return;}
   if(action==='pause'&&d.phase!=='end'){
     d.pause=!d.pause;duelInput.x=duelInput.z=0;duelInput.hold=false;saveRun();return;
@@ -3855,6 +3900,11 @@ function duelAction(action){
   if(d.pause)return;
   if(d.phase==='end'){
     if(d.left>0)return;
+    if(d.kind==='quick'){
+      if(action==='retry')startQuickRound(d.won&&d.round<3?d:null);
+      if(action==='continue')leaveQuick();
+      return;
+    }
     if(action==='retry'&&!d.won&&!d.opening&&!d.rescue&&(!d.raid||d.breach)){
       G.duel=null;startDuel(d.kind);
     }else if(action==='continue')finishDuel();
@@ -4160,6 +4210,7 @@ function duelTick(dt){
 function finishDuel(){
   const d=G.duel;
   if(!d)return;
+  if(d.kind==='quick')return leaveQuick();
   G.duel=null;
   if(d.opening){
     if(d.won)G.gold+=d.bonus;
@@ -7981,6 +8032,7 @@ function pathRow(tw,p){const d=paths(tw.t)[p],n=tw.up[p],nx=d.tiers[n],pips='●
   return '<button type="button" class="pc'+(open&&G.gold>=c?' can':'')+'"'+(open?' data-act="up'+p+'"':'')+(open&&G.gold>=c?'':' disabled')+' title="'+nx[0]+': '+nx[2]+(k?' (key '+k+')':'')+'"><b>'+d.name+'</b><span class="pips">'+pips+'</span><em>'+(open?c+'g':'closed')+'</em><small>'+(nx[0].indexOf(d.name+' ')===0?'Tier '+nx[0].slice(d.name.length+1):nx[0])+': '+tx(nx[2],G.cfg.side)+'</small></button>';}
 let hudRaid=null;
 function ui(){
+  if(G.cfg.quick)return;
   battleControls();Strategy.hud();
   const siege=!!G.cfg.raid;
   if(hudRaid!==siege){
@@ -8027,7 +8079,7 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
   if(LOB.tab==='play'){
     b='<div class="seg modes"><button type="button" class="btn" data-mode="d" aria-pressed="'+!CFG.raid+'">Defend the Spire</button><button type="button" class="btn" data-mode="r" aria-pressed="'+!!CFG.raid+'">Raid the Spire</button></div>'+
       (CFG.raid?'':Strategy.routes())+
-      '<button type="button" class="btn" style="margin:7px 0 10px" data-menu="practice">Replay tutorial</button>'+
+      '<div class="seg" style="margin:8px 0 10px"><button type="button" class="btn go" data-menu="quick">Quick Duel</button><button type="button" class="btn" data-menu="practice">Replay tutorial</button></div>'+
       (CFG.raid?raidPanel():live?'<h3>Your battle</h3><div class="resume"><div><b>Level '+(LV.n+1)+' · '+LV.name+' · wave '+G.wave+' of '+LV.waves+(G.active?', under way':'')+'</b><p>'+DIFF[G.cfg.diff].name+' · '+heroOf(G.cfg.hero,G.cfg.side).name+' · '+G.gold+' gold · '+G.towers.length+' towers</p>'+
         '<p class="meter"><span>Waves</span>'+bar(G.wave/LV.waves,'#c9a0ff')+'<em>'+(G.cfg.tower?'F'+Math.min(5,Math.floor((Math.max(1,G.wave)-1)/3)+1)+' · '+G.wave+' / 15':G.wave+' / '+LV.waves)+'</em></p><p class="meter"><span>Spire</span>'+bar(G.lives/G.maxHp,G.lives>G.maxHp*.3?'#f5c451':'#ff5544')+'<em>'+Math.ceil(G.lives)+' / '+G.maxHp+'</em></p></div>'+
         '<div class="stack"><button type="button" class="btn go big" data-menu="resume">Continue</button><button type="button" class="btn" data-menu="save">'+(LOB.saved?'Saved ✓':'Save')+'</button></div></div><p>Your battle is paused while you are here. Progress saves every few seconds during combat and after each wave.</p>':'')+
@@ -8072,9 +8124,9 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
       '<h3 class="qh">Quests <span>new daily quests in '+left(mid)+' · weekly in '+left(mon)+'</span></h3><ul class="quests">'+SAVE.q.daily.map((q,i)=>qcard(q,i,'daily')).join('')+SAVE.q.weekly.map((q,i)=>qcard(q,i,'weekly')).join('')+'</ul>'+
       '<details class="miles"><summary>Milestones · '+done+' of '+(TASKS.length-1)+' done</summary><ul class="tasks">'+TASKS.map(t=>[t,t[0]==='rep'?0:SAVE.done[t[0]]?1:0]).sort((x,y)=>x[1]-y[1]).map(([t,dn])=>{const v=Math.min(t[3],Math.max(0,t[4]()));return '<li'+(dn?' class="done"':'')+' style="--p:'+(dn?100:Math.round(v/t[3]*100))+'%"><span>'+t[1]+'</span><em>'+(dn?'done':v.toLocaleString()+' / '+t[3].toLocaleString())+'</em><b>'+(dn?'✓':'+'+t[2])+'</b></li>';}).join('')+'</ul></details>';}
   if(LOB.tab==='play'&&!CFG.raid)b=Strategy.gate(b);
-  const card='<div class="card"><div class="lobhead">'+portrait(SAVE.hero,factionOf(SAVE),52)+'<div><h2>'+(STN.find(q=>q.id===LOB.tab)||{name:LOB.tab==='codex'?'The Library':'The Sanctum'}).name+'</h2><p>'+hero.name+' '+hero.title+' · best wave '+Math.max(best,stv('best'))+'</p></div><ul class="chips"><li>'+SEA.name+'</li><li class="mus"><button type="button" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button></li><li><b>'+SAVE.coins+'</b> coins</li><li><b>'+own+'</b> / '+TKEYS.length+' towers</li><li><b>'+done+'</b> / '+(TASKS.length-1)+' tasks</li><li class="mus"><button type="button" data-menu="close">Close ✕</button></li></ul></div><div class="tabs">'+
+  const card='<div class="card"><div class="lobhead">'+portrait(SAVE.hero,factionOf(SAVE),52)+'<div><h2>'+(STN.find(q=>q.id===LOB.tab)||{name:LOB.tab==='codex'?'The Library':'The Sanctum'}).name+'</h2><p>'+hero.name+' '+hero.title+' · best wave '+Math.max(best,stv('best'))+'</p></div><ul class="chips"><li>'+SEA.name+'</li><li class="mus"><button type="button" data-time-settings>Settings</button></li><li class="mus"><button type="button" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button></li><li><b>'+SAVE.coins+'</b> coins</li><li><b>'+own+'</b> / '+TKEYS.length+' towers</li><li><b>'+done+'</b> / '+(TASKS.length-1)+' tasks</li><li class="mus"><button type="button" data-menu="close">Close ✕</button></li></ul></div><div class="tabs">'+
     [['play','Play'],['hero','Character'],['towers','Towers'],['summon','Summon'],['tasks','Tasks'],['tower','Tower'],['boons','Boons'],['codex','Codex']].map(([k,n])=>'<button type="button" class="tab" data-tab="'+k+'" aria-pressed="'+(k===LOB.tab)+'">'+n+(k==='tasks'?qDot():'')+'</button>').join('')+'</div><div class="lobbody">'+b+'</div></div>';
-  const nav='<button type="button" data-go="hero" class="hero-tag" title="Open the Mirror">'+portrait(SAVE.hero,factionOf(SAVE),106)+'<span><b>'+hero.name+'</b><em>'+hero.title+'</em></span></button><div class="hubnav">'+STN.map(s=>'<button type="button" class="btn'+(HUB.near===s?' go':'')+'" data-go="'+s.id+'">'+icon(['sanctum',STN.indexOf(s)],30)+s.name+(s.id==='tasks'?qDot():'')+'</button>').join('')+(live?'<button type="button" class="btn go" data-menu="resume">Resume defense</button>':'')+'<button type="button" class="btn" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button>'+(fsCan()?'<button type="button" class="btn" data-menu="full">'+(fsOn()?'Exit full screen':'Full screen')+'</button>':'')+'</div>'+
+  const nav='<button type="button" data-go="hero" class="hero-tag" title="Open the Mirror">'+portrait(SAVE.hero,factionOf(SAVE),106)+'<span><b>'+hero.name+'</b><em>'+hero.title+'</em></span></button><div class="hubnav">'+STN.map(s=>'<button type="button" class="btn'+(HUB.near===s?' go':'')+'" data-go="'+s.id+'">'+icon(['sanctum',STN.indexOf(s)],30)+s.name+(s.id==='tasks'?qDot():'')+'</button>').join('')+(live?'<button type="button" class="btn go" data-menu="resume">Resume defense</button>':'')+'<button type="button" class="btn" data-time-settings>Settings</button><button type="button" class="btn" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button>'+(fsCan()?'<button type="button" class="btn" data-menu="full">'+(fsOn()?'Exit full screen':'Full screen')+'</button>':'')+'</div>'+
     '<p class="hubhint"><span class="touch-hint">Tap a station to visit it. Start at the Gate.</span><span class="key-hint">Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys, drag anywhere to steer, or click the ground. Walk up to a station and press <kbd>E</kbd>'+(live?'':'. Start at the Gate')+'.</span></p>';
   $('menu').classList.toggle('wishing',LOB.open&&LOB.tab==='summon');
   $('menu').innerHTML=(LOB.open&&LOB.tab==='play'&&CFG.raid?card:tx((LOB.open?card:nav).replace(/(data-(?:side|id)=")devil"/g,'$1__dark__"'),SAVE.side).replace(/__dark__/g,'devil'));$('menu').classList.toggle('open',!!LOB.open);$('menu').classList.toggle('play',!!LOB.open&&LOB.tab==='play');buildHub();hubHero();setShow();
@@ -8160,6 +8212,69 @@ function loadSession(mode,data){
   G.live=true;G.menu=true;
   return prev&&prev.data===data?prev.view:{...VIEW};
 }
+// Practice borrows the arena without replacing a campaign or event checkpoint.
+let practiceReturn=null;
+const quickBosses=['boss','warden','fallen'];
+function startQuick(pick){
+  if(!G.menu||practiceReturn||lesson||!orderOfSides.includes(pick.side)||
+     !Object.hasOwn(HEROES,pick.hero)||!Object.hasOwn(DIFF,pick.diff)||!quickBosses.includes(pick.boss))return;
+  practiceReturn={game:G,seq:uid,nodes:dyn.children.slice(),camera:{...view}};
+  const cfg={...newCfg(),quick:{...pick},sandbox:true,level:LV.n,diff:pick.diff,
+    side:BANDS[pick.side]?.kit||pick.side,faction:BANDS[pick.side]?pick.side:null,
+    hero:pick.hero,heroLv:Hero.level(pick.hero),perk:'none',boon:{},pet:SAVE.pet||'owl',deck:[],stars:{}};
+  fresh({cfg,towers:[],auto:false,speed:1});
+  HUB.keys={};HUB.tx=HUB.joy=null;
+  $('menu').hidden=true;document.body.classList.remove('lobby');
+  setShow();startQuickRound();
+}
+function clearQuickInput(){
+  duelInput.x=duelInput.z=0;duelInput.hold=false;
+  if(!scene)return;
+  duelPad.keys={};duelPad.hold=null;duelStick(null);
+}
+function startQuickRound(prev){
+  const p=G.cfg.quick,round=prev?prev.round+1:1;
+  const roster=Object.keys(HEROES),hero=roster[(roster.indexOf(p.hero)+(p.asBoss?round-1:0))%roster.length];
+  const boss=quickBosses[(quickBosses.indexOf(p.boss)+(p.asBoss?0:round-1))%quickBosses.length];
+  if(scene)leaveArena();
+  clearQuickInput();
+  if(hero!==G.cfg.hero){
+    G.cfg.hero=hero;
+    if(scene)setHero(hero);
+  }
+  createDuel('quick',p.asBoss,boss);
+  const d=G.duel;
+  d.round=round;
+  d.hp=prev?Math.min(135,prev.hp+20):135;
+  d.startHP=135;
+  d.foe=d.max=Math.round([290,445,590][round-1]*(1+d.level));
+  d.it.turn=round-1;
+  if(prev)d.charge=prev.charge;
+  d.seriesTime=(prev?.seriesTime||0)+(prev?.clock||0);
+  d.seriesCounters=(prev?.seriesCounters||0)+(prev?.countered||0);
+  d.seriesBreaks=(prev?.seriesBreaks||0)+(prev?.broken||0);
+}
+function leaveQuick(){
+  if(!practiceReturn)return;
+  const {game,seq,nodes,camera}=practiceReturn;
+  if(scene)leaveArena();
+  clearQuickInput();
+  const change=SIDE!==game.cfg.side||DEFENDER!==factionOf(game.cfg);
+  G=game;uid=seq;practiceReturn=null;SIDE=G.cfg.side;DEFENDER=factionOf(G.cfg);
+  while(dyn.children.length)dyn.remove(dyn.children[0]);
+  for(const node of nodes)dyn.add(node);
+  Object.assign(view,camera);
+  if(!scene)return;
+  if(change){buildSpire();buildIsland();}
+  setHero(G.cfg.hero);
+  const captain=heroOf(G.cfg.hero,SIDE,true);
+  $('captain').innerHTML=portrait(G.cfg.hero,DEFENDER,90)+'<div><b>'+captain.name+'</b><em>'+captain.title+'</em></div>';
+  $('auto').checked=G.auto;infoKey=shopKey=mirKey='';
+  document.body.dataset.side=SAVE.side;document.body.classList.add('lobby');
+  $('menu').hidden=false;setShow();shiftView();fit();ui();
+  showQuickSetup();
+}
+
 function startEvent(mode){
   const tower=mode==='tower',progress=eventProgress(mode);
   suspendRun();
@@ -8187,6 +8302,7 @@ function closeLobby(){if(!G.cfg.raid)switchMode(false);document.body.dataset.sid
   G.menu=false;LOB.open=false;setShow();$('menu').hidden=true;document.body.classList.remove('lobby');if(LOB.view)Object.assign(view,LOB.view);shiftView();placeCam();}
 function newGame(){if(CFG.raid){enterRaid(false);return;}fresh({cfg:Strategy.prepare(newCfg()),speed:G.speed,auto:G.auto});G.live=true;G.menu=true;saveRun();LOB.view=Object.assign({},VIEW);closeLobby();startDuel('opening');}
 $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset,arm=LOB.arm;let sel='';LOB.arm=LOB.saved=false;LOB.msg='';
+  if(ds.menu==='quick'){showQuickSetup();return;}
   if(ds.menu==='lodge'){switchMode(false);LOB.book='pets';openStation('play');return;}
   if(Strategy.menu(ds))return;
   if(ds.menu==='practice'){startLesson();return;}
@@ -8306,7 +8422,7 @@ $('speed').addEventListener('click',()=>{G.speed=G.speed%3+1;});
 $('view').addEventListener('click',resetView);
 $('auto').addEventListener('change',ev=>{G.auto=ev.target.checked;G.autoT=.5;});
 document.addEventListener('keydown',ev=>{if(ev.metaKey||ev.ctrlKey||ev.altKey||!G||ev.target.tagName==='SELECT')return;const key=ev.key.toLowerCase();
-  if($('arrival')||lesson)return;
+  if($('arrival')||$('quickSetup')?.open||$('timeSettings')?.open||lesson)return;
   if(G.duel&&!G.menu&&key!=='m'){
     if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)){ev.preventDefault();duelPad.keys[key]=true;duelSteer();return;}
     const a={j:'strike',' ':'strike',u:'heavy',k:'dodge',l:'special',p:'pause',escape:'pause'}[key]||
@@ -8875,9 +8991,26 @@ function leaveArena(){
 function duelHUD(a){
   const {d,you,foe}=a,m=d.me,o=d.it,end=d.phase==='end',ready=d.phase==='ready',opening=d.opening,fighting=d.phase==='fight';
   const player=duelKit(d),prize='+'+d.bonus+(d.raid?' supply':' gold');
-  const allowRetry=!opening&&!d.won&&!d.rescue&&(!d.raid||d.breach);
+  const quick=d.kind==='quick',next=quick&&d.won&&d.round<3;
+  const round=$('quickRound');
+  round.hidden=!quick;
+  if(quick)setText(round,'Round '+d.round+' / 3');
+  const allowRetry=quick||!opening&&!d.won&&!d.rescue&&(!d.raid||d.breach);
   let title='',hint='';
-  if(d.pause){title='Paused';hint='Move with the stick or arrow keys. Hold Strike to combo. Red ground is about to be hit!';}
+  if(quick&&d.pause){
+    title='Series paused';
+    hint='Move with the stick or WASD. Hold Strike to combo. Heavy breaks shields.<br>Leaving ends this series.';
+  }else if(quick&&end){
+    title=d.won?(next?'Round '+d.round+' won!':'Series won!'):'Defeated in round '+d.round;
+    hint=next?'Next round · '+Math.ceil(Math.min(135,d.hp+20))+' HP · '+Math.floor(d.charge*10)/10+' / 5 power':
+      'Fight time '+(d.seriesTime+d.clock).toFixed(1)+'s · Counters '+(d.seriesCounters+d.countered)+' · Stuns '+(d.seriesBreaks+d.broken);
+  }else if(quick&&(ready||d.phase==='entry')){
+    title=you+' vs '+foe;
+    hint=ready?['Use WASD or drag on the left to move. Hold Strike for a combo. Dodge out of danger.',
+      'Use '+duelStyles[duelStyle(d)].heavy+' to break shields or interrupt a special.',
+      'Dodge just before impact, then strike for a counter. Use '+player.name+' at full power.'][d.round-1]:
+      DIFF[G.cfg.diff].name+' · '+houses[d.side].fort;
+  }else if(d.pause){title='Paused';hint='Move with the stick or arrow keys. Hold Strike to combo. Red ground is about to be hit!';}
   else if(end){
     if(opening){title=d.won?'Champion beaten  ·  '+prize:'The battle begins';hint=(d.edge?'+2 duel power · ':'')+(d.raid?'Choose a gate and send a squad.':'Build a tower and send the first wave.');}
     else{
@@ -8922,11 +9055,13 @@ function duelHUD(a){
   setText(art.firstElementChild,player.name);art.title=duelEffects[player.effect];
   $('duelPause').hidden=d.pause||end;
   $('duelSkip').hidden=!opening||d.pause||end;
-  $('duelResume').hidden=$('duelLobby').hidden=!d.pause;
+  $('duelSettings').hidden=$('duelResume').hidden=$('duelLobby').hidden=!d.pause;
   $('duelBegin').hidden=!ready||d.pause;
   $('duelRetry').hidden=!end||!allowRetry||d.left>0;
   $('duelContinue').hidden=!end||opening||d.left>0;
-  setText($('duelContinue'),d.won?(d.rescue?'Resume wave':'Claim victory'):(allowRetry?'Accept defeat':'Results'));
+  setText($('duelLobby'),quick?'Leave series':'Save & exit');
+  setText($('duelRetry'),quick?(next?'Next round':'Play again'):'Try again');
+  setText($('duelContinue'),quick?'Fighters':d.won?(d.rescue?'Resume wave':'Claim victory'):(allowRetry?'Accept defeat':'Results'));
 }
 function drawArena(dt){
   const d=G.duel;
@@ -9111,7 +9246,7 @@ $('duel').addEventListener('click',e=>{
   const btn=e.target.closest('button[data-duel]');
   if(!btn||btn.disabled||!G.duel)return;
   const a=btn.dataset.duel;
-  if(a==='lobby'){saveRun();openLobby('play');return;}
+  if(a==='lobby'&&G.duel.kind!=='quick'){saveRun();openLobby('play');return;}
   // Keyboard and screen-reader activation has no pointer event before it.
   if(['strike','heavy','dodge','special'].includes(a)&&e.detail)return;
   duelAction(a);
@@ -9129,8 +9264,9 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 function frame(ts){if(window.__stop)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  IslandClock.tick(Math.min(.25,Math.max(0,(ts-(frame.clockAt??ts))/1000)));frame.clockAt=ts;
   if(G.duel&&!G.menu){if(!document.hidden&&arena?.d===G.duel)duelTick(dt);}
-  else if(!movie&&!G.paused&&!G.over&&!G.menu&&!lesson?.hold)
+  else if(!movie&&!G.paused&&!G.over&&!G.menu&&!lesson?.hold&&!$('timeSettings'))
     for(let i=0;i<G.speed&&!G.duel&&!movie&&!G.over&&!G.paused;i++)step(dt);
   if(arena&&(!G.duel||G.menu||G.duel!==arena.d))leaveArena();
   MU.want=scoreMode();
@@ -9300,6 +9436,120 @@ document.addEventListener('keydown',e=>{
   }
 },true);
 
+// The Gate keeps the player's regular side, hero, difficulty and unlocks.
+let practicePick=null;
+function showQuickSetup(){
+  if(!G.menu||lesson||$('quickSetup'))return;
+  const p=practicePick??={side:CFG.raid?plan.side||factionOf(SAVE):factionOf(SAVE),
+    hero:SAVE.hero,boss:'boss',asBoss:!!CFG.raid,diff:CFG.diff||'normal'};
+  const sheet=document.createElement('dialog');
+  sheet.id='quickSetup';sheet.setAttribute('aria-labelledby','quickHeading');
+  const card=(role,label)=>'<div class="qCard '+role+'">'+
+    '<button type="button" class="qPick" data-role="'+role+'"><span class="qLabel">'+label+'</span>'+
+    '<span class="qPortrait"></span><strong></strong><small></small></button>'+
+    [-1,1].map(n=>'<button type="button" class="qArrow" data-for="'+role+'" data-step="'+n+'" aria-label="'+
+      (n<0?'Previous ':'Next ')+label+'">'+(n<0?'‹':'›')+'</button>').join('')+'</div>';
+  sheet.innerHTML='<div class="qPage"><header><div></div><div class="qTools"><button type="button" data-time-settings>Settings</button><button type="button" id="quickBack">Back to Gate</button></div></header>'+
+    '<div class="qTitle"><h2 id="quickHeading">Quick Duel</h2><p>Three rounds · Choose who you play</p></div>'+
+    '<div class="qSides" role="group" aria-label="Side">'+orderOfSides.map(k=>
+      '<button type="button" data-side="'+k+'">'+FACTIONS[k].name+'</button>').join('')+'</div>'+
+    '<div class="qCards">'+card('hero','Hero')+'<em aria-hidden="true">VS</em>'+card('boss','Boss')+'</div>'+
+    '<div class="qOptions"><p id="quickAbility" aria-live="polite"></p>'+
+      '<div class="qDiff" role="group" aria-label="Difficulty">'+Object.keys(DIFF).map(k=>
+        '<button type="button" data-difficulty="'+k+'">'+DIFF[k].name+'</button>').join('')+'</div>'+
+      '<button id="quickStart" type="button">Start series</button>'+
+      '<p class="qFine">Recover up to 20 HP between rounds. Your island stays paused.</p></div></div>';
+  sheet.querySelector('header div').append(document.querySelector('.logotype').cloneNode(true));
+  function draw(){
+    const side=p.side,kit=duelistKits[side],set=BANDS[side]?BANDS:SIDES;
+    const hero=heroOf(p.hero,BANDS[side]?.kit||side,true).name;
+    const name=ename(p.boss,side),boss=name.charAt(0).toUpperCase()+name.slice(1);
+    const column=Object.keys(HEROES).indexOf(p.hero),row=Object.keys(set).indexOf(side);
+    sheet.querySelector('.hero .qPortrait').style.cssText='background-image:var(--'+(BANDS[side]?'bands':'champions')+
+      ');background-position:'+column*100/3+'% '+row*100/3+'%';
+    sheet.querySelector('.boss .qPortrait').innerHTML=icon(foeFrame(p.boss,side),168);
+    for(const b of sheet.querySelectorAll('[data-role]')){
+      const foe=b.dataset.role==='boss',selected=foe===p.asBoss;
+      b.querySelector('strong').textContent=foe?boss:hero;
+      b.querySelector('small').textContent=kit[Number(foe)];
+      b.querySelector('.qLabel').textContent=(selected?'✓ You · ':'')+(foe?'Boss':'Hero');
+      b.setAttribute('aria-pressed',String(selected));
+    }
+    for(const b of sheet.querySelectorAll('[data-side],[data-difficulty]'))
+      b.setAttribute('aria-pressed',String(b.dataset.side===side||b.dataset.difficulty===p.diff));
+    const move=duelKit({side,raid:p.asBoss});
+    sheet.querySelector('#quickAbility').textContent=move.name+' · '+duelEffects[move.effect];
+  }
+  function close(){
+    sheet.close();sheet.remove();
+    $('menu').querySelector('[data-menu="quick"]')?.focus({preventScroll:true});
+  }
+  sheet.oncancel=e=>{e.preventDefault();close();};
+  sheet.onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.id==='quickBack'){close();return;}
+    if(b.id==='quickStart'){close();startQuick(p);return;}
+    const a=b.dataset;
+    if(a.side)p.side=a.side;
+    if(a.difficulty)p.diff=a.difficulty;
+    if(a.role)p.asBoss=a.role==='boss';
+    if(a.step){
+      const list=a.for==='boss'?quickBosses:Object.keys(HEROES);
+      p[a.for]=list[(list.indexOf(p[a.for])+Number(a.step)+list.length)%list.length];
+    }
+    draw();
+  };
+  draw();document.body.append(sheet);sheet.showModal();
+  sheet.querySelector('[data-role][aria-pressed=true]').focus({preventScroll:true});
+}
+
+function openTimeSettings(){
+  if($('timeSettings'))return;
+  const dialog=document.createElement('dialog'),start=IslandClock.minute,cycle=IslandClock.running;
+  dialog.id='timeSettings';dialog.setAttribute('aria-labelledby','timeTitle');
+  dialog.innerHTML='<header><h2 id="timeTitle">Settings</h2><button class="btn" data-cancel>Cancel</button></header>'+
+    '<div class="timeArt"><b></b></div>'+
+    '<label class="timeLine">Island time <input type="time" required step="60"></label>'+
+    '<input type="range" min="0" max="1439" step="1" aria-label="Time of day">'+
+    '<div class="timeStops">'+['Dawn','Noon','Dusk','Night'].map((s,i)=>'<button class="btn" data-time="'+[360,720,1110,1320][i]+'">'+s+'</button>').join('')+'</div>'+
+    '<label class="timeLine"><input type="checkbox"> Cycle through day and night</label>'+
+    '<p>One full day takes 12 minutes of play. Turn the cycle off to keep the time you choose.</p>'+
+    '<button class="btn go" data-save>Save settings</button>';
+  const time=dialog.querySelector('[type=time]'),slider=dialog.querySelector('[type=range]'),
+    check=dialog.querySelector('[type=checkbox]'),label=dialog.querySelector('.timeArt b');
+  check.checked=cycle;
+  function refresh(v,typed=false){
+    const m=Math.floor(v),hours=Math.floor(m/60),minutes=String(m%60).padStart(2,'0');
+    if(!typed)time.value=String(hours).padStart(2,'0')+':'+minutes;
+    slider.value=m;
+    label.textContent=(hours%12||12)+':'+minutes+(hours>=12?' PM':' AM');
+    slider.setAttribute('aria-valuetext',label.textContent);
+    IslandClock.setTime(v,check.checked);IslandClock.paint();
+    for(const b of dialog.querySelectorAll('[data-time]'))b.setAttribute('aria-pressed',String(+b.dataset.time===m));
+  }
+  function done(save){
+    if(save){
+      if(!time.reportValidity())return;
+      IslandClock.setTime(+slider.value,check.checked);IslandClock.save();
+    }else IslandClock.setTime(start,cycle);
+    IslandClock.paint();dialog.close();dialog.remove();
+  }
+  time.oninput=()=>{if(time.value)refresh(time.valueAsNumber/60000,true);};
+  slider.oninput=()=>refresh(+slider.value);
+  dialog.onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-time'))refresh(+b.dataset.time);
+    else done(b.hasAttribute('data-save'));
+  };
+  dialog.oncancel=e=>{e.preventDefault();done(false);};
+  HUB.keys={};HUB.tx=HUB.joy=null;
+  document.body.append(dialog);refresh(start);dialog.showModal();
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-time-settings]')){e.preventDefault();e.stopPropagation();openTimeSettings();}
+},true);
+window.addEventListener('pagehide',()=>{if(!$('timeSettings'))IslandClock.save();});
+
 function chooseChampion(){
   let chosen=SAVE.hero,side=SAVE.side,faction=factionOf(SAVE);
   const sheet=document.createElement('section');
@@ -9357,7 +9607,10 @@ function start(saved){
       try{localStorage.setItem('hallowgate.'+eventKey(run.cfg),JSON.stringify(run));localStorage.removeItem('hallowgate.run');}catch(e){}
       run=null;
     }
-    if(run&&run.towers&&run.cfg){fresh(run);G.live=true;}else fresh({cfg:newCfg()});fit();openLobby();chooseChampion();}
+    if(run&&run.towers&&run.cfg){fresh(run);G.live=true;}else fresh({cfg:newCfg()});fit();
+    if(new URLSearchParams(location.search).has('duel')){openLobby('play');showQuickSetup();}
+    else{openLobby();chooseChampion();}
+  }
   if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);
   window.__dp=t=>devilProto(t);window.__walk=(side,types,cam)=>{SIDE=side;window.__stop=1;const sc=new THREE.Scene();sc.background=new THREE.Color(0x4a4360);sc.add(new THREE.HemisphereLight(0xe6deff,0x2a1838,.9));const s=new THREE.DirectionalLight(0xe8e0ff,.72);s.position.set(-420,680,360);sc.add(s);
     const gap=cam.gap||40;types.forEach((t,r)=>{[-1,-.5,0,.5,1].forEach((f,i)=>{const e={type:t,size:E[t].size,max:0,at:false,stun:0,d:0};const m=devilMesh(e),u=m.userData;window.__pose(u,e,f);m.position.set((i-2)*gap,0,r*gap*1.2);m.rotation.y=cam.ry||0;sc.add(m);});});
@@ -9368,13 +9621,11 @@ window.__pose=(u,e,f)=>{const ph=f*Math.PI,sw=Math.sin(ph)*.6;if(u.legL){u.legL.
     const c=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,1,5000),d=cam&&cam.d||420;c.position.set(0,d*.45,d);c.lookAt(0,cam&&cam.y||18,gap*.5);Rn.setSize(innerWidth,innerHeight);document.body.appendChild(Rn.domElement);Rn.domElement.style.cssText="position:fixed;left:0;top:0;z-index:9999";Rn.render(sc,c);return n;};
 window.__hg={get calls(){return Rn.info.render.calls},E,raidBuy,keeper,get CFG(){return CFG},RUNIT,SEASON,summon,BANNERS,HUB,openStation,closeCard,hubTick,MU,muBoot,muSched,SAVE,newGame,openLobby,closeLobby,get G(){return G;},sendWave,step,build,select:t=>{G.sel=t;},upgrade};
   requestAnimationFrame(frame);}
-LocalSky.start();
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>G&&G.live&&!G.over&&!G.menu?runData():{});
 const painted=loadPaint();
 const launchGame=data=>painted.then(()=>start(data)).catch(err=>{console.error(err);showPreview();});
 setTimeout(()=>{if(!cover.hidden)note.textContent='If loading stalls, open this page in Safari or Chrome and retry.';},15000);
-if(SEASON==='winter')document.body.classList.add('winter');
 if(hot&&hot.ready)hot.ready(launchGame);
 else launchGame((hot&&hot.data)||{});
 })();
