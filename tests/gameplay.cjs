@@ -375,17 +375,6 @@ for(const k of Object.keys(PETS)){
 }
 console.log('Passed six pet abilities, adoption, bond, daily treats, snapshot, sandbox defeat and recovery');
 
-reset();
-for(const [hour,phase] of [[1,'night'],[6,'dawn'],[12,'day'],[18,'dusk'],[20,'night']]){
-  assert.equal(LocalSky.phase(new Date(2026,5,15,hour)),phase);
-}
-for(const [code,kind] of [[0,'clear'],[3,'clouds'],[45,'fog'],[61,'rain'],[75,'snow'],[82,'rain'],[86,'snow'],[95,'storm']]){
-  assert.equal(LocalSky.parse({current:{weather_code:code}}).kind,kind);
-}
-assert.throws(()=>LocalSky.parse({current:{}}));
-const sunset=LocalSky.parse({current:{weather_code:3},daily:{sunrise:[20000],sunset:[45000]}});
-assert.equal(LocalSky.phase(new Date(45000000),sunset),'dusk');
-console.log('Passed day, night, sunrise, sunset and weather codes');
 // v1.33. A first-time player can unlock the whole roster on the first island.
 // Use the available starting gold and starter deck, without injecting wins.
 reset();
@@ -665,37 +654,71 @@ console.log('Passed 24 boss tricks');
 }
 console.log('Passed endless rewards');
 if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
+{
+  // Run a full series with the shipped combat bot and no direct enemy damage.
+  const selection={side:'angel',hero:'seraphine',asBoss:false,diff:'normal',boss:'boss'};
+  const variants=new Set();
+  for(const side of path)for(const asBoss of [false,true]){
+    clash('angel');sendWave();step(.05);G.menu=true;saveRun();
+    const held=G,profile=JSON.stringify(SAVE),stored=JSON.stringify([...memory]);
+    startQuick({...selection,side,asBoss});
+    assert.equal(DEFENDER,side);assert.ok(!Strategy.campaign(G.cfg));
+    const rivals=new Set();
+    for(let r=1;r<=3;r++){
+      const d=G.duel;
+      assert.equal(d.round,r);assert.equal(d.raid,asBoss);assert.equal(d.kind,'quick');
+      assert.ok(d.pal&&d.rival);variants.add(d.side+'/'+duelKit(d).name);
+      rivals.add(asBoss?G.cfg.hero:d.boss);
+      attackDuel();
+      for(let i=0;i<14400&&d.phase==='fight';i++){duelBot(d);step(1/60);}
+      assert.ok(d.won,side+' '+asBoss+' round '+r+' enemy '+d.foe);
+      duelAction('retry');assert.equal(G.duel,d);
+      step(1.2);
+      if(r<3){
+        duelAction('retry');assert.equal(G.duel.hp,Math.min(d.hp+20,135));assert.equal(G.duel.charge,d.charge);
+        assert.equal(G.duel.seriesCounters,d.seriesCounters+d.countered);
+      }else duelAction('continue');
+    }
+    assert.equal(rivals.size,3);assert.equal(G,held);assert.ok(G.menu&&G.active);
+    assert.equal(JSON.stringify(SAVE),profile);assert.equal(JSON.stringify([...memory]),stored);
+  }
+  assert.equal(variants.size,16);
+  console.log('Passed all 48 real-time practice rounds, changing opponents and carrying health and power');
+  for(const mode of ['run','raid','tower','daily','weekly','duel']){
+    clash('outlaw',mode==='raid',1,mode==='tower'?{tower:true}:mode==='daily'?{daily:'glass'}:mode==='weekly'?{weekly:{date:weekKey()}}:{});
+    if(mode==='duel'){lastFight();attackDuel();duelAction('pause');}
+    else if(mode==='raid')raidBuy('imp');else sendWave();
+    step(.05);G.menu=true;saveRun();
+    const prev=G,profile=JSON.stringify(SAVE),db=JSON.stringify([...memory]),duel=G.duel;
+    startQuick({...selection,side:'starfarer',hero:'mira',boss:'fallen',diff:'hard'});
+    attackDuel();duelAction('pause');const age=G.duel.age;step(1);assert.equal(G.duel.age,age);
+    duelAction('pause');duelHurt(G.duel,9999);step(1.2);duelAction('retry');
+    assert.equal(G.duel.hp,135);assert.equal(G.duel.round,1);assert.equal(G.duel.charge,0);
+    assert.equal(G.duel.boss,'fallen');assert.equal(duelStyle(G.duel),'magic');
+    duelAction('pause');duelAction('lobby');assert.equal(G,prev);
+    assert.equal(G.duel,duel);assert.ok(G.menu);
+    assert.equal(JSON.stringify(SAVE),profile);assert.equal(JSON.stringify([...memory]),db);
+    assert.equal(duelInput.hold,false);
+  }
+  console.log('Passed practice defeat, restart, pause and isolation of defense, raid, Tower, daily, weekly and final duel');
+}
+{
+  const clock=IslandClock;
+  clock.setTime(1439,true);clock.advance(.5);
+  assert.equal(clock.minute,0);
+  clock.advance(180);assert.equal(clock.minute,360);
+  clock.advance(720);assert.equal(clock.minute,360);
+  for(const [m,phase] of [[0,'night'],[360,'twilight'],[720,'day'],[1110,'twilight'],[1330,'night']])
+    assert.ok(clock.light(m)[phase]>.9);
+  for(let m=0;m<1440;m++){
+    const l=clock.light(m);
+    assert.ok(Math.abs(l.night+l.day+l.twilight-1)<1e-6);
+  }
+  clock.setTime(1110,false);clock.advance(720);assert.equal(clock.minute,1110);
+  clock.save();assert.deepEqual(JSON.parse(localStorage.getItem('hallowgate.skyTime')),{minute:1110,running:false});
+  console.log('Passed game day cycle, midnight wrap, fixed time and independent preference storage');
+}
+
 
 `;
 new Function("document","localStorage","memory","console","assert",setup+rules+common+tests)(document,localStorage,memory,console,require('node:assert/strict'));
-
-// Exercise the opt-in flow with a synthetic position and an isolated forecast.
-// No geolocation or network calls are made by the tests.
-async function skyTest(){
-  const assert=require('node:assert/strict'),document={documentElement:{dataset:{}},addEventListener(){}};
-  const city={coords:{latitude:12.34567,longitude:-45.6789}};
-  let calls=0,denied=false,fail=false,late,locate;
-  const navigator={geolocation:{getCurrentPosition(yes,no){locate=()=>denied?no():yes(city);}}};
-  const fetch=async (url,options)=>{
-    calls++;
-    assert.equal(options.credentials,'omit');assert.equal(options.referrerPolicy,'no-referrer');
-    const req=new URL(url);
-    assert.equal(req.origin,'https://api.open-meteo.com');
-    assert.equal(req.searchParams.get('latitude'),'12.3');assert.equal(req.searchParams.get('longitude'),'-45.7');
-    if(fail)throw Error('offline');
-    return {ok:true,json:()=>new Promise(r=>{late=()=>r({current:{weather_code:63}});})};
-  };
-  const make=new Function('document','navigator','fetch','setInterval',
-    'const G=null,$=()=>null;'+between('const LocalSky=','const Strategy=')+'return LocalSky;');
-  const sky=make(document,navigator,fetch,()=>{}),data=document.documentElement.dataset;
-  const wait=()=>new Promise(r=>setImmediate(r));
-  sky.start();assert.equal(calls,0);assert.equal(data.weather,'local');
-  denied=true;sky.enable();locate();assert.equal(calls,0);assert.match(sky.panel(),/Location unavailable/);
-  denied=false;sky.enable();sky.off();locate();assert.equal(calls,0);
-  sky.enable();locate();await wait();late();await wait();assert.equal(data.weather,'rain');
-  sky.off();assert.equal(data.weather,'local');
-  sky.enable();locate();await wait();sky.off();late();await wait();assert.equal(data.weather,'local');
-  fail=true;sky.enable();locate();await wait();assert.equal(data.weather,'local');assert.match(sky.panel(),/Weather unavailable/);
-  console.log('Passed weather consent, coarse coordinates, cancellation, offline fallback and late replies');
-}
-skyTest().catch(error=>{console.error(error);process.exitCode=1;});
