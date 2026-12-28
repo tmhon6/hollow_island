@@ -83,7 +83,7 @@ Use **Pause** or **P** to pause a duel. **Save & exit** returns to the lobby. Re
 | --- | --- | --- | --- | --- |
 | 1 | Angels | Sunspire | Devils | Dawn Chorus |
 | 2 | Warriors | Bronze Citadel | Raiders | March of Shields |
-| 3 | Outlaws | High Noon Fort | Crown Guard | Bounty Rain |
+| 3 | Timekeepers | Grand Clocktower | Lost Ages | Midnight Strike |
 | 4 | Deepkin | Amethyst Forge | Hollow Swarm | Crystal Bloom |
 | 5 | Tideborn | Pearl Beacon | Abyss Fleet | Rising Tide |
 | 6 | Devils | Obsidian Spire | Angels | Infernal Eclipse |
@@ -96,7 +96,7 @@ Each side has its own names for the 50 tower slots. Tower ownership, stars and y
 
 | Side | How to play |
 | --- | --- |
-| Outlaws | Mark the five toughest enemies with **Wanted** for double gold. Set towers to Weakest to finish wounded enemies faster. |
+| Timekeepers | Ordinary enemies slide back the first time they drop below half health. **Rewind** sends everyone back and heals what the Spire lost in the last 10 seconds. Slow or stun enemies for 25% more damage. |
 | Deepkin | These underground miners ignore four points of armor on hits. **Cave In** removes six more and interrupts enemy spells. |
 | Tideborn | **Undertow** pulls enemies back and soaks them. Follow up with piercing attacks for extra damage. |
 | Starfarers | A tower's first hit floats ordinary enemies and leaves the target taking extra damage. **Black Hole** drags the front line back. |
@@ -152,6 +152,6 @@ Run the gameplay regression checks with `node tests/gameplay.cjs`. They use the 
 - `art/bandtowers.webp`, `art/prop/tower/*_set*.js` and `art/prop/base_*.js`: the 200 towers of the four new sides and the tower buildings of all eight, painted with LCM Dreamshaper v7 (MIT License) from this game's own art, then made 3D.
 - `art/people.js`: heads, hands and bodies adapted from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), (c) 2020 Microsoft, MIT License (full text in the file).
 - `art/hero/*.js` and `art/foe/*.js`: 3D shapes built from this game's own hero and enemy paintings with [TripoSR](https://github.com/VAST-AI-Research/TripoSR) (MIT License), then repainted from the same paintings. Files load only when needed. The hero and enemy picture sheets were enlarged with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD 3-Clause).
-- `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Outlaw, Deepkin, Tideborn and Starfarer castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`). `art/champions.webp` was repainted in anime style the same way.
+- `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Timekeeper, Deepkin, Tideborn and Starfarer castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`). `art/champions.webp` was repainted in anime style the same way.
 - `art/clock.webp`, `art/clocksky.webp`, `art/clockwork.webp` and `art/prop/clockwork.js`: the Endless Clock's dial, sky, metal textures and floating props.
 - `art/prop/pet_horn.js`: Spikey, sculpted from the author's own brick-built creature.

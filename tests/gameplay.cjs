@@ -325,14 +325,18 @@ for(const k of Object.keys(BANDS)){
   SAVE.kept=legacyAccess({wins:{angel:1}});chooseFaction(k);
   fresh({cfg:newCfg()});G.live=true;assert.equal(factionOf(G.cfg),k);
   assert.equal(mirs().length,3);
-  for(const m of mirs())assert.ok(miracleIcon(k,m)>=0&&miracleIcon(k,m)<12);
+  for(const m of mirs())assert.ok(miracleIcon(k,m)>=0&&miracleIcon(k,m)<=12);
   miracle(0);assert.equal(G.mir[0],0);sendWave();spawn('knight');
   const target=G.enemies[0],t=G.towers[0];
   Object.assign(target,{hp:5000,max:5000,armor:10,d:100});
   if(k==='deep'){hit(target,20,false,t);assert.equal(target.hp,4986);}
   miracle(0);assert.ok(G.mir[0]>0);
-  if(k==='outlaw'){
-    assert.ok(target.mark&&target.wanted);target.hp=100;hurt(target,10,t);assert.equal(target.hp,86);
+  if(k==='timekeeper'){
+    assert.equal(target.d,0);assert.deepEqual(G.past,[G.lives]);
+    const low=G.lives=G.capHp-60;G.past=[low+40,low];G.mir[0]=0;miracle(0);assert.equal(G.lives,low+40);
+    Object.assign(target,{hp:2400,d:200,stun:0,chillT:0,armor:0});hurt(target,10,t);
+    assert.ok(target.rewound&&target.d===130);assert.equal(target.hp,2390);
+    target.d=200;target.stun=1;hurt(target,20,t);assert.equal(target.d,200);assert.equal(target.hp,2365);
   }else if(k==='deep'){
     assert.equal(target.armor,4);assert.ok(target.stun>0);
   }else if(k==='tideborn'){
@@ -378,7 +382,7 @@ console.log('Passed six pet abilities, adoption, bond, daily treats, snapshot, s
 // v1.33. A first-time player can unlock the whole roster on the first island.
 // Use the available starting gold and starter deck, without injecting wins.
 reset();
-const path=['angel','warrior','outlaw','deep','tideborn','devil','starfarer','cyborg'];
+const path=['angel','warrior','timekeeper','deep','tideborn','devil','starfarer','cyborg'];
 assert.deepEqual(Object.keys(FACTIONS),path);
 assert.deepEqual(path.filter(sideOpen),['angel']);
 for(const [i,k] of path.entries()){
@@ -402,13 +406,13 @@ for(const [i,k] of path.entries()){
 }
 console.log('Passed eight complete campaign wins, sequential unlocks and new-profile persistence');
 reset();
-assert.deepEqual(legacyAccess({wins:{angel:1}}),['warrior','outlaw','deep','tideborn','starfarer']);
+assert.deepEqual(legacyAccess({wins:{angel:1}}),['warrior','timekeeper','deep','tideborn','starfarer']);
 assert.deepEqual(legacyAccess({wins:{angel:1,warrior:2,devil:3}}).sort(),path.slice(1).sort());
-assert.deepEqual(legacyAccess({sidePath:1,kept:['warrior','outlaw'],wins:{angel:1}}),['warrior','outlaw']);
+assert.deepEqual(legacyAccess({sidePath:1,kept:['warrior','timekeeper'],wins:{angel:1}}),['warrior','timekeeper']);
 assert.deepEqual(legacyAccess({wins:{}}),[]);
 SAVE.kept=legacyAccess({wins:{angel:1}});
 chooseFaction('starfarer');assert.equal(factionOf(SAVE),'starfarer');
-assert.deepEqual(legacyAccess(SAVE),path.filter(k=>['warrior','outlaw','deep','tideborn','starfarer'].includes(k)));
+assert.deepEqual(legacyAccess(SAVE),path.filter(k=>['warrior','timekeeper','deep','tideborn','starfarer'].includes(k)));
 fresh({cfg:newCfg()});G.live=true;
 sendWave();saveRun();chooseFaction('deep');reload();
 assert.equal(DEFENDER,'starfarer');assert.equal(factionOf(SAVE),'deep');
@@ -418,7 +422,7 @@ console.log('Passed v1.29 through v1.32 access migration and independent saved b
 {
   const put=(k,v)=>localStorage.setItem('hallowgate.'+k,JSON.stringify(v)),get=k=>JSON.parse(localStorage.getItem('hallowgate.'+k));
   const old=(wins,kept=[])=>{put('save',{sidePath:1,kept,wins,faction:'frostfang',side:'warrior',coins:77,fieldNotes:{frostfang:{imp:4}}});boardTheStarship();return get('save');};
-  let v=old({angel:1,warrior:1,outlaw:1,deep:1,tideborn:1,frostfang:0});
+  let v=old({angel:1,warrior:1,timekeeper:1,deep:1,tideborn:1,frostfang:0});
   assert.deepEqual(v.kept,['starfarer']);assert.equal(v.faction,'starfarer');assert.equal(v.side,'cyborg');assert.equal(v.coins,77);
   assert.equal(v.fieldNotes.starfarer.imp,4);assert.equal(v.sidePath,2);
   v=old({tideborn:1,frostfang:2,devil:1},['warrior']);
@@ -427,6 +431,10 @@ console.log('Passed v1.29 through v1.32 access migration and independent saved b
   put('run',{cfg:{side:'warrior',faction:'frostfang'},towers:[{t:'archer'}]});boardTheStarship();
   assert.deepEqual(get('run').cfg,{side:'cyborg',faction:'starfarer'});
   memory.clear();
+  put('save',{sidePath:2,kept:['warrior','outlaw'],wins:{angel:1,warrior:1,outlaw:2},faction:'outlaw',side:'warrior',coins:9,fieldNotes:{outlaw:{imp:4}}});
+  put('run',{cfg:{side:'warrior',faction:'outlaw'},towers:[{t:'archer'}]});windTheClocks();
+  v=get('save');assert.equal(v.faction,'timekeeper');assert.equal(v.wins.timekeeper,2);assert.equal(v.coins,9);assert.deepEqual(v.kept,['warrior','timekeeper']);
+  assert.equal(v.fieldNotes.timekeeper.imp,4);assert.equal(get('run').cfg.faction,'timekeeper');memory.clear();
   console.log('Passed the move from the Ice Age side to the Starfarers without losing sides, wins or battles');
 }
 const towerSets=new Set(),armies=new Set(),seals=new Set(),forts=new Set(),bosses=new Set();
@@ -701,7 +709,7 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   assert.equal(variants.size,16);
   console.log('Passed all 48 real-time practice rounds, changing opponents and carrying health and power');
   for(const mode of ['run','raid','tower','daily','weekly','duel']){
-    clash('outlaw',mode==='raid',1,mode==='tower'?{tower:true}:mode==='daily'?{daily:'glass'}:mode==='weekly'?{weekly:{date:weekKey()}}:{});
+    clash('timekeeper',mode==='raid',1,mode==='tower'?{tower:true}:mode==='daily'?{daily:'glass'}:mode==='weekly'?{weekly:{date:weekKey()}}:{});
     if(mode==='duel'){lastFight();attackDuel();duelAction('pause');}
     else if(mode==='raid')raidBuy('imp');else sendWave();
     step(.05);G.menu=true;saveRun();
