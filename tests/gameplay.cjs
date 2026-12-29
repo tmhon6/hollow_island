@@ -371,11 +371,19 @@ for(const k of Object.keys(PETS)){
   if(k==='moth')assert.ok(foe.burnT);
   if(k==='hare')assert.ok(foe.chillT&&G.maxHp===1120);
   if(k==='owl')assert.ok(foe.curseT);
-  if(k==='drake')assert.equal(G.lives,G.maxHp-40);
-  if(k==='ray')assert.equal(foe.d,53);
-  if(k==='wisp')assert.equal(G.gold,gold+20);
+  if(k==='drake')assert.equal(Math.round(G.lives),G.maxHp-34);
+  if(k==='ray')assert.ok(Math.abs(foe.d-49.8)<1e-6);
+  if(k==='wisp')assert.equal(G.gold,gold+22);
   G.cfg.sandbox=true;G.wave=4;Lodge.train();assert.equal(SAVE.bond[k].xp,5);
   G.lives=0;step(.04);assert.ok(!G.over&&!G.active&&G.lives===G.maxHp);
+}
+for(const k of Object.keys(PETS)){
+  reset();SAVE.coins=9000;Lodge.care(k,'equip');
+  SAVE.bond={[k]:{xp:19}};assert.equal(Lodge.rank(k),3);assert.equal(petStage(3),1);
+  Lodge.care(k,'feed');assert.equal(Lodge.rank(k),4);assert.equal(petStage(4),2);
+  SAVE.bond[k].xp=100;assert.equal(Lodge.rank(k),10);assert.equal(petStage(10),3);
+  fresh({cfg:newCfg()});G.live=true;assert.equal(G.cfg.petLevel,10);assert.equal(Lodge.threshold(),8);assert.ok(Math.abs(Lodge.might()-1.9)<1e-9);
+  assert.equal(Lodge.forms[k].length,2);
 }
 console.log('Passed six pet abilities, adoption, bond, daily treats, snapshot, sandbox defeat and recovery');
 
@@ -677,6 +685,103 @@ console.log('Passed endless rewards');
   setLevel(0);
 }
 console.log('Passed the Endless Clock island, rewards and checkpoint');
+// The Broken Hour: one army a wave, then all eight, then a rival who changes shape.
+{
+  assert.ok(!LEVELS.includes(PARADOX));
+  for(const side of path){
+    clash(side);fresh({cfg:Object.assign(newCfg(),{paradox:true,level:11})});G.live=true;
+    assert.equal(LV,PARADOX);assert.equal(eventKey(G.cfg),'paradox');assert.ok(!Strategy.campaign(G.cfg));assert.equal(lastWave(),9);
+    const met=new Set();
+    for(let w=1;w<=9;w++){
+      const plan=planWave(w),q=plan.queue;assert.ok(q.length>=6&&q.length<50);
+      const here=new Set(q.map(e=>e.route.army));assert.ok([...here].every(k=>path.includes(k)));
+      if(w<9){assert.equal(here.size,1);met.add([...here][0]);}else{assert.equal(here.size,8);assert.equal(plan.groups.length,8);}
+      assert.ok(describe(w).length>10);
+    }
+    assert.equal(met.size,8);
+  }
+  // Borrowed armies use their own names and tricks, and leave the player's side alone.
+  const home=[SIDE,DEFENDER];assert.equal(asArmy('tideborn',()=>DEFENDER),'tideborn');assert.deepEqual([SIDE,DEFENDER],home);
+  assert.throws(()=>asArmy('devil',()=>{throw Error('x');}));assert.deepEqual([SIDE,DEFENDER],home);
+  clash('warrior');fresh({cfg:Object.assign(newCfg(),{paradox:true,level:11,heroLv:4})});G.live=true;
+  G.wave=8;sendWave();until(()=>G.enemies.length>4);assert.ok(new Set(G.enemies.map(e=>e.army)).size>1);
+  saveRun();const stored=JSON.parse(localStorage.getItem('hallowgate.paradox'));assert.ok(stored.battle.enemies.every(e=>path.includes(e.army)));
+  fresh(stored);G.live=true;restoreBattle(stored.battle);assert.ok(G.enemies.length&&G.enemies.every(e=>path.includes(e.army)));
+  G.enemies=[];G.queue=[];G.active=true;step(.02);assert.equal(G.duel.kind,'final');assert.equal(G.duel.boss,'fallen');assert.equal(G.duel.echo,'timekeeper');
+  const coins=SAVE.coins,xp=SAVE.heroXP.seraphine|0,d=G.duel;attackDuel();
+  const shapes=[d.echo];
+  for(const at of [.7,.4,.15]){d.foe=d.max*at;d.hp=60;step(1/60);assert.ok(d.hp>=80);shapes.push(d.echo);assert.ok(duelKit(d,true).name);}
+  assert.equal(new Set(shapes.slice(0,3)).size,3);assert.equal(shapes[3],'timekeeper');assert.equal(d.shift,4);
+  d.foe=1;d.it.guard=0;duelHit(d,50,1);until(()=>d.phase==='end'&&d.left<=0);duelAction('continue');
+  assert.ok(G.won&&G.over);assert.ok(SAVE.coins>=coins+1500);assert.equal(SAVE.paradox,1);assert.ok(SAVE.heroXP.seraphine>=xp+130);
+  assert.ok(SAVE.journal.titles.includes('mended'));assert.equal(localStorage.getItem('hallowgate.paradox'),null);assert.equal(SAVE.wins.warrior|0,0);
+  // The clock alternates between stopping and skipping.
+  fresh({cfg:Object.assign(newCfg(),{paradox:true,level:11})});G.live=true;G.active=true;spawn('brute');const e=G.enemies[0];
+  G.lt=23.99;levelTick(.02);assert.equal(e.stun,1.6);e.stun=0;const was=e.d;G.lt=47.99;levelTick(.02);assert.equal(e.stun,0);assert.equal(e.d,was+26);
+  setLevel(0);
+}
+console.log('Passed the Broken Hour, eight armies, shape changes and the ending');
+// How hard is Lord Paradox for the test player at hero levels 1, 5 and 10?
+{
+  const wins=[];
+  for(const lv of [1,5,10])for(const hero of Object.keys(HEROES))for(const seed of [1,2,3]){
+    clash('angel',false,0,{hero});SAVE.heroXP={[hero]:Hero.steps[lv-1]};
+    fresh({cfg:Object.assign(newCfg(),{hero,heroLv:lv,paradox:true,level:11,seed})});G.live=true;reseed(seed);
+    G.wave=9;G.active=true;step(.02);const d=G.duel;
+    for(let i=0;i<30000&&d.phase!=='end';i++){if(d.phase==='ready')duelAction('begin');else if(d.phase==='fight')duelBot(d);step(1/60);}
+    wins.push([lv,hero,d.won?1:0,Math.round(d.clock)]);
+  }
+  for(const lv of [1,5,10]){const w=wins.filter(q=>q[0]===lv);console.log('Lord Paradox, hero level '+lv+' · test player won '+w.filter(q=>q[2]).length+' / '+w.length+' · about '+Math.round(w.reduce((a,q)=>a+q[3],0)/w.length)+'s');}
+  setLevel(0);
+}
+// 32 heroes, 32 specials. Each form lands, and none is far stronger than the rest.
+{
+  const names=Object.values(heroArts).flat();assert.equal(names.length,32);assert.equal(new Set(names).size,32);
+  assert.deepEqual(Object.keys(heroArts).sort(),path.slice().sort());
+  for(const side of path){
+    const dealt=[];
+    for(const hero of Object.keys(HEROES)){
+      clash(side,false,0,{hero});lastFight();attackDuel();const d=G.duel;
+      d.pal=d.rival=null;d.max=d.foe=5000;d.it.maxPoise=d.it.poise=999;d.it.guard=0;d.me.x=-20;d.it.x=20;d.me.z=d.it.z=0;d.charge=5;d.it.st='rest';d.it.t=9;
+      duelAction('special');
+      for(let i=0;i<110;i++){d.it.t=Math.max(d.it.t,1);d.fire=0;step(1/60);if(i===40)assert.equal(d.note,heroArts[side][Object.keys(HEROES).indexOf(hero)]+'!');}
+      dealt.push(5000-d.foe);
+    }
+    assert.ok(Math.min(...dealt)>30,side+dealt);assert.ok(Math.max(...dealt)<Math.min(...dealt)*1.75,side+' '+dealt);
+    if(process.env.FIGHTS)console.log(side,dealt.join(' '));
+  }
+}
+console.log('Passed 32 different hero specials');
+// Boss levels rise with the island, the wave and the difficulty.
+{
+  reset();let prior=0;
+  for(let n=0;n<10;n++){const lv=bossLevel('boss',{cfg:{},n,diff:'normal'});assert.ok(lv>prior);prior=lv;}
+  assert.ok(bossLevel('fallen',{cfg:{paradox:true},diff:'normal'})>bossLevel('fallen',{cfg:{},n:9,diff:'normal'}));
+  const all=['easy','normal','hard','nightmare'].map(diff=>bossLevel('boss',{cfg:{},n:0,diff}));assert.deepEqual(all,all.slice().sort((a,b)=>a-b));assert.equal(new Set(all).size,4);
+  assert.equal(matchFor(5,1)[0],'fair');assert.equal(matchFor(30,1)[0],'hard');assert.equal(matchFor(5,6)[0],'easy');
+  assert.ok(arenaLevel('endless','boss','normal',9)>arenaLevel('endless','boss','normal',2));
+}
+// Training walks through five lessons, cannot be lost on the way, and pays once.
+for(const hero of Object.keys(HEROES))for(const go of [1,2]){
+  if(go===1){reset('angel',hero);G.menu=true;}
+  const held=G,coins=SAVE.coins;startQuick({mode:'train',side:'angel',hero,boss:'boss',asBoss:false,diff:'easy'});
+  const d=G.duel;assert.ok(d.train);attackDuel();
+  for(let i=0;i<9000&&d.phase==='fight';i++){
+    const s=d.train.step,m=d.me,o=d.it;
+    duelInput.x=duelInput.z=0;duelInput.hold=false;
+    if(s===0)duelInput.x=.8;
+    else if(s===1)duelInput.hold=true;
+    else if(s===2){if(o.st==='wind'&&o.t<.25)duelAction('dodge');}
+    else if(s===3){if(m.st==='idle')duelAction('heavy');}
+    else if(s===4)duelAction('special');
+    else duelBot(d);
+    step(1/60);
+  }
+  assert.ok(d.won,hero+' training step '+d.train.step);until(()=>d.left<=0);
+  leaveQuick();
+  assert.equal(G,held);assert.equal(SAVE.coins,coins+(go===1?50:0));
+}
+console.log('Passed boss levels and fight training');
 if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
 {
   // Run a full series with the shipped combat bot and no direct enemy damage.

@@ -8,6 +8,14 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.44
+
+- **The Broken Hour.** A final battle for the whole game, open at the Gate once Level 6 is cleared. Lord Paradox stops and skips the clock while armies from all eight sides attack. In the last duel he takes the shapes of other sides' bosses. Winning shows the ending and pays 1,500 coins the first time and 300 after that.
+- **A special move for every hero.** All 32 heroes have their own named special in fights, on top of their side's effect.
+- **Pets grow.** Pets go up to level 10 and hit 10% harder each level. They change form at levels 4 and 8.
+- **Boss levels.** Every boss shows a level, along with easy, fair or hard compared with your hero.
+- **Learn to fight.** A short lesson teaches walking, striking, dodging, breaking shields and using your special, then lets you try them. Find it under **How to play**.
+
 ## Battle Arena in v1.42
 
 Open **The Gate → Battle Arena** or [start here](https://tmhon6.github.io/hollow_island/?duel). Choose a side, then tap the hero or boss you want to control. Use the arrows to choose both fighters. Your campaign stays paused and its unlocks stay intact.
@@ -155,3 +163,4 @@ Run the gameplay regression checks with `node tests/gameplay.cjs`. They use the 
 - `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Timekeeper, Deepkin, Tideborn and Starfarer castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`). `art/champions.webp` was repainted in anime style the same way.
 - `art/clock.webp`, `art/clocksky.webp`, `art/clockwork.webp` and `art/prop/clockwork.js`: the Endless Clock's dial, sky, metal textures and floating props.
 - `art/prop/pet_horn.js`: Spikey, sculpted from the author's own brick-built creature.
+- `art/broken.webp`, `art/brokensky.webp`, `art/petforms.webp`, `art/prop/pets2.js` and `art/prop/pets3.js`: the Broken Hour and the pets' later forms, painted with LCM Dreamshaper v7 (MIT License) from this game's own art, then made 3D with TripoSR (MIT License). `art/prop/pet_horn2.js` and `pet_horn3.js` are Spikey's later forms.
