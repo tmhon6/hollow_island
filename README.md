@@ -8,7 +8,26 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-## Battle Arena in v1.42
+## Character art and Mastery in v1.44
+
+Fighters have slightly larger heads and helmets, stronger outlines and bands of color in the light and shadow. They still use the original character paintings and movement. The scenery keeps its existing lighting.
+
+Open **The Gate → Defend the Spire → Mastery** to see XP, levels and rewards. A star beside Mastery means you can collect coins. Bonuses from this screen apply to the next run, so returning to an existing battle keeps its original difficulty.
+
+| Progress | Maximum | How to level up | Benefit |
+| --- | --- | --- | --- |
+| Player rank | 30 | Clear defense waves or win raids and arena fights | Claim 100 coins every five ranks |
+| Spire | 20 | Clear defense waves | +10 starting HP per level |
+| Each side | 10 | Clear defense waves as that side | Miracle cooldowns drop by 1% per level |
+| Each tower type | 10 | Have it standing when the wave ends | +1% range per level. Levels 5 and 10 each add 5% damage, 2 percentage points of support or 2 gold income where applicable |
+| Raid command | 10 | Win a raid for 4 XP | +3 starting supply per level |
+| Arena fighter | 10 | Win as a hero or boss for 4 XP in Battle, 2 per Endless win and 4 per elite win | +2 starting HP per level |
+
+Each campaign or Endless Clock wave gives 1 XP to your rank, Spire, side and each distinct tower type still standing. Multiple copies of one tower count once. Tower stars and mastery stack. Raid and arena wins give the same XP to your player rank as to the winning commander or fighter. Fighter XP follows the hero or boss slot across sides. Quick Duel is practice. Daily challenges, the Daily Tower, Weekly, Sandbox and the tutorial do not award or use these new Mastery bonuses.
+
+Earlier saves keep their unlocks, stars, hero XP, pet bonds and skills. Recorded waves and raid wins count toward your starting player rank. The new individual Mastery tracks begin at level 1.
+
+## Battle Arena
 
 Open **The Gate → Battle Arena** or [start here](https://tmhon6.github.io/hollow_island/?duel). Choose a side, then tap the hero or boss you want to control. Use the arrows to choose both fighters. Your campaign stays paused and its unlocks stay intact.
 
@@ -70,7 +89,7 @@ Use **Pause** or **P** to pause a duel. **Save & exit** returns to the lobby. Re
 
 ## Heroes, team moves and endless mode
 
-- **Hero levels.** Waves and boss fights earn experience for the hero you play, up to level 10. Each level adds 6% hero damage and a new ability. At level 4 the hero gains a power button in battle (H). See your progress at the Mirror.
+- **Hero levels.** Waves and boss fights earn experience for the hero you play, up to level 20. Each level through 10 adds 6% damage. Each later level adds 2%, reaching +74% at level 20. Every level adds an ability. Level 15 upgrades your signature power and level 20 gives a free block in defense boss duels and a 22-second Hero Power cooldown. Weekly combat bonuses still cap at hero level 10. At level 4 the hero gains a power button in battle (H). See your progress at the Mirror.
 - **Team moves.** Build two towers of matching kinds side by side and they learn a move together. Each side has three, and the tower panel tells you which neighbor it needs.
 - **Boss tricks.** Each of the 24 bosses has its own trick, such as flying over your towers, splitting up or digging under the ground.
 - **The Endless Clock.** Endless mode has an island of its own: a giant clock face with gears turning underneath, sweeping hands and a clock tower on every hour. It opens at the Gate once you clear Level 1. The waves never stop, and every 24 seconds the clock strikes and enemies freeze for a moment. Each wave pays coins, every 12th pays 100 extra, and your run and best wave are saved separately from your levels.
@@ -103,8 +122,8 @@ Each side has its own names for the 50 tower slots. Tower ownership, stars and y
 
 **Visit the Gate** for the following options.
 
-- **Pet Lodge** lets you adopt a free Cloud Ray or spend coins on a Wisp, Owl, Drakeling, Ember Moth, Snow Hare or Spikey. The Mirror also opens the Lodge. Call one pet for your next defense. Each campaign wave grants one bond, and a free treat grants two per pet each day. At levels 1 through 5, automatic powers trigger every 15 down to 11 kills. Existing pets stay yours. Your pet stands by the hero in battle and goes out to use its power. Bosses arrive with a pet that protects them until you beat it.
-- **Skills** grants one point per distinct campaign island cleared, including earlier clears. Choose Engineering, Stewardship or Protection. Refund points for free. Changes apply to new campaign runs.
+- **Pet Lodge** lets you adopt a free Cloud Ray or spend coins on a Wisp, Owl, Drakeling, Ember Moth, Snow Hare or Spikey. The Mirror also opens the Lodge. Call one pet for your next defense. Each campaign wave grants one bond, and a free treat grants two per pet each day. Automatic powers go from every 15 kills at level 1 to every 8 at level 10. Levels 6 and 9 strengthen the pet’s unique power. Existing pets stay yours. Your pet stands by the hero in battle and goes out to use its power. Bosses arrive with a pet that protects them until you beat it.
+- **Skills** grants one point per distinct campaign island cleared, including earlier clears, plus one for every two different island bonuses completed. There are 15 points and five abilities each in Engineering, Stewardship and Protection. Refund points for free. Changes apply to new campaign runs.
 - **Weekly** rotates every Monday between Twin Straits, Cinder Pass and Polar Crown. Each uses a different set of routes on an existing island, a fixed three-tower deck and a boss on wave eight. Clear it for 400 coins once a week and a title. Skills, pets, star bonuses and boons sit out.
 - **Sandbox** offers unlimited gold and all your owned towers. Choose from six drills, including each boss, and compare damage reports. Leaving discards the practice board and restores your campaign.
 - **Titles** lists ten achievements. Equip a title to display at the Gate and on battle reports.
@@ -122,7 +141,7 @@ Chill or soak a shielded boss to break its shell. Stun a casting Warden before i
 - Before sending a wave, open the forecast to see the types and numbers approaching from each direction. Dashed arrows mark their routes on the island. The forecast covers the initial wave. Bosses can call for help during combat.
 - Your hero follows nearby attackers. Tap **Strike** or press **J** three times in quick succession for an area attack that can interrupt a heavy enemy. When the pulse warning says **Dodge now**, tap **Dodge** or press **K**. A successful dodge readies a finisher immediately. A missed dodge briefly staggers the hero.
 - The Tidecaller soaks enemies. Piercing line, lance and explosive attacks do 45% more damage to soaked, stunned or chilled targets. Fan attacks deal 35% more damage to burning targets and keep the fire going.
-- Upgrade a tower once, then spend 60 gold on either **Power** or **Reach**. Power adds damage or strengthens nearby allies for support towers. Reach extends range. The choice stays with that tower and the existing eight upgrade paths remain available.
+- Upgrade a tower once, then spend 60 gold (45 with Apprentices) on either **Power** or **Reach**. Power adds damage or strengthens nearby allies for support towers. Reach extends range. The choice stays with that tower and the existing eight upgrade paths remain available.
 - Bosses summon an escort and become faster and stronger at low health. Select a blessing when offered to continue. After battle, expand the damage and kill totals to compare each tower by grid position. In raids the breakdown shows the Keeper’s defense.
 
 ## Raids and progression
@@ -138,7 +157,16 @@ Chill or soak a shielded boss to break its shell. Stun a casting Warden before i
 
 On phones, drag to move around the island. During defense, hold an open tile to preview a tower’s range and tap to build. Drag the battlefield to rotate it.
 
-Progress is saved in the current browser. A battle stays paused while you visit the lobby. Returning to an active wave in the same tab preserves the action. Active defenses save every four seconds, on key actions and when leaving the page. Reloading restores the most recent checkpoint, including enemies, shots, cooldowns, pending blessings and victory choices. Older saves remain playable. Quests only require unlocked factions.
+### Automatic and manual saves
+
+Progress stays in this browser. At **The Gate → Defend the Spire** you can see the time, island, wave and Spire health for each checkpoint.
+
+- **Continue** resumes the latest campaign. Combat autosaves every four seconds of game time, including campaign duels and raids, and on key actions, pause and leaving the page. Each resumable mode keeps its own autosave.
+- **Save** pins a separate manual campaign checkpoint. It survives autosaves, starting another island and losing a battle. To replace it, select **Update save** and confirm.
+- **Load** restores the manual battle. If another campaign is active, confirm to replace the autosave. A restored fight starts paused. Your current collection, coins and progression stay with your profile.
+- Practice and standalone arena battles never overwrite either campaign slot. Arena rewards save on victory.
+
+Quests only require unlocked factions.
 
 The game runs from `index.html` with WebGL and no build step. Keep `art/` alongside the page for illustrated skies, terrain, characters, units and scenery. Serve the project over HTTP, for example with `python3 -m http.server`. The page loads Three.js from cdnjs. The UI embeds subsets of Lora and Jost with their SIL Open Font Licenses.
 
