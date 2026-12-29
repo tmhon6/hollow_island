@@ -353,6 +353,27 @@ body:is(.cinema,.lobby,.learning) #islandGoal,#islandGoal[hidden],.stage:has(#fo
 @media(max-width:510px){.routeTabs{grid-template-columns:repeat(2,minmax(0,1fr))}.islandBook .awardGrid{grid-template-columns:1fr}}
 #arrival .arrivalSides{flex-wrap:wrap;justify-content:center;max-width:100%}
 .side:has(#sandboxTools:not([hidden])) #shop{max-height:clamp(135px,35vh,340px);overflow:auto}
+#menu .xpRow{display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+#menu .xpRow>div{min-width:0;flex:1}
+#menu .xpRow .insignia{width:36px;height:36px;margin:0 3px}
+#menu .xpTop,#menu .xpBar{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#menu .xpTop{flex-wrap:wrap}
+#menu .xpTop b{font:700 17px/1.18 var(--display);color:#fff2cf}
+#menu .xpTop em{color:#ffd481;font:700 14px var(--body)}
+#menu .xpBar{margin:3px 0}
+#menu .xpBar progress{width:0;flex:1;height:9px;accent-color:#73e7ff}
+#menu .xpRow small{font:500 14px/1.2 var(--body);color:#c5daee}
+#menu .xpBar small{white-space:nowrap;font-variant-numeric:tabular-nums}
+#menu .mastery article{align-content:start}
+#menu .mastery .rankCard{border-color:#efc57b;background:linear-gradient(105deg,#353055,#17233f)}
+#menu .rankCard .xpBar progress{accent-color:#ffcd75}
+#menu .xpGroup{border-block-start:1px solid #c6dbef47;padding-top:3px}
+#menu .xpGroup summary{font:700 19px/1.3 var(--display);cursor:pointer;color:#ffe19d;padding:10px 0}
+#menu .xpGroup .xpRow{padding:8px 2px;border-bottom:1px solid #b2cfef23}
+#menu .xpGroup p{color:#c5daee;margin:0 0 6px}
+#menu .detail .xpRow{margin:7px 0;padding:6px 0;border-block:1px solid #b2cfef23}
+#menu .routeTabs{grid-template-columns:repeat(4,minmax(0,1fr))}#menu .routeTabs .btn{padding-inline:4px;white-space:nowrap}
+#menu .routeTabs [data-book="mastery"]{color:#ffe19d;border-color:#efc57b}
 #menu .companion header{display:flex;gap:8px;align-items:center}
 #menu .companion h4{color:var(--c);font-size:21px}
 #menu .companion progress{width:100%;accent-color:var(--c)}
@@ -729,7 +750,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.44</small>
+ <small>v1.45</small>
 </section>
 
 <main class="wrap">
@@ -951,6 +972,13 @@ body[data-side="warrior"]{--lamp:#f0974a}body[data-side="devil"]{--lamp:#ff6f5a}
 .lobbody{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:6px;padding:2px 4px 2px 0}
 .resume{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);background:var(--deep);padding:9px 12px}
 .resume>div{flex:1 1 230px;min-width:0}
+.saveSlots{display:grid;gap:8px;margin-bottom:4px}
+.saveSlots .slot{padding:10px;border-left:3px solid #89def6}
+.saveSlots .slot:last-of-type{border-left-color:var(--lamp)}
+.saveSlots .slot .stack{display:flex;flex-wrap:wrap;flex:0 1 auto;gap:8px}
+.saveSlots .slot .btn{min-height:40px;padding:7px 13px}
+.saveSlots p{margin:0;color:#cedaf2}
+.saveSlots .slot p{font-size:15px}
 .resume b,.detail b,.hc b{font:900 16px/1.2 var(--display);color:var(--ink)}
 .who{display:flex;gap:12px;align-items:center}
 .heroes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1480,7 +1508,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.44</small>
+<small id="gameVersion" aria-label="Game version">v1.45</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -2069,7 +2097,8 @@ function arenaLevel(mode,boss,diff,round=1){
   const base=mode==='battle'?11:mode==='endless'?3*round+3:3*round;
   return Math.max(1,base+bossRank[boss]+diffRank[diff]);
 }
-const matchFor=(lv,hero)=>lv<=hero*3-4?['easy','Easy fight']:lv<=hero*3+6?['fair','Even fight']:['hard','Tough fight'];
+// Hero levels after 10 add a third as much strength.
+const matchFor=(lv,h)=>{const hero=Math.min(h,10)+Math.max(0,h-10)/3;return lv<=hero*3-4?['easy','Easy fight']:lv<=hero*3+6?['fair','Even fight']:['hard','Tough fight'];};
 const lvChip=(lv,hero=Hero.level(SAVE.hero))=>'<i class="bossLv '+matchFor(lv,hero)[0]+'" title="'+matchFor(lv,hero)[1]+' for your hero">Lv '+lv+'</i>';
 
 /* The Broken Hour: eight waves, one from each side's enemies, then all of them together. */
@@ -2238,17 +2267,157 @@ boardTheStarship();
 /* The Outlaws became the Timekeepers. They hold the same place in line, so every
    saved win, unlock and battle simply takes the new name. */
 function windTheClocks(){
-  for(const k of ['save','run','raid','tower','daily','weekly','endless'])try{
+  for(const k of ['save','run','manual','raid','tower','daily','weekly','endless'])try{
     const key='hallowgate.'+k,raw=localStorage.getItem(key);
     if(raw?.includes('"outlaw"'))localStorage.setItem(key,raw.split('"outlaw"').join('"timekeeper"'));
   }catch(e){}
 }
 windTheClocks();
-let SAVE={sidePath:2,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
+const heroSteps=[0,40,100,180,280,400,540,700,880,1080,1300,1540,1800,2080,2380,2700,3040,3400,3780,4180];
+/* XP belongs to the profile. A run keeps a small snapshot of its bonuses so
+   switching modes or changing equipment can't reapply them on resume. */
+const Mastery=(()=>{
+  const ladder=(n,step)=>Array.from({length:n},(_,i)=>step(i));
+  const levels={
+    rank:ladder(30,i=>i*(i+4)),spire:ladder(20,i=>i*(i+3)),
+    side:[0,5,12,22,36,55,80,110,145,185],
+    tower:[0,3,8,15,25,38,55,75,100,130],
+    raid:[0,4,12,24,40,60,84,112,144,180],
+    fighter:[0,4,10,18,28,40,54,70,88,108]
+  };
+  const list=key=>levels[key.split('.')[0]];
+  const clean=(v,max)=>Number.isSafeInteger(v)?Math.min(max,Math.max(0,v)):0;
+  function read(v={}){
+    const data=v.mastery, xp={}, paid={};
+    // Older profiles already know how many waves and raids they cleared.
+    const historic=clean(v.st?.waves,1000)+4*clean(v.st?.raids,250);
+    const keys=['rank','spire','raid',...orderOfSides.map(k=>'side.'+k),...TKEYS.map(k=>'tower.'+k),
+      ...[...Object.keys(HEROES),'boss','warden','fallen'].map(k=>'fighter.'+k)];
+    for(const k of keys){
+      const amount=clean(!data&&k==='rank'?historic:data?.xp?.[k],list(k).at(-1));
+      if(amount)xp[k]=amount;
+    }
+    for(const key of ['run','endless','raid','paradox']){
+      const record=data?.paid?.[key];
+      if(Number.isSafeInteger(record?.seed)&&Number.isSafeInteger(record?.wave))
+        paid[key]={seed:record.seed,wave:record.wave};
+    }
+    return {xp,paid,claimed:clean(data?.claimed,6)};
+  }
+  const points=key=>SAVE.mastery.xp[key]||0;
+  const level=key=>list(key).filter(t=>t<=points(key)).length;
+  function earn(key,n){
+    const xp=SAVE.mastery.xp,old=level(key);
+    xp[key]=Math.min(list(key).at(-1),points(key)+n);
+    return level(key)>old;
+  }
+  function stamp(cfg,old){
+    if(cfg.mastery||old||cfg.sandbox||cfg.weekly||cfg.daily||cfg.tower||lesson?.saved)return;
+    if(cfg.raid){cfg.mastery={raid:level('raid')-1};return;}
+    const towers={};
+    for(const k of TKEYS)if(points('tower.'+k))towers[k]=level('tower.'+k)-1;
+    cfg.mastery={spire:level('spire')-1,side:level('side.'+factionOf(cfg))-1,towers};
+  }
+  function towerStats(s,r){
+    if(!r)return;
+    s.range=Math.round(s.range*(1+.01*r));
+    // A gold-producing tower benefits even if it has no damaging attack.
+    const bonus=r>=9?2:r>=4?1:0;
+    if(s.dmg)s.dmg*=1+.05*bonus;
+    if(s.aura)s.aura*=1+.05*bonus;
+    if(s.income)s.income+=bonus*2;
+    if(s.buff)s.buff+=bonus*.02;
+  }
+  function clear(raid=false){
+    const c=G.cfg;
+    if(lesson?.saved||c.sandbox||c.daily||c.weekly||c.tower||!!c.raid!==raid||!G.live)return;
+    const key=raid?'raid':c.endless?'endless':c.paradox?'paradox':'run',wave=raid?1:G.wave,prev=SAVE.mastery.paid[key];
+    if(wave<1||wave<=(c.trainedThrough||0)||prev?.seed===c.seed&&wave<=prev.wave)return;
+    c.trainedThrough=wave;
+    if(key==='run'&&SAVE.manualProgress?.seed===c.seed){
+      if(wave<=SAVE.manualProgress.through)return;
+      SAVE.manualProgress.through=wave;
+    }
+    SAVE.mastery.paid[key]={seed:c.seed,wave};
+    const n=raid?4:1,up=[];
+    if(earn('rank',n))up.push('Player rank '+level('rank'));
+    if(raid){
+      if(earn('raid',n))up.push('Raid Lv '+level('raid'));
+    }else{
+      const id=factionOf(c);
+      if(earn('spire',n))up.push('Spire Lv '+level('spire'));
+      if(earn('side.'+id,n))up.push(FACTIONS[id].name+' Lv '+level('side.'+id));
+      const improved=[];
+      for(const k of new Set(G.towers.map(t=>t.t))){
+        if(earn('tower.'+k,n))improved.push(T[k].name+' Lv '+level('tower.'+k));
+      }
+      if(improved.length)up.push(improved.length>1?improved.length+' towers leveled up':improved[0]);
+    }
+    if(up.length){
+      const msg=up.join(' · ');
+      (c.promotions??=[]).push(msg);
+      if(!raid&&!c.endless)toast(msg);
+    }
+  }
+  function report(){
+    const lines=G.cfg.promotions;
+    if(!lines?.length)return '';
+    return '<details><summary>Mastery · Player rank '+level('rank')+(due()?' · Reward at the Gate':'')+'</summary>'+
+      lines.map(line=>'<p class="rewardLine">'+tx(line)+'</p>').join('')+'</details>';
+  }
+  const fighter=p=>'fighter.'+(p.asBoss?p.boss:p.hero);
+  function arenaWin(f,p){
+    const key=fighter(p),n=f.endless&&!f.elite?2:4;
+    const raised=earn(key,n),promoted=earn('rank',n);
+    return '+'+n+' XP · Fighter Lv '+level(key)+(raised?' ↑':'')+(promoted?' · Rank '+level('rank'):'');
+  }
+  const due=()=>Math.floor(level('rank')/5)>SAVE.mastery.claimed;
+  function claim(){
+    if(!due()||G.cfg.sandbox||lesson?.saved)return;
+    SAVE.coins+=100;++SAVE.mastery.claimed;store();sfx('summon');
+  }
+  function meter(key,name,desc='',image=''){
+    const steps=list(key),lv=level(key),done=lv===steps.length;
+    const a=steps[lv-1],span=done?1:steps[lv]-a,value=done?1:points(key)-a;
+    return '<div class="xpRow">'+image+'<div><div class="xpTop"><b>'+name+'</b><em>Lv '+lv+' / '+steps.length+'</em></div>'+
+      '<div class="xpBar"><progress aria-label="'+name+' XP" value="'+value+'" max="'+span+'"></progress><small>'+
+      (done?'MAX':value+' / '+span+' XP')+'</small></div>'+(desc?'<small>'+desc+'</small>':'')+'</div></div>';
+  }
+  const towerRow=k=>meter('tower.'+k,T[k].name,'',icon(towerFrame(k,factionOf(SAVE)),42));
+  function panel(){
+    const id=factionOf(SAVE),side=FACTIONS[id],hero=SAVE.hero,rank=level('rank');
+    const boost=(k,n,label)=>level(k)>1?'+'+n*(level(k)-1)+' '+label:'Next · +'+n+' '+label;
+    const card=(key,name,desc,pic)=>'<article>'+meter(key,name,desc,pic)+'</article>';
+    const section=(name,desc,rows,open=false)=>'<details class="xpGroup"'+(open?' open':'')+'><summary>'+name+'</summary><p>'+desc+'</p>'+rows+'</details>';
+    const towers=TKEYS.filter(k=>SAVE.owned[k]).sort((a,b)=>Number(SAVE.equip.includes(b))-Number(SAVE.equip.includes(a))||points('tower.'+b)-points('tower.'+a));
+    return '<div class="islandBook mastery"><article class="rankCard">'+
+      meter('rank','Player rank',rank===30?'Highest rank reached':'Earn 100 coins every five ranks. Next at rank '+(5*(1+Math.floor(rank/5)))+'.',portrait(hero,id,58))+
+      (due()?'<button type="button" class="btn go" data-rank-reward>Claim 100 coins · Rank '+(5*(SAVE.mastery.claimed+1))+'</button>':'')+'</article>'+
+      '<p>Clear a campaign or Endless Clock wave for 1 XP toward your rank, Spire, side and each tower type still standing. Raid and arena wins also raise your rank. Bonuses apply next run.</p>'+
+      '<div class="awardGrid">'+card('spire','Spire',boost('spire',10,'HP')+(level('spire')>1?' · +10 per level':''))+
+      card('side.'+id,side.name,level('side.'+id)>1?'Miracles recharge '+(level('side.'+id)-1)+'% sooner':'Next · Miracles recharge 1% sooner')+
+      card('raid','Raid command',boost('raid',3,'starting supply')+' · +4 XP per win')+
+      '<article><h4>'+heroOf(hero,SAVE.side,true).name+' · Lv '+Hero.level(hero)+'</h4>'+
+      '<button class="btn" data-tab="hero">Hero abilities</button><button class="btn" data-book="pets">'+
+      (SAVE.pet?PETS[SAVE.pet][0]+' · Lv '+Lodge.rank(SAVE.pet):'Pet Lodge')+'</button></article></div>'+
+      section('Towers · '+towers.length,'+1% range per level. At levels 5 and 10 gain +5% damage, +2% support or +2 gold per wave, wherever applicable. Stars stack with these bonuses.',towers.map(towerRow).join(''),true)+
+      section('Arena fighters','Win a Battle for 4 XP or an Endless round for 2 XP, doubled on elite rounds. The fighter you control gains 2 HP per level on your next run. The same fighter shares XP across sides.',
+        Object.keys(HEROES).map(k=>meter('fighter.'+k,heroOf(k,SAVE.side,true).name,'',portrait(k,id,42))).join('')+
+        quickBosses.map(k=>meter('fighter.'+k,ename(k,id),'',icon(foeFrame(k,id),42))).join(''))+
+      section('All sides','Each level cuts miracle cooldowns by 1% for that side.',
+        orderOfSides.map(k=>meter('side.'+k,FACTIONS[k].name.replace('Devils','D&#101;vils'),sideOpen(k)?'':'Locked',insignia(k))).join(''))+
+      '<button type="button" class="btn" data-book="skills">Campaign skills · '+Strategy.points()+' available</button></div>';
+  }
+  return {read,points,level,report,stamp,towerStats,clear,fighter,arenaWin,due,claim,meter,panel};
+})();
+let SAVE={mastery:Mastery.read(),sidePath:2,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
 try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){
+  SAVE.mastery=Mastery.read(v);
+  if(Number.isSafeInteger(v.manualProgress?.seed)&&Number.isSafeInteger(v.manualProgress.through))
+    SAVE.manualProgress={seed:v.manualProgress.seed,through:Math.max(0,v.manualProgress.through)};
   SAVE.arenaBest=Math.max(0,v.arenaBest|0);SAVE.paradox=Math.max(0,v.paradox|0);SAVE.trained=!!v.trained;
   if(v.journal&&['clears','learned','bonus','titles'].every(k=>Array.isArray(v.journal[k])))SAVE.journal=v.journal;
-  if(v.q&&Array.isArray(v.q.daily)&&Array.isArray(v.q.weekly))SAVE.q=v.q;if(v.gift)SAVE.gift={day:''+(v.gift.day||''),n:v.gift.n|0};if(v.boon)for(const k in v.boon)SAVE.boon[k]=Math.max(0,v.boon[k]|0);if(v.kills&&typeof v.kills==='object')for(const k in v.kills)SAVE.kills[k]=v.kills[k]|0;if(v.bond&&typeof v.bond==='object')SAVE.bond=v.bond;if(v.endless&&typeof v.endless==='object')for(const k in v.endless)if(k==='clock'||+k>=0&&+k<10)SAVE.endless[k]=Math.max(0,v.endless[k]|0);if(v.heroXP&&typeof v.heroXP==='object')for(const k in HEROES)SAVE.heroXP[k]=Math.max(0,Math.min(1080,v.heroXP[k]|0));if(v.pets&&typeof v.pets==='object')for(const k in v.pets)SAVE.pets[k]=1;if(typeof v.pet==='string'&&SAVE.pets[v.pet])SAVE.pet=v.pet;SAVE.daily=''+(v.daily||'');if(v.tower&&typeof v.tower==='object')SAVE.tower={day:''+(v.tower.day||''),floor:Math.max(0,Math.min(5,v.tower.floor|0))};SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,BASE_SLOTS+Math.min(2,SAVE.boon.slot||0));if(!SAVE.equip.length)SAVE.equip=['archer'];
+  if(v.q&&Array.isArray(v.q.daily)&&Array.isArray(v.q.weekly))SAVE.q=v.q;if(v.gift)SAVE.gift={day:''+(v.gift.day||''),n:v.gift.n|0};if(v.boon)for(const k in v.boon)SAVE.boon[k]=Math.max(0,v.boon[k]|0);if(v.kills&&typeof v.kills==='object')for(const k in v.kills)SAVE.kills[k]=v.kills[k]|0;if(v.bond&&typeof v.bond==='object')SAVE.bond=v.bond;if(v.endless&&typeof v.endless==='object')for(const k in v.endless)if(k==='clock'||+k>=0&&+k<10)SAVE.endless[k]=Math.max(0,v.endless[k]|0);if(v.heroXP&&typeof v.heroXP==='object')for(const k in HEROES)SAVE.heroXP[k]=Math.max(0,Math.min(heroSteps.at(-1),v.heroXP[k]|0));if(v.pets&&typeof v.pets==='object')for(const k in v.pets)SAVE.pets[k]=1;if(typeof v.pet==='string'&&SAVE.pets[v.pet])SAVE.pet=v.pet;SAVE.daily=''+(v.daily||'');if(v.tower&&typeof v.tower==='object')SAVE.tower={day:''+(v.tower.day||''),floor:Math.max(0,Math.min(5,v.tower.floor|0))};SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,BASE_SLOTS+Math.min(2,SAVE.boon.slot||0));if(!SAVE.equip.length)SAVE.equip=['archer'];
   if(!v.expanded)for(const t of STARTERS.slice(1)){
     if(SAVE.equip.length<BASE_SLOTS+Math.min(2,SAVE.boon.slot||0)&&!SAVE.equip.includes(t))SAVE.equip.push(t);
   }
@@ -2339,7 +2508,7 @@ function miracleIcon(id,power){
 }
 const mirs=()=>bandPowers[G?.cfg?.faction]||MIRS[(G&&G.cfg&&G.cfg.side)||'angel']||MIRS.angel;
 function miracle(i){if(G.pick||G.result)return;const M=mirs()[i];if(!M||G.cfg.raid||G.menu||G.over||!G.mir||G.mir[i]>0)return;const live=G.enemies.filter(e=>!e.dead),near=n=>live.slice().sort((a,b)=>(a.R.total-a.d)-(b.R.total-b.d)).slice(0,n),k=M[0],need=['rewind','cave','undertow','blackhole','smite','volley','hellfire','terror','orbital','emp','frost'].includes(k);
-  if(need&&!live.length){toast('Nothing to strike yet.');return;}G.mir[i]=M[4]*Math.pow(.8,bl('zeal'));sfx('chime');const bolt=(e,dmg,col)=>{zap(e.x,e.y,420,e.x,e.y,e.size*1.4,col);G.fx.push({x:e.x,y:e.y,r:46,t:0,dur:.4,col,fill:true});hurt(e,dmg,'miracle');};
+  if(need&&!live.length){toast('Nothing to strike yet.');return;}G.mir[i]=M[4]*Math.pow(.8,bl('zeal'))*(1-.01*(G.cfg.mastery?.side||0));sfx('chime');const bolt=(e,dmg,col)=>{zap(e.x,e.y,420,e.x,e.y,e.size*1.4,col);G.fx.push({x:e.x,y:e.y,r:46,t:0,dur:.4,col,fill:true});hurt(e,dmg,'miracle');};
   if(bandCast(k,live,near,bolt)){saveRun();return;}
   if(k==='smite')for(const e of near(5)){if(!e.imm)e.stun=Math.max(e.stun,1);bolt(e,(110+16*G.wave)*(e.cost>1?1.5:1),0xfff2b0);}
   else if(k==='volley')for(const e of near(8))bolt(e,(75+11*G.wave)*soft(e),0xe8c89a);
@@ -2369,26 +2538,29 @@ Object.assign(PETS,{
 // Pets change shape at level 4 and again at level 8.
 const petStage=lv=>lv>=8?3:lv>=4?2:1;
 const Lodge=(()=>{
-  const talents={
-    ray:['Slipstream','Push ordinary attackers back 32 steps.'],
-    moth:['Firefly','Burn enemies for 3 seconds.'],
-    hare:['Snowfall','Chill enemies for 3 seconds.'],
-    wisp:['Treasure','Find 20 extra gold.'],
-    owl:['Night watch','Expose enemies for 20% extra damage for 4 seconds.'],
-    drake:['Dragonheart','Mend 6% of the Spire’s health.'],
-    horn:['Rhino Charge','Charge the toughest enemy, ram it and everything in the way.']
-  };
-  const thresholds=[0,5,12,20,30,40,52,66,82,100],TOP=100;
-  const xp=k=>Math.min(TOP,Math.max(0,SAVE.bond?.[k]?.xp|0));
+  const thresholds=[0,5,12,24,40,60,84,112,144,180],cap=thresholds.at(-1);
+  const xp=k=>Math.min(cap,Math.max(0,SAVE.bond?.[k]?.xp|0));
   const rank=k=>thresholds.filter(x=>x<=xp(k)).length;
+  // Two levels improve the talent itself instead of making it fire faster.
+  const tier=lv=>lv>=9?2:lv>=6?1:0;
+  const interval=lv=>16-lv+tier(lv);
+  const talents={
+    ray:['Slipstream',n=>'Push ordinary attackers back '+(32+8*n)+' steps.'],
+    moth:['Firefly',n=>'Burn enemies for '+(3+n)+' seconds.'],
+    hare:['Snowfall',n=>'Chill enemies for '+(3+n)+' seconds.'],
+    wisp:['Treasure',n=>'Find '+(20+5*n)+' extra gold.'],
+    owl:['Night watch',n=>'Expose enemies for '+(20+5*n)+'% extra damage for 4 seconds.'],
+    drake:['Dragonheart',n=>'Mend '+(6+n)+'% of the Spire’s health.'],
+    horn:['Rhino Charge',n=>'Ram the toughest enemy and anyone in the way.'+(n?' Deal '+(15*n)+'% extra damage.':'')]
+  };
   function gain(k,n){
     const before=rank(k),value=xp(k);
     SAVE.bond??={};
-    (SAVE.bond[k]??={}).xp=Math.min(TOP,value+n);
+    (SAVE.bond[k]??={}).xp=Math.min(cap,value+n);
     const now=rank(k);
     if(before<now){
       const grown=petStage(now)>petStage(before);
-      toast(grown?PETS[k][0]+' evolved into '+forms[k][petStage(now)-2]+'!':PETS[k][0]+' reached level '+now+' · stronger power');
+      toast(grown?PETS[k][0]+' evolved into '+forms[k][petStage(now)-2]+'!':PETS[k][0]+' · bond level '+now);
       if(grown){sfx('summon');hubHero();}
     }
     store();
@@ -2397,7 +2569,7 @@ const Lodge=(()=>{
     if(!Object.hasOwn(PETS,k)||G.cfg.sandbox||lesson?.saved)return;
     const [name,,price]=PETS[k];
     if(action==='feed'){
-      if(!SAVE.pets[k]||xp(k)>=TOP||SAVE.bond?.[k]?.fed===dayKey())return;
+      if(!SAVE.pets[k]||xp(k)>=cap||SAVE.bond?.[k]?.fed===dayKey())return;
       SAVE.bond??={};(SAVE.bond[k]??={}).fed=dayKey();gain(k,2);
     }else if(action==='equip'){
       if(!SAVE.pets[k]){
@@ -2410,42 +2582,41 @@ const Lodge=(()=>{
   }
   function train(){
     const k=G.cfg.pet;
-    if(!k||!SAVE.pets[k]||!(Strategy.campaign(G.cfg)||G.cfg.endless||G.cfg.paradox)||G.wave>LV.waves||xp(k)>=TOP)return;
+    if(!k||!SAVE.pets[k]||!(Strategy.campaign(G.cfg)||G.cfg.endless||G.cfg.paradox)||G.wave>LV.waves||xp(k)>=cap)return;
     // A resumed end-of-wave checkpoint cannot earn the same bond twice.
     const token=G.cfg.seed+'/'+LV.n+'/'+G.wave;
     if(SAVE.bond?.[k]?.last===token)return;
     SAVE.bond??={};(SAVE.bond[k]??={}).last=token;gain(k,1);
   }
-  const threshold=()=>Math.max(8,16-(G.cfg.petLevel||1));
-  // Each level adds 10% to the power itself.
-  const might=()=>1+.1*((G.cfg.petLevel||1)-1);
+  const threshold=()=>interval(G.cfg.petLevel||1);
   const forms={ray:['Storm Ray','Galaxy Ray'],wisp:['Star Wisp','Sun Spirit'],moth:['Lava Moth','Phoenix Moth'],owl:['Moon Owl','Royal Night Owl'],
     hare:['Ice Hare','Frost King'],drake:['Fire Drake','Royal Dragon'],horn:['Spikey the Bold','King Spikey']};
   // Winning a boss fight is worth as much as five waves.
   function bossWon(){
     const k=G.cfg.pet;
-    if(k&&SAVE.pets[k]&&!G.cfg.sandbox&&!G.cfg.raid&&!lesson?.saved&&xp(k)<TOP)gain(k,5);
+    if(k&&SAVE.pets[k]&&!G.cfg.sandbox&&!G.cfg.raid&&!lesson?.saved&&xp(k)<cap)gain(k,5);
   }
   function trigger(){
-    const k=G.cfg.pet,mt=might();
+    const k=G.cfg.pet;
     if(!talents[k]||lesson?.saved||G.cfg.raid||G.cfg.weekly)return;
     if((G.petCharge=(G.petCharge||0)+1)<threshold())return;
     const live=G.enemies.filter(e=>!e.dead);
     if(k==='horn'&&!live.length){G.petCharge=threshold()-1;return;} // wait for somebody to charge at
     G.petCharge=0;G.petAct=0;
+    const bonus=tier(G.cfg.petLevel);
     if(k==='horn'){
       const e=live.reduce((a,b)=>b.hp>a.hp?b:a);
       G.ram={x:SP.x-46,y:SP.y+44,tx:e.x,ty:e.y,t:0,id:(G.rams=(G.rams||0)+1)};
       toast(PETS[k][0]+' · '+talents[k][0]+'!');sfx('horn');return;
     }
-    if(k==='wisp')G.gold+=Math.round(20*mt);
-    if(k==='drake')G.lives=Math.min(G.capHp,G.lives+G.maxHp*.06*mt);
+    if(k==='wisp')G.gold+=20+5*bonus;
+    if(k==='drake')G.lives=Math.min(G.capHp,G.lives+G.maxHp*(6+bonus)/100);
     for(const e of G.enemies){
       if(e.dead)continue;
-      if(k==='ray'&&!e.imm&&e.cost<=1){e.at=false;e.d=Math.max(0,e.d-32*mt);Object.assign(e,posAt(e.R,e.d));}
-      if(k==='hare'&&!e.imm){e.chill=Math.min(e.chill,.55);e.chillT=Math.max(e.chillT,3*mt);}
-      if(k==='moth'){e.burn=Math.max(e.burn,(14+G.wave*2)*mt);e.burnT=Math.max(e.burnT,3);e.burnBy='pet';}
-      if(k==='owl'){e.curse=Math.max(.2*mt,e.curse||0);e.curseT=Math.max(4,e.curseT||0);}
+      if(k==='ray'&&!e.imm&&e.cost<=1){e.at=false;e.d=Math.max(0,e.d-32-8*bonus);Object.assign(e,posAt(e.R,e.d));}
+      if(k==='hare'&&!e.imm){e.chill=Math.min(e.chill,.55);e.chillT=Math.max(e.chillT,3+bonus);}
+      if(k==='moth'){e.burn=Math.max(e.burn,14+G.wave*2);e.burnT=Math.max(e.burnT,3+bonus);e.burnBy='pet';}
+      if(k==='owl'){e.curse=Math.max((20+5*bonus)/100,e.curse||0);e.curseT=Math.max(4,e.curseT||0);}
     }
     G.fx.push({glow:true,x:SP.x,y:SP.y,h:68,r:210,col:PETS[k][3],t:0,dur:.8});
     toast(PETS[k][0]+' · '+talents[k][0]);
@@ -2454,7 +2625,7 @@ const Lodge=(()=>{
   function tick(dt){
     const r=G.ram;if(!r)return;
     r.t+=dt/.7;
-    const k=Math.min(1,r.t),x=r.x+(r.tx-r.x)*k,y=r.y+(r.ty-r.y)*k,dmg=(55+15*G.wave)*might();
+    const k=Math.min(1,r.t),x=r.x+(r.tx-r.x)*k,y=r.y+(r.ty-r.y)*k,dmg=(55+15*G.wave)*(1+.15*tier(G.cfg.petLevel));
     for(const e of G.enemies){
       if(e.dead||e.rammed===r.id||(e.x-x)**2+(e.y-y)**2>(26+e.size)**2)continue;
       e.rammed=r.id;
@@ -2481,21 +2652,22 @@ const Lodge=(()=>{
     const current=PETS[SAVE.pet]?.[0]||'None';
     return '<div class="islandBook"><h3>Pet Lodge · '+Object.keys(PETS).filter(k=>SAVE.pets[k]).length+' / 7</h3>'+
       '<p>Next defense · <b>'+current+'</b> · '+SAVE.coins.toLocaleString()+' coins. Call one companion to follow you around the island. A battle in progress keeps its pet and level.</p>'+
-      '<p>Clear a campaign wave for 1 bond or give a free daily treat for 2. A boss fight win gives 5. Every level makes its power 10% stronger, and it comes sooner. Pets evolve at level 4 and level 8.</p>'+
+      '<p>Clear a campaign wave for 1 bond or give a free daily treat for 2. A boss fight win gives 5. Pets evolve at levels 4 and 8. Levels 6 and 9 strengthen the power. All other levels reduce the wait by one kill, down to 8 at level 10.</p>'+
       '<div class="awardGrid">'+['horn','ray','wisp','moth','owl','hare','drake'].map(k=>{
         const [name,desc,cost,color]=PETS[k],own=!!SAVE.pets[k],equipped=SAVE.pet===k;
         const lv=rank(k),fed=SAVE.bond?.[k]?.fed===dayKey();
         return '<article class="companion" style="--c:#'+color.toString(16)+'">'+
           '<header>'+picture(k,own?petStage(lv):1)+'<h4>'+(own&&petStage(lv)>1?forms[k][petStage(lv)-2]:name)+'</h4></header><p>'+desc+'</p>'+
-          '<p><b>'+talents[k][0]+' · every '+Math.max(8,16-lv)+' kills</b><br>'+talents[k][1]+'</p>'+
+          '<p><b>'+talents[k][0]+' · every '+interval(lv)+' kills</b><br>'+talents[k][1](tier(lv))+'</p>'+
           '<p class="petForms">'+[1,2,3].map(n=>'<span class="'+(own&&petStage(lv)>=n?'had':'')+'">'+picture(k,n)+'<small>'+(n===1?'Lv 1':n===2?'Lv 4':'Lv 8')+'</small></span>').join('')+'</p>'+
-          (own?'<span>Level '+lv+' · '+(lv<10?xp(k)+' / '+thresholds[lv]+' bond':'Max level')+'</span><progress aria-label="Bond" value="'+xp(k)+'" max="'+(thresholds[lv]||TOP)+'"></progress>':'')+
+          (own&&lv<thresholds.length?'<small>Next · '+(tier(lv+1)>tier(lv)?talents[k][1](tier(lv+1)):'Every '+interval(lv+1)+' kills.')+'</small>':'')+
+          (own?'<span>Level '+lv+' · '+(lv<thresholds.length?xp(k)+' / '+thresholds[lv]+' bond':'Max bond')+'</span><progress aria-label="Bond" value="'+xp(k)+'" max="'+(thresholds[lv]||cap)+'"></progress>':'')+
           '<button class="btn" data-care="equip" data-id="'+k+'" aria-pressed="'+equipped+'" '+(!own&&cost>SAVE.coins?'disabled':'')+'>'+
           (equipped?'✓ Called · rest':own?'Call pet':cost?'Adopt · '+cost+' coins':'Adopt free')+'</button>'+
-          (own&&lv<10?'<button class="btn" data-care="feed" data-id="'+k+'" '+(fed?'disabled':'')+'>'+(fed?'Fed today':'Treat · +2 bond')+'</button>':'')+'</article>';
+          (own&&lv<thresholds.length?'<button class="btn" data-care="feed" data-id="'+k+'" '+(fed?'disabled':'')+'>'+(fed?'Fed today':'Treat · +2 bond')+'</button>':'')+'</article>';
       }).join('')+'</div></div>';
   }
-  return {rank,train,trigger,tick,panel,care,threshold,talents,might,bossWon,forms};
+  return {rank,train,trigger,tick,panel,care,threshold,talents,xp,thresholds,interval,bossWon,forms};
 })();
 function flyingPet(id){
   const g=new THREE.Group(),c=PETS[id][3],snow=0xe5f9ff,ink=0x102039;
@@ -2764,7 +2936,9 @@ let G,uid=1,best=0;
 try{best=+localStorage.getItem('hallowgate.best')||0;}catch(e){}
 
 /* ---------- game rules ---------- */
-function stats(tw,side){const id=(side?SAVE:G.cfg).faction,band=BANDS[id];side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({},d.base),ps=paths(tw.t,side);pwOf(tw.t,side)[2](s);
+function stats(tw,side){
+  const training=side?Mastery.level('tower.'+tw.t)-1:G.cfg.mastery?.towers?.[tw.t];
+  const id=(side?SAVE:G.cfg).faction,band=BANDS[id];side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({},d.base),ps=paths(tw.t,side);pwOf(tw.t,side)[2](s);
   /* the sides differ as a whole too: angels see further, devils hit harder */
   {const S=band||SIDES[side]||SIDES.angel,dm=S.d*(!band&&side==='warrior'&&G.cfg&&G.cfg.side==='warrior'?1+Math.min(.3,.03*(G.active?G.wave-1:G.wave)):1);if(s.dmg)s.dmg*=dm;if(s.aura)s.aura*=dm;s.range=Math.round(s.range*S.r);if(S.h&&s.rate)s.rate/=1+S.h;}
   for(let p=0;p<NP;p++)for(let i=0;i<tw.up[p];i++)ps[p].tiers[i][3](s);
@@ -2776,7 +2950,9 @@ function stats(tw,side){const id=(side?SAVE:G.cfg).faction,band=BANDS[id];side=s
   }
   if(G.cfg.perk==='hunt'&&d.kind==='archer')s.dmg*=1.2;
   if(bl('haste')&&s.rate)s.rate/=1+.1*bl('haste');if(bl('reach')||pet('owl'))s.range=Math.round(s.range*(1+.1*bl('reach')+(pet('owl')?.06:0)));
-  const m=(1+.1*(((G.cfg.stars||{})[tw.t]||1)-1))*(1+.1*bn('crews'))*(1+.12*bl('might'));if(m>1){if(s.dmg)s.dmg*=m;if(s.aura)s.aura*=m;if(s.income)s.income=Math.round(s.income*m);if(d.kind==='choir')s.range=Math.round(s.range*(1+(m-1)*.6));}return Strategy.modify(tw,s);}
+  const m=(1+.1*(((G.cfg.stars||{})[tw.t]||1)-1))*(1+.1*bn('crews'))*(1+.12*bl('might'));if(m>1){if(s.dmg)s.dmg*=m;if(s.aura)s.aura*=m;if(s.income)s.income=Math.round(s.income*m);if(d.kind==='choir')s.range=Math.round(s.range*(1+(m-1)*.6));}
+  Mastery.towerStats(s,training);
+  return Strategy.modify(tw,s);}
 function mkTower(t,c,r,up,spent){return{id:uid++,t,k:T[t].kind,c,r,up:[0,1,2,3,4,5,6,7].map(i=>(up&&up[i])|0),spent:spent||T[t].cost,x:c*CS+30,y:r*CS+30,cd:0,ang:-Math.PI/2,pulse:0,ramp:0,last:null,tg:[],buff:1};}
 function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.soul+=tw.s.soul||0;tw.buff=1;tw.haste=1;tw.stead=G.cfg.side==='cyborg';tw.salvoOn=0;tw.top=(56+2*Math.min(6,tw.up.reduce((a,b)=>a+b,0)))*(1+.03*Math.min(12,tw.up.reduce((a,b)=>a+b,0)));if(tw.s.ward)G.ward=Math.max(G.ward,tw.s.ward);}
   {const kinds=new Set(G.towers.map(t=>t.t)).size;for(const sh of G.towers){const near=()=>G.towers.filter(t=>t!==sh&&(t.x-sh.x)**2+(t.y-sh.y)**2<=sh.s.range**2);if(sh.s.variety)sh.s.buff+=Math.min(.2,kinds*sh.s.variety);if(sh.s.phalanx)sh.s.buff+=Math.min(.24,near().length*sh.s.phalanx);if(sh.s.stead)near().forEach(t=>t.stead=true);if(sh.s.salvo)near().forEach(t=>t.salvoOn=Math.max(t.salvoOn,sh.s.salvo));}}
@@ -2787,7 +2963,8 @@ function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.s
 function canUp(tw,p){const n=tw.up[p];return n<3&&(n<2||tw.up.filter((v,i)=>i!==p&&v>2).length<2+bn('design'));}
 function fresh(s){if(typeof leaveArena==='function')leaveArena();finishScene();s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.children[0]);
   if(s.cfg&&s.cfg.level===undefined)s.cfg.level=5;const lvl=s.cfg?s.cfg.level:LV.n,sd=s.cfg?(SIDES[s.cfg.side]?s.cfg.side:'angel'):SIDE,next=s.cfg?factionOf(s.cfg):sd,turn=sd!==SIDE||DEFENDER!==next;DEFENDER=next;SIDE=sd;if(turn&&scene)buildSpire();if(lvl!==LV.n)setLevel(lvl);else if(turn&&scene)buildIsland();
-  const cfg=s.cfg||{side:SIDE,level:LV.n,diff:'normal',deck:['archer','lance','censer','choir','halo','beam','shrine'],stars:{},perk:'none'},df=DIFF[cfg.diff]||DIFF.normal,bo=cfg.boon||{},maxHp=Math.round((df.spire+(cfg.pet==='hare'?120:0)+(cfg.skills?.[2]?100:0)+(cfg.perk==='hp'?300:0))*(1+.25*(bo.heart||0))*(cfg.daily==='glass'?.5:1));
+  if(s.cfg)Mastery.stamp(s.cfg,s.wave||s.battle||s.siege);
+  const cfg=s.cfg||{side:SIDE,level:LV.n,diff:'normal',deck:['archer','lance','censer','choir','halo','beam','shrine'],stars:{},perk:'none'},df=DIFF[cfg.diff]||DIFF.normal,bo=cfg.boon||{},maxHp=Math.round((df.spire+10*(cfg.mastery?.spire||0)+(cfg.pet==='hare'?120:0)+(cfg.skills?.[2]?100:0)+(cfg.perk==='hp'?300:0))*(1+.25*(bo.heart||0))*(cfg.daily==='glass'?.5:1));
   G={cfg,df,maxHp,capHp:Math.round(maxHp*(bo.over?1.5:1)),menu:false,live:false,gold:s.gold??df.gold+LV.bonus+(cfg.perk==='gold'?150:0)+100*(bo.chest||0),lives:s.hp??maxHp,flashCd:0,spireCd:0,wave:s.wave??0,towers:[],enemies:[],shots:[],fx:[],queue:[],clock:0,active:false,
      speed:s.speed??1,auto:!!s.auto,paused:false,over:false,won:!!s.won,sel:null,build:'archer',hover:null,time:0,autoT:0};
   (s.towers||[{t:'archer',c:6,r:6}]).forEach(t=>{if(!T[t.t])return;if(PLAY.has(t.c+','+t.r)&&!PATH.has(t.c+','+t.r))G.towers.push(mkTower(t.t,t.c,t.r,t.up,t.spent));else G.gold+=t.spent||0;});
@@ -2798,7 +2975,7 @@ function fresh(s){if(typeof leaveArena==='function')leaveArena();finishScene();s
   const captain=heroOf(cfg.hero,cfg.side,true);
   $('captain').innerHTML=portrait(cfg.hero,factionOf(cfg),90)+'<div><b>'+captain.name+'</b><em>'+captain.title+'</em></div>';
   if(cfg.raid)setupRaid(s);
-  restoreBattle(s.battle);
+  restoreBattle(s.battle);G.savedAt=s.savedAt;
   Strategy.begin(s);
   recalc();$('auto').checked=G.auto;$('overlay').hidden=true;infoKey='';if(scene)setHero(cfg.hero);shopKey='';}
 function towerAt(c,r){return G.towers.find(t=>t.c===c&&t.r===r);}
@@ -2863,7 +3040,7 @@ function setupRaid(s){
     // Return the value of pre-siege units to the old raid's supply.
     if(old)for(const k of s.muster||[])if(E[k])G.gold+=Math.round(E[k].gold/5)*5;
   }else{
-    G.towers=[];G.aiGold=(345+68*LV.n)*RDM[G.cfg.diff];G.gold=145+7*LV.n;
+    G.towers=[];G.aiGold=(345+68*LV.n)*RDM[G.cfg.diff];G.gold=145+7*LV.n+3*(G.cfg.mastery?.raid||0);
     for(const a of LANES){
       const c=7+Math.round(Math.cos(a)*2),r=7+Math.round(Math.sin(a)*2);
       if(canBuild(c,r)){G.towers.push(mkTower('archer',c,r));G.aiGold-=T.archer.cost;}
@@ -2920,7 +3097,7 @@ function raidStep(dt){
     G.reinforce=18;G.aiGold+=(125+LV.n*24)*RDM[G.cfg.diff];keeper();
     toast('The Keeper reinforced the Spire.');
   }
-  if(Math.floor(G.clock/5)>Math.floor((G.clock-dt)/5))saveRun();
+  if(Math.floor(G.clock/4)>Math.floor((G.clock-dt)/4))saveRun();
 }
 function raidEnd(won,decided=false){
   if(G.over)return;
@@ -2930,7 +3107,7 @@ function raidEnd(won,decided=false){
   if(won){
     coins=Math.round((60+25*LV.n)*DIFF[G.cfg.diff].coin);SAVE.coins+=coins;
     if(G.ledger.gates===7)Strategy.unlock('raider');
-    bump('raids');peak('raidlv',LV.n+1);store();checkTasks();sfx('chime');
+    Mastery.clear(true);bump('raids');peak('raidlv',LV.n+1);store();checkTasks();sfx('chime');
   }else sfx('fall');
   show(won?'The Spire has fallen':'The Keeper held the Spire',
     won?'Your commander beat the Keeper. You earned '+coins+' coins.':
@@ -2950,6 +3127,7 @@ function enterRaid(resume){
 function raidPanel(){
   const s=eventProgress('raid'),sd=plan.side||factionOf(SAVE),a=ARMIES[sd];
   return (s?'<div class="resume"><div><b>'+ARMIES[factionOf(s.cfg)].name+' · '+LEVELS[s.cfg.level].name+'</b><p>'+raidClock(Math.ceil(RAID_TIME-(s.siege?.clock||0)))+' left · '+Math.ceil(s.hp)+' Spire HP</p></div><button class="btn go" data-menu="raidresume">Resume raid</button></div>':'')+
+    Mastery.meter('raid','Raid command','Win for 4 XP · +3 starting supply per level')+
     '<h3>Choose your army</h3><div class="armies">'+orderOfSides.map(k=>[k,ARMIES[k]]).map(([k,v])=>
       '<button class="btn" data-army="'+k+'" aria-pressed="'+(k===sd)+'">'+icon(foeFrame('boss',k),44)+'<b>'+v.name+'</b><small>vs '+v.target+'</small></button>').join('')+'</div>'+
     '<p class="note">'+a.name+' · '+a.perk+'. Break the Spire in two minutes. Your defense stays saved.</p>'+
@@ -3063,17 +3241,19 @@ const doctrines={
   power:['Power','+30% damage','+16% ally damage'],
   reach:['Reach','+24% range','+24% range']
 };
+const specializationCost=()=>Strategy.skill(1)>=4?45:60;
 function specialize(which){
-  const tw=G.sel;
-  if(!tw||G.result||G.pick||tw.spec||!Object.hasOwn(doctrines,which)||G.cfg.raid||G.gold<60||!tw.up.some(Boolean))return;
-  tw.spec=which;tw.spent+=60;G.gold-=60;recalc();infoKey='';saveRun();sfx('chime');
+  const tw=G.sel,cost=specializationCost();
+  if(!tw||G.result||G.pick||tw.spec||!Object.hasOwn(doctrines,which)||G.cfg.raid||G.gold<cost||!tw.up.some(Boolean))return;
+  tw.spec=which;tw.spent+=cost;G.gold-=cost;recalc();infoKey='';saveRun();sfx('chime');
 }
 function specialization(tw){
   const label=k=>doctrines[k][0]+' · '+doctrines[k][tw.k==='shrine'||tw.k==='choir'?2:1];
   if(tw.spec)return '<p>Specialized · '+label(tw.spec)+'</p>';
   if(!tw.up.some(Boolean))return '<p>Upgrade once to choose Power or Reach.</p>';
-  return '<div class="doctrine"><b>Choose one · 60 gold</b>'+Object.keys(doctrines).map(k=>
-    '<button type="button" class="btn" data-act="'+k+'" '+(G.gold<60?'disabled':'')+'>'+label(k)+'</button>').join('')+'</div>';
+  const cost=specializationCost();
+  return '<div class="doctrine"><b>Choose one · '+cost+' gold</b>'+Object.keys(doctrines).map(k=>
+    '<button type="button" class="btn" data-act="'+k+'" '+(G.gold<cost?'disabled':'')+'>'+label(k)+'</button>').join('')+'</div>';
 }
 const creditFor=tw=>({id:tw.id,t:tw.t,c:tw.c,r:tw.r});
 function record(source,damage,kill){
@@ -3096,20 +3276,32 @@ function battleSummary(){
       (Number.isInteger(r.c)?' · '+String.fromCharCode(65+r.c)+(r.r+1):'')+
       '</td><td>'+fmt(r.damage)+'</td><td>'+r.kills+'</td></tr>').join('')+'</tbody></table></details>';
 }
-/* Heroes grow. Experience belongs to the profile, and a battle keeps the level it began with. */
+/* Hero XP belongs to the profile. Gains take effect on level-up, never mid-duel. */
 const Hero=(()=>{
-  const steps=[0,40,100,180,280,400,540,700,880,1080];
+  const steps=heroSteps;
+  const damageBonus=lv=>6*Math.min(lv-1,9)+2*Math.max(0,lv-10);
+  const signature={seraphine:'Arrow Rain hits up to 12 enemies',aldric:'Hold the Line restores 8% of Spire health',mira:'Golden Frost finds 60 gold and chills for 5 seconds',uriel:'Battle Cry lasts 11 seconds'};
   const perks=['','Wide Finisher · the third hit covers a bigger area','Quick Feet · dodge again sooner','Hero Power · a big new button in battle','Shockwave · in boss fights your combo ends with a blast',
-    'Head Start · begin boss fights with power','Best Friends · your pet attacks faster in boss fights','Second Wind · get back up once in a boss fight','Deep Counter · counters hit even harder','Grand Finale · specials hit harder and Hero Power returns sooner'];
+    'Head Start · begin boss fights with power','Best Friends · your pet attacks faster in boss fights','Second Wind · get back up once in a boss fight','Deep Counter · counters hit even harder','Grand Finale · specials hit harder and Hero Power returns sooner',
+    'Flow · half a second longer to chain hits in defense',
+    'First Light · start boss duels with at least 2 power',
+    'Sure Footing · recover from a stagger in 0.9 seconds in defense',
+    'Riposte · counters take 1 extra point off a boss’s guard',
+    'Signature', 'Feather Step · dodge lasts 0.9 seconds in defense',
+    'Renewal · Second Wind restores 40% health',
+    'Momentum · each defense finisher cuts 1.5 seconds off your power timer',
+    'Perfect Timing · a perfect dodge grants 1.5 power in duels',
+    'Ascension · 22-second Hero Power cooldown and a free block in defense boss duels'];
+  const perk=(k,lv)=>lv===15?'Signature · '+signature[k]:perks[lv-1];
   const powers={seraphine:['Arrow Rain','Hits the eight nearest enemies hard.'],aldric:['Hold the Line','Stuns every enemy near the Spire and heals it.'],mira:['Golden Frost','Slows every enemy and finds 40 gold.'],uriel:['Battle Cry','Towers deal 35% more damage for 8 seconds.']};
   const xp=k=>Math.max(0,SAVE.heroXP?.[k]|0),level=k=>steps.filter(s=>s<=xp(k)).length;
-  const now=()=>G?.cfg?.raid?1:G?.cfg?.heroLv||1;
+  const now=()=>G?.cfg?.raid?1:Math.min(G?.cfg?.weekly?10:steps.length,G?.cfg?.heroLv||1);
   function gain(n){
     if(G.cfg.raid||G.cfg.sandbox||lesson?.saved||!HEROES[G.cfg.hero])return;
     const k=G.cfg.hero,before=level(k);
-    (SAVE.heroXP??={})[k]=Math.min(steps[9],xp(k)+n);
+    (SAVE.heroXP??={})[k]=Math.min(steps.at(-1),xp(k)+n);
     const after=level(k);
-    if(after>before){G.cfg.heroLv=after;toast(heroOf(k,SIDE,true).name+' reached level '+after+' · '+perks[after-1]);sfx('summon');}
+    if(after>before){G.cfg.heroLv=after;toast(heroOf(k,SIDE,true).name+' reached level '+after+' · '+perk(k,after));sfx('summon');}
     store();
   }
   function power(){
@@ -3118,29 +3310,34 @@ const Hero=(()=>{
     if(f.power>0||f.stun>0)return;
     const live=G.enemies.filter(e=>!e.dead);
     if(!live.length){toast('Save it for when enemies arrive.');return;}
-    f.power=now()>=10?26:40;f.swing=.32;
-    const dmg=(60+G.wave*7+LV.shift*8)*(1+.06*(now()-1));
+    const upgraded=now()>=15;
+    f.power=now()>=20?22:now()>=10?26:40;f.swing=.32;
+    const dmg=(60+G.wave*7+LV.shift*8)*(1+damageBonus(now())/100);
     if(k==='aldric'){
       for(const e of live)if(Math.hypot(e.x-SP.x,e.y-SP.y)<230){if(!e.imm)e.stun=Math.max(e.stun,e.cost>1?.8:2);hurt(e,dmg*.4,'hero');}
-      G.lives=Math.min(G.capHp,G.lives+G.maxHp*.05);G.fx.push({x:SP.x,y:SP.y,r:230,t:0,dur:.6,col:0x8fd6ff});
+      G.lives=Math.min(G.capHp,G.lives+G.maxHp*(upgraded?.08:.05));G.fx.push({x:SP.x,y:SP.y,r:230,t:0,dur:.6,col:0x8fd6ff});
     }else if(k==='mira'){
-      for(const e of live){if(!e.imm){e.chill=Math.min(e.chill,.5);e.chillT=Math.max(e.chillT,4);}hurt(e,dmg*.3,'hero');}
-      G.gold+=40;G.fx.push({x:SP.x,y:SP.y,r:260,t:0,dur:.7,col:0xbfe9ff});
+      for(const e of live){if(!e.imm){e.chill=Math.min(e.chill,.5);e.chillT=Math.max(e.chillT,upgraded?5:4);}hurt(e,dmg*.3,'hero');}
+      G.gold+=upgraded?60:40;G.fx.push({x:SP.x,y:SP.y,r:260,t:0,dur:.7,col:0xbfe9ff});
     }else if(k==='uriel'){
-      G.rallyT=8;for(const t of G.towers)G.fx.push({x:t.x,y:t.y,r:34,t:0,dur:.5,col:0xffb347});
-    }else for(const e of live.sort((a,b)=>(a.R.total-a.d)-(b.R.total-b.d)).slice(0,8)){
+      G.rallyT=upgraded?11:8;for(const t of G.towers)G.fx.push({x:t.x,y:t.y,r:34,t:0,dur:.5,col:0xffb347});
+    }else for(const e of live.sort((a,b)=>(a.R.total-a.d)-(b.R.total-b.d)).slice(0,upgraded?12:8)){
       zap(p.x,p.y,90,e.x,e.y,e.size,0xffe28a);G.fx.push({x:e.x,y:e.y,r:36,t:0,dur:.4,col:0xffe28a});hurt(e,dmg,'hero');
     }
     toast(powers[k][0]+'!');sfx('summon');
   }
   function panel(k){
-    const lv=level(k),v=xp(k),a=steps[lv-1],b=steps[lv]||a,next=lv<10?perks[lv]:'Every ability unlocked';
     const art=duelKit({side:factionOf(SAVE),raid:false,hero:k});
-    return '<p class="bossLine"><b>Special in fights · '+art.name+'</b> '+heroForms[styleOf[k]].replace(/^./,c=>c.toUpperCase())+'. '+duelEffects[art.effect]+'.</p><div class="heroLevel"><b>Level '+lv+(lv<10?'':' · Max')+'</b><progress aria-label="Hero experience" value="'+(lv<10?v-a:1)+'" max="'+(lv<10?b-a:1)+'"></progress>'+
-      '<span>'+(lv<10?(v-a)+' / '+(b-a)+' · Next: ':'')+next+'</span>'+
-      (lv>1?'<details><summary>What this hero has learned</summary><ul>'+perks.slice(1,lv).map(p=>'<li>'+p+'</li>').join('')+'<li>+'+6*(lv-1)+'% hero damage</li></ul></details>':'<span>Clear waves and beat bosses to level up.</span>')+'</div>';
+    const lv=level(k),v=xp(k),a=steps[lv-1],b=steps[lv],max=lv===steps.length;
+    const row=n=>'<li>'+n+' · '+perk(k,n)+'</li>';
+    return '<p class="bossLine"><b>Special in fights · '+art.name+'</b> '+heroForms[styleOf[k]].replace(/^./,c=>c.toUpperCase())+'. '+duelEffects[art.effect]+'.</p><div class="heroLevel"><b>Level '+lv+(max?' · Max':' / '+steps.length)+' · +'+damageBonus(lv)+'% hero damage</b>'+
+      '<progress aria-label="Hero experience" value="'+(max?1:v-a)+'" max="'+(max?1:b-a)+'"></progress>'+
+      '<span>'+(max?'Every ability unlocked':(v-a)+' / '+(b-a)+' XP · Next · '+perk(k,lv+1))+'</span>'+
+      (lv===1?'<span>Clear waves and beat bosses to level up.</span>':'')+
+      '<details><summary>Abilities by level</summary><ul>'+steps.slice(1).map((_,i)=>row(i+2)).join('')+'</ul></details></div>';
   }
-  return {xp,level,now,gain,power,panel,powers,steps};
+  const powerText=k=>now()>=15?signature[k]:powers[k]?.[1];
+  return {xp,level,now,gain,power,panel,powers,steps,damageBonus,powerText};
 })();
 function heroPoint(){
   const a=G.fighter.angle;
@@ -3157,7 +3354,7 @@ function fight(action){
   if(f.stun>0)return;
   if(action==='dodge'){
     if(f.dodge>0)return;
-    f.evade=.72;f.dodge=Hero.now()>=3?2.1:3;
+    f.evade=Hero.now()>=16?.9:.72;f.dodge=Hero.now()>=3?2.1:3;
     G.fx.push({x:p.x,y:p.y,r:50,t:0,dur:.42,col:0x83eafa});
     return;
   }
@@ -3166,10 +3363,11 @@ function fight(action){
   if(!target){toast('Wait until an enemy enters the hero’s ring.');return;}
   f.combo=f.window>0?f.combo+1:1;
   const fin=f.combo===3;
-  f.window=fin?0:1.85;f.cd=fin?2.4:.39;f.swing=.32;
+  if(fin&&Hero.now()>=18&&f.power>0)f.power=Math.max(0,f.power-1.5);
+  f.window=fin?0:Hero.now()>=11?2.35:1.85;f.cd=fin?2.4:.39;f.swing=.32;
   const col=fin?0xffcf57:0x9ceaff;
   const targets=fin?G.enemies.filter(e=>!e.dead&&Math.hypot(e.x-target.x,e.y-target.y)<(Hero.now()>=2?150:108)):[target];
-  const base=(24+G.wave*2.2+LV.shift*3)*(1+G.wave*.045)*(1+.06*(Hero.now()-1)),wide=Hero.now()>=2?150:108;
+  const base=(24+G.wave*2.2+LV.shift*3)*(1+G.wave*.045)*(1+Hero.damageBonus(Hero.now())/100),wide=Hero.now()>=2?150:108;
   for(const e of targets){
     if(fin&&!e.imm){
       e.stun=Math.max(e.stun,e.cost>1?.45:.9);
@@ -3219,7 +3417,7 @@ function heroStep(dt){
         e.warnCd=boss?(e.phase===2?4:6):10;
         const p=heroPoint(),safe=f.evade>0;
         if(safe){f.cd=0;f.window=1.7;f.combo=2;}
-        else if(f.stun<=0){f.stun=1.35;f.combo=0;f.window=0;}
+        else if(f.stun<=0){f.stun=Hero.now()>=13?.9:1.35;f.combo=0;f.window=0;}
         G.pops=G.pops||[];G.pops.push({x:p.x,y:p.y,h:58,t:0,s:safe?'Counter ready!':'Staggered'});
         G.fx.push({x:SP.x,y:SP.y,r:88,t:0,dur:.45,col:safe?0x72e1ff:0xff7446});
       }
@@ -3398,9 +3596,12 @@ const IslandClock=(()=>{
 const Strategy=(()=>{
   const orders={near:'Nearest Spire',strong:'Strongest',fast:'Fastest',weak:'Weakest'};
   const branches=[
-    ['Engineering',['Long sight','Towers reach 6% farther.'],['Clockwork','Towers fire 7% faster.'],['Siegebreaker','Towers deal 20% more damage to bosses.']],
-    ['Stewardship',['Trade winds','Start with 60 extra gold.'],['Toll house','Collect 15 extra gold after each wave.'],['Master smith','Evolutions cost 60 less gold.']],
-    ['Protection',['Stonework','Start with 100 more Spire health.'],['Restoration','Heal an extra 3% after each wave.'],['Bulwark','Reduce incoming Spire damage by 10%.']]
+    ['Engineering',['Long sight','Towers reach 6% farther.'],['Clockwork','Towers fire 7% faster.'],['Siegebreaker','Towers deal 20% more damage to bosses.'],
+      ['Crossfire','Towers deal 8% more damage to slowed or stunned enemies.'],['Last volley','Towers deal 15% more damage to enemies at or below 25% health.']],
+    ['Stewardship',['Trade winds','Start with 60 extra gold.'],['Toll house','Collect 15 extra gold after each wave.'],['Master smith','Evolutions cost 60 less gold.'],
+      ['Apprentices','Power and Reach cost 45 gold each.'],['Bounty','Earn 60 extra gold per boss slain on the island.']],
+    ['Protection',['Stonework','Start with 100 more Spire health.'],['Restoration','Heal an extra 3% after each wave.'],['Bulwark','Reduce incoming Spire damage by 10%.'],
+      ['Quick repairs','Enemy seals and sabotage disable towers for half as long.'],['Safe harbor','Win a last stand to restore 40% of the Spire instead of 25%.']]
   ];
   const feats={
     smith:['Starforger','Evolve a tower in a real defense.'],
@@ -3431,10 +3632,13 @@ const Strategy=(()=>{
     }
     return SAVE.journal;
   }
-  const points=()=>journal().clears.length-journal().learned.reduce((a,b)=>a+b,0);
+  const points=()=>{
+    const j=journal();
+    return j.clears.length+Math.floor(j.bonus.length/2)-j.learned.reduce((a,b)=>a+b,0);
+  };
   function train(i){
     if(i===-1)journal().learned=[0,0,0];
-    else if(branches[i]&&points()>0&&journal().learned[i]<3)journal().learned[i]++;
+    else if(branches[i]&&points()>0&&journal().learned[i]<branches[i].length-1)journal().learned[i]++;
     else return;
     store();
   }
@@ -3578,7 +3782,7 @@ const Strategy=(()=>{
       rows.map(r=>'<tr><td>'+r.count+' × '+ename(r.type,r.army||DEFENDER)+'</td><td>'+r.route+'</td><td>'+Math.ceil(r.loss)+'</td></tr>').join('')+'</tbody></table>'+
       '<p>'+(G.cfg.raid?'Press the '+top.route.slice(-1)+' approach while its defenses are weak.':'Reinforce '+top.route+' with '+(E[top.type].armor?'piercing shots.':E[top.type].spd>=50?'fast shots or slows.':'a second line of towers.'))+'</p></details>':
       '<p>'+(G.cfg.raid?'No squad damaged the Spire.':'No breach damage recorded.')+'</p>';
-    return notices+bonus+body;
+    return notices+Mastery.report()+bonus+body;
   }
   // Boss effects use existing combat statuses. The sandbox can summon all three.
   const tells={boss:'Shell · half damage for 2.5s. Soak or chill to break it.',
@@ -3613,7 +3817,7 @@ const Strategy=(()=>{
       e.casting=false;e.cast=e.type==='fallen'?10:8;
       if(e.type==='warden'){
         const target=G.towers.find(t=>t.id===e.marked);
-        if(target){target.off=target.jammed=3;toast('Sealed · '+cardSpot(target)+' for 3s');}
+        if(target){target.off=target.jammed=skill(2)>=4?1.5:3;toast('Sealed · '+cardSpot(target)+' for '+target.off+'s');}
       }else{
         for(const offset of [-1.2,1.2]){
           const a=e.R.ang+offset,r=Rad(a)*.94;
@@ -3639,7 +3843,10 @@ const Strategy=(()=>{
     if(!G.ledger.partial&&G.ledger.high<=5)unlock('thrifty');
     if(G.goal?.status==='done'){
       unlock('rescue');
-      if(!j.bonus.includes(LV.n)){j.bonus.push(LV.n);SAVE.coins+=150;(G.notices??=[]).push('Island bonus · +150 coins');}
+      if(!j.bonus.includes(LV.n)){
+        j.bonus.push(LV.n);SAVE.coins+=150;
+        (G.notices??=[]).push('Island bonus · +150 coins'+(j.bonus.length%2?' · 1 more bonus for a skill point':' · +1 skill point'));
+      }
     }
     store();
   }
@@ -3753,7 +3960,7 @@ const Strategy=(()=>{
   function skillPanel(){
     const j=journal();
     return '<div class="islandBook"><h3>Campaign skills · '+points()+' available</h3>'+
-      '<p>Earn one point for each island you clear for the first time. Skills apply to your next new campaign defense. Each branch unlocks in order.</p>'+
+      '<p><b>'+j.clears.length+' / 10 islands · '+j.bonus.length+' / 10 bonuses</b><br>Earn a point per island cleared and another for every two island bonuses. Each island counts once. Skills apply to your next new defense or Endless Clock run.</p>'+
       '<div class="skillGrid">'+branches.map(([name,...nodes],i)=>'<article><h4>'+name+'</h4>'+
         nodes.map(([title,body],k)=>'<button type="button" class="lessonNode" data-learn="'+i+'" '+
           (k!==j.learned[i]||!points()?'disabled':'')+'><b>'+(k<j.learned[i]?'✓ ':k+1+' · ')+title+'</b><span>'+body+'</span><em>'+
@@ -3781,6 +3988,7 @@ const Strategy=(()=>{
   function specialPanel(page){
     if(page==='learn')return learnPanel();
     const j=journal();
+    if(page==='mastery')return Mastery.panel();
     if(page==='skills')return skillPanel();
     if(page==='titles')return titlePanel();
     if(page==='endless')return endlessPanel();
@@ -3801,7 +4009,7 @@ const Strategy=(()=>{
   }
   function routes(){
     const j=journal();
-    return '<div class="routeTabs">'+[['skills','Skills · '+points()],['endless','Endless'],['weekly','Weekly'],['sandbox','Sandbox'],['titles','Titles'],['pets','Pet Lodge']].map(([id,n])=>
+    return '<div class="routeTabs">'+[['mastery','Mastery '+Mastery.level('rank')+(Mastery.due()?' ✦':'')],['skills','Skills · '+points()],['endless','Endless'],['weekly','Weekly'],['sandbox','Sandbox'],['titles','Titles'],['pets','Pets'],['learn','Learn']].map(([id,n])=>
       '<button type="button" class="btn" data-book="'+id+'">'+n+'</button>').join('')+'</div>'+
       (feats[j.wear]?'<p class="playerBadge">✦ '+feats[j.wear][0]+'</p>':'');
   }
@@ -3813,6 +4021,7 @@ const Strategy=(()=>{
   function menu(ds){
     const page=ds.book;
     if(page)LOB.book=page==='back'?'':page;
+    else if(ds.rankReward!=null)Mastery.claim();
     else if(ds.care)Lodge.care(ds.id,ds.care);
     else if(ds.learn!=null)train(+ds.learn);
     else if(ds.award&&journal().titles.includes(ds.award)){journal().wear=ds.award;store();}
@@ -3827,7 +4036,7 @@ const Strategy=(()=>{
     const goal=['Rescue the two marked villages by building on their tiles before wave 5 ends.',
       'Keep both wards standing through wave 6. Stop enemies before they cross the ward line.',
       'Defeat three marked scouts before they reach halfway by the end of wave 5.'];
-    return '<p class="bonusPlan"><b>Optional · '+(journal().bonus.includes(n)?'bonus claimed':'150 coins on victory')+'</b> · '+goal[[0,1,2,0,2,1,0,1,2,1][n]]+'</p>';
+    return '<p class="bonusPlan"><b>Optional · '+(journal().bonus.includes(n)?'bonus claimed':journal().bonus.length%2?'150 coins and 1 skill point on victory':'150 coins on victory · 2 bonuses earn 1 skill point')+'</b> · '+goal[[0,1,2,0,2,1,0,1,2,1][n]]+'</p>';
   }
   function badge(){
     const name=feats[SAVE.journal?.wear]?.[0];
@@ -3930,7 +4139,12 @@ function hurt(e,amt,source='terrain'){
   if(e.shell>0&&!(e.soaked>0||e.chillT>0))amt*=.5;
   if(G.rallyT>0&&source?.t)amt*=1.35;
   if(e.leash&&G.enemies.some(o=>o.petOf&&!o.dead))amt*=.8;
-  if(e.cost>1&&source?.t&&Strategy.skill(0)>=3)amt*=1.2;
+  if(source?.t){
+    const engineering=Strategy.skill(0);
+    if(e.cost>1&&engineering>=3)amt*=1.2;
+    if(engineering>=4&&(e.stun>0||e.slow<1))amt*=1.08;
+    if(engineering>=5&&e.hp<=e.max*.25)amt*=1.15;
+  }
   const guarded=G.cfg.raid&&G.alertTime>0&&G.alertLane===e.lane;
   const amount=amt*(1+(e.vuln||0))*(guarded?(e.type==='hound'?1.25+LV.n*.08:e.armor?1:1.25):1),credit=source||'terrain';
   record(credit,Math.min(amount,e.hp),amount>=e.hp);
@@ -3941,7 +4155,7 @@ function hurt(e,amt,source='terrain'){
       const notes=(SAVE.fieldNotes[armyOf(e)]??={});
       notes[e.type]=(notes[e.type]||0)+1;
       SAVE.kills[e.type]=(SAVE.kills[e.type]||0)+1;
-    }if(E[e.type].split&&G.enemies.length<160)for(let i=0;i<E[e.type].split;i++){spawn('imp',e.lane);const q=G.enemies[G.enemies.length-1];if(e.army)q.army=e.army;q.R=Object.assign({},e.R);q.d=Math.max(0,e.d-6-i*9);q.x=e.x;q.y=e.y;q.ang=e.ang;}if(G.blooms)for(const b of G.blooms)if(!(b.off>0)&&(e.x-b.x)**2+(e.y-b.y)**2<=b.s.range**2)G.lives=Math.min(G.capHp,G.lives+b.s.bloom);if(!G.cfg.raid){const gg=Math.round(e.gold*(e.mark?2:1)*(1+.25*bn('gild')+.2*bl('greed')+(pet('wisp')?.1:0)+(FACTIONS[factionOf(G.cfg)]||SIDES.angel).g))+(G.cfg.perk==='gold'?1:0)+(G.soul||0);G.gold+=gg;if(!G.cfg.raid){qev('kill',1);qev('gold',gg);if(e.cost>1)qev('boss',1);}G.pops=G.pops||[];if(G.pops.length<8&&(gg>=10||!G.pops.length))G.pops.push({x:e.x,y:e.y,h:e.size*2.4,t:0,s:'+'+gg});bump('kills');if(e.cost>1)bump('boss');if(e.type==='fallen')bump('fallen');}G.fx.push({x:e.x,y:e.y,r:e.size*2.2,t:0,dur:.45,col:0xf5c451});G.fx.push({glow:true,x:e.x,y:e.y,h:e.size,r:e.size*4.5,col:foeCol(),t:0,dur:.35});puff(e.x,e.size,e.y,e.cost>1?90:14,foeCol(),80,90,.8,150);puff(e.x,e.size*1.5,e.y,5,0xffd070,40,70,.6,60);}}
+    }if(E[e.type].split&&G.enemies.length<160)for(let i=0;i<E[e.type].split;i++){spawn('imp',e.lane);const q=G.enemies[G.enemies.length-1];if(e.army)q.army=e.army;q.R=Object.assign({},e.R);q.d=Math.max(0,e.d-6-i*9);q.x=e.x;q.y=e.y;q.ang=e.ang;}if(G.blooms)for(const b of G.blooms)if(!(b.off>0)&&(e.x-b.x)**2+(e.y-b.y)**2<=b.s.range**2)G.lives=Math.min(G.capHp,G.lives+b.s.bloom);if(!G.cfg.raid){const gg=Math.round(e.gold*(e.mark?2:1)*(1+.25*bn('gild')+.2*bl('greed')+(pet('wisp')?.1:0)+(FACTIONS[factionOf(G.cfg)]||SIDES.angel).g))+(G.cfg.perk==='gold'?1:0)+(G.soul||0)+(e.cost>1&&Strategy.skill(1)>=5?60:0);G.gold+=gg;if(!G.cfg.raid){qev('kill',1);qev('gold',gg);if(e.cost>1)qev('boss',1);}G.pops=G.pops||[];if(G.pops.length<8&&(gg>=10||!G.pops.length))G.pops.push({x:e.x,y:e.y,h:e.size*2.4,t:0,s:'+'+gg});bump('kills');if(e.cost>1)bump('boss');if(e.type==='fallen')bump('fallen');}G.fx.push({x:e.x,y:e.y,r:e.size*2.2,t:0,dur:.45,col:0xf5c451});G.fx.push({glow:true,x:e.x,y:e.y,h:e.size,r:e.size*4.5,col:foeCol(),t:0,dur:.35});puff(e.x,e.size,e.y,e.cost>1?90:14,foeCol(),80,90,.8,150);puff(e.x,e.size*1.5,e.y,5,0xffd070,40,70,.6,60);}}
 function hit(e,dmg,pierce,source){hurt(e,Math.max(1,dmg-(pierce?0:G.cfg.faction==='deep'?Math.max(0,e.armor-4):e.armor)),source);}
 /* a hit plus whatever the tower's stats add: fire, stun, chill, finishing blow */
 function strike(e,s,dmg,tw){
@@ -4066,7 +4280,8 @@ function createDuel(kind,raid,boss){
       tx:0,tz:0,side:1,left:0},
     pal:pal(mate,-64),rival:pal(theirs,66),shots:[],zones:[],waves:[],pops:[]};
   G.duel.lv=raid?1:Hero.now();
-  if(!opening&&G.duel.lv>=6)G.duel.charge=Math.max(G.duel.charge,1.5);
+  if(!opening&&G.duel.lv>=6)G.duel.charge=Math.max(G.duel.charge,G.duel.lv>=12?2:1.5);
+  if(!opening&&kind!=='quick'&&G.duel.lv>=20)G.duel.me.guard=1;
   saveRun();
 }
 // Lord Paradox steals the shape and the moves of the other sides' last bosses.
@@ -4113,7 +4328,8 @@ function deployField(d,prev){
     flags:[],taken:0,troops:[],bolts:[],backup:10,raidAt:n<2?Infinity:6,reinforcements:0,downs:0};
   const flip=n%2?-1:1;
   f.flags=[{x:-48,z:-35*flip,tag:'Power',fill:0},{x:51,z:35*flip,tag:'Heal',fill:0}];
-  d.startHP=145+perks.heart*24;
+  f.training=prev?.field.training??(Mastery.level(Mastery.fighter(G.cfg.quick))-1);
+  d.startHP=145+perks.heart*24+2*f.training;
   d.hp=prev?Math.min(d.startHP,prev.hp+35+(prev.field.pick==='heart'?24:0)):d.startHP;
   d.me.guard=perks.guard;
   d.me.x=-83;d.it.x=83;
@@ -4131,12 +4347,13 @@ function fieldTroop(d,own,i){
   return {own,bow,hp,max:hp,x:-(bow?99:63)*dir,z:(i%2?-1:1)*(bow?29:15),
     a:own?0:Math.PI,cd:.4+.17*i,flash:0,sw:0,run:0,fall:0};
 }
-// Pay once when the commander falls. Only coins and the arena record change.
+// Pay once when the commander falls. Mastery and coins share the same payout guard.
 // Sandbox guards on store() and saveRun() still protect every campaign slot.
 function fieldResult(d){
   const f=d.field;
   if(!d.won||!f||f.paid||G.duel!==d||!practiceReturn||lesson?.saved)return;
   f.paid=true;f.bank+=f.prize;SAVE.coins+=f.prize;
+  f.reward=Mastery.arenaWin(f,G.cfg.quick);
   if(f.endless&&d.round>(SAVE.arenaBest||0)){SAVE.arenaBest=d.round;f.record=true;}
   try{localStorage.setItem('hallowgate.save',JSON.stringify(SAVE));}catch{f.temporary=true;}
 }
@@ -4327,10 +4544,10 @@ function duelHit(d,damage,poise,label='',heavy=false,pet=false){
     }else{damage*=.35;poise=0;if(d.age-(d.told||-9)>2){d.told=d.age;duelSay(d,o.x,o.z,'Blocked · use Heavy','info');}}
   }
   if(m.counter>0&&!pet){
-    damage*=d.lv>=9?2.6:2;poise+=2;m.counter=0;d.countered++;label='Counter!';d.stop=.09;
+    damage*=d.lv>=9?2.6:2;poise+=d.lv>=14?3:2;m.counter=0;d.countered++;label='Counter!';d.stop=.09;
   }
   if(m.rage>0&&!pet){m.rage--;damage*=2;}
-  if(!pet)damage*=1+.06*((d.lv||1)-1);
+  if(!pet)damage*=1+Hero.damageBonus(d.lv||1)/100;
   if(o.st==='stun')damage*=1.5;
   damage=Math.max(1,Math.round(damage));
   d.foe=Math.max(0,d.foe-damage);o.hurt=.22;if(!pet)d.charge=Math.min(5,d.charge+(heavy?.9:.45));
@@ -4354,8 +4571,8 @@ function duelHurt(d,damage,push=0,from=d.it){
   if(d.phase!=='fight')return false;
   if(m.inv>0){
     if(m.st==='dodge'&&!m.perfect){
-      m.perfect=true;m.counter=1.6;d.slow=.42;d.charge=Math.min(5,d.charge+1);if(d.opening)d.edge=true;
-      duelNote(d,'Perfect dodge! Your next hit is doubled');d.sound='high';
+      m.perfect=true;m.counter=1.6;d.slow=.42;d.charge=Math.min(5,d.charge+(d.lv>=19?1.5:1));if(d.opening)d.edge=true;
+      duelNote(d,d.lv>=9?'Perfect dodge! Next hit ×2.6':'Perfect dodge! Your next hit is doubled');d.sound='high';
     }
     return false;
   }
@@ -4366,7 +4583,7 @@ function duelHurt(d,damage,push=0,from=d.it){
   if(m.st!=='dodge'){m.st='hurt';m.t=m.span=.24;}
   const a=duelAim(from,m);m.x+=Math.cos(a)*push;m.z+=Math.sin(a)*push;duelKeep(m);
   duelSay(d,m.x,m.z,'−'+damage,'bad');
-  if(!d.hp&&d.lv>=8&&!d.second){d.second=true;d.hp=Math.round(d.startHP*.3);m.inv=1.6;duelNote(d,'Second Wind!');d.waves.push({own:true,x:m.x,z:m.z,r:6,to:60,v:190,hit:true});}
+  if(!d.hp&&d.lv>=8&&!d.second){d.second=true;d.hp=Math.round(d.startHP*(d.lv>=17?.4:.3));m.inv=1.6;duelNote(d,'Second Wind!');d.waves.push({own:true,x:m.x,z:m.z,r:6,to:60,v:190,hit:true});}
   if(!d.hp)duelVerdict(d,false);
   return true;
 }
@@ -4705,6 +4922,7 @@ function duelTick(dt){
     return;
   }
   let time=dt*(d.stop>0?.12:d.slow>0?.34:1);
+  if(d.kind!=='quick'&&Math.floor((d.clock+time)/4)>Math.floor(d.clock/4))saveRun();
   d.clock+=time;
   if(d.fire>0){
     const before=Math.ceil(d.fire*2);d.fire=Math.max(0,d.fire-time);
@@ -4723,6 +4941,7 @@ function duelTick(dt){
   // The opening is a warm-up and never holds up the first wave.
   if(d.opening&&d.phase==='fight'&&d.clock>26)duelVerdict(d,false);
 }
+const rescuePercent=()=>Strategy.skill(2)>=5?40:25;
 function finishDuel(){
   const d=G.duel;
   if(!d)return;
@@ -4734,19 +4953,21 @@ function finishDuel(){
     saveRun();return;
   }
   G.duelResolved=true;
-  if(d.won&&!d.raid){Hero.gain(30);Lodge.bossWon();}
+  if(d.won&&!d.raid&&(!Strategy.campaign(G.cfg)||G.wave>(G.cfg.trainedThrough||0))){Hero.gain(30);Lodge.bossWon();}
   if(d.raid){
     if(d.won)G.lives=0;
     raidEnd(d.won,true);return;
   }
   if(!d.won){loseDefense(true);return;}
   if(d.rescue){
-    G.duelResolved=false;G.duelEdge=0;G.rescued=true;G.razed=false;G.lives=Math.ceil(G.maxHp*.25);
+    G.duelResolved=false;G.duelEdge=0;G.rescued=true;G.razed=false;
+    const restored=rescuePercent();
+    G.lives=Math.ceil(G.maxHp*restored/100);
     for(const e of G.enemies){
       e.at=false;e.d=Math.max(0,e.d-140);Object.assign(e,posAt(e.R,e.d));e.stun=Math.max(e.stun||0,3);
     }
     G.active=true;
-    toast('Last stand won · the Spire recovered 25% health');
+    toast('Last stand won · the Spire recovered '+restored+'% health');
     saveRun();return;
   }
   finishWave();
@@ -4798,7 +5019,7 @@ function step0(dt){if(G.rallyT>0)G.rallyT-=dt;if(G.nanoT>0){G.nanoT-=dt;G.lives=
     if(e.burnT>0){e.burnT-=dt;hurt(e,e.burn*dt,e.burnBy);}
     if(LV.regen&&!e.dead){e.unhit=(e.unhit||0)+dt;if(e.unhit>2&&e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*LV.regen*dt);if(Math.random()<.05)puff(e.x,e.size*2,e.y,1,0x9be06a,8,30,.5,-10);}}
     if(e.heal&&!e.dead){const amt=e.heal*hpMul(G.wave+LV.shift)*dt;for(const o of G.enemies){if(o===e||o.dead||o.hp>=o.max)continue;if((o.x-e.x)**2+(o.y-e.y)**2<8100){o.hp=Math.min(o.max,o.hp+amt);if(Math.random()<.04)puff(o.x,o.size*2,o.y,1,0x6fffb0,8,30,.5,-10);}}}
-    if(e.imm){e.stun=0;e.slow=1;e.fear=0;}if(e.sap>0&&(e.sap-=dt)<=0){e.sap=4;for(const tw of G.towers)if(!tw.stead&&(tw.x-e.x)**2+(tw.y-e.y)**2<=8100)tw.off=Math.max(tw.off||0,2.2);G.fx.push({x:e.x,y:e.y,r:90,t:0,dur:.5,col:0xc8a020});}if(e.stun>0)e.stun-=dt;else if(e.fear>0&&!e.at){e.fear-=dt;e.d=Math.max(0,e.d-e.spd*.9*dt);}else if(e.d<e.R.total)e.d=Math.min(e.R.total,e.d+e.spd*e.slow*(G.cfg.raid&&G.alertTime>0&&G.alertLane===e.lane&&e.type==='hound'?(.86-.018*LV.n):1)*(G.gale?1.5:1)*(G.rush>0?2:1)*dt);
+    if(e.imm){e.stun=0;e.slow=1;e.fear=0;}if(e.sap>0&&(e.sap-=dt)<=0){e.sap=4;for(const tw of G.towers)if(!tw.stead&&(tw.x-e.x)**2+(tw.y-e.y)**2<=8100)tw.off=Math.max(tw.off||0,Strategy.skill(2)>=4?1.1:2.2);G.fx.push({x:e.x,y:e.y,r:90,t:0,dur:.5,col:0xc8a020});}if(e.stun>0)e.stun-=dt;else if(e.fear>0&&!e.at){e.fear-=dt;e.d=Math.max(0,e.d-e.spd*.9*dt);}else if(e.d<e.R.total)e.d=Math.min(e.R.total,e.d+e.spd*e.slow*(G.cfg.raid&&G.alertTime>0&&G.alertLane===e.lane&&e.type==='hound'?(.86-.018*LV.n):1)*(G.gale?1.5:1)*(G.rush>0?2:1)*dt);
     else if(!e.dead){e.at=true;G.hurt=true;
       const lost=Math.min(G.lives,e.atk*e.slow*(1-(G.ward||0))*(1-(e.weak||0))*(e.disarm>0?0:1)*dt*(Strategy.skill(2)>=3?.9:1));
       Strategy.breach(e,lost);G.lives-=lost;if(pet('horn')&&lost>0)hurt(e,(9+2.5*G.wave)*dt,'pet');if(G.lives<=0)G.razed=true;if(Math.random()<dt*4)puff(e.x+Math.cos(e.ang)*e.size,e.size*1.5,e.y+Math.sin(e.ang)*e.size,3,0xffb060,60,50,.35,120);
@@ -4864,7 +5085,10 @@ function loseDefense(inDuel){
     (G.cfg.endless||G.cfg.paradox?[['Play again',eventKey(G.cfg),true]]:[['Choose a level','levels',true]]).concat([['Back to the lobby','restart']]));
 }
 function finishWave(){
-    Strategy.clearGoal();Lodge.train();Hero.gain(6+LV.n);
+    const replay=Strategy.campaign(G.cfg)&&G.wave<=(G.cfg.trainedThrough||0);
+    Mastery.clear();
+    Strategy.clearGoal();
+    if(!replay){Lodge.train();Hero.gain(6+LV.n);}
     G.lives=Math.min(G.capHp,G.lives+G.maxHp*(Strategy.skill(2)>=2?.13:.1));
     G.gold+=(Strategy.skill(1)>=2?15:0)+40+6*G.wave+G.towers.reduce((a,t)=>a+(t.s.income||0),0);for(const t of G.towers){if(t.s.mend)G.lives=Math.min(G.capHp,G.lives+G.maxHp*t.s.mend);if(t.s.interest)G.gold+=Math.min(60,Math.floor(G.gold*t.s.interest));}if(!G.cfg.raid){bump('waves');peak('best',G.wave);qev('wave',1);qev('gold',40+6*G.wave);if(!G.hurt){bump('clean');qev('clean',1);}}if(G.cfg.diff==='hard'||G.cfg.diff==='nightmare')peak('hard',G.wave);if(G.cfg.diff==='nightmare')peak('nm',G.wave);G.hurt=false;store();checkTasks();
     if(Strategy.campaign(G.cfg))saveBest(G.wave);G.autoT=1.2;if(G.cfg.side==='warrior')recalc();
@@ -5304,7 +5528,7 @@ const REALGL=`
   vec3 relief(vec3 n,vec3 pos,float h,float k){vec3 a=dFdx(pos),b=dFdy(pos),r1=cross(b,n),r2=cross(n,a);float d=dot(a,r1);
     vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*n-k*g);}
 `;
-// Use the same light bands on painted units, pets and props.
+// Use the same soft light on painted units, pets and props.
 const paintedBands=`
   vec3 paintedColor=diffuseColor.rgb*mix(vec3(.80,.82,.92),vec3(1.12,1.08,1.02),smoothstep(.15,.95,key*.6+top*.4))*mix(.84,1.,hs);
 `;
@@ -6638,7 +6862,7 @@ function buildHub(){const key=String(!!CFG.raid)+stv('raidlv')+SAVE.side+SAVE.eq
   const l=new THREE.PointLight(ev?0xff8a5a:0xfff0d0,0.21,600);l.position.set(0,230,120);g.add(l);if(HUB.hero)g.add(HUB.hero);g.visible=!!(G&&G.menu);}
 function hubHero(){const key=factionOf(SAVE)+SAVE.hero+JSON.stringify(SAVE.look)+SAVE.pet+petStage(Lodge.rank(SAVE.pet));
   if(HUB.hero&&HUB.hkey===key){if(HUB.g&&HUB.hero.parent!==HUB.g)HUB.g.add(HUB.hero);return;}HUB.hkey=key;if(HUB.hero&&HUB.g){HUB.g.remove(HUB.hero);}HUB.hero=heroBuild(SAVE.hero,SAVE.side,factionOf(SAVE));if(PETS[SAVE.pet]){const pet=petMesh(SAVE.pet,petStage(Lodge.rank(SAVE.pet)));HUB.hero.userData.pet=pet;HUB.hero.add(pet);}HUB.hero.scale.setScalar(1.88);HUB.hero.rotation.y=-HUB.face;if(HUB.g)HUB.g.add(HUB.hero);}
-function openStation(id){LOB.tab=id;LOB.open=true;LOB.arm=LOB.saved=false;LOB.msg='';HUB.tx=null;HUB.go=null;renderMenu();shiftView();}
+function openStation(id){LOB.tab=id;LOB.open=true;LOB.confirmSlot=LOB.slotError='';LOB.arm=LOB.saved=false;LOB.msg='';HUB.tx=null;HUB.go=null;renderMenu();shiftView();}
 function closeCard(){LOB.book='';LOB.open=false;LOB.drawn=[];LOB.best='';renderMenu();shiftView();}
 function walkTo(id,open){const s=STN.find(q=>q.id===id);if(!s)return;const rr=(s.r||24)+8,d=Math.hypot(s.x,s.z)||1,ox=s.x?-s.x/d:0,oz=s.x||s.z?-s.z/d:1;HUB.tx=s.x+ox*rr;HUB.tz=s.z+oz*rr;HUB.go=open?id:null;
   if(open&&Math.hypot(HUB.x-s.x,HUB.z-s.z)<rr+30){HUB.tx=null;HUB.go=null;openStation(id);}}
@@ -8621,7 +8845,7 @@ function battleControls(){
       button.hidden=Hero.now()<4;if(button.hidden)continue;
       const wait=Math.max(f.stun,f.power||0);button.disabled=G.paused||wait>0;button.classList.toggle('ready',!button.disabled);
       setText(button.firstElementChild,Hero.powers[G.cfg.hero]?.[0]||'Power');setText(button.lastElementChild,wait>0?Math.ceil(wait)+'s':PHONE?'Ready':'H');
-      button.title='H · '+(Hero.powers[G.cfg.hero]?.[1]||'');continue;
+      button.title='H · '+(Hero.powerText(G.cfg.hero)||'');continue;
     }
     const strike=button.dataset.act==='strike',cd=Math.max(f.stun,strike?f.cd:f.dodge);
     button.disabled=G.paused||cd>0||(strike&&!target);
@@ -8780,11 +9004,11 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
   if(LOB.tab==='play'){
     b='<div class="seg modes"><button type="button" class="btn" data-mode="d" aria-pressed="'+!CFG.raid+'">Defend the Spire</button><button type="button" class="btn" data-mode="r" aria-pressed="'+!!CFG.raid+'">Raid the Spire</button></div>'+
       (CFG.raid?'':Strategy.routes())+
-      '<div class="seg" style="margin:8px 0 10px"><button type="button" class="btn go" data-menu="quick">Battle Arena</button><button type="button" class="btn" data-book="learn">How to play</button></div>'+
+      '<div class="seg" style="margin:8px 0 10px"><button type="button" class="btn go" data-menu="quick">Battle Arena</button></div>'+
       (CFG.raid?'':Strategy.finaleCard())+
       (CFG.raid?raidPanel():live?'<h3>Your battle</h3><div class="resume"><div><b>Level '+(LV.n+1)+' · '+LV.name+' · wave '+G.wave+' of '+LV.waves+(G.active?', under way':'')+'</b><p>'+DIFF[G.cfg.diff].name+' · '+heroOf(G.cfg.hero,G.cfg.side).name+' · '+G.gold+' gold · '+G.towers.length+' towers</p>'+
         '<p class="meter"><span>Waves</span>'+bar(G.wave/LV.waves,'#c9a0ff')+'<em>'+(G.cfg.tower?'F'+Math.min(5,Math.floor((Math.max(1,G.wave)-1)/3)+1)+' · '+G.wave+' / 15':G.wave+' / '+LV.waves)+'</em></p><p class="meter"><span>Spire</span>'+bar(G.lives/G.maxHp,G.lives>G.maxHp*.3?'#f5c451':'#ff5544')+'<em>'+Math.ceil(G.lives)+' / '+G.maxHp+'</em></p></div>'+
-        '<div class="stack"><button type="button" class="btn go big" data-menu="resume">Continue</button><button type="button" class="btn" data-menu="save">'+(LOB.saved?'Saved ✓':'Save')+'</button></div></div><p>Your battle is paused while you are here. Progress saves every few seconds during combat and after each wave.</p>':'')+
+        '</div>':'')+(CFG.raid?'':campaignSaves(live))+
       '<h3>Level '+(CFG.level+1)+' · '+LEVELS[CFG.level].name+'</h3><p>'+LEVELS[CFG.level].blurb+'</p>'+(CFG.raid?'':gateBoss())+'<p class="note">Choose a level below or select an island at the Gate.</p><div class="seg lvseg">'+LEVELS.map((l,i)=>{const open=islandOpen(i);return '<button type="button" class="btn" data-level="'+i+'" aria-pressed="'+(i===CFG.level)+'" aria-label="Level '+(i+1)+' '+l.name+'"'+(open?'':' disabled')+'>'+(i+1)+'</button>';}).join('')+'</div>'+
       (CFG.raid?'':Strategy.objectiveHint(CFG.level))+
       '<h3>Difficulty</h3><div class="dcards">'+Object.keys(DIFF).map(k=>{const d=DIFF[k];return '<button type="button" class="dc" data-diff="'+k+'" aria-pressed="'+(k===CFG.diff)+'"><b>'+d.name+'</b>'+(CFG.raid?'<span>Keeper gold ×'+RDM[k]+'</span><span>Spire '+raidHP(CFG.level,k).toLocaleString()+' health</span>':'<span>Devil health ×'+d.hp+'</span><span>'+d.gold+' gold to start</span><span>Spire '+d.spire.toLocaleString()+' health</span>')+'</button>';}).join('')+'</div>'+
@@ -8803,6 +9027,7 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
   else if(LOB.tab==='towers'){const t=SAVE.owned[LOB.focus]?LOB.focus:'archer',d=T[t],eq=SAVE.equip.includes(t),fake={t,k:d.kind,up:[0,0,0,0,0,0,0,0],buff:1};fake.s=stats(fake,SAVE.side);const s=fake.s,pw=power(s,d.kind);
     b='<h3>Your towers · '+own+' of '+TKEYS.length+' collected · '+SAVE.equip.length+' of '+deckMax()+' taken into battle</h3><div class="deck">'+TKEYS.map(tcard).join('')+'</div>'+
       '<div class="detail" style="--rar:'+RAR[d.rar][2]+'"><div><b>'+d.name+'</b> <span style="color:'+RAR[d.rar][2]+'">'+RAR[d.rar][0]+' '+KNAME[d.kind]+' · '+'★'.repeat(SAVE.owned[t]||1)+'</span><p>'+tdesc(t,factionOf(SAVE))+'</p><p><b style="color:var(--lamp)">'+pwOf(t,SAVE.side)[0]+'.</b> '+pwOf(t,SAVE.side)[1]+'</p>'+
+        Mastery.meter('tower.'+t,'Tower mastery','+1% range per level · Extra power at Lv 5 and 10')+
         '<p class="meter"><span>Power</span>'+bar(Math.sqrt(pw/420),RAR[d.rar][2])+'<em>'+(pw?Math.round(pw)+' a second':'support')+'</em></p><p class="meter"><span>Range</span>'+bar(s.range/310,RAR[d.rar][2])+'<em>'+s.range+'</em></p><p class="meter"><span>Price</span>'+bar(d.cost/480,'#f5c451')+'<em>'+d.cost+' gold</em></p>'+
         '<p>Upgrade paths: '+paths(t,SAVE.side).map(q=>q.name).join(' · ')+'</p></div><button type="button" class="btn go" data-menu="equip">'+(eq?'Leave behind':'Take into battle')+'</button></div>'+note+
       (live?'<p>Changes to your towers reach the battle in progress as soon as you continue.</p>':'');}
@@ -8889,13 +9114,70 @@ function eventProgress(mode){
   }catch(e){}
   return null;
 }
-function saveRun(){if(lesson?.saved||G?.cfg?.sandbox)return;
-  const mode=eventKey(G.cfg),key='hallowgate.'+mode;
+// The existing per-mode key is the rolling autosave. Only the Gate's explicit
+// save action writes the manual campaign checkpoint, even after a loss.
+const manualKey='hallowgate.manual';
+function saveRun(manual=false){
+  if(!G||lesson?.saved||G.cfg.sandbox)return false;
+  const mode=eventKey(G.cfg),allowed=G.live&&!G.over&&(mode==='run'||!(G.won||G.cfg.dailyWon));
+  if(manual===true&&(mode!=='run'||!allowed))return false;
+  const key=manual===true?manualKey:'hallowgate.'+mode;
   try{
-    if(G.live&&!G.over)store();
-    if(G.live&&!G.over&&(mode==='run'||!(G.won||G.cfg.dailyWon)))localStorage.setItem(key,JSON.stringify(runData()));
-    else localStorage.removeItem(key);
+    if(!allowed){localStorage.removeItem(key);return false;}
+    const data=runData();data.savedAt=Date.now();
+    localStorage.setItem(key,JSON.stringify(data));
+    if(manual===true){
+      // Track the furthest clear separately. Reloading a pinned wave must
+      // never grant the same mastery, hero XP or pet bond twice.
+      if(SAVE.manualProgress?.seed!==G.cfg.seed)
+        SAVE.manualProgress={seed:G.cfg.seed,through:G.cfg.trainedThrough||0};
+    }else{G.savedAt=data.savedAt;G.saveFailed=false;}
+    store();return true;
+  }catch(e){
+    if(manual!==true)G.saveFailed=true;
+    return false;
+  }
+}
+function readManual(){
+  try{
+    const v=JSON.parse(localStorage.getItem(manualKey)||'null');
+    if(v?.cfg&&eventKey(v.cfg)==='run'&&LEVELS[v.cfg.level]&&HEROES[v.cfg.hero]&&
+      Array.isArray(v.towers)&&Array.isArray(v.battle?.timers)&&Array.isArray(v.battle.shots)&&
+      Array.isArray(v.battle.enemies)&&Number.isInteger(v.wave)&&Number.isFinite(v.hp))return v;
   }catch(e){}
+  return null;
+}
+function loadManual(){
+  if(!G.menu||lesson?.saved||practiceReturn||eventKey(G.cfg)!=='run')return false;
+  const data=readManual();
+  if(!data)return false;
+  // Keep the collection and progression from the profile, never roll them back.
+  if(SAVE.manualProgress?.seed===data.cfg.seed)
+    data.cfg.trainedThrough=Math.max(data.cfg.trainedThrough||0,SAVE.manualProgress.through);
+  LOB.view=loadSession('run',data);
+  CFG.level=LV.n;CFG.diff=G.cfg.diff;LOB.saved=false;LOB.confirmSlot='';
+  saveRun();
+  // Let players orient themselves before a mid-wave or duel checkpoint moves.
+  if(G.active&&!G.duel)G.paused=true;
+  return true;
+}
+function saveTime(t){
+  if(!Number.isFinite(t))return 'Earlier checkpoint';
+  return new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
+}
+function campaignSaves(live){
+  const manual=readManual(),confirm=LOB.confirmSlot;
+  if(!live&&!manual)return '';
+  const action=(id,label,main=false)=>'<button type="button" class="btn'+(main?' go':'')+'" data-menu="'+id+'">'+label+'</button>';
+  const stamp=G.saveFailed?'Autosave failed · Check browser storage':G.savedAt?'Autosaved · '+saveTime(G.savedAt):'Current session';
+  const row=(title,summary,buttons)=>'<div class="resume slot"><div><b>'+title+'</b><p>'+summary+'</p></div><div class="stack">'+buttons+'</div></div>';
+  return '<div class="saveSlots">'+
+    (live?row(stamp,LV.name+' · Wave '+G.wave+' · '+Math.ceil(G.lives)+' Spire HP',action('resume','Continue',true)):'')+
+    row(manual?'Manual save · '+saveTime(manual.savedAt):'Manual save',
+      manual?LEVELS[manual.cfg.level].name+' · Wave '+manual.wave+' · '+Math.ceil(manual.hp)+' Spire HP':'Keep a checkpoint here. Autosaves leave it alone.',
+      (live?action('save',confirm==='save'?'Replace manual save?':LOB.saved?'Saved ✓':manual?'Update save':'Save'):'')+
+      (manual?action('loadManual',confirm==='loadManual'?'Confirm load':'Load',!live):''))+
+    '<p role="status">'+(LOB.slotError|| (confirm==='loadManual'?'Loading replaces the current autosave. Your coins and levels stay.':confirm==='save'?'Tap again to overwrite the manual checkpoint.':'Autosaves every 4 seconds in combat and when you leave.'))+'</p></div>';
 }
 function suspendRun(){
   if(!G.live||G.over)return;
@@ -9006,12 +9288,12 @@ function returnFromEvent(){
 }
 function newCfg(raid=false){const cfg=plainCfg(raid);cfg.heroLv=Hero.level(cfg.hero);return cfg;}
 function plainCfg(raid=false){const army=plan.side||factionOf(SAVE);if(raid)return{raid:1,side:BANDS[army]?.kit||army,faction:BANDS[army]?army:null,level:CFG.level||0,diff:CFG.diff,deck:raidDeck(CFG.level||0),stars:{},hero:SAVE.hero,perk:'none',boon:{},pet:null,bl:{}};return{side:SAVE.side,faction:SAVE.faction,level:SAVE.level||0,diff:SAVE.diff,deck:TKEYS.filter(t=>SAVE.equip.includes(t)),stars:Object.assign({},SAVE.owned),hero:SAVE.hero,perk:HEROES[SAVE.hero].perk,boon:Object.assign({},SAVE.boon),pet:SAVE.pet,petLevel:Lodge.rank(SAVE.pet),bl:{}};}
-function openLobby(tab){if(G.duel){G.duel.pause=G.duel.phase!=='end';leaveArena();}finishScene();if(!G.menu)returnFromEvent();$('bless').hidden=true;$('toast').hidden=true;$('overlay').hidden=true;if(G.menu){if(typeof tab==='string')openStation(tab);return;}G.menu=true;LOB.arm=LOB.saved=false;LOB.msg='';LOB.drawn=[];LOB.best='';LOB.view=Object.assign({},view);if(G.live&&!G.over)saveRun();
+function openLobby(tab){if(G.duel){G.duel.pause=G.duel.phase!=='end';leaveArena();}finishScene();if(!G.menu)returnFromEvent();$('bless').hidden=true;$('toast').hidden=true;$('overlay').hidden=true;if(G.menu){if(typeof tab==='string')openStation(tab);return;}G.menu=true;LOB.confirmSlot=LOB.slotError='';LOB.arm=LOB.saved=false;LOB.msg='';LOB.drawn=[];LOB.best='';LOB.view=Object.assign({},view);if(G.live&&!G.over)saveRun();
   LOB.open=typeof tab==='string';if(LOB.open)LOB.tab=tab;HUB.keys={};HUB.tx=null;buildHub();hubHero();renderMenu();$('menu').hidden=false;document.body.classList.add('lobby');shiftView();}
 function closeLobby(){if(!G.cfg.raid)switchMode(false);document.body.dataset.side=SIDE;if(G.pick)drawBlessings();if(G.result){G.paused=true;show(...G.result,true);}if(G.live&&!G.over&&!G.cfg.raid&&!G.cfg.sandbox&&!G.cfg.weekly){G.cfg.deck=TKEYS.filter(t=>SAVE.equip.includes(t));G.cfg.stars=Object.assign({},SAVE.owned);if(!G.cfg.deck.includes(G.build))G.build=G.cfg.deck[0];recalc();infoKey='';}
   G.menu=false;LOB.open=false;setShow();$('menu').hidden=true;document.body.classList.remove('lobby');if(LOB.view)Object.assign(view,LOB.view);shiftView();placeCam();}
 function newGame(){if(CFG.raid){enterRaid(false);return;}fresh({cfg:Strategy.prepare(newCfg()),speed:G.speed,auto:G.auto});G.live=true;G.menu=true;saveRun();LOB.view=Object.assign({},VIEW);closeLobby();startDuel('opening');}
-$('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset,arm=LOB.arm;let sel='';LOB.arm=LOB.saved=false;LOB.msg='';
+$('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset,arm=LOB.arm,confirmSlot=LOB.confirmSlot;let sel='';LOB.confirmSlot=LOB.slotError='';LOB.arm=LOB.saved=false;LOB.msg='';
   if(ds.menu==='quick'){showQuickSetup();return;}
   if(ds.menu==='lodge'){switchMode(false);LOB.book='pets';openStation('play');return;}
   if(Strategy.menu(ds))return;
@@ -9051,7 +9333,16 @@ $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
   else if(ds.menu==='close'){closeCard();return;}
   else if(ds.menu==='lookreset'){SAVE.look={};store();if(!G.live||G.over)setHero(SAVE.hero);sel='[data-menu="lookreset"]';}
   else if(ds.menu==='resume'){closeLobby();return;}
-  else if(ds.menu==='save'){saveRun();LOB.saved=true;sel='[data-menu="save"]';}
+  else if(ds.menu==='save'||ds.menu==='loadManual'){
+    const writing=ds.menu==='save',prior=readManual();
+    if(confirmSlot!==ds.menu&&(writing?prior:G.live&&!G.over))LOB.confirmSlot=ds.menu;
+    else if(writing){
+      LOB.saved=saveRun(true);
+      if(!LOB.saved)LOB.slotError='Could not save. Check browser storage and try again.';
+    }else if(loadManual()){closeLobby();if(G.saveFailed)toast('Autosave unavailable. Manual save kept.');return;}
+    else LOB.slotError='Could not open that save. Your current battle is unchanged.';
+    sel='[data-menu="'+ds.menu+'"]';
+  }
   else if(ds.menu==='new'){if((CFG.raid?eventProgress('raid'):G.live&&!G.over)&&!arm){LOB.arm=true;sel='[data-menu="new"]';}else{newGame();return;}}
   renderMenu();shiftView();const f=sel&&$('menu').querySelector(sel);if(f)f.focus({preventScroll:true});
   if(ds.card){const detail=$('menu').querySelector('.detail');if(detail)detail.scrollIntoView({block:'nearest'});}});
@@ -9127,7 +9418,8 @@ $('send').addEventListener('click',()=>G.cfg.raid?raidRush():sendWave());
 $('lanes').addEventListener('click',ev=>{const b=ev.target.closest('[data-lane]');if(b&&G.cfg.raid)G.lane=+b.dataset.lane;});
 window.addEventListener('pagehide',()=>{if(G?.live){saveRun();store();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G?.live){saveRun();store();}});
-$('pause').addEventListener('click',()=>{if(!G.over&&$('overlay').hidden)G.paused=!G.paused;});
+function pauseGame(){G.paused=!G.paused;if(G.paused)saveRun();}
+$('pause').addEventListener('click',()=>{if(!G.over&&$('overlay').hidden)pauseGame();});
 $('speed').addEventListener('click',()=>{G.speed=G.speed%3+1;});
 $('view').addEventListener('click',resetView);
 $('auto').addEventListener('change',ev=>{G.auto=ev.target.checked;G.autoT=.5;});
@@ -9155,8 +9447,8 @@ document.addEventListener('keydown',ev=>{if(ev.metaKey||ev.ctrlKey||ev.altKey||!
     ev.preventDefault();return;
   }
   if(/^[0-9]$/.test(key)){const slot=(+key+9)%10;if(G.cfg.raid)raidBuy(RUNIT[slot][0]);else if(G.cfg.deck[slot]){G.build=G.cfg.deck[slot];G.sel=null;}}
-  else if(key===' '){if(ev.target.closest('button,input'))return;ev.preventDefault();if(G.cfg.raid)raidRush();else if(!G.active)sendWave();else if($('overlay').hidden)G.paused=!G.paused;}
-  else if(key==='p'){if(!G.over&&$('overlay').hidden)G.paused=!G.paused;}
+  else if(key===' '){if(ev.target.closest('button,input'))return;ev.preventDefault();if(G.cfg.raid)raidRush();else if(!G.active)sendWave();else if($('overlay').hidden)pauseGame();}
+  else if(key==='p'){if(!G.over&&$('overlay').hidden)pauseGame();}
   else if(key==='f')G.speed=G.speed%3+1;
   else if(key==='q')upgrade(0);
   else if(key==='w')upgrade(1);
@@ -9848,6 +10140,7 @@ function duelHUD(a){
       hint=(f.endless?f.bank+' coins earned · Best '+(SAVE.arenaBest||0):f.taken+' / 2 banners · '+f.downs+' soldiers defeated')+
         ' · '+Math.round(d.seriesTime+d.clock)+'s';
     }
+    if(f.reward)hint+=f.endless?' · '+f.reward:'<br>'+f.reward;
     if(f.temporary)hint+='<br>Storage unavailable. Rewards last this session.';
   }else if(f&&(ready||d.phase==='entry')){
     title=f.elite?'Elite wave '+d.round:you+' vs '+foe;
@@ -9876,14 +10169,14 @@ function duelHUD(a){
     if(opening){title=d.won?'Champion beaten  ·  '+prize:'The battle begins';hint=(d.edge?'+2 duel power · ':'')+(d.raid?'Choose a gate and send a squad.':'Build a tower and send the first wave.');}
     else{
       title=d.won?(d.rescue?'The gate holds':you+' wins!'):foe+' wins';
-      hint=d.won?(d.rescue?'Recover 25% Spire health and push enemies back.':d.raid?'The Keeper yields the Spire.':'You held the island.'):(allowRetry?'Try again from the start of the duel.':'Your last stand is over.');
+      hint=d.won?(d.rescue?'Recover '+rescuePercent()+'% Spire health and push enemies back.':d.raid?'The Keeper yields the Spire.':'You held the island.'):(allowRetry?'Try again from the start of the duel.':'Your last stand is over.');
     }
   }else if(d.phase==='entry'){
     title=opening?LV.name:d.rescue?'Last stand':'Final duel';
     hint=opening?'A quick warm-up fight. Win for '+prize+'.':you+' faces '+foe;
   }else if(ready){
     title=d.rescue?'Save the Spire':(d.raid?'Defeat the Keeper':'Defeat '+foe);
-    hint=(d.rescue?'Win to repair 25% of the Spire.':d.raid?(d.breach?'Spire breached · full strength':'Spire at '+d.spire+'% · one chance'):'Lv '+duelLevel(d)+' · '+matchFor(duelLevel(d),d.lv||1)[1]+' · you start with '+d.startHP+' health')+
+    hint=(d.rescue?'Win to repair '+rescuePercent()+'% of the Spire.':d.raid?(d.breach?'Spire breached · full strength':'Spire at '+d.spire+'% · one chance'):'Lv '+duelLevel(d)+' · '+matchFor(duelLevel(d),d.lv||1)[1]+' · you start with '+d.startHP+' health')+
       '<br>Move, hold Strike, and dodge out of the red. Heavy breaks shields.';
   }else if(fighting){
     if(o.st==='stun')title='Hit them now!';
@@ -10359,7 +10652,7 @@ function showQuickSetup(){
       loop?'Tougher each win · '+reward+' coins to start · Bonus every 5 wins · Best '+(SAVE.arenaBest||0):
       'Lead your squad. Take both banners, then beat the commander for '+reward+' coins.';
     const move=duelKit({side,raid:p.asBoss,hero:p.hero});
-    sheet.querySelector('#quickAbility').textContent=move.name+' · '+(p.asBoss?'':heroForms[styleOf[p.hero]].replace(/^./,c=>c.toUpperCase())+' · ')+duelEffects[move.effect];
+    sheet.querySelector('#quickAbility').textContent=(practice?'':'Fighter Lv '+Mastery.level(Mastery.fighter(p))+' · ')+move.name+' · '+(p.asBoss?'':heroForms[styleOf[p.hero]].replace(/^./,c=>c.toUpperCase())+' · ')+duelEffects[move.effect];
   }
   function close(){
     sheet.close();sheet.remove();

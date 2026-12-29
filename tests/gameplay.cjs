@@ -371,18 +371,18 @@ for(const k of Object.keys(PETS)){
   if(k==='moth')assert.ok(foe.burnT);
   if(k==='hare')assert.ok(foe.chillT&&G.maxHp===1120);
   if(k==='owl')assert.ok(foe.curseT);
-  if(k==='drake')assert.equal(Math.round(G.lives),G.maxHp-34);
-  if(k==='ray')assert.ok(Math.abs(foe.d-49.8)<1e-6);
-  if(k==='wisp')assert.equal(G.gold,gold+22);
+  if(k==='drake')assert.equal(G.lives,G.maxHp-40);
+  if(k==='ray')assert.equal(foe.d,53);
+  if(k==='wisp')assert.equal(G.gold,gold+20);
   G.cfg.sandbox=true;G.wave=4;Lodge.train();assert.equal(SAVE.bond[k].xp,5);
   G.lives=0;step(.04);assert.ok(!G.over&&!G.active&&G.lives===G.maxHp);
 }
 for(const k of Object.keys(PETS)){
   reset();SAVE.coins=9000;Lodge.care(k,'equip');
-  SAVE.bond={[k]:{xp:19}};assert.equal(Lodge.rank(k),3);assert.equal(petStage(3),1);
+  SAVE.bond={[k]:{xp:23}};assert.equal(Lodge.rank(k),3);assert.equal(petStage(3),1);
   Lodge.care(k,'feed');assert.equal(Lodge.rank(k),4);assert.equal(petStage(4),2);
-  SAVE.bond[k].xp=100;assert.equal(Lodge.rank(k),10);assert.equal(petStage(10),3);
-  fresh({cfg:newCfg()});G.live=true;assert.equal(G.cfg.petLevel,10);assert.equal(Lodge.threshold(),8);assert.ok(Math.abs(Lodge.might()-1.9)<1e-9);
+  SAVE.bond[k].xp=180;assert.equal(Lodge.rank(k),10);assert.equal(petStage(10),3);
+  fresh({cfg:newCfg()});G.live=true;assert.equal(G.cfg.petLevel,10);assert.equal(Lodge.threshold(),8);
   assert.equal(Lodge.forms[k].length,2);
 }
 console.log('Passed six pet abilities, adoption, bond, daily treats, snapshot, sandbox defeat and recovery');
@@ -724,14 +724,14 @@ console.log('Passed the Broken Hour, eight armies, shape changes and the ending'
 // How hard is Lord Paradox for the test player at hero levels 1, 5 and 10?
 {
   const wins=[];
-  for(const lv of [1,5,10])for(const hero of Object.keys(HEROES))for(const seed of [1,2,3]){
+  for(const lv of [1,5,10,20])for(const hero of Object.keys(HEROES))for(const seed of [1,2,3]){
     clash('angel',false,0,{hero});SAVE.heroXP={[hero]:Hero.steps[lv-1]};
     fresh({cfg:Object.assign(newCfg(),{hero,heroLv:lv,paradox:true,level:11,seed})});G.live=true;reseed(seed);
     G.wave=9;G.active=true;step(.02);const d=G.duel;
     for(let i=0;i<30000&&d.phase!=='end';i++){if(d.phase==='ready')duelAction('begin');else if(d.phase==='fight')duelBot(d);step(1/60);}
     wins.push([lv,hero,d.won?1:0,Math.round(d.clock)]);
   }
-  for(const lv of [1,5,10]){const w=wins.filter(q=>q[0]===lv);console.log('Lord Paradox, hero level '+lv+' · test player won '+w.filter(q=>q[2]).length+' / '+w.length+' · about '+Math.round(w.reduce((a,q)=>a+q[3],0)/w.length)+'s');}
+  for(const lv of [1,5,10,20]){const w=wins.filter(q=>q[0]===lv);console.log('Lord Paradox, hero level '+lv+' · test player won '+w.filter(q=>q[2]).length+' / '+w.length+' · about '+Math.round(w.reduce((a,q)=>a+q[3],0)/w.length)+'s');}
   setLevel(0);
 }
 // 32 heroes, 32 specials. Each form lands, and none is far stronger than the rest.
@@ -758,7 +758,7 @@ console.log('Passed 32 different hero specials');
   for(let n=0;n<10;n++){const lv=bossLevel('boss',{cfg:{},n,diff:'normal'});assert.ok(lv>prior);prior=lv;}
   assert.ok(bossLevel('fallen',{cfg:{paradox:true},diff:'normal'})>bossLevel('fallen',{cfg:{},n:9,diff:'normal'}));
   const all=['easy','normal','hard','nightmare'].map(diff=>bossLevel('boss',{cfg:{},n:0,diff}));assert.deepEqual(all,all.slice().sort((a,b)=>a-b));assert.equal(new Set(all).size,4);
-  assert.equal(matchFor(5,1)[0],'fair');assert.equal(matchFor(30,1)[0],'hard');assert.equal(matchFor(5,6)[0],'easy');
+  assert.equal(matchFor(5,1)[0],'fair');assert.equal(matchFor(30,1)[0],'hard');assert.equal(matchFor(5,6)[0],'easy');assert.equal(matchFor(38,10)[0],'hard');assert.equal(matchFor(38,20)[0],'fair');
   assert.ok(arenaLevel('endless','boss','normal',9)>arenaLevel('endless','boss','normal',2));
 }
 // Training walks through five lessons, cannot be lost on the way, and pays once.
@@ -864,7 +864,12 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
     assert.equal(JSON.parse(memory.get('hallowgate.save')).coins,SAVE.coins);
     step(1.3);duelAction('continue');assert.equal(G,before.game);
     assert.equal(memory.get('hallowgate.run'),before.wave);
-    assert.equal(JSON.stringify({...SAVE,coins:before.gold}),before.profile);
+    const profile=JSON.parse(before.profile);
+    profile.coins+=30;
+    const fighter=asBoss?'boss':Object.keys(HEROES)[path.indexOf(side)%4];
+    profile.mastery.xp={rank:4,['fighter.'+fighter]:4};
+    assert.deepEqual(JSON.parse(JSON.stringify(SAVE)),profile);
+    assert.deepEqual(JSON.parse(memory.get('hallowgate.save')),profile);
   }
   console.log('Passed 16 squad battles with both roles, real captures, shield, payouts and checkpoint recovery');
   {
@@ -897,6 +902,9 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
     assert.equal(SAVE.coins,coins);assert.equal(SAVE.arenaBest,i);
     const balance=JSON.parse(memory.get('hallowgate.save'));
     assert.equal(balance.coins,coins);assert.equal(balance.arenaBest,i);
+    const xp=i*2+(i>=5?2:0);
+    assert.deepEqual(balance.mastery.xp,{rank:xp,'fighter.seraphine':xp});
+    assert.equal(f.training,0);
     assert.equal(balance.endless.clock,12);assert.equal(memory.get('hallowgate.endless'),clockCheckpoint);
     assert.equal(f.bank,coins-before.gold);assert.equal(memory.get('hallowgate.run'),before.wave);
     step(1.2);duelAction('retry');assert.equal(G.duel,d);
@@ -909,6 +917,7 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   }
   G.duel.me.guard=0;duelHurt(G.duel,99999);step(1.2);assert.equal(G.duel.won,false);assert.equal(SAVE.coins,coins);
   duelAction('retry');assert.equal(G.duel.round,1);assert.equal(G.duel.field.bank,0);
+  assert.equal(Mastery.points('fighter.seraphine'),14);assert.equal(G.duel.startHP,149);
   duelAction('pause');duelAction('lobby');assert.equal(G,before.game);
   assert.equal(SAVE.coins,coins);assert.equal(SAVE.arenaBest,6);
   assert.equal(memory.get('hallowgate.run'),before.wave);
@@ -931,6 +940,179 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   console.log('Passed game day cycle, midnight wrap, fixed time and independent preference storage');
 }
 
+{
+  for(const hero of Object.keys(HEROES)){
+    reset('angel',hero);Hero.gain(1080);assert.equal(Hero.level(hero),10);
+    for(let lv=11;lv<=20;lv++){
+      Hero.gain(Hero.steps[lv-1]-Hero.xp(hero)-1);
+      assert.equal(Hero.level(hero),lv-1);
+      Hero.gain(1);assert.equal(Hero.now(),lv);
+    }
+    Hero.gain(500);assert.equal(JSON.parse(memory.get('hallowgate.save')).heroXP[hero],4180);
+    assert.equal(Hero.damageBonus(20),74);assert.match(Hero.panel(hero),/Max/);
+    G.cfg.weekly={};assert.equal(Hero.now(),10);delete G.cfg.weekly;
+    sendWave();G.queue=[];
+    for(let i=0;i<13;i++){
+      spawn('brute');const e=G.enemies.at(-1);e.d=e.R.total-40;
+      Object.assign(e,posAt(e.R,e.d));e.hp=e.max=9000;
+    }
+    G.lives=500;const gold=G.gold;Hero.power();assert.equal(G.fighter.power,22);
+    if(hero==='seraphine')assert.equal(G.enemies.filter(e=>e.hp<e.max).length,12);
+    if(hero==='aldric')assert.equal(G.lives,500+G.maxHp*.08);
+    if(hero==='mira'){assert.equal(G.gold,gold+60);assert.equal(G.enemies[0].chillT,5);}
+    if(hero==='uriel')assert.equal(G.rallyT,11);
+    G.fighter.combo=2;G.fighter.window=1;fight('hit');assert.equal(G.fighter.power,20.5);
+  }
+  reset();Hero.gain(4180);lastFight();attackDuel();
+  const d=G.duel;assert.equal(d.charge,2);assert.equal(d.me.guard,1);
+  duelHurt(d,999);assert.equal(d.hp,d.startHP);d.me.inv=0;duelHurt(d,999);
+  assert.equal(d.hp,Math.round(d.startHP*.4));assert.ok(d.second);
+  for(const k of Object.keys(PETS)){
+    reset();SAVE.coins=5000;Lodge.care(k,'equip');SAVE.bond={[k]:{xp:179}};
+    Lodge.care(k,'feed');assert.equal(Lodge.xp(k),180);assert.equal(Lodge.rank(k),10);
+    fresh({cfg:newCfg()});G.live=true;assert.equal(Lodge.threshold(),8);
+    sendWave();spawn('fiend');const e=G.enemies[0];e.d=85;
+    G.lives=500;const gold=G.gold;
+    for(let i=1;i<=8;i++)Lodge.trigger();
+    assert.equal(G.petCharge,0);
+    if(k==='moth')assert.equal(e.burnT,5);
+    if(k==='hare')assert.equal(e.chillT,5);
+    if(k==='owl')assert.equal(e.curse,.30);
+    if(k==='drake')assert.equal(G.lives,580);
+    if(k==='ray')assert.equal(e.d,37);
+    if(k==='wisp')assert.equal(G.gold,gold+30);
+    if(k==='horn')assert.ok(G.ram);
+  }
+  reset();const journal=Strategy.journal();
+  journal.clears=LEVELS.map(l=>l.n);journal.bonus=journal.clears.slice();
+  assert.equal(Strategy.points(),15);
+  for(let i=0;i<3;i++)for(let j=0;j<6;j++)Strategy.train(i);
+  assert.deepEqual(journal.learned,[5,5,5]);assert.equal(Strategy.points(),0);
+  fresh({cfg:Strategy.prepare(newCfg())});G.live=true;Strategy.train(-1);
+  assert.equal(Strategy.points(),15);assert.deepEqual(G.cfg.skills,[5,5,5]);
+  const t=G.sel=G.towers[0];t.up[0]=1;G.gold=45;specialize('power');
+  assert.equal(t.spec,'power');assert.equal(G.gold,0);
+  spawn('fiend');const e=G.enemies[0];e.max=4000;e.hp=1000;e.stun=1;
+  hurt(e,100,t);assert.equal(Math.round(1000-e.hp),124);
+  G.active=true;spawn('warden');Strategy.tactics(2.1);Strategy.tactics(2);
+  assert.equal(t.off,1.5);
+  console.log('Passed hero cap, signature powers, stronger bonds, advanced campaign skills and refunds');
+}
+{
+  reset();G.cfg.skills=[0,0,5];G.lives=0;startDuel('rescue');
+  G.duel.won=true;finishDuel();
+  assert.equal(G.lives,Math.ceil(G.maxHp*.4));
+}
+{
+  // Each type gains once, even with two archers. Replaying a checkpoint
+  // cannot pay twice. The active battle keeps its original tower stats.
+  reset();
+  const archer=G.towers[0],range=archer.s.range,max=G.maxHp;
+  G.towers.push(mkTower('archer',5,5),mkTower('tide',6,5));recalc();
+  for(let wave=1;wave<=5;wave++){
+    G.wave=wave;finishWave();Mastery.clear();
+  }
+  assert.deepEqual(SAVE.mastery.xp,{rank:5,spire:5,'side.angel':5,'tower.archer':5,'tower.tide':5});
+  const profile=JSON.parse(memory.get('hallowgate.save'));
+  assert.deepEqual(Mastery.read(profile),SAVE.mastery);
+  recalc();assert.equal(archer.s.range,range);assert.equal(G.maxHp,max);
+  reload();delete G.cfg.trainedThrough;Mastery.clear();
+  assert.equal(Mastery.points('tower.archer'),5);assert.equal(G.maxHp,max);
+  fresh({cfg:newCfg()});G.live=true;
+  assert.equal(G.maxHp,max+10);assert.equal(G.towers[0].s.range,Math.round(range*1.01));
+  spawn('fiend');miracle(0);assert.equal(G.mir[0],mirs()[0][4]*.99);
+  const a={range:200,dmg:100,buff:.1,income:8,aura:50};
+  Mastery.towerStats(a,9);assert.equal(a.range,218);assert.equal(a.income,12);
+  assert.equal(a.buff,.14);assert.equal(Math.round(a.dmg),110);assert.equal(Math.round(a.aura),55);
+  for(const k of TKEYS){
+    const t=mkTower(k,6,6),q=stats(t);
+    G.cfg.mastery.towers[k]=9;
+    assert.ok(Number.isFinite(stats(t).range)&&stats(t).range>=q.range,k);
+  }
+  for(const side of orderOfSides){
+    reset();SAVE.kept=orderOfSides;chooseFaction(side);
+    fresh({cfg:newCfg()});G.live=true;G.wave=1;Mastery.clear();
+    assert.equal(Mastery.points('side.'+side),1);
+  }
+  reset();SAVE.mastery=Mastery.read({st:{waves:28,raids:1}});
+  assert.equal(Mastery.level('rank'),5);assert.ok(Mastery.due());
+  Mastery.claim();Mastery.claim();assert.equal(SAVE.coins,400);assert.ok(!Mastery.due());
+  SAVE.mastery=Mastery.read(JSON.parse(memory.get('hallowgate.save')));
+  Mastery.claim();assert.equal(SAVE.coins,400);
+  const full=Mastery.read({mastery:{xp:{rank:1e6,raid:-9,spire:5000,'tower.archer':2000,'side.angel':800,'fighter.warden':110,'side.missing':9}}});
+  assert.deepEqual(full.xp,{rank:957,spire:418,'side.angel':185,'tower.archer':130,'fighter.warden':108});
+  for(const extra of [{daily:'fast'},{tower:true},{weekly:{}},{sandbox:true}]){
+    reset();SAVE.mastery=structuredClone(full);fresh({cfg:Object.assign(newCfg(),extra)});
+    G.live=true;G.wave=1;Mastery.clear();assert.ok(!G.cfg.mastery);
+    assert.deepEqual(SAVE.mastery,full);
+  }
+  reset();SAVE.lv=1;G.menu=true;Strategy.startSpecial('endless');G.wave=1;finishWave();
+  assert.equal(Mastery.points('spire'),1);assert.ok(SAVE.mastery.paid.endless);
+  reset('angel','aldric',0,'normal',true);
+  const supply=G.gold;raidEnd(true,true);raidEnd(true,true);
+  assert.equal(Mastery.points('raid'),4);assert.equal(Mastery.points('rank'),4);
+  fresh({cfg:newCfg(true)});assert.equal(G.gold,supply+3);
+  console.log('Passed rank rewards, all tower types and sides, Spire, raid, Clock, mode isolation and legacy profiles');
+}
+{
+  const auto='hallowgate.run',manual='hallowgate.manual',get=k=>JSON.parse(memory.get(k));
+  reset();sendWave();step(.05);
+  assert.equal(saveRun(true),true);
+  const pin=memory.get(manual),then=get(manual).battle.clock;
+  assert.ok(get(manual).savedAt>0);
+  for(let i=0;i<85;i++)step(.05);
+  assert.ok(get(auto).battle.clock>=4);
+  assert.equal(memory.get(manual),pin);
+  const after=G.clock;G.menu=true;SAVE.coins=777;
+  assert.ok(loadManual());assert.equal(G.clock,then);assert.ok(then<after&&G.paused);
+  assert.equal(SAVE.coins,777);assert.equal(memory.get(manual),pin);
+  assert.equal(get(auto).battle.clock,then);
+  G.menu=false;G.paused=false;G.active=false;G.enemies=[];G.queue=[];
+  finishWave();const earned=Hero.xp(G.cfg.hero),rank=Mastery.points('rank');
+  G.menu=true;assert.ok(loadManual());G.menu=false;G.active=false;G.enemies=[];G.queue=[];
+  finishWave();assert.equal(Hero.xp(G.cfg.hero),earned);assert.equal(Mastery.points('rank'),rank);
+  G.over=true;saveRun();assert.ok(!memory.has(auto));assert.equal(memory.get(manual),pin);
+  G.menu=true;assert.ok(loadManual());assert.ok(G.live&&!G.over);
+  const oldWrite=localStorage.setItem;
+  try{
+    localStorage.setItem=()=>{throw Error('storage full');};
+    assert.equal(saveRun(true),false);assert.equal(memory.get(manual),pin);
+    assert.equal(saveRun(),false);assert.ok(G.saveFailed);
+  }finally{localStorage.setItem=oldWrite;}
+  assert.ok(saveRun());assert.ok(!G.saveFailed);
+  memory.set(manual,'{truncated');const held=G;
+  assert.ok(!loadManual());assert.equal(G,held);
+  reset();lastFight();attackDuel();G.duel.clock=3.99;duelTick(.02);
+  assert.ok(get(auto).battle.duel.clock>=3.99);assert.ok(saveRun(true));
+  G.menu=true;assert.ok(loadManual());assert.ok(G.duel.pause);
+  for(const cfg of [{raid:true},{tower:true},{weekly:{}},{daily:'fast'},{endless:true},{sandbox:true}]){
+    reset();Object.assign(G.cfg,cfg);
+    assert.equal(saveRun(true),false);assert.ok(!memory.has(manual));
+  }
+  console.log('Passed autosave, manual recovery, mid-duel checkpoint, storage errors and replay XP isolation');
+}
 
 `;
 new Function("document","localStorage","memory","console","assert",setup+rules+common+tests)(document,localStorage,memory,console,require('node:assert/strict'));
+
+// Boot the real profile loader twice, including a save made before Mastery.
+const bootProfile=new Function('document','localStorage','memory','console','assert',
+  setup+rules+';return {SAVE,Mastery,Hero,Lodge,Strategy,store};');
+const boot=()=>bootProfile(document,localStorage,memory,console,require('node:assert/strict'));
+const assert=require('node:assert/strict');
+memory.clear();
+memory.set('hallowgate.save',JSON.stringify({owned:{archer:5},heroXP:{aldric:1080},hero:'aldric',
+  pets:{owl:1},pet:'owl',bond:{owl:{xp:40}},st:{waves:28,raids:1},coins:73,
+  journal:{clears:[0,1],bonus:[0,1],titles:[],learned:[1,0,0]}}));
+const legacy=boot();
+assert.equal(legacy.Hero.level('aldric'),10);assert.equal(legacy.Lodge.rank('owl'),5);
+assert.equal(legacy.SAVE.owned.archer,5);assert.equal(legacy.Strategy.points(),2);
+assert.equal(legacy.Mastery.level('rank'),5);
+legacy.SAVE.heroXP.aldric=4180;legacy.SAVE.bond.owl.xp=180;
+legacy.SAVE.mastery.xp['fighter.fallen']=108;legacy.SAVE.mastery.claimed=1;
+legacy.store();
+const restored=boot();
+assert.equal(restored.Hero.level('aldric'),20);assert.equal(restored.Lodge.rank('owl'),10);
+assert.equal(restored.Mastery.level('fighter.fallen'),10);
+assert.equal(restored.SAVE.coins,73);assert.ok(!restored.Mastery.due());
+console.log('Passed full profile reload with old stars, XP, bond, skills and claimed rewards');
