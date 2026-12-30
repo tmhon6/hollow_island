@@ -8,9 +8,9 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-## New in v1.46
+## New in v1.47
 
-- **King Spikey has a new shape.** At level 8 Spikey grows long tusks, black pincers, two back spines and a second pair of eyes on his tail, sculpted from a new Lego model. His sleepy malice eyes stay.
+- **King Spikey has a new shape.** At level 8 Spikey grows long tusks, black pincers, two back spines and three more eyes on his tail, one looking behind him, sculpted from a new Lego model. His sleepy malice eyes stay.
 
 ## New in v1.45
 
