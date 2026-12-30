@@ -786,18 +786,40 @@ console.log('Passed free running, dash strikes, ring-outs, loot, kegs, Fever, th
     duelInput.hold=false;assert.ok(d.won);for(let i=0;i<200;i++)duelTick(.05);
     assert.equal(SAVE.coins,c0+300);assert.ok(SAVE.pets.horn&&SAVE.coats.includes('royal')&&SAVE.wild===1);
   }
-  // Pet battles: energy, type edges, taps, trainers and rewards.
+  // Pet battles run in real time: both pets move at once, energy fills, and running out of the red works.
   reset();SAVE.pets={horn:1};SAVE.pet='horn';SAVE.bond={horn:{xp:0}};SAVE.league=Clash.read();
-  const play=(n,tap)=>{const q=Clash.begin(n);for(let i=0;i<20000&&!q.over;i++){if(q.turn==='pick')Clash.choose(q,Clash.can(q.a,3)?3:Clash.can(q.a,1)?1:0);if(q.turn==='ring'&&tap&&q.t<=.15)Clash.tap(q);Clash.tick(q,1/60);assert.ok(q.a.en>=0&&q.a.en<=5&&q.b.en<=5);}assert.ok(q.over);return q;};
-  const first=Clash.begin(0);assert.ok(!Clash.choose(first,3));assert.ok(Clash.choose(first,0));assert.ok(!Clash.choose(first,0));assert.ok(Clash.tap(first)&&!Clash.tap(first));
-  let wins=0;for(let i=0;i<30;i++){SAVE.league.at=0;SAVE.bond.horn.xp=0;wins+=play(0,true).won?1:0;}assert.ok(wins>=24,'first trainer is easy: '+wins);
-  SAVE.league.at=0;SAVE.bond.horn.xp=0;const c1=SAVE.coins;let q;do q=play(0,true);while(!q.won);assert.equal(SAVE.coins,c1+25);assert.equal(SAVE.league.at,1);assert.ok(SAVE.bond.horn.xp>=3);
-  SAVE.bond.horn.xp=180;let last=0;for(let i=0;i<40;i++)last+=play(trainers.length-1,true).won?1:0;assert.ok(last>=8,'the champion can be beaten: '+last);console.log('  pet battle wins: first '+wins+'/30, champion '+last+'/40');
-  let lazy=0;for(let i=0;i<40;i++)lazy+=play(trainers.length-1,false).won?1:0;assert.ok(lazy<last,'tapping helps');console.log('  champion without taps '+lazy+'/40');
+  const go=q=>{while(q.wait>0)Clash.tick(q,.05);return q;},rest=q=>{for(const p of Field.input){p.x=p.z=0;p.keys={};}return q;};
+  // skill 0 stands still and mashes, 1 also runs from red marks.
+  const play=(n,skill)=>{const q=go(Clash.begin(n)),I=Field.input[0];let secs=0;
+    for(;secs<240&&!q.over;secs+=1/30){const m=q.b.mark,A=q.a,B=q.b,d=Math.hypot(A.x-B.x,A.z-B.z);I.x=I.z=0;
+      if(skill&&m){const w=m.strip?m.a+1.57:Math.atan2(A.z-m.z,A.x-m.x);I.x=Math.cos(w);I.z=Math.sin(w);}else if(skill&&d>60){const w=Math.atan2(B.z-A.z,B.x-A.x);I.x=Math.cos(w);I.z=Math.sin(w);}
+      for(const i of skill?[3,1,0]:[0])if((i!==0||d<80)&&Clash.choose(q,i))break;
+      Clash.tick(q,1/30);assert.ok([A.x,A.z,B.x,B.z,A.hp,B.hp].every(Number.isFinite)&&A.en>=0&&A.en<=5&&B.en>=0&&B.en<=5&&Math.abs(A.x)<=98&&Math.abs(B.z)<=38);}
+    rest(q);assert.ok(q.over,'battle ends');q.secs=secs;return q;};
+  {
+    const q=Clash.begin(0);assert.ok(!Clash.choose(q,0),'wait for the start');go(q);assert.ok(!Clash.choose(q,3),'needs energy');
+    const x=q.a.x,bx=q.b.x,bz=q.b.z;Field.input[0].x=-1;for(let i=0;i<20;i++)Clash.tick(q,1/30);rest(q);assert.ok(q.a.x<x-20&&(q.b.x!==bx||q.b.z!==bz),'both move at once');
+    const en=q.a.en;Clash.tick(q,1/30);assert.ok(q.a.en>en);
+    // A slam misses a pet that left the mark.
+    q.friend=true;q.a.st=q.b.st='idle';q.a.mark=q.b.mark=null;q.shots=[];q.b.k='hare';q.b.en=5;q.b.cd=[0,0,0,0];q.a.x=-20;q.a.z=0;q.b.x=60;q.b.z=0;q.a.safe=0;const hp=q.a.hp;assert.ok(Clash.choose(q,3,'b'));q.a.x=-90;q.a.z=-30;for(let i=0;i<40;i++)Clash.tick(q,1/30);assert.equal(q.a.hp,hp);
+    q.b.en=5;q.b.cd=[0,0,0,0];assert.ok(Clash.choose(q,3,'b'));for(let i=0;i<40;i++)Clash.tick(q,1/30);assert.ok(q.a.hp<hp);
+  }
+  for(const k of Object.keys(PETS)){
+    SAVE.pets={[k]:1};SAVE.pet=k;SAVE.bond={[k]:{xp:40}};const q=go(Clash.begin(4));q.friend=true;q.a.max=q.b.max=q.a.hp=q.b.hp=9999;
+    for(let i=0;i<4;i++){q.a.en=5;q.a.cd=[0,0,0,0];q.a.st='idle';q.a.shock=0;assert.ok(Clash.choose(q,i),k+i);for(let j=0;j<60;j++)Clash.tick(q,1/30);assert.equal(q.a.st,'idle',k+i);}
+    assert.ok(q.b.hp<9999);
+  }
+  SAVE.pets={horn:1};SAVE.pet='horn';
+  const rate=(n,xp,skill,N=30)=>{let w=0,t=0;for(let i=0;i<N;i++){SAVE.league.at=0;SAVE.bond.horn={xp};const q=play(n,skill);w+=q.won?1:0;t+=q.secs;}return [w,Math.round(t/N)];};
+  const easy=rate(0,0,1),mash=rate(0,0,0),mid=rate(4,40,1),champ=rate(trainers.length-1,180,1),lazy=rate(trainers.length-1,180,0);
+  console.log('  pet battle wins of 30, seconds: first '+easy+' | first mashing '+mash+' | fifth '+mid+' | champion '+champ+' | champion mashing '+lazy);
+  assert.ok(easy[0]>=24&&champ[0]>=8&&lazy[0]<=champ[0]);
+  SAVE.league.at=0;SAVE.bond.horn.xp=0;let c1,q;do{c1=SAVE.coins;q=play(0,1);}while(!q.won);assert.equal(SAVE.coins,c1+25);assert.equal(SAVE.league.at,1);assert.ok(SAVE.bond.horn.xp>=3);
   assert.equal(Clash.edge({k:'moth'},{k:'hare'}),1.25);assert.equal(Clash.edge({k:'hare'},{k:'moth'}),.85);
-  // Friends take turns and win nothing.
-  const pals=Clash.begin(0),c2=SAVE.coins;pals.friend=true;let turns='';for(let i=0;i<20000&&!pals.over;i++){if(pals.turn==='pick'){turns+=pals.pick||'a';Clash.choose(pals,Clash.can(pals[pals.pick||'a'],1)?1:0);}Clash.tick(pals,1/60);}
-  assert.ok(pals.over&&/ab/.test(turns));assert.equal(SAVE.coins,c2);
+  // Friends fight at the same time and win nothing.
+  const pals=Clash.begin(0),c2=SAVE.coins;pals.friend=true;go(pals);const bx=pals.b.x;Field.input[1].keys.left=true;for(let i=0;i<20;i++)Clash.tick(pals,1/30);rest();assert.ok(pals.b.x<bx-30);
+  assert.ok(Clash.choose(pals,0)&&Clash.choose(pals,0,'b'));for(let i=0;i<9000&&!pals.over;i++){Clash.choose(pals,0);Clash.choose(pals,0,'b');Clash.tick(pals,1/30);}
+  assert.ok(pals.over);assert.equal(SAVE.coins,c2);
   practiceReturn=null;duelInput.hold=false;SAVE.bond={};SAVE.pets={};SAVE.pet='';SAVE.coats=[];SAVE.wild=0;
 }
 console.log('Passed Wild Spikey, every boss part, monster moves, pet battles and friend battles');
