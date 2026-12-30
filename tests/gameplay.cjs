@@ -387,11 +387,21 @@ for(const k of Object.keys(PETS)){
 }
 console.log('Passed six pet abilities, adoption, bond, daily treats, snapshot, sandbox defeat and recovery');
 
-// v1.33. A first-time player can unlock the whole roster on the first island.
+// A first-time player can unlock the whole roster on the first island.
 // Use the available starting gold and starter deck, without injecting wins.
 reset();
-const path=['angel','warrior','timekeeper','deep','tideborn','devil','starfarer','cyborg'];
+const path=['angel','warrior','deep','tideborn','devil','timekeeper','starfarer','cyborg'];
 assert.deepEqual(Object.keys(FACTIONS),path);
+assert.deepEqual(path.map(k=>FACTIONS[k].name.replace('&#101;','e')),
+  ['Angels','Warriors','Deepkin','Elementals','Devils','Timekeepers','Starfarers','Cyborgs']);
+assert.equal(FACTIONS.devil.prev,'tideborn');
+assert.equal(FACTIONS.timekeeper.prev,'devil');
+assert.equal(FACTIONS.starfarer.prev,'timekeeper');
+assert.equal(ARMIES.tideborn.target,'Elementals');
+assert.equal(houses.tideborn.fort,'Prism Spire');
+assert.match(invocation('tideborn'),/Elemental Convergence/);
+assert.equal(new Set(Teams.all('tideborn').map(m=>m[4].col)).size,4);
+assert.deepEqual(heroArts.tideborn,['Gale Volley','Stone Wall','Ember Fall','Wave Dash']);
 assert.deepEqual(path.filter(sideOpen),['angel']);
 for(const [i,k] of path.entries()){
   assert.deepEqual(path.filter(sideOpen),path.slice(0,i+1));
@@ -408,11 +418,22 @@ for(const [i,k] of path.entries()){
   }
   assert.ok(G.won,k+' did not finish');
   assert.equal(SAVE.wins[k],1);
-  assert.equal(JSON.parse(localStorage.getItem('hallowgate.save')).sidePath,2);
+  assert.equal(JSON.parse(localStorage.getItem('hallowgate.save')).sidePath,3);
   assert.deepEqual(path.filter(sideOpen),path.slice(0,i+2));
   assert.deepEqual(legacyAccess(SAVE),[]);
 }
 console.log('Passed eight complete campaign wins, sequential unlocks and new-profile persistence');
+{
+  // Existing campaign saves address models and mastery by the old key.
+  clash('tideborn');sendWave();step(.05);
+  assert.ok(saveRun(true));assert.ok(saveRun());
+  assert.equal(tx('Archer'),'Gale Bow');
+  chooseFaction('angel');reload();assert.equal(DEFENDER,'tideborn');
+  assert.equal(FACTIONS[DEFENDER].name,'Elementals');assert.equal(mirs()[0][2],'Undertow');
+  G.menu=true;assert.ok(loadManual());assert.equal(DEFENDER,'tideborn');
+  assert.equal(tx('Archer',SIDE,DEFENDER),'Gale Bow');
+  console.log('Passed Elementals identity, summons, commands and both campaign save slots');
+}
 reset();
 assert.deepEqual(legacyAccess({wins:{angel:1}}),['warrior','timekeeper','deep','tideborn','starfarer']);
 assert.deepEqual(legacyAccess({wins:{angel:1,warrior:2,devil:3}}).sort(),path.slice(1).sort());
@@ -753,7 +774,10 @@ console.log('Passed free running, dash strikes, ring-outs, loot, kegs, Fever, th
     for(let w=1;w<=9;w++){
       const plan=planWave(w),q=plan.queue;assert.ok(q.length>=6&&q.length<50);
       const here=new Set(q.map(e=>e.route.army));assert.ok([...here].every(k=>path.includes(k)));
-      if(w<9){assert.equal(here.size,1);met.add([...here][0]);}else{assert.equal(here.size,8);assert.equal(plan.groups.length,8);}
+      if(w<9){
+        assert.deepEqual([...here],[path[(path.indexOf(side)+w-1)%path.length]]);
+        met.add([...here][0]);
+      }else{assert.equal(here.size,8);assert.equal(plan.groups.length,8);}
       assert.ok(describe(w).length>10);
     }
     assert.equal(met.size,8);
@@ -779,6 +803,15 @@ console.log('Passed free running, dash strikes, ring-outs, loot, kegs, Fever, th
   setLevel(0);
 }
 console.log('Passed the Broken Hour, eight armies, shape changes and the ending');
+{
+  clash('angel');fresh({cfg:{...newCfg(),paradox:true,level:11}});G.live=true;
+  G.wave=2;assert.ok(saveRun());reload();assert.equal(paradoxArmy(3),'deep');
+  const saved=JSON.parse(memory.get('hallowgate.paradox'));
+  delete saved.cfg.sidePath;fresh(saved);G.live=true;
+  assert.equal(paradoxArmy(3),'timekeeper');assert.ok(saveRun());reload();
+  assert.deepEqual(paradoxArmies(),['angel','warrior','timekeeper','deep','tideborn','devil','starfarer','cyborg']);
+  console.log('Passed old and new Broken Hour wave sequences across reloads');
+}
 // How hard is Lord Paradox for the test player at hero levels 1, 5 and 10?
 {
   const wins=[];
@@ -1283,7 +1316,7 @@ new Function("document","localStorage","memory","console","assert",setup+rules+c
 
 // Boot the real profile loader twice, including a save made before Mastery.
 const bootProfile=new Function('document','localStorage','memory','console','assert',
-  setup+rules+';return {SAVE,Mastery,Hero,Lodge,Strategy,store};');
+  setup+rules+';return {SAVE,Mastery,Hero,Lodge,Strategy,store,sideOpen,factionOf};');
 const boot=()=>bootProfile(document,localStorage,memory,console,require('node:assert/strict'));
 const assert=require('node:assert/strict');
 memory.clear();
@@ -1303,3 +1336,28 @@ assert.equal(restored.Hero.level('aldric'),20);assert.equal(restored.Lodge.rank(
 assert.equal(restored.Mastery.level('fighter.fallen'),10);
 assert.equal(restored.SAVE.coins,73);assert.ok(!restored.Mastery.due());
 console.log('Passed full profile reload with old stars, XP, bond, skills and claimed rewards');
+
+// Players who earned a side but never fought with it have no win on that side.
+// Compare every old campaign milestone and reload again after saving in v1.50.
+{
+  const old=['angel','warrior','timekeeper','deep','tideborn','devil','starfarer','cyborg'];
+  for(let i=0;i<old.length;i++){
+    const id=old[i],kit={deep:'warrior',timekeeper:'warrior',tideborn:'angel',starfarer:'cyborg'}[id];
+    memory.clear();
+    memory.set('hallowgate.save',JSON.stringify({
+      sidePath:2,owned:{archer:3},side:kit||id,faction:kit?id:null,wins:Object.fromEntries(old.slice(0,i).map(k=>[k,1])),
+      fieldNotes:{tideborn:{imp:11}},mastery:{xp:{'side.tideborn':22}},coins:251
+    }));
+    let profile=boot();
+    for(let j=0;j<2;j++){
+      assert.equal(profile.SAVE.sidePath,3);assert.equal(profile.factionOf(profile.SAVE),id);
+      for(const k of old.slice(0,i+1))assert.ok(profile.sideOpen(k),id+' lost '+k);
+      assert.equal(profile.SAVE.coins,251);assert.equal(profile.SAVE.fieldNotes.tideborn.imp,11);
+      assert.equal(profile.Mastery.level('side.tideborn'),4);
+      assert.ok(profile.store());profile=boot();
+    }
+  }
+  memory.set('hallowgate.save',JSON.stringify({sidePath:3,owned:{archer:1},wins:{angel:1,warrior:1}}));
+  const fresh=boot();assert.ok(fresh.sideOpen('deep'));assert.ok(!fresh.sideOpen('timekeeper'));
+  console.log('Passed v1.48 and v1.49 migration for every side without granting early Timekeepers to new players');
+}
