@@ -8,6 +8,10 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.54
+
+- **A secret island.** Glowing bottles are hidden on Levels 1, 3, 5 and 7. Run to one or tap it during a campaign battle to read a clue. All four open **The Sleeping Garden** at the Gate. Strike the rune stones in the order from your clues, turn the mirrors to carry the light, and push the two guardians onto the star plates. The first treasure is 500 coins, a Gold color for Spikey and the Treasure Hunter title. After that the chest refills with 60 coins each day. The rune order is different for every player. Two players can go together.
+
 ## New in v1.53
 
 - **Pet battles have no turns.** Both pets run and fight at the same time. Move with WASD or the stick and use four moves on keys 1 to 4 or the buttons. Energy fills by itself. When the ground turns red, run out before the big attack lands. Two friends can battle on one screen: Player 2 moves with the arrows and uses keys 7, 8, 9 and 0.

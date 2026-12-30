@@ -316,6 +316,16 @@ body.twoPads #combat>button:not(#heroPower,#petCall){display:none}
 @media(orientation:landscape) and (max-height:520px){body.workshop #menu .tabs{display:none}}
 body.twoPads #combat #petCall{position:static}body.twoPads #combat{align-items:end}
 @media(orientation:landscape) and (max-height:520px){.duo{bottom:66px;transform:scale(.84);transform-origin:0 100%}.duo.b{transform-origin:100% 100%}}
+body.hideaway :is(.top,.side,#miracles,#forecast,#islandGoal,#overlay,#petCall,#heroPower,#fever,#threat){display:none!important}
+body.hideaway .board{grid-template-columns:100%;grid-template-rows:100%}body.hideaway .wrap{padding:max(0px,env(safe-area-inset-top)) max(0px,env(safe-area-inset-right)) max(0px,env(safe-area-inset-bottom)) max(0px,env(safe-area-inset-left))}
+#secretHud{position:absolute;inset:0;z-index:4;pointer-events:none}#secretHud[hidden],#secretHud [hidden]{display:none}#secretHud button{pointer-events:auto}
+.secretTop{position:absolute;left:12px;top:12px;max-width:min(68%,420px);padding:9px 13px;border-radius:10px;background:#0b2430d9;border:1px solid #9df4cf77;color:#eefff4}.secretTop strong{font:700 clamp(16px,2.4vw,21px)/1.1 var(--display)}
+.secretSteps,#secretClue{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}.secretSteps span{font:600 13px var(--body);padding:3px 9px;border-radius:20px;background:#17404a;color:#b8d8d0}.secretSteps span.on{background:#8dffb0;color:#0c2a20}.secretSteps span.on::before{content:'✓ '}
+#secretClue b{font:700 14px var(--display);padding:2px 9px;border-radius:7px;border:1px solid var(--rune);color:var(--rune)}#secretClue b.on{background:var(--rune);color:#12202e}#secretClue i{color:#9fc4bd;font-style:normal}
+#secretHud>[data-secret]{position:absolute;right:12px;top:12px}
+.secretFoot{position:absolute;left:0;right:0;top:148px;display:grid;justify-items:center;gap:10px}#secretNote{margin:0;max-width:86%;text-align:center;font:700 clamp(15px,2.2vw,20px)/1.25 var(--display);color:#fffbe6;padding:7px 15px;border-radius:9px;background:#0b2430cc}#secretNote:empty{display:none}
+body.hideaway #zoomer{top:64px}@media(max-height:480px){.secretFoot{top:auto;bottom:14px;left:22%;right:26%}}
+#menu .secretRow{border-color:#7fe0c0;background:linear-gradient(#1f6a62,#10323c)}
 .wildCard{border-color:#b83a6a!important}
 #combat button:active{transform:translateY(2px)}
 #combat button:disabled{cursor:default;background:#182237ed;color:#d0dbe4;border-color:#98a6b3}
@@ -805,7 +815,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.53</small>
+ <small>v1.54</small>
 </section>
 
 <main class="wrap">
@@ -1557,6 +1567,11 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
       </div>
       <button type="button" class="btn" id="clashQuit" data-clash="done">Leave</button>
     </section>
+    <section id="secretHud" hidden aria-label="Secret island">
+      <div class="secretTop"><strong>The Sleeping Garden</strong><div class="secretSteps"><span data-step="runes">Runes</span><span data-step="light">Light</span><span data-step="stones">Guardians</span></div><div id="secretClue"></div></div>
+      <button type="button" class="btn" data-secret="leave">Leave</button>
+      <div class="secretFoot"><p id="secretNote" role="status"></p><button type="button" class="btn go" id="secretDone" data-secret="leave" hidden>Take the treasure home</button></div>
+    </section>
     <div id="cut" hidden>
       <div class="cutTop"><span id="cutMode"></span><button type="button" class="btn" id="skipCut">Skip  ›</button></div>
       <div id="cutVeil"></div><div id="cutTrack"><i></i><i></i><i></i><i></i></div>
@@ -1600,7 +1615,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.53</small>
+<small id="gameVersion" aria-label="Game version">v1.54</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -3104,12 +3119,125 @@ const Clash=(()=>{
   }
   return {read,begin,choose,tick,can,cost,edge,side,hitOf,SLAM};
 })();
-let SAVE={forge:Beasts.read(),league:Clash.read(),coats:[],coat:'',wild:0,mastery:Mastery.read(),sidePath:3,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
+/* The secret island. Bottles on four islands hold the order of the rune stones. On the
+   island, runes wake a lamp, mirrors carry its light and guardians sleep on two plates. */
+const Secret=(()=>{
+  const isles=[0,2,4,6],runes=['sun','moon','star','wave'],names={sun:'Sun',moon:'Moon',star:'Star',wave:'Wave'},nth=['first','second','third','last'];
+  const lands=['Dawn Shoal','Frost Hollow','Ashen Crown','Sunken Bell'],where=[2.55,.4,3.55,5.95];
+  const stones={sun:[-205,-60],moon:[-140,-128],star:[-232,38],wave:[-160,70]};
+  const lamp=[95,-140],mirrors=[[205,-140],[205,34],[112,34]],goal=[112,158],plates=[[-122,176],[4,206]],answer=[1,3,3];
+  function mix(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function read(v){
+    const o=Array.isArray(v?.order)&&v.order.length===4&&runes.every(k=>v.order.includes(k))?v.order.slice():mix(runes);
+    return {order:o,found:isles.filter(n=>Array.isArray(v?.found)&&v.found.includes(n)),wins:Math.max(0,v?.wins|0),day:String(v?.day||'')};
+  }
+  const S=()=>SAVE.secret,open=()=>S().found.length===4,far=(a,b,x,y)=>Math.hypot(a-SP.x-x,b-SP.y-y);
+  // The bottle on the island being played, if it is still there.
+  function bottle(){
+    const i=isles.indexOf(LV.n);if(i<0||!G||G.menu||G.duel||!G.live||!Strategy.campaign(G.cfg)||S().found.includes(LV.n))return null;
+    const a=where[i],r=Rad(a)*.72;return {i,x:SP.x+Math.cos(a)*r,y:SP.y+Math.sin(a)*r};
+  }
+  const clue=i=>'The '+nth[i]+' rune is the '+names[S().order[i]]+'.';
+  function find(){
+    const b=bottle();if(!b)return false;
+    S().found.push(LV.n);S().found.sort((p,q)=>p-q);store();sfx('summon');G.fx.push({x:b.x,y:b.y,r:80,t:0,dur:.8,col:0x9dffe0});
+    toast('A message in a bottle: “'+clue(b.i)+'” '+(open()?'That is all four. The secret island is open at the Gate!':S().found.length+' of 4 clues.'));return true;
+  }
+  const begin=()=>({got:[],lit:false,lamp:false,m:answer.map(v=>(v+1+Math.floor(Math.random()*3))%4),
+    st:[{x:SP.x-62+Math.random()*16,y:SP.y+112},{x:SP.x+54,y:SP.y+140+Math.random()*10}].map(q=>({...q,set:-1})),chest:false,opened:false,t:0,prize:''});
+  // Follow the light from the lamp through every mirror it meets.
+  function beam(s=G.secret){
+    let x=lamp[0],y=lamp[1],dx=1,dy=0,last=-1;const pts=[[x,y]];
+    for(let n=0;n<9;n++){
+      let best=null;
+      mirrors.forEach(([mx,my],i)=>{if(i===last)return;const t=(mx-x)*dx+(my-y)*dy,off=Math.abs((mx-x)*dy-(my-y)*dx);if(t>4&&off<9&&(!best||t<best.t))best={i,t,x:mx,y:my};});
+      const gt=(goal[0]-x)*dx+(goal[1]-y)*dy,go=Math.abs((goal[0]-x)*dy-(goal[1]-y)*dx);
+      if(gt>4&&go<9&&(!best||gt<best.t)){pts.push(goal.slice());return {pts,hit:true};}
+      if(!best){pts.push([x+dx*150,y+dy*150]);return {pts,hit:false};}
+      pts.push([best.x,best.y]);
+      const a=s.m[best.i]*Math.PI/4,cx=Math.cos(a),cy=Math.sin(a),k=2*(dx*cx+dy*cy),nx=Math.round((k*cx-dx)*1e6)/1e6,ny=Math.round((k*cy-dy)*1e6)/1e6;
+      if(Math.hypot(nx+dx,ny+dy)<.01)return {pts,hit:false};
+      x=best.x;y=best.y;dx=nx;dy=ny;last=best.i;
+    }
+    return {pts,hit:false};
+  }
+  const solids=()=>[...Object.values(stones),lamp,...mirrors,goal];
+  function things(){
+    const s=G.secret,list=Object.entries(stones).map(([k,[x,y]])=>({k:'rune',id:k,x,y}));
+    mirrors.forEach(([x,y],i)=>list.push({k:'mirror',id:i,x,y}));if(s.chest)list.push({k:'chest',x:0,y:92});return list;
+  }
+  function near(px,py,r){return things().map(t=>({t,d:far(px,py,t.x,t.y)})).filter(q=>q.d<r).sort((a,b)=>a.d-b.d)[0]?.t;}
+  const puffAt=(x,y,col)=>G.fx.push({x:SP.x+x,y:SP.y+y,r:46,t:0,dur:.5,col});
+  function use(t){
+    const s=G.secret;if(!t||s.opened)return false;
+    if(t.k==='rune'){
+      if(s.lamp||s.got.includes(t.id))return true;
+      if(S().order[s.got.length]===t.id){s.got.push(t.id);puffAt(t.x,t.y,0xffe08a);sfx('chime');if(s.got.length===4){s.lamp=true;puffAt(...lamp,0x9df4ff);sfx('summon');toast('The lamp wakes up! Turn the mirrors to carry its light.');check();}}
+      else{s.got=[];sfx('fall');toast('The stones go dark. Look at the order in your clues.');}
+    }else if(t.k==='mirror'){if(s.lit)return true;s.m[t.id]=(s.m[t.id]+1)%4;puffAt(t.x,t.y,0x9df4ff);sfx('hit');check();}
+    else if(t.k==='chest')reward();
+    return true;
+  }
+  function check(){
+    const s=G.secret;
+    if(s.lamp&&!s.lit&&beam(s).hit){s.lit=true;puffAt(...goal,0x9df4ff);sfx('summon');toast('The light reaches the crystal!');}
+    if(!s.chest&&s.lit&&s.st.every(q=>q.set>=0)){s.chest=true;puffAt(0,92,0xffd45c);sfx('horn');toast('The old tree smiles. A treasure chest rises!');}
+  }
+  function reward(){
+    const s=G.secret,first=!S().wins,today=S().day===dayKey(),coins=first?500:today?0:60;if(s.opened)return;
+    s.opened=true;s.openT=0;S().wins++;S().day=dayKey();SAVE.coins+=coins;
+    if(first&&!SAVE.coats.includes('gold'))SAVE.coats.push('gold');if(first)Strategy.unlock('seeker');store();sfx('summon');
+    s.prize=first?'+500 coins · Gold color for Spikey · New title: Treasure Hunter':coins?'+60 coins. The chest fills again tomorrow.':'The chest is empty today. It fills again tomorrow.';
+  }
+  // Guardians slide away from whoever leans on them, and stay put once they are on a plate.
+  function push(f){
+    const s=G.secret;if(f.air>0)return;
+    for(const q of s.st){
+      const dx=q.x-f.x,dy=q.y-f.y,d=Math.hypot(dx,dy)||1,r=f.ride?37:30;if(d>=r)continue;
+      if(q.set<0){
+        q.x+=dx/d*(r-d);q.y+=dy/d*(r-d);
+        for(const [x,y] of [...solids(),[0,0]]){const ex=q.x-SP.x-x,ey=q.y-SP.y-y,e=Math.hypot(ex,ey)||1,R=x||y?40:78;if(e<R){q.x=SP.x+x+ex/e*R;q.y=SP.y+y+ey/e*R;}}
+        for(const o of s.st)if(o!==q){const ex=q.x-o.x,ey=q.y-o.y,e=Math.hypot(ex,ey)||1;if(e<36){q.x=o.x+ex/e*36;q.y=o.y+ey/e*36;}}
+        const ax=q.x-SP.x,ay=q.y-SP.y,e=Math.hypot(ax,ay),lim=Rad(Math.atan2(ay,ax))*.78;if(e>lim){q.x=SP.x+ax/e*lim;q.y=SP.y+ay/e*lim;}
+        plates.forEach(([x,y],i)=>{if(q.set<0&&far(q.x,q.y,x,y)<13&&!s.st.some(o=>o.set===i)){q.set=i;q.x=SP.x+x;q.y=SP.y+y;puffAt(x,y,0x8dffb0);sfx('chime');check();}});
+      }
+      const bx=f.x-q.x,by=f.y-q.y,b=Math.hypot(bx,by)||1;if(b<r){f.x=q.x+bx/b*r;f.y=q.y+by/b*r;}
+    }
+    for(const [x,y] of solids()){const ex=f.x-SP.x-x,ey=f.y-SP.y-y,e=Math.hypot(ex,ey)||1;if(e<24){f.x=SP.x+x+ex/e*24;f.y=SP.y+y+ey/e*24;}}
+  }
+  function step(dt){
+    if(G.cfg?.secret){const s=G.secret;if(!s)return;s.t+=dt;if(s.opened)s.openT+=dt;for(const f of Field.heroes()){if(!f.go)push(f);if(s.chest&&!s.opened&&far(f.x,f.y,0,92)<34)reward();}return;}
+    const b=bottle();if(!b)return;
+    if(!G.glint&&G.time>5){G.glint=true;toast('Something glints near the edge of the island…');}
+    if(Field.heroes().some(f=>f?.roam&&Math.hypot(f.x-b.x,f.y-b.y)<36))find();
+  }
+  // Strike uses whatever stands closest. Dodge hops.
+  function act(a,f){
+    if(!G.secret||G.paused||G.menu)return;
+    if(a==='dodge'){if(f.dodge>0)return;f.dodge=1;if(f.ride)Field.leap(f);else f.evade=.4;return;}
+    if(f.cd>0)return;f.cd=.4;f.swing=.32;const t=near(f.x,f.y,64);
+    if(t){f.face=Math.atan2(SP.y+t.y-f.y,SP.x+t.x-f.x);use(t);}
+  }
+  function tapAt(x,y){
+    if(!G.secret){const b=bottle();return !!b&&Math.hypot(x-b.x,y-b.y)<38&&find();}
+    const t=near(x,y,46);if(!t)return false;
+    if(!Field.heroes().some(f=>far(f.x,f.y,t.x,t.y)<100)){toast('Run closer first.');return true;}
+    use(t);return true;
+  }
+  function note(){
+    const s=G.secret;if(!s)return '';if(s.opened)return s.prize;if(s.chest)return 'Open the treasure chest!';
+    const f=Field.heroes().map(q=>near(q.x,q.y,64)).find(Boolean);
+    if(f?.k==='mirror'&&!s.lit)return 'Strike to turn the mirror.';if(f?.k==='rune'&&!s.lamp)return 'Strike the '+names[f.id]+' stone.';
+    return !s.lamp?'Strike the four rune stones in order.':!s.lit?'Turn the mirrors so the light reaches the crystal.':'Push both guardians onto the star plates.';
+  }
+  return {read,open,bottle,clue,find,begin,beam,use,near,things,check,push,step,act,tapAt,note,isles,lands,names,stones,lamp,mirrors,goal,plates,answer};
+})();
+let SAVE={secret:Secret.read(),forge:Beasts.read(),league:Clash.read(),coats:[],coat:'',wild:0,mastery:Mastery.read(),sidePath:3,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
 try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){
   SAVE.mastery=Mastery.read(v);SAVE.talents=Gifts.read(v.talents);
   if(Number.isSafeInteger(v.manualProgress?.seed)&&Number.isSafeInteger(v.manualProgress.through))
     SAVE.manualProgress={seed:v.manualProgress.seed,through:Math.max(0,v.manualProgress.through)};
-  SAVE.arenaBest=Math.max(0,v.arenaBest|0);SAVE.paradox=Math.max(0,v.paradox|0);SAVE.trained=!!v.trained;SAVE.ride=!!v.ride;SAVE.coop=!!v.coop;SAVE.forge=Beasts.read(v.forge);SAVE.league=Clash.read(v.league);SAVE.wild=Math.max(0,v.wild|0);
+  SAVE.arenaBest=Math.max(0,v.arenaBest|0);SAVE.paradox=Math.max(0,v.paradox|0);SAVE.trained=!!v.trained;SAVE.ride=!!v.ride;SAVE.coop=!!v.coop;SAVE.forge=Beasts.read(v.forge);SAVE.league=Clash.read(v.league);SAVE.wild=Math.max(0,v.wild|0);SAVE.secret=Secret.read(v.secret);
   SAVE.coats=['royal','gold'].filter(k=>Array.isArray(v.coats)&&v.coats.includes(k));SAVE.coat=SAVE.coats.includes(v.coat)?v.coat:'';SAVE.roamed=!!v.roamed;
   if(v.journal&&['clears','learned','bonus','titles'].every(k=>Array.isArray(v.journal[k])))SAVE.journal=v.journal;
   if(v.q&&Array.isArray(v.q.daily)&&Array.isArray(v.q.weekly))SAVE.q=v.q;if(v.gift)SAVE.gift={day:''+(v.gift.day||''),n:v.gift.n|0};if(v.boon)for(const k in v.boon)SAVE.boon[k]=Math.max(0,v.boon[k]|0);if(v.kills&&typeof v.kills==='object')for(const k in v.kills)SAVE.kills[k]=v.kills[k]|0;if(v.bond&&typeof v.bond==='object')SAVE.bond=v.bond;if(v.endless&&typeof v.endless==='object')for(const k in v.endless)if(k==='clock'||+k>=0&&+k<10)SAVE.endless[k]=Math.max(0,v.endless[k]|0);if(v.heroXP&&typeof v.heroXP==='object')for(const k in HEROES)SAVE.heroXP[k]=Math.max(0,Math.min(heroSteps.at(-1),v.heroXP[k]|0));if(v.pets&&typeof v.pets==='object')for(const k in v.pets)SAVE.pets[k]=1;if(typeof v.pet==='string'&&SAVE.pets[v.pet])SAVE.pet=v.pet;SAVE.daily=''+(v.daily||'');if(v.tower&&typeof v.tower==='object')SAVE.tower={day:''+(v.tower.day||''),floor:Math.max(0,Math.min(5,v.tower.floor|0))};SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,BASE_SLOTS+Math.min(2,SAVE.boon.slot||0));if(!SAVE.equip.length)SAVE.equip=['archer'];
@@ -3858,7 +3986,7 @@ function fresh(s){if(typeof leaveArena==='function')leaveArena();finishScene();s
   Strategy.begin(s);
   recalc();$('auto').checked=G.auto;$('overlay').hidden=true;infoKey='';if(scene)setHero(cfg.hero);shopKey='';}
 function towerAt(c,r){return G.towers.find(t=>t.c===c&&t.r===r);}
-function canBuild(c,r){return PLAY.has(c+','+r)&&!PATH.has(c+','+r)&&!towerAt(c,r);}
+function canBuild(c,r){return !G.cfg.secret&&PLAY.has(c+','+r)&&!PATH.has(c+','+r)&&!towerAt(c,r);}
 /* Raid uses the opposing army associated with each defending side.
    The defenders own the towers, the player directs real-time deployments. */
 const ARMIES={
@@ -4233,7 +4361,7 @@ const Field=(()=>{
     drake:['Dragon Dive','Burns enemies and mends the Spire.']};
   const heroes=()=>G.fighter2&&G.cfg.coop?[G.fighter,G.fighter2]:[G.fighter];
   const spot=f=>f.roam?{x:f.x,y:f.y}:{x:SP.x+30*Math.cos(f.angle),y:SP.y+30*Math.sin(f.angle)};
-  const wild=()=>!G.cfg.raid&&!lesson?.saved&&!G.cfg.sandbox;
+  const wild=()=>!G.cfg.raid&&!lesson?.saved&&(!G.cfg.sandbox||!!G.cfg.secret);
   const canRide=()=>wild()&&!!PETS[G.cfg.pet];
   const pop=(x,y,s,h=44)=>{G.pops=G.pops||[];if(G.pops.length<12)G.pops.push({x,y,h,t:0,s});};
   const power=f=>(24+G.wave*2.2+LV.shift*3)*(1+G.wave*.045)*(1+Hero.damageBonus(Hero.now())/100)*(Gifts.has('edge')?1.12:1)*(G.feverT>0?2:1);
@@ -4373,7 +4501,7 @@ const Field=(()=>{
   }
   function step(dt){
     if(!G.fighter)return;
-    start();const list=heroes(),mdt=dt/Math.max(1,G.speed||1);
+    start();Secret.step(dt);const list=heroes(),mdt=dt/Math.max(1,G.speed||1);
     if(G.shake>0)G.shake=Math.max(0,G.shake-dt*3);
     if(G.feverT>0)G.feverT=Math.max(0,G.feverT-mdt);
     if(G.chainT>0&&(G.chainT-=mdt)<=0)G.chain=0;
@@ -4458,6 +4586,7 @@ function heroTarget(f=G.fighter){
 }
 function readyToFight(){return (G.live||lesson?.saved)&&G.active&&!G.menu&&!G.over&&!G.paused&&!G.cfg.raid&&!G.pick;}
 function fight(action,f=G.fighter){
+  if(G.cfg.secret)return Secret.act(action,f);
   if(!readyToFight()){if(action==='dodge'&&f?.roam&&f.ride&&!G.menu&&!G.paused&&!G.over&&!(f.dodge>0)){f.dodge=1.6;Field.leap(f);}return;}
   const p=heroPoint(f);
   if(f.stun>0||f.go?.kind==='charge')return;
@@ -4752,6 +4881,7 @@ const Strategy=(()=>{
     veteran:['Pathfinder','Clear three different campaign islands.'],
     raider:['Gatecrasher','Win a raid after deploying through all three gates.'],
     peak:['Warden’s End','Defeat the Daily Tower Warden.'],
+    seeker:['Treasure Hunter','Open the chest on the secret island.'],
     petmaster:['Pet Master','Beat every trainer in pet battles.'],
     mended:['Time Saver','Beat Lord Paradox in the Broken Hour.'],
     straits:['Strait Runner','Clear the Twin Straits weekly challenge.'],
@@ -5131,7 +5261,8 @@ const Strategy=(()=>{
       part('6 · Raise and ride a pet','Your pet fights with you, grows, and changes shape at levels 4 and 8. Tap Ride to hop on. Then Strike becomes a ram and Dodge becomes a leap. Every pet charges in its own way.','<button type="button" class="btn" data-book="pets">Pet Lodge</button>')+
       part('7 · Monsters','Open Monsters at the Gate to calm Wild Spikey, battle other trainers’ pets, or build your own boss and try to beat it.','<button type="button" class="btn" data-book="beasts">Go to Monsters</button>')+
       part('8 · Bring a friend','Choose two players at the Gate. '+(COARSE?'Each player gets a stick and buttons on their side of the screen.':'Player 1 uses WASD, F to strike, G to dodge and V to ride. Player 2 uses the arrows, comma, period and slash. Game controllers work too.')+' In boss fights, Player 2 controls the pet.')+
-      part('9 · Where to go','Play the islands in order. Win with a side to unlock the next side. Clear Level 10 to face Lord Paradox. Spend coins at the Summoning Dais on new towers.')+
+      part('9 · A secret','Glowing bottles washed up on four islands. Collect them all to open an island that is not on the map.','<button type="button" class="btn" data-book="secret">See your clues</button>')+
+      part('10 · Where to go','Play the islands in order. Win with a side to unlock the next side. Clear Level 10 to face Lord Paradox. Spend coins at the Summoning Dais on new towers.')+
       '</div></div>';
   }
   function specialPanel(page){
@@ -5149,6 +5280,7 @@ const Strategy=(()=>{
     if(page==='learn')return learnPanel();
     if(page==='beasts'||page==='clash')return Monsters.panel();
     if(page==='forge')return Monsters.forge();
+    if(page==='secret')return secretPanel();
     const j=journal();
     if(page==='mastery')return Mastery.panel();
     if(page==='pairs')return Teams.pairsPanel();
@@ -5277,7 +5409,7 @@ const Strategy=(()=>{
 })();
 
 function sendWave(){
-  if(G.duel||G.active||G.over||G.cfg.raid||G.pick||G.result||G.menu)return;
+  if(G.duel||G.active||G.over||G.cfg.raid||G.cfg.secret||G.pick||G.result||G.menu)return;
   Strategy.beforeWave();
   if(G.cfg.endless)toast(ruleText('clock',G.wave+1));
   if(G.cfg.paradox)toast(paradoxArmy(G.wave+1)?ARMIES[paradoxArmy(G.wave+1)].name+' tumble out of time!':'Every army at once. This is it!');
@@ -6389,7 +6521,7 @@ function rng(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647;}
    own local stone colour. Texture painting is done once per map change. */
 const STONE=[[191,36],[16,41],[206,44],[155,33],[347,14],[251,36],[179,48],[32,46],[267,49],[339,40]];
 function paintTiles(c){
-  const [h,s]=STONE[LV.n],random=rng(436+LV.n),gold='#ffdf91';
+  const [h,s]=(STONE[LV.n]||STONE[3]),random=rng(436+LV.n),gold='#ffdf91';
   c.save();
   for(const key of PLAY){
     if(PATH.has(key))continue;
@@ -6580,7 +6712,7 @@ function clockworks(){
   return big;
 }
 function drawBg(){if(LV.clock){const S=PHONE?1.5:2;bg.width=bg.height=TX*2*S;bx.setTransform(S,0,0,S,-(HX-TX)*S,-(HZ-TX)*S);clockFloor(bx);return;}const S=PHONE?1.5:2;bg.width=bg.height=TX*2*S;const c=bx,r=rng(11),x0=HX-TX,y0=HZ-TX;c.setTransform(S,0,0,S,-x0*S,-y0*S);
-  const [LH,LS]=STONE[LV.n],lv=fireRGB().join(',');c.fillStyle='hsl('+LH+','+LS+'%,28%)';c.fillRect(x0,y0,TX*2,TX*2);
+  const [LH,LS]=(STONE[LV.n]||STONE[3]),lv=fireRGB().join(',');c.fillStyle='hsl('+LH+','+LS+'%,28%)';c.fillRect(x0,y0,TX*2,TX*2);
   if(ART.garden){gardenFloor(c,false,SIDE==='devil');paintTiles(c);gradeGround(c);if(tex)tex.needsUpdate=true;return;}
   for(let i=0;i<1700;i++){c.fillStyle=r()<.5?'rgba(255,255,255,.035)':'rgba(10,5,30,.07)';c.beginPath();c.arc(x0+r()*TX*2,y0+r()*TX*2,8+r()*36,0,7);c.fill();}
   for(let i=0;i<2600;i++){const x=x0+r()*TX*2,y=y0+r()*TX*2;c.strokeStyle='hsla('+LH+',70%,82%,'+(.08+r()*.12)+')';c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+(r()-.5)*5,y-3-r()*5);c.stroke();}
@@ -6679,7 +6811,9 @@ function levelTick(dt){if(!G.active){G.storm=false;G.gale=false;return;}G.lt=(G.
   if(LV.storm){G.storm=G.lt%22>15.5;if(G.storm&&!still)for(let i=0;i<3;i++)puffW((Math.random()-.5)*1000,150+Math.random()*140,(Math.random()-.5)*1000,1,0xffffff,70,-110,1.5,70);}
   if(LV.bombs){G.bombT=(G.bombT||0)+dt;if(G.bombT>=6.5){G.bombT=0;const c=G.towers.filter(t=>!(t.off>0)&&!(t.warn>0));if(c.length){const t=c[Math.random()*c.length|0];t.warn=1.6;G.fx.push({x:t.x,y:t.y,r:36,t:0,dur:1.6,col:0xff5544},{line:true,x:t.x,y:t.y,h:420,x2:t.x,y2:t.y,h2:30,t:0,dur:1.6,col:0xff5544,w:1.2,op:.5});}}
     for(const t of G.towers)if(t.warn>0){t.warn-=dt;if(t.warn<=0){t.warn=0;t.off=4.5;G.fx.push({x:t.x,y:t.y,r:50,t:0,dur:.5,col:0xff8a3a,fill:true});puff(t.x,30,t.y,24,0x9a9a9a,90,70,1.2,50);}}}}
-function setLevel(i){LV=i===10?CLOCK:i===11?PARADOX:LEVELS[i]||LEVELS[5];PLAY.clear();BRZ.length=0;PATH.clear();PATH.add('7,7');
+/* Nobody has mapped this one. An old tree sleeps where the Spire would be. */
+const SECRET={...LEVELS[3],name:'The Sleeping Garden',n:12,secret:true,waves:0,r:338,lobes:[[.05,2,.4],[.04,3,1.1],[.03,5,2.4]],ha:12,hf:1,ph:2.7,hue:150,sat:30,regen:0,gates:0,sky:['#07202a','#125060','#3aa08c','#ffd9a0'],blurb:'A quiet garden nobody has mapped.'};
+function setLevel(i){LV=i===10?CLOCK:i===11?PARADOX:i===12?SECRET:LEVELS[i]||LEVELS[5];PLAY.clear();BRZ.length=0;PATH.clear();PATH.add('7,7');
   for(let c=0;c<COLS;c++)for(let r=0;r<ROWS;r++){const x=c*CS+30-HX,z=r*CS+30-HZ;if(Math.hypot(x,z)<Rad(Math.atan2(z,x))*.86-12)PLAY.add(c+','+r);}
   if(!LV.clock)for(const a of[.6,2.3,3.9,5.4]){const q=Rad(a)*.84,x=SP.x+Math.cos(a)*q,y=SP.y+Math.sin(a)*q;BRZ.push([x,y]);PATH.add(Math.floor(x/CS)+','+Math.floor(y/CS));}
   levelFeatures();if(scene)buildIsland();}
@@ -7635,7 +7769,7 @@ function inkHit({object:o}){
   return o.isMesh&&!o.userData.inkM&&o.visible&&o.material.visible&&!o.material.transparent;
 }
 const seasonIndex=['winter','spring','summer','autumn'].indexOf(SEASON);
-const winterHere=()=>!LV.clock&&(LV.n===2||(SEASON==='winter'&&![1,4,7,9].includes(LV.n)));
+const winterHere=()=>!LV.clock&&(LV.n===2||(SEASON==='winter'&&![1,4,7,9,12].includes(LV.n)));
 const islandArt=[12,13,14,12,13,15,14,12,15,13];
 function paintedCliffs(ug,N,K){
   if(!ART.crag)return new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:6});
@@ -8211,7 +8345,7 @@ const DET=[{tuft:0x6f9a62,fl:[0xffd76a,0xff9ad0,0xffffff],tree:'round',leaf:0x4f
 function treeGeo(kind){return[geo('trk'+kind,()=>{const L=[[cyl(2.2,3.6,30,6),0,15,0]];if(kind==='dead')L.push([cyl(1,1.8,20,5),5,30,0,0,0,-.75],[cyl(.9,1.5,17,5),-4,33,3,.5,0,.6],[cyl(.7,1.2,13,5),1,38,-4,-.7,0,.2],[cyl(.5,.9,9,4),9,39,0,0,0,-.2]);return mergeG(L);}),
   geo('lf'+kind,()=>mergeG(kind==='pine'?[[cone(13,18,7),0,26,0],[cone(10,16,7),0,37,0],[cone(6.5,14,7),0,47,0]]:kind==='round'?[[sph(13,7,6),0,38,0],[sph(9,7,6),8,32,4],[sph(9.5,7,6),-7,33,-5],[sph(8,7,6),1,47,2]]:[[sph(.01,3,2),0,0,0]]))];}
 /* everything small that lives on a battle island: grass, stones, flowers, trees, ruins, rune stones, roots and falls */
-function detailIsle(){const D=DET[LV.n]||DET[5],r=rng(91+LV.n*13),TAU=Math.PI*2,big=[],lam=o=>new THREE.MeshLambertMaterial(o),winter=winterHere();
+function detailIsle(){const D=DET[LV.n]||DET[LV.secret?3:5],r=rng(91+LV.n*13),TAU=Math.PI*2,big=[],lam=o=>new THREE.MeshLambertMaterial(o),winter=winterHere();
   const keep=[];BRZ.forEach(b=>keep.push([b[0]-HX,b[1]-HZ]));(LV.ventP||[]).concat(LV.riftP||[]).forEach(v=>keep.push([v.x-HX,v.y-HZ]));(LV.gateA||[]).forEach(a=>{const q=Rad(a)*.93;keep.push([Math.cos(a)*q,Math.sin(a)*q],[Math.cos(a)*q*.8,Math.sin(a)*q*.8]);});
   const spot=(f0,f1,gap)=>{for(let k=0;k<24;k++){const a=r()*TAU,q=Rad(a)*(f0+r()*(f1-f0)),x=Math.cos(a)*q,z=Math.sin(a)*q;if(q<70||PLAY.has(Math.floor((x+HX)/CS)+','+Math.floor((z+HZ)/CS)))continue;if(keep.some(o=>(o[0]-x)**2+(o[1]-z)**2<gap*gap))continue;return[x,hW(x,z)-(q/Rad(a)>.9?(q/Rad(a)-.9)**2*1800:0),z,a];}return null;};
   const tuft=[],peb=[],stem=[],head=[],cry=[],mst=[],mcp=[],bone=[],snow=[],tr=[];
@@ -8283,7 +8417,7 @@ const css=h=>'#'+new THREE.Color(h).getHexString();
 // Mid-points between braziers, nudged clear of any gate.
 function fallAngles(){return[1.45,3.1,4.65].map(a=>{for(const d of[0,.2,-.2,.34,-.34]){const near=(LV.gateA||[]).some(g=>Math.abs(Math.atan2(Math.sin(g-a-d),Math.cos(g-a-d)))<.27);if(!near)return a+d;}return a;});}
 function gradeGround(c){
-  const L=LAND[LV.n]||LAND[0],r=rng(77+LV.n*5),W=TX*2,x0=HX-TX,y0=HZ-TX,TAU=Math.PI*2,snowy=winterHere();
+  const L=LAND[LV.n]||LAND[LV.secret?3:0],r=rng(77+LV.n*5),W=TX*2,x0=HX-TX,y0=HZ-TX,TAU=Math.PI*2,snowy=winterHere();
   c.save();
   // A warm pool of light round the Spire, richening into the island's own colour.
   const g=c.createRadialGradient(SP.x,SP.y,20,SP.x,SP.y,LV.r*1.05);g.addColorStop(0,'#fff0c4');g.addColorStop(.35,L.tile[0]);g.addColorStop(.75,L.tile[1]);g.addColorStop(1,L.a);
@@ -8346,7 +8480,7 @@ function cloudSea(parent,y,near,far,n,tint){const sea=new THREE.Group(),r=rng(8)
     s.scale.set(k*(i%2?1:-1),k*.5,1);s.position.set(Math.cos(a)*d,y-r()*130,Math.sin(a)*d);s.renderOrder=-2;sea.add(s);}
   if(sea.children[0])sea.children[0].onBeforeRender=()=>{if(!still)sea.rotation.y=performance.now()/260000;};parent.add(sea);}
 function vista(){
-  const L=LAND[LV.n]||LAND[0],r=rng(311+LV.n*17),big=[],g=new THREE.Group(),B=frame3(g),snowy=winterHere(),falls=fallAngles(),TAU=Math.PI*2;
+  const L=LAND[LV.n]||LAND[LV.secret?3:0],r=rng(311+LV.n*17),big=[],g=new THREE.Group(),B=frame3(g),snowy=winterHere(),falls=fallAngles(),TAU=Math.PI*2;
   const keep=BRZ.map(b=>[b[0]-HX,b[1]-HZ,34]);for(const v of(LV.ventP||[]).concat(LV.riftP||[]))keep.push([v.x-HX,v.y-HZ,40]);for(const a of LV.gateA||[]){const q=Rad(a);keep.push([Math.cos(a)*q*.93,Math.sin(a)*q*.93,62]);}for(const a of falls){const q=Rad(a)*.94;keep.push([Math.cos(a)*q,Math.sin(a)*q,30]);}
   const spot=(f0,f1,gap)=>{for(let k=0;k<26;k++){const a=r()*TAU,f=f0+r()*(f1-f0),q=Rad(a)*f,x=Math.cos(a)*q,z=Math.sin(a)*q;if([[0,0],[10,0],[-10,0],[0,10],[0,-10]].some(([p,s])=>PLAY.has(Math.floor((x+p+HX)/CS)+','+Math.floor((z+s+HZ)/CS)))||keep.some(o=>Math.hypot(o[0]-x,o[1]-z)<Math.max(o[2],gap)))continue;keep.push([x,z,gap]);return[x,hW(x,z)-(f>.9?(f-.9)**2*1800:0)-1,z];}return null;};
   const each=(n,f0,f1,gap,fn)=>{for(let i=0;i<n;i++){const s=spot(f0,f1,gap);if(s)fn(s,i);}};
@@ -8420,7 +8554,7 @@ function buildIsland(){if(ISLE){scene.remove(ISLE);(ISLE.userData.big||[]).forEa
 const chase={x:0,z:0,k:0};
 function chaseTick(dt){
   if(G.menu||G.duel||G.clash||movie)return;
-  const on=Field.heroes().filter(f=>f?.roam),want=on.length&&G.active&&!G.over&&!G.sel&&!G.cfg.raid?1:0;
+  const on=Field.heroes().filter(f=>f?.roam),want=on.length&&(G.active||G.cfg.secret)&&!G.over&&!G.sel&&!G.cfg.raid?1:0;
   let x=0,z=0;for(const f of on){x+=(f.x-HX)/on.length;z+=(f.y-HZ)/on.length;}
   const e=1-Math.exp(-dt*2.2),k=chase.k+(want-chase.k)*(1-Math.exp(-dt*1.8)),nx=want?chase.x+(x*.55-chase.x)*e:chase.x,nz=want?chase.z+(z*.55+14-chase.z)*e:chase.z;
   if(Math.abs(k-chase.k)+Math.abs(nx-chase.x)+Math.abs(nz-chase.z)<.004)return;
@@ -10079,7 +10213,7 @@ function sync(rdt){const t=G.time,a=performance.now()/1000;
   if(!G.menu&&G.build&&G.hover&&!G.over&&!drag.on){const{c,r}=G.hover;if(c>=0&&r>=0&&c<COLS&&r<ROWS&&!towerAt(c,r)){const ok=canBuild(c,r)&&G.gold>=T[G.build].cost,x=c*CS+30,y=r*CS+30;
     setRange(ghostRing,x,y,T[G.build].base.range,ok);if(canBuild(c,r)){ghost.visible=true;ghost.position.set(x-HX,8+hAt(x,y,25),y-HZ);tiltAt(ghost,x,y,25,.4);ghost.material.color.setHex(T[G.build].col);}}}
   if(!G.menu&&!movie&&!G.duel&&!G.clash)faceSpire(rdt);
-  drawMate(rdt);
+  drawMate(rdt);drawSecret(rdt);
   if(!still&&!G.paused){SPIRE.orbit.rotation.y=a*.9;
     SPIRE.lamp.rotation.y=a*1.5;SPIRE.lamp.scale.y=1+.04*Math.sin(a*2);
     (LV.riftM||[]).forEach((m,i)=>{m.rotation.y=a*(1.2+i*.3);});(LV.ventM||[]).forEach(m=>{const k=1+Math.max(0,((G.ventT||0)-6.5))*.35;m.children[1].scale.set(k,1,k);});FLAMES.forEach((m,i)=>{const k=1+Math.sin(a*9+i*1.7)*.16;m.scale.set(k,1+Math.sin(a*6.3+i)*.25,k);});}}
@@ -10117,7 +10251,7 @@ function helpTower(t){
 }
 function battleControls(){
   const prep=$('forecast'),bar=$('combat'),hidden=G.menu||G.over||G.cfg.raid||!!G.pick||!!G.result;
-  prep.hidden=hidden||G.active;
+  prep.hidden=hidden||G.active||!!G.cfg.secret;
   $('coopBtn').hidden=!Field.wild();setText($('coopBtn'),G.cfg.coop?'2 players':'1 player');
   const duo=COARSE&&!!G.cfg.coop&&!hidden;$('duoPads').hidden=!duo;document.body.classList.toggle('twoPads',duo);
   if(duo)for(const b of $('duoPads').querySelectorAll('button')){const q=Field.heroes()[+b.dataset.p],a=b.dataset.pad;if(!q)continue;b.hidden=a==='ride'&&!Field.canRide();b.classList.toggle('wait',(a==='strike'?q.cd:a==='dodge'?q.dodge:0)>0||q.stun>0);setText(b,a==='ride'?(q.ride?'Walk':'Ride'):a==='strike'?(q.ride?'Ram':'Strike'):q.ride?'Leap':'Dodge');}
@@ -10130,7 +10264,7 @@ function battleControls(){
     prep.querySelector('div').innerHTML=forecast()+'<hr>'+p.groups.map(g=>'<b>'+g.label+'</b> · '+
       Object.entries(g.types).map(([k,n])=>n+' × '+ename(k,G.cfg.paradox&&paradoxArmy(p.wave)||DEFENDER)+(E[k].cost>1?' '+lvChip(bossLevel(k,{wave:p.wave}),G.cfg.heroLv||1):'')).join(', ')).join('<br>');
   }
-  bar.hidden=hidden||!G.active;
+  bar.hidden=hidden||!G.active&&!G.cfg.secret;
   if(bar.hidden)return;
   const f=G.fighter,wind=G.enemies.reduce((v,e)=>e.wind>0?Math.min(v,e.wind):v,Infinity);
   const threat=$('threat'),target=heroTarget(),counter=f.window>0&&f.combo===2;
@@ -10197,7 +10331,7 @@ function fieldMarks(w,h,dpr){
 function labels(){const w=lb.width,h=lb.height,dpr=w/(lb.clientWidth||w);lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,w,h);
   if(movie||(G.duel||G.clash)&&!G.menu)return;
   if(!G.menu&&G.cfg.raid)laneLabels(w,h,dpr);
-  else if(!G.menu){fieldMarks(w,h,dpr);Strategy.marks(w,h,dpr);}
+  else if(!G.menu&&!G.cfg.secret){fieldMarks(w,h,dpr);Strategy.marks(w,h,dpr);}
   if(!G.menu&&G.storm){lx.fillStyle='rgba(220,240,255,.16)';lx.fillRect(0,0,w,h);lx.fillStyle='#ece6f5';lx.font='900 '+18*dpr+'px "Spire Serif",Georgia,serif';lx.textAlign='center';lx.textBaseline='top';lx.fillText('Blizzard: towers slowed',w/2,10*dpr);}
   if(!G.menu&&G.pops&&G.pops.length){lx.textAlign='center';lx.textBaseline='middle';lx.font='700 '+13*dpr+'px "Spire Serif",Georgia,serif';
     G.pops=G.pops.filter(p=>{if(!G.paused)p.t+=.018;if(p.t>1)return false;tmp.set(p.x-HX,hAt(p.x,p.y)+p.h+p.t*36,p.y-HZ).project(cam);if(tmp.z<1){const sx=(tmp.x+1)/2*w,sy=(1-tmp.y)/2*h;lx.globalAlpha=Math.min(1,(1-p.t)*2);lx.fillStyle='rgba(12,8,24,.75)';lx.fillText(p.s,sx+dpr,sy+dpr);lx.fillStyle='#f5c451';lx.fillText(p.s,sx,sy);}return true;});lx.globalAlpha=1;}
@@ -10232,7 +10366,7 @@ function labels(){const w=lb.width,h=lb.height,dpr=w/(lb.clientWidth||w);lx.setT
   for(const e of G.enemies){if(e.hp>=e.max)continue;tmp.set(e.x-HX,(ART.invaders?e.size*2.7+33:e.size*2.7+8)+hAt(e.x,e.y),e.y-HZ).project(cam);if(tmp.z>1)continue;
     const bw=Math.max(24,e.size*2)*dpr,x=(tmp.x+1)/2*w-bw/2,y=(1-tmp.y)/2*h;
     lx.fillStyle='#120f1f';lx.fillRect(x-dpr,y-dpr,bw+2*dpr,5*dpr);lx.fillStyle=e.hp/e.max>.35?'#7fe0c4':'#ff5544';lx.fillRect(x,y,bw*Math.max(0,e.hp/e.max),3*dpr);}
-  tmp.set(SP.x-HX,154,SP.y-HZ).project(cam);if(tmp.z<1){const bw=110*dpr,x=(tmp.x+1)/2*w-bw/2,y=(1-tmp.y)/2*h,k=Math.min(1,G.lives/G.maxHp);
+  tmp.set(SP.x-HX,154,SP.y-HZ).project(cam);if(tmp.z<1&&!G.cfg.secret){const bw=110*dpr,x=(tmp.x+1)/2*w-bw/2,y=(1-tmp.y)/2*h,k=Math.min(1,G.lives/G.maxHp);
     lx.fillStyle='rgba(18,15,31,.85)';lx.fillRect(x-2*dpr,y-2*dpr,bw+4*dpr,11*dpr);lx.fillStyle=k>.3?'#f5c451':'#ff5544';lx.fillRect(x,y,bw*k,7*dpr);}
   if(G.paused&&$('overlay').hidden){lx.fillStyle='rgba(18,15,31,.55)';lx.fillRect(0,0,w,h);lx.fillStyle='#ece6f5';lx.font='900 '+40*dpr+'px "Spire Serif",Georgia,serif';lx.textAlign='center';lx.textBaseline='middle';lx.fillText('Paused',w/2,h/2);}}
 function shiftView(){if(!cam)return;const w=cv.clientWidth||960,h=cv.clientHeight||600;if(G&&G.menu&&LOB.open&&w>900)cam.setViewOffset(w,h,-w*(LOB.tab==='play'&&LOB.book!=='forge'?.17:.22),0,w,h);else if(G&&G.menu&&inForge())cam.setViewOffset(w,h,w>h?-w*.25:0,w>h?0:h*.31,w,h);else cam.clearViewOffset();}
@@ -10259,7 +10393,7 @@ function pathRow(tw,p){
 }
 let hudRaid=null;
 function ui(){
-  if(G.cfg.quick)return;
+  if(G.cfg.quick){if(G.cfg.secret)battleControls();return;}
   battleControls();Strategy.hud();
   const siege=!!G.cfg.raid;
   if(hudRaid!==siege){
@@ -10311,7 +10445,7 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;document.body.classList.
   if(LOB.tab==='play'){
     const selected=LEVELS[CFG.level];
     const start='<div class="gateStart"><div><strong>'+selected.name+'</strong><span>'+hero.name+' · '+DIFF[CFG.diff].name+'</span></div>'+
-      '<button class="btn '+(live?'':'go')+'" type="button" data-menu="new">'+(live?(LOB.arm?'Confirm restart?':'New game'):'Start new game')+'</button></div><button type="button" class="btn coopRow" data-menu="coop" aria-pressed="'+!!SAVE.coop+'">'+(SAVE.coop?'✓ Two players on this screen':'Play with a friend · two players')+'</button>';
+      '<button class="btn '+(live?'':'go')+'" type="button" data-menu="new">'+(live?(LOB.arm?'Confirm restart?':'New game'):'Start new game')+'</button></div><button type="button" class="btn coopRow" data-menu="coop" aria-pressed="'+!!SAVE.coop+'">'+(SAVE.coop?'✓ Two players on this screen':'Play with a friend · two players')+'</button><button type="button" class="btn coopRow secretRow" data-book="secret">'+(Secret.open()?'Secret island · The Sleeping Garden':'Secret island · '+SAVE.secret.found.length+' of 4 clues')+'</button>';
     b='<div class="seg modes gateModes">'+
       '<button type="button" class="btn" data-mode="d" aria-pressed="'+!CFG.raid+'">Campaign</button>'+
       '<button type="button" class="btn" data-mode="r" aria-pressed="'+!!CFG.raid+'">Raid</button>'+
@@ -10562,7 +10696,7 @@ function startQuickRound(prev){
 }
 function leaveQuick(){
   if(!practiceReturn)return;
-  const {game,seq,nodes,camera}=practiceReturn,lessonDone=G.duel?.train?.step===5&&G.duel.won,training=G.cfg.quick?.mode==='train',mode=G.cfg.quick?.mode,monster=mode==='beast'||mode==='clash',workshop=G.cfg.quick?.beast?.kind==='custom';
+  const {game,seq,nodes,camera}=practiceReturn,lessonDone=G.duel?.train?.step===5&&G.duel.won,training=G.cfg.quick?.mode==='train',mode=G.cfg.quick?.mode,monster=mode==='beast'||mode==='clash'||mode==='secret',workshop=G.cfg.quick?.beast?.kind==='custom';
   if(scene)leaveArena();
   clearQuickInput();
   const change=SIDE!==game.cfg.side||DEFENDER!==factionOf(game.cfg);
@@ -10580,7 +10714,7 @@ function leaveQuick(){
   document.body.dataset.side=SAVE.side;document.body.classList.add('lobby');
   $('menu').hidden=false;setShow();shiftView();fit();ui();
   if(monster)store();
-  if(training||monster){LOB.book=training?'learn':workshop?'forge':'beasts';openStation('play');return;}
+  if(training||monster){LOB.book=training?'learn':workshop?'forge':mode==='secret'?'secret':'beasts';openStation('play');return;}
   if(game.menu&&practicePick?.mode!=='practice')renderMenu();
   showQuickSetup();
 }
@@ -10621,6 +10755,7 @@ $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
     return;
   }
   if(ds.menu==='quick'){showQuickSetup();return;}
+  if(ds.menu==='secret'){enterSecret();return;}
   if(ds.menu==='coop'){setCoop(!SAVE.coop);renderMenu();return;}
   if(Monsters.menu(ds))return;
   if(ds.menu==='lodge'){switchMode(false);LOB.book='pets';openStation('play');return;}
@@ -10692,8 +10827,8 @@ function act(a){
   if(a==='power'||a==='reach'){specialize(a);return;}
   if(a==='desel'){G.sel=null;return;}if(a==='raidagain'){enterRaid(false);return;}if(/^bl[0-2]$/.test(a)){takeBless(+a[2]);return;}if(/^mir[0-2]$/.test(a)){miracle(+a[3]);return;}if(a==='zin'){zoomTo(view.dist*.8);return;}if(a==='zout'){zoomTo(view.dist*1.25);return;}if(a==='up0')upgrade(0);else if(a==='up1')upgrade(1);else if(a==='up2')upgrade(2);else if(a==='up3')upgrade(3);else if(/^up[4-7]$/.test(a))upgrade(+a[2]);else if(a==='sell')sell();else if(a==='restart'){saveRun();openLobby();}else if(a==='levels'){saveRun();openLobby('play');}else if(a==='resume'){G.result=null;G.paused=false;$('overlay').hidden=true;saveRun();}else if(a==='endless'){openLobby('play');Strategy.startEndless();return;}else if(a==='paradox'){openLobby('play');Strategy.startParadox();return;}if(a==='next'){switchMode(false);CFG.level=SAVE.level=Math.min(LEVELS.length-1,LV.n+1);store();newGame();}}
 function cellAt(ev){const r=cv.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,1-(ev.clientY-r.top)/r.height*2);ray.setFromCamera(ndc,cam);
-  const hitP=ray.intersectObject(terrain)[0],p=hitP&&hitP.point;return p?{c:Math.floor((p.x+HX)/CS),r:Math.floor((p.z+HZ)/CS)}:null;}
-function tap(ev){if(G.over)return;const h=cellAt(ev);
+  const hitP=ray.intersectObject(terrain)[0],p=hitP&&hitP.point;return p?{c:Math.floor((p.x+HX)/CS),r:Math.floor((p.z+HZ)/CS),x:p.x+HX,y:p.z+HZ}:null;}
+function tap(ev){if(G.over)return;const h=cellAt(ev);if(h&&!G.cfg.raid&&Secret.tapAt(h.x,h.y))return;if(G.cfg.secret)return;
   const picked=ray.intersectObjects(G.towers.map(t=>t.m).filter(Boolean),true)
     .find(hit=>!['footing','found'].includes(hit.object.name)&&inkHit(hit));
   let model=picked&&picked.object;
@@ -10793,6 +10928,7 @@ document.addEventListener('keydown',ev=>{if(ev.metaKey||ev.ctrlKey||ev.altKey||!
   if($('arrival')||$('quickSetup')?.open||$('timeSettings')?.open||lesson)return;
   if(G.clash&&!G.menu&&key!=='m'){if(clashKey(key)){ev.preventDefault();}return;}
   if(G.cfg.coop&&!G.menu&&coopKey(key,ev))return;
+  if(G.cfg.secret&&!G.menu){if(key==='escape'){leaveSecret();return;}if(moveKey(key,true)||key===' '||key==='j'||key==='k'||key==='g'){ev.preventDefault();if(!ev.repeat&&!moveKeys[key])Field.act(0,key==='k'?'dodge':key==='g'?'ride':'strike');return;}if(key!=='m')return;}
   if(G.duel&&!G.menu&&key!=='m'){
     if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)){ev.preventDefault();duelPad.keys[key]=true;duelSteer();return;}
     const a={b:'pet',r:'rally',j:'strike',' ':'strike',u:'heavy',k:'dodge',l:'special',p:'pause',escape:'pause'}[key]||
@@ -11488,6 +11624,73 @@ $('clash').addEventListener('pointerdown',e=>{
   const b=e.target.closest('[data-move]');if(!b||!G.clash)return;e.preventDefault();clashPick(+b.dataset.move,b.parentElement.dataset.p);
 });
 $('clash').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G.clash)return;if(b.dataset.clash)clashEnd(b.dataset.clash);else if(b.dataset.move&&!e.detail)clashPick(+b.dataset.move,b.parentElement.dataset.p);});
+/* The secret island on screen. */
+let secretView=null,bottleView=null;
+const runeGlow={sun:0xffc84a,moon:0xb9a4ff,star:0xff8fae,wave:0x6fd8ff};
+function enterSecret(){
+  if(!G.menu||practiceReturn||lesson||!Secret.open())return;
+  practiceReturn={game:G,seq:uid,nodes:dyn.children.slice(),camera:{...view},level:LV.n};
+  fresh({cfg:{...newCfg(),quick:{mode:'secret'},secret:true,sandbox:true,level:12,perk:'none',boon:{},deck:[],stars:{}},towers:[],auto:false,speed:1});
+  while(dyn.children.length)dyn.remove(dyn.children[0]);
+  G.live=true;G.secret=Secret.begin();Field.start();const f=G.fighter;Object.assign(f,{roam:true,x:SP.x-6,y:SP.y+162,face:-1.57});
+  if(G.fighter2)Object.assign(G.fighter2,{x:SP.x-40,y:SP.y+170,face:-1.57});
+  clearField();HUB.keys={};HUB.tx=HUB.joy=null;$('menu').hidden=true;document.body.classList.remove('lobby');document.body.classList.add('hideaway');setShow();
+  Object.assign(view,{th:0,ph:.8,dist:cam.aspect<1?560:680});buildSecret();shiftView();placeCam();fit();ui();sfx('horn');
+}
+function leaveSecret(){
+  if(!G.cfg?.secret)return;const level=practiceReturn.level;
+  if(secretView){scene.remove(secretView.g);secretView=null;}clearField();document.body.classList.remove('hideaway');$('secretHud').hidden=true;
+  // Castles are shared between islands, so show every piece again.
+  for(const o of SPIRE.g.children)o.visible=true;
+  leaveQuick();SPIRE.kind='';if(LV.n!==level)setLevel(level);buildSpire();setHero(G.cfg.hero);setShow();
+}
+function buildSecret(){
+  const g=new THREE.Group(),at=(o,x,z,y=0)=>{o.position.set(x,groundY(terrain,x,z)+y,z);g.add(o);return o;},prop=(name,h,x,z,turn=0)=>{const o=new THREE.Group();paintProp(o,'secret',name,h,turn);return at(o,x,z);};
+  const v=secretView={g,runes:{},m:[],st:[],rays:[],turn:G.secret.m.map(a=>a*Math.PI/4)};
+  const tree=new THREE.Group();paintProp(tree,'oldtree','oldtree',50,0,-2);at(tree,0,0);v.tree=tree;
+  for(const [k,[x,z]] of Object.entries(Secret.stones)){const o=prop('r_'+k,31,x,z,Math.atan2(-x*.25,1)*.8);o.add(o.userData.glow=spr(runeGlow[k],74,0,28,8,1));v.runes[k]=o;}
+  Secret.mirrors.forEach(([x,z])=>v.m.push(prop('mirror',27,x,z)));
+  for(const [n,[x,z]] of [['lamp',Secret.lamp],['goal',Secret.goal]]){const o=prop('lamp',31,x,z);o.add(o.userData.glow=spr(0x9df4ff,120,0,40,0,1.1));v[n]=o;}
+  v.plates=Secret.plates.map(([x,z])=>{const o=prop('plate',27,x,z);o.position.y+=.6;return o;});
+  G.secret.st.forEach(()=>{const o=new THREE.Group();paintProp(o,'secret','statue',25);g.add(o);v.st.push(o);});
+  for(let i=0;i<9;i++){const o=new THREE.Group(),core=new THREE.Mesh(cyl(1.5,1.5,1,8),glow(0xf4ffff)),halo=new THREE.Mesh(cyl(4.6,4.6,1,10),new THREE.MeshBasicMaterial({color:0x6fdcff,transparent:true,opacity:.32,depthWrite:false,blending:THREE.AdditiveBlending}));o.add(core,halo);g.add(o);v.rays.push(o);}
+  const chest=new THREE.Group(),box=new THREE.Group(),lid=new THREE.Group(),top=new THREE.Group();paintProp(box,'secret','chest',26);paintProp(top,'secret','lid',26);top.position.z=15;lid.add(top);chest.add(box);
+  chest.add(lid);lid.position.set(0,21.8,-15);v.chest=at(chest,0,92);v.lid=lid;v.chest.visible=false;chest.add(v.shine=spr(0xffe08a,150,0,26,0,1));
+  scene.add(g);
+}
+function drawSecret(dt){
+  drawBottle();
+  const v=secretView,s=G.secret;if(!v||!s||G.menu)return;
+  const t=s.t;for(const o of SPIRE.g.children)if(o!==SPIRE.hero)o.visible=false;
+  v.tree.rotation.z=still?0:.012*Math.sin(t*.8);
+  for(const [k,o] of Object.entries(v.runes)){o.userData.glow.visible=s.got.includes(k);}
+  v.m.forEach((o,i)=>{const want=s.m[i]*Math.PI/4,d=Math.atan2(Math.sin(want-v.turn[i]),Math.cos(want-v.turn[i]));v.turn[i]+=d*(still?1:Math.min(1,dt*10));o.rotation.y=-v.turn[i];});
+  v.lamp.userData.glow.visible=s.lamp;v.goal.userData.glow.visible=s.lit;
+  s.st.forEach((q,i)=>{const o=v.st[i],x=q.x-HX,z=q.y-HZ;o.position.set(x,groundY(terrain,x,z)+(q.set>=0?2.4:0),z);});
+  const pts=s.lamp?Secret.beam(s).pts:[],high=39;
+  v.rays.forEach((o,i)=>{const a=pts[i],b=pts[i+1];o.visible=!!b;if(!b)return;const A=new THREE.Vector3(a[0],groundY(terrain,a[0],a[1])+high,a[1]),C=new THREE.Vector3(b[0],groundY(terrain,b[0],b[1])+high,b[1]),d=C.clone().sub(A),L=d.length();o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.divideScalar(L));o.scale.set(1,L,1);o.children[1].material.opacity=still?.3:.26+.08*Math.sin(t*5);});
+  if(s.chest&&!v.up){v.up=.001;const p=v.chest.position;puffW(p.x,p.y+10,p.z,PHONE?30:60,0xffd45c,130,90,1.1,60);}
+  if(v.up){v.up=Math.min(1,v.up+dt*1.3);v.chest.visible=true;v.chest.position.y=groundY(terrain,0,92)-34*(1-v.up);v.shine.visible=s.opened;
+    const k=s.opened?Math.min(1,s.openT*1.8):0;v.lid.rotation.x=-1.75*k*(2-k);if(s.opened&&!v.pop){v.pop=true;puffW(0,v.chest.position.y+26,92,PHONE?40:90,0xffd45c,150,190,1.4,170);}}
+  const hud=$('secretHud');hud.hidden=false;setText($('secretNote'),Secret.note());
+  hud.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',{runes:s.lamp,light:s.lit,stones:s.st.every(q=>q.set>=0)}[e.dataset.step]));
+  const key=s.got.join();if(v.key!==key){v.key=key;$('secretClue').innerHTML=SAVE.secret.order.map((k,i)=>'<b class="'+(i<s.got.length?'on':'')+'" style="--rune:#'+runeGlow[k].toString(16)+'">'+Secret.names[k]+'</b>').join('<i>›</i>');}
+  $('secretDone').hidden=!s.opened||s.openT<1;
+}
+// The glowing bottle on an ordinary island.
+function drawBottle(){
+  const b=Secret.bottle();
+  if(!b){if(bottleView)bottleView.visible=false;return;}
+  if(!bottleView){bottleView=new THREE.Group();const o=new THREE.Group();paintProp(o,'secret','bottle',21);o.rotation.z=.35;bottleView.add(o,spr(0x8dffe0,76,0,14,0,1));scene.add(bottleView);}
+  const x=b.x-HX,z=b.y-HZ,t=performance.now()*.001;bottleView.visible=true;bottleView.position.set(x,groundY(terrain,x,z)+3+(still?0:Math.sin(t*2)*2.5),z);bottleView.rotation.y=still?0:t*.8;
+}
+function secretPanel(){
+  const s=SAVE.secret,n=s.found.length,ready=Secret.open();
+  return '<div class="islandBook"><h3>'+(ready?'The Sleeping Garden':'A secret island')+'</h3><p>'+(ready?'You found every clue. A giant tree sleeps on an island nobody has seen, and it is hiding a treasure.':'Four glowing bottles washed up on four islands. Each one holds a clue. Run to a bottle or tap it during a campaign battle.')+'</p>'+(ready?'<button type="button" class="btn go big" data-menu="secret">Go to the island</button>':'')+'<div class="awardGrid">'+
+    Secret.isles.map((lv,i)=>{const got=s.found.includes(lv);return '<article class="'+(got?'':'locked')+'"><h4>'+(got?'✓ ':'')+'Level '+(lv+1)+' · '+Secret.lands[i]+'</h4><p>'+(got?Secret.clue(i):'Not found yet')+'</p></article>';}).join('')+'</div>'+
+    (ready?'<p>'+(s.wins?s.day===dayKey()?'You opened today’s chest. You can still play for fun.':'The chest is full again: 60 coins.':'First treasure: 500 coins, a Gold color for Spikey and a title.')+'</p>':'<p>'+n+' of 4 clues found.</p>')+'</div>';
+}
+$('secretHud').addEventListener('click',e=>{if(e.target.closest('[data-secret]'))leaveSecret();});
 /* Player two: another hero beside yours, on the same screen. */
 function heroTwo(){const list=Object.keys(HEROES);return list[(list.indexOf(SAVE.hero)+1)%list.length];}
 function setCoop(on){
@@ -11516,7 +11719,7 @@ function padTick(){
     if(G.duel&&i===0){if(moving||was.move){duelInput.x=x;duelInput.z=z;}was.move=moving;if(A){duelInput.hold=true;duelAction('strike');}if(was.held&&!down(0))duelInput.hold=false;was.held=down(0);if(B)duelAction('dodge');if(X)duelAction('heavy');if(Y)duelAction('special');if(R)duelAction('pet');if(start)duelAction('pause');return;}
     if(moving||was.move){Field.input[i].x=x;Field.input[i].z=z;}was.move=moving;
     if(G.duel){if(A)Field.input[1].hit=true;return;}
-    if(A)Field.act(i,'strike');if(B)Field.act(i,'dodge');if(X)Field.act(i,'ride');if(Y&&i===0)Hero.power();if(start&&!G.over)pauseGame();
+    if(A)Field.act(i,'strike');if(B)Field.act(i,'dodge');if(X)Field.act(i,'ride');if(Y&&i===0)Hero.power();if(start&&!G.over&&!G.cfg.secret)pauseGame();
   });
 }
 // Present the duel on the live island. Keep WebGL objects out of the checkpoint.

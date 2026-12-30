@@ -834,6 +834,37 @@ console.log('Passed Wild Spikey, every boss part, monster moves, pet battles and
   SAVE.coop=false;fresh({cfg:newCfg()});assert.ok(!G.cfg.coop&&Field.heroes().length===1);SAVE.ride=false;SAVE.pet='';SAVE.pets={};reset();
 }
 console.log('Passed two players on one screen');
+// The secret island: bottles, runes in order, every mirror start, guardians, one treasure and a daily refill.
+{
+  assert.deepEqual(Secret.read({order:['sun','sun','moon','star'],found:[0,9,'x',4],wins:-3}).found,[0,4]);
+  assert.deepEqual(Secret.read({order:['sun','sun','moon','star']}).order.slice().sort(),['moon','star','sun','wave']);
+  reset();const kept=Secret.read(),again=lv=>{reset('angel','seraphine',lv);SAVE.secret=kept;SAVE.coats=[];SAVE.pet='';fresh({cfg:newCfg()});G.live=true;};
+  for(const lv of Secret.isles){
+    again(lv);const b=Secret.bottle();assert.ok(b,'bottle on level '+(lv+1));
+    assert.ok(Math.hypot(b.x-SP.x,b.y-SP.y)<Rad(Math.atan2(b.y-SP.y,b.x-SP.x))*.86);
+    Field.free(G.fighter);G.fighter.x=b.x-30;G.fighter.y=b.y;step(1/30);assert.ok(SAVE.secret.found.includes(lv)&&!Secret.bottle());
+  }
+  assert.ok(Secret.open());again(1);assert.ok(!Secret.bottle());
+  const land=()=>{fresh({cfg:{...newCfg(),secret:true,sandbox:true,quick:{mode:'secret'},level:12}});G.live=true;G.secret=Secret.begin();Field.free(G.fighter);G.fighter.y=SP.y+150;return G.secret;};
+  // Whatever way the mirrors start, only the right turn of all three carries the light home.
+  let q=land();assert.ok(LV.secret);assert.equal(canBuild(4,5),false);sendWave();assert.equal(G.wave,0);let hits=0;
+  for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++){q.m=[a,b,c];const w=Secret.beam(q);assert.ok(w.pts.length>=2&&w.pts.length<12);if(w.hit){hits++;assert.deepEqual(q.m,Secret.answer);}}
+  assert.equal(hits,1);
+  const tapOn=k=>{const o=Secret.things().find(w=>w.id===k||w.k===k);G.fighter.x=SP.x+o.x;G.fighter.y=SP.y+o.y+40;G.fighter.cd=0;fight('strike');};
+  q=land();const o=SAVE.secret.order;tapOn(o[1]);assert.equal(q.got.length,0);tapOn(o[0]);tapOn(o[2]);assert.equal(q.got.length,0);
+  for(const k of o)tapOn(k);assert.ok(q.lamp);
+  for(let i=0;i<3;i++)for(let n=0;n<4&&q.m[i]!==Secret.answer[i];n++)tapOn(i);assert.ok(q.lit&&!q.chest);
+  // Walk each guardian onto its plate from wherever it stands, as a player would.
+  q.st.forEach((g,i)=>{const [px,py]=Secret.plates[i];for(let n=0;n<4000&&g.set<0;n++){const a=Math.atan2(SP.y+py-g.y,SP.x+px-g.x);G.fighter.x=g.x-Math.cos(a)*28;G.fighter.y=g.y-Math.sin(a)*28;Secret.push(G.fighter);}assert.ok(g.set>=0,'guardian '+i);});
+  assert.ok(q.chest);const coins=SAVE.coins;tapOn('chest');assert.ok(q.opened);assert.equal(SAVE.coins,coins+500);assert.ok(SAVE.coats.includes('gold'));
+  // Mashing the open chest pays nothing more, today's second visit is empty, tomorrow pays 60.
+  Secret.use({k:'chest'});assert.equal(SAVE.coins,coins+500);
+  for(const [day,pay] of [[dayKey(),0],['2000-1-1',60]]){SAVE.secret.day=day;q=land();q.chest=true;const c=SAVE.coins;Secret.use({k:'chest'});assert.equal(SAVE.coins,c+pay);}
+  // A guardian can always be pushed back out of a corner.
+  q=land();const g=q.st[0];for(let n=0;n<600;n++){G.fighter.x=g.x+20;G.fighter.y=g.y-15;Secret.push(G.fighter);}assert.ok(Math.hypot(g.x-SP.x,g.y-SP.y)<Rad(Math.atan2(g.y-SP.y,g.x-SP.x))*.8);
+  SAVE.coats=[];reset();
+}
+console.log('Passed the secret island: bottles, runes, mirrors, guardians and treasure');
 // The Broken Hour: one army a wave, then all eight, then a rival who changes shape.
 {
   assert.ok(!LEVELS.includes(PARADOX));
