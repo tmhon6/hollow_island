@@ -1311,6 +1311,102 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   leaveQuick();console.log('Passed seeded Endless rules, restored Clock forecasts and elite crossfire');
 }
 
+// Compare mechanics separately from labels. Never use tower names, colors or prices as evidence.
+{
+  const names=new Set(),moves=new Set(),effects=new Set(),trees=new Set(),finishes=new Set();
+  const stage=(id,t)=>{
+    reset();SAVE.kept=orderOfSides.slice();chooseFaction(id);fresh({cfg:newCfg()});G.live=true;
+    G.gold=50000;G.towers=[mkTower(t,6,6)];G.sel=G.towers[0];recalc();return G.sel;
+  };
+  const targets=(tw,boss=false)=>{
+    G.enemies=[];G.fx=[];G.pops=[];G.lives=G.maxHp-50;
+    for(let i=0;i<5;i++){
+      spawn(i===4&&boss?'boss':'fiend',0);
+      if(G.enemies.at(-1).petOf)G.enemies.pop();
+      const e=G.enemies.at(-1);
+      e.max=50000;e.hp=50000-i*5000;e.spd=40+5*i;e.armor=10+i;
+      e.R={total:220,sx:tw.x-145,sy:tw.y,ang:0};e.d=boss?110+i*12:110-i*12;
+      Object.assign(e,posAt(e.R,e.d));
+    }
+  };
+  const trigger=tw=>{
+    targets(tw,true);G.active=true;tw.artCd=0;
+    TowerArts.tick(tw,1/60);
+    assert.ok(tw.artCd>=4&&tw.artCd<=6);
+    assert.ok(G.enemies.some(e=>e.hp<50000-G.enemies.indexOf(e)*5000));
+    assert.ok(G.enemies.every(e=>Number.isFinite(e.hp)&&Number.isFinite(e.d)&&e.d>=0&&e.armor>=0));
+    assert.equal(G.enemies.at(-1).d,158,'boss cannot be pushed or rewound');
+    G.active=false;
+  };
+  const canonical=o=>JSON.stringify(Object.entries(o).sort(([x],[y])=>x.localeCompare(y)));
+  for(const id of orderOfSides){
+    stage(id,'archer');
+    for(const t of TKEYS){
+      const tw=mkTower(t,6,6);G.towers=[tw];recalc();
+      const art=TowerArts.book(t,id),tree=paths(t);
+      assert.ok(TowerArts.card(t,id,tw.s).includes(art.name));
+      assert.ok(!TowerArts.guide(t,id).match(/undefined|NaN/));
+      names.add(art.name);moves.add([art.aim,art.count,art.tech,art.text].join());
+      assert.equal(tree.length,8);
+      trees.add(tree.map(p=>p.tiers.map(q=>q[2]).join('/')).join('|'));
+      assert.equal(new Set(tree.map(p=>p.power)).size,8);
+      trigger(tw);
+      for(const [i,p] of tree.entries()){
+        assert.equal(p.tiers.length,3);
+        const steps=[],sample={rate:1,aura:10,slow:1,income:10,dmg:10,burn:10,range:10,chill:1,crit:0,ward:0};
+        // Exercise the three functions against the same representative input
+        // for every branch, separately from the full live stat calculation.
+        const check=mkTower(t,6,6);G.towers=[check];recalc();
+        for(const [j,q] of p.tiers.entries()){
+          const before=canonical(check.s);check.up[i]++;recalc();
+          assert.notEqual(canonical(check.s),before,id+' '+t+' path '+i+' tier '+j);
+          for(const v of Object.values(check.s))if(typeof v==='number')assert.ok(Number.isFinite(v),id+' '+t+' tier '+j);
+          q[3](sample);
+          steps.push(canonical(sample));
+        }
+        assert.ok(check.s['art_'+p.power]);
+        effects.add(steps.join('|')+art.tech);
+        finishes.add(p.power);trigger(check);
+      }
+    }
+    // Open the same slot, actually buy a path, save the live timer and load it again.
+    const a=stage(id,'archer');upgrade(0);upgrade(0);upgrade(0);
+    const p=paths('archer')[0];assert.ok(a.s['art_'+p.power]);
+    sendWave();targets(a);a.artCd=0;step(1/60);assert.ok(a.artCd>4);
+    const left=a.artCd,first=G.enemies[0];
+    if(id==='angel')assert.equal(G.lives,G.maxHp-42);
+    if(id==='warrior')assert.ok(first.d<110);
+    if(id==='deep')assert.equal(first.armor,7);
+    if(id==='tideborn')assert.ok(first.soaked>0);
+    if(id==='devil')assert.ok(first.burnT>0);
+    if(id==='timekeeper')assert.ok(first.d<90);
+    if(id==='starfarer')assert.ok(first.floatT>0);
+    if(id==='cyborg')assert.ok(first.disarm>0);
+    saveRun();reload();assert.equal(G.towers[0].artCd,left);
+    assert.ok(G.towers[0].s['art_'+p.power]);assert.deepEqual(paths('archer')[0].name,p.name);
+    G.towers[0].off=G.towers[0].jammed=2;step(1/30);assert.equal(G.towers[0].artCd,left);
+    SAVE.faction=id==='tideborn'?'timekeeper':'tideborn';SAVE.side=BANDS[SAVE.faction].kit;
+    G.menu=true;recalc();assert.equal(paths('archer')[0].name,p.name);
+    assert.notEqual(paths('archer',factionOf(SAVE))[0].name,p.name);
+  }
+  assert.equal(names.size,400);assert.equal(moves.size,400);assert.equal(trees.size,400);
+  assert.equal(effects.size,3200);assert.equal(finishes.size,25);
+  // A manually resumed v1.50 battle already has purchased upgrades but no spell timers.
+  const older=stage('tideborn','archer');older.up[0]=3;older.up[2]=2;recalc();
+  const original=JSON.parse(JSON.stringify(runData()));
+  assert.equal(original.battle.timers[0].artCd,undefined);
+  fresh(original);G.live=true;const loaded=G.towers[0];
+  assert.equal(loaded.s.art_push,true);assert.equal(loaded.s.artSkill,.12);
+  G.active=true;targets(loaded);TowerArts.tick(loaded,.25);assert.equal(loaded.artCd,1.25);
+  TowerArts.tick(loaded,1.26);assert.equal(loaded.artCd,5.75);
+  assert.ok(G.enemies[0].d<110&&G.enemies[0].soaked>0);
+  const before=G.enemies[0].hp;
+  assert.ok(saveRun(true));fresh(JSON.parse(localStorage.getItem(manualKey)));G.live=true;
+  assert.equal(G.towers[0].artCd,5.75);assert.equal(G.enemies[0].hp,before);
+  TowerArts.tick(G.towers[0],.5);assert.equal(G.enemies[0].hp,before);
+  console.log('Passed 400 tower signatures and 3200 distinct upgrade paths across all 9600 ranks');
+  console.log('Passed all eight side effects, boss protections, disabled towers and mid-cast saves');
+}
 `;
 new Function("document","localStorage","memory","console","assert",setup+rules+common+tests)(document,localStorage,memory,console,require('node:assert/strict'));
 
