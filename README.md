@@ -8,13 +8,33 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-## New in v1.51
+## New in v1.52
 
 - **Monsters** is a new page at the Gate.
   - **Wild Spikey** is Spikey swallowed by malice: giant, angry and full of quills. Beat him to calm him down. The first win gives 300 coins and a Royal color for your own Spikey, and Spikey joins you if you did not have him.
   - **Pet battles** put your pet against ten trainers. Pick one of four moves, then tap as the ring closes to hit harder or block. Fire beats Frost, Frost beats Storm and Storm beats Fire. Two people can also battle each other.
   - **Build a boss** lets you pick a body, horns, a tail, eyes, a color, a power and a size, and then fight it. Every part changes how it fights. You can keep three.
 - **Two players** can defend the Spire on one screen. Turn it on at the Gate or with the **1 player** button in battle. Player 1 uses WASD, F to strike, G to dodge and V to ride. Player 2 uses the arrows, comma, period and slash. On phones each player gets a stick and buttons. Game controllers work too. In boss fights, Player 2 controls the pet.
+
+## New in v1.51
+
+Every tower has an automatic signature ability. Its tower type determines who it targets and its technique. Its side determines the spell and which finishing upgrades you can choose. For example, the Gale Bow soaks enemies and scalds wet targets. The Clock Archer rewinds enemies instead. Both slow the lead attacker.
+
+- **Compare before building.** Open the Armory, select a tower and expand **Compare all 8 paths**. Tap a path to see its three ranks. In battle, select a tower to see its current signature and what each path unlocks.
+- **Time your upgrades.** Signatures charge after 1.5 seconds in combat and wait for a target in range. The starting cooldown is six seconds. Disabled towers cannot cast. Your target order controls normal attacks while each signature keeps its own targeting rule.
+- **Choose your finishers.** Rank I improves the signature and adds a conditional damage bonus. Rank II strengthens its technique. Rank III adds a finishing effect such as a chain strike, a heal or a freeze. You can finish two paths per tower, or three with Grand Design.
+- **Keep your progress.** Collected towers, stars, mastery, normal attacks and purchased ranks carry over. An existing battle uses the side you started with. Autosaves and manual saves keep the remaining cooldowns.
+
+| Side | Signature effect |
+| --- | --- |
+| Angels | Heal the Spire while striking enemies. |
+| Warriors | Push ordinary foes back. |
+| Deepkin | Strip armor and hit nearby enemies with shards. |
+| Elementals | Soak targets and deal extra damage if already wet. |
+| Devils | Ignite targets and punish missing health. |
+| Timekeepers | Rewind ordinary foes and slow bosses. |
+| Starfarers | Lift ordinary enemies and hit bosses harder. |
+| Cyborgs | Interrupt attacks and arc to a nearby enemy. |
 
 ## New in v1.50
 

@@ -797,7 +797,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.51</small>
+ <small>v1.52</small>
 </section>
 
 <main class="wrap">
@@ -1062,7 +1062,18 @@ body[data-side="warrior"]{--lamp:#f0974a}body[data-side="devil"]{--lamp:#ff6f5a}
 #info p{margin:0 0 6px;color:var(--dim);font-size:14px;line-height:1.3}
 .pgrid{display:grid;grid-template-columns:1fr;gap:3px;margin:3px 0 0}
 .pc{display:grid;grid-template-columns:1fr auto auto;gap:0 6px;align-items:baseline;text-align:left;padding:0 7px 1px;border:1px solid var(--line);border-left:3px solid var(--line);background:rgba(20,16,36,.75);color:var(--ink);font:inherit;min-width:0;cursor:pointer}
-.pc b{font:600 12.5px "Spire Serif",Georgia,serif}.pc .pips{color:var(--lamp);font-size:9px;letter-spacing:1px}.pc em{font-style:normal;font-weight:700;font-size:12.5px;color:var(--dim)}
+.artCard{margin:6px 0;padding:6px 8px;border-left:3px solid var(--spell);background:linear-gradient(95deg,#081322bb,#08132233);color:var(--ink);font:500 13px/1.35 var(--body)}
+.artCard strong{float:right;font-variant-numeric:tabular-nums;color:var(--lamp)}
+.artCard div{color:var(--dim);font-size:12px;margin:2px 0}
+#menu .artCard b,#info .artCard b{color:var(--spell);font:700 15px/1.15 var(--display)}
+.artGuide{font:500 13px/1.4 var(--body);margin-block:5px}
+.artGuide summary{padding:7px 0;cursor:pointer;color:var(--lamp)}
+.artGuide details{border-top:1px solid #b2cfef33}
+.artGuide details summary{color:var(--ink)}
+.artGuide details div{display:grid;grid-template-columns:24px 1fr;padding-bottom:5px;color:var(--dim)}
+#menu .artGuide details b{color:var(--lamp);font-size:13px}
+.pc small.finalArt{color:var(--kelp)}
+.pc b{overflow-wrap:anywhere;font:600 12.5px "Spire Serif",Georgia,serif}.pc .pips{color:var(--lamp);font-size:9px;letter-spacing:1px}.pc em{font-style:normal;font-weight:700;font-size:12.5px;color:var(--dim)}
 .clamp2{font-size:12.5px;line-height:1.25;margin:2px 0}
 .pc small{grid-column:1/4;font-size:11px;line-height:1.25;color:var(--dim)}
 .pc.can{border-left-color:var(--lamp);background:rgba(58,44,16,.6)}.pc.can em{color:var(--lamp)}.pc.can:hover{background:rgba(88,66,20,.7)}.pc[disabled]{cursor:default;opacity:.72}.pc.done{border-left-color:var(--kelp);opacity:.8;cursor:default}.pc.done small{color:var(--kelp)}
@@ -1576,7 +1587,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.51</small>
+<small id="gameVersion" aria-label="Game version">v1.52</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -1868,7 +1879,7 @@ function masterOps(t,side){const k=T[t].kind,src=side!=='devil'&&SPW[SIDES[side]
   const ops=src.split(':')[1].split(' ').map(o=>/^([a-zA-Z]+)([*+^_]?)(.*)$/.exec(o)),lv=f=>ops.map(m=>{const key=m[1],op=m[2],v=+m[3],r=x=>Math.round(x*100)/100;
     if(op==='')return key==='pierce'||key==='shred'?'dmg*'+r(1+.15*f):null;if(op==='+'){if(v<0)return 'range+'+Math.round(10*f);if(/^(multi|chain|beams|soul|sunder|lifeKill|jump)$/.test(key)||v>=1&&v<=3&&v%1===0)return f>2?key+'+1':'dmg*'+r(1+.1*f);return key+'+'+(v>=10?Math.round(v*.5*f):r(v*.5*f));}if(op==='^')return key+'^'+r(v*(1+.3*f));if(op==='_')return key+'_'+r(v*(1-.08*f));return v>=1?key+'*'+r(1+(v-1)*.4*f):(key==='rate'||key==='slow')?key+'*'+r(1-(1-v)*.4*f):'dmg*'+r(1+.1*f);}).filter((q,i,A)=>q&&!/\+0$/.test(q)&&A.indexOf(q)===i).join(' ')||'range+'+10*f;
   return[lv(1),lv(2),lv(3)];}
-const SPATH={};function sidePaths(t,side){if(LEGENDS[t]||!DISC[side])return PATHS[t];const front=G?.menu?factionOf(SAVE):DEFENDER,key=front+side+t;if(SPATH[key])return SPATH[key];const R=rawTiers(t),o=POFF[side],nm=tx(T[t].name,side,front),pw=pwOf(t,side)[0],out=[],mk=(name,ops)=>({name,tiers:ops.map((q,i)=>mkTier(name+' '+ROM[i]+':'+q))});
+const SPATH={};function basePaths(t,side,front){if(LEGENDS[t]||!DISC[side])return PATHS[t];const key=front+side+t;if(SPATH[key])return SPATH[key];const R=rawTiers(t),o=POFF[side],nm=tx(T[t].name,side,front),pw=pwOf(t,side)[0],out=[],mk=(name,ops)=>({name,tiers:ops.map((q,i)=>mkTier(name+' '+ROM[i]+':'+q))});
   out.push(mk(pw+' Mastery',masterOps(t,side)));for(const d of DISC[side][T[t].kind]){const[n,ops]=d.split(':');out.push(mk(n,ops.split('|')));}
   for(let j=0;j<4;j++)out.push(mk(PTITLE[side][j]+' of the '+nm,[R[(2*j+o)%8][0],R[(2*j+o+3)%8][1],R[(2*j+o+6)%8][2]]));return SPATH[key]=out;}
 /* The roster. rar: 0 common, 1 rare, 2 epic, 3 legendary. kind decides how it fights and which upgrade paths it has. */
@@ -1880,7 +1891,7 @@ const T={
   choir:{name:'Choir',kind:'choir',rar:1,col:0x7fe0c4,cost:70,desc:'Slows every devil in range.',base:{range:100,slow:.65}},
   thorn:{name:'Thornbush',kind:'choir',rar:0,v:1,scale:.9,col:0x9be06a,cost:60,desc:'Pricks every devil in range for steady damage. No slowing.',base:{range:85,slow:1,aura:6}},
   halo:{name:'Halo',kind:'halo',rar:2,col:0x8fc4ff,cost:140,desc:'Throws light that leaps from devil to devil.',base:{dmg:16,rate:1.1,range:150,chain:3,jump:95}},
-  shrine:{name:'Shrine',kind:'shrine',rar:2,col:0xc9a0ff,cost:100,desc:'Earns gold after every wave. Does not attack.',base:{range:110,income:15,buff:0}},
+  shrine:{name:'Shrine',kind:'shrine',rar:2,col:0xc9a0ff,cost:100,desc:'Earns gold after every wave. Only its signature hits enemies.',base:{range:110,income:15,buff:0}},
   frost:{name:'Frost Seraph',kind:'archer',rar:2,v:1,col:0x9fe8ff,cost:110,desc:'Icy arrows that chill a devil to 60% speed.',base:{dmg:9,rate:.8,range:145,multi:1,chill:.6}},
   flame:{name:'Flame Cherub',kind:'archer',rar:2,v:1,col:0xff6a3a,cost:110,desc:'Burning arrows that set devils alight.',base:{dmg:8,rate:.7,range:140,multi:1,burn:7}},
   bell:{name:'Bell Tower',kind:'censer',rar:3,v:1,col:0xe8d27a,cost:150,desc:'A wide thunderclap that briefly stuns everything it hits.',base:{dmg:14,rate:2.3,range:150,splash:72,stun:.35}},
@@ -2044,6 +2055,265 @@ function asArmy(side,fn){
 }
 const armyOf=e=>e?.army||DEFENDER;
 const factionOf=profile=>BANDS[profile.faction]?profile.faction:profile.side;
+// A slot carries its aim, target count and technique across the Mirror.
+// The actual side (never its art kit) supplies the spell and eight finishers.
+const TowerArts=(()=>{
+  const forms={
+    archer:['Volley','front',1,'pin'],       slinger:['Skip','fast',2,'stagger'],
+    lance:['Thrust','strong',1,'breaker'],   censer:['Cloud','front',3,'scorch'],
+    choir:['Chorus','fast',3,'hush'],        thorn:['Briars','near',3,'pin'],
+    halo:['Ring','fast',3,'expose'],         shrine:['Vow','front',1,'aegis'],
+    frost:['Needle','fast',1,'pin'],         flame:['Spark','strong',1,'scorch'],
+    bell:['Chime','front',3,'stagger'],      ballista:['Harpoon','far',1,'breaker'],
+    beam:['Focus','front',1,'expose'],       storm:['Tempest','strong',3,'stagger'],
+    meteor:['Comet','far',3,'scorch'],       reliquary:['Tribute','strong',1,'aegis'],
+    sentinel:['Verdict','weak',1,'hunt'],    seraphim:['Wings','strong',2,'expose'],
+    archangel:['Flight','front',2,'breaker'],trumpet:['Call','back',3,'hush'],
+    crossbow:['Bolt','armor',1,'breaker'],   watch:['Beacon','far',1,'expose'],
+    javelin:['Fang','strong',2,'breaker'],   lantern:['Wick','near',3,'expose'],
+    mortar:['Salvo','back',2,'scorch'],      drum:['Cadence','fast',2,'aegis'],
+    glaive:['Disc','weak',3,'hunt'],         ram:['Charge','near',1,'stagger'],
+    oracle:['Vision','far',2,'hush'],        catapult:['Barrage','armor',3,'breaker'],
+    paladin:['Guard','near',1,'aegis'],      banner:['Pennant','front',3,'aegis'],
+    hive:['Swarm','fast',3,'scorch'],        obelisk:['Pillar','back',3,'pin'],
+    phoenix:['Rebirth','weak',2,'scorch'],   star:['Flare','armor',2,'expose'],
+    tide:['Surge','near',3,'stagger'],       fan:['Gust','fast',2,'expose'],
+    solar:['Ray','strong',1,'hunt'],         lotus:['Petals','near',3,'breaker'],
+    drake:['Breath','front',2,'scorch'],     wolf:['Howl','strong',2,'pin'],
+    tree:['Roots','near',3,'aegis'],         quake:['Tremor','armor',3,'stagger'],
+    reaper:['Crescent','weak',2,'hunt'],     scorpion:['Sting','strong',1,'expose'],
+    hourglass:['Sands','front',3,'pin'],     blades:['Dance','near',2,'hunt'],
+    rift:['Rift','back',2,'stagger'],        serpent:['Coil','strong',3,'breaker']
+  };
+  const aims={
+    front:['closest to the Spire',e=>e.d-e.R.total],back:['last in line',e=>e.R.total-e.d],
+    fast:['fastest',e=>e.spd],strong:['highest HP',e=>e.hp],weak:['lowest HP',e=>-e.hp],
+    armor:['most armor',e=>e.armor],near:['nearest to tower',(e,d)=>-d],far:['farthest out',(e,d)=>d]
+  };
+  const techniques={
+    pin:'slow by 35%',stagger:'briefly stun',breaker:'strip 2 armor',scorch:'ignite',
+    hush:'silence attacks',expose:'mark for +12% damage',hunt:'hit wounded foes harder',aegis:'repair the Spire'
+  };
+  // Each row pairs a first-rank improvement with a final ability. An upgrade
+  // strengthens the normal tower AND changes the spell, even on support towers.
+  const schools={
+    angel:['Dawn','Heal 2 Spire HP',0xffdf85,[
+      'Mercy:tempo:heal','Judgment:force:giant','Vigil:sight:guard','Grace:span:blind',
+      'Host:sight:split','Sunrise:force:flare','Sanctum:span:renew','Serenity:tempo:purge']],
+    warrior:['Bronze','Drive foes back',0xff9964,[
+      'Flank:tempo:split','Skewer:force:crack','Ambush:sight:first','Bastion:span:guard',
+      'March:sight:push','Duel:force:finish','Medic:tempo:heal','Rally:span:swift']],
+    deep:['Geode','Break armor into flying shards',0xd29bff,[
+      'Fault:force:quake','Delve:sight:crack','Crystal:span:mark','Ore:tempo:mint',
+      'Cavern:span:blind','Pressure:sight:giant','Fissure:sight:flare','Resonance:tempo:echo']],
+    tideborn:['Prism','Soak foes and scald wet targets',0x60eeec,[
+      'Gale:sight:push','Ice:span:frost','Ember:tempo:burn','Tide:span:split',
+      'Mist:force:guard','Stone:force:quake','Spring:tempo:renew','Storm:sight:arc']],
+    devil:['Abyssal','Burn and punish low HP',0xff6953,[
+      'Torment:span:burn','Hunger:force:finish','Hex:tempo:mark','Terror:sight:panic',
+      'Cinders:force:flare','Tribute:sight:mint','Thirst:tempo:drain','Silence:span:blind']],
+    timekeeper:['Clockwork','Rewind foes or slow bosses',0x92ed9d,[
+      'Delay:span:frost','Replay:tempo:echo','Pendulum:sight:split','Midnight:force:finish',
+      'Dawn:tempo:renew','Chime:span:stasis','Sundial:force:first','Return:sight:rewind']],
+    starfarer:['Orbital','Lift foes into the air',0xb4bcff,[
+      'Gravity:sight:pull','Nova:force:flare','Eclipse:span:blind','Binary:tempo:split',
+      'Pulsar:tempo:arc','Quasar:force:giant','Comet:sight:first','Void:span:stasis']],
+    cyborg:['Pulse','Disable attacks and arc to a neighbor',0x5cdfff,[
+      'Relay:tempo:arc','Optics:sight:mark','Plasma:force:burn','EMP:span:stasis',
+      'Turbo:tempo:echo','Scanner:sight:swift','Drill:force:crack','Firewall:span:guard']]
+  };
+  const perks={
+    tempo:'−0.25s cooldown',force:'+18% impact',sight:'+12 reach',span:'+0.25s effects and +5% impact',
+    heal:'heal 6 HP',giant:'double boss impact',guard:'block 12% Spire damage for 3s',blind:'silence attacks',
+    split:'one extra target',flare:'blast nearby foes',renew:'heal 2 HP/s for 4s',purge:'wake allies and cut reload by 0.5s',
+    crack:'strip 4 armor',first:'double impact on fresh targets',push:'knock foes back',finish:'double impact below half HP',
+    swift:'speed up nearby attacks for 3s',quake:'stun nearby foes',mark:'mark for +25% damage',mint:'earn 2 gold',
+    echo:'repeat half the impact',frost:'slow by 55%',burn:'ignite for 3s',arc:'jump to two more foes',
+    panic:'send foes fleeing',drain:'heal from the impact',stasis:'freeze in place',rewind:'send foes farther back',
+    pull:'pull nearby foes toward the target'
+  };
+  // First rank rewards a target condition. Each aiming style puts its
+  // preferred targets on a different branch. Second rank trains the move.
+  const focus={
+    front:['near the Spire',e=>e.R.total-e.d<135],back:['against new arrivals',e=>e.d<135],
+    strong:['above half HP',e=>e.hp>e.max*.5],weak:['below half HP',e=>e.hp<=e.max*.5],
+    near:['within 90 range', (e,d)=>d<=90**2],far:['beyond 90 range',(e,d)=>d>90**2],
+    fast:['against fast foes',e=>e.spd>=50],armor:['against armored foes',e=>e.armor>0]
+  };
+  const priorities=Object.keys(focus);
+  const training={
+    pin:['slow strength',.02],stagger:['stun time',.05],hush:['silence',.1],expose:['mark strength',.02],
+    breaker:['armor stripped',1],scorch:['burn damage/s',2],hunt:['wound bonus',.12],aegis:['Spire HP',2]
+  };
+  const books=new Map();
+  function book(t,id){
+    const key=id+'/'+t;
+    if(books.has(key))return books.get(key);
+    const [noun,aim,count,tech]=forms[t], [prefix,act,color,rows]=schools[id];
+    const name=prefix+' '+noun, text=act+' · '+techniques[tech];
+    const branches=rows.map((row,i)=>{
+      const target=priorities[(priorities.indexOf(aim)+i)%priorities.length];
+      return [...row.split(':'),target];
+    });
+    const value={name,aim,count,tech,text,color,branches};
+    books.set(key,value);return value;
+  }
+  const trees=new Map();
+  function tree(t,id){
+    const b=book(t,id);
+    if(trees.has(b))return trees.get(b);
+    const kit=BANDS[id]?.kit||id;
+    const branches=basePaths(t,kit,id).map((path,i)=>{
+      const [finish,boost,power,target]=b.branches[i];
+      const [label,unit]=training[b.tech];
+      const strength=unit*(4-b.count);
+      const amount=unit>=1?strength:['hush','stagger'].includes(b.tech)?+strength.toFixed(2)+'s':Math.round(strength*100)+'%';
+      const bonuses=[perks[boost]+' · +12% '+focus[target][0], '+'+amount+' '+label, perks[power]];
+      const name=path.name+' · '+finish;
+      const tiers=path.tiers.map(([,n,desc,apply,keys],rank)=>
+        [name+' '+ROM[rank],n,desc.replace(/devils?/g,x=>x==='devils'?'enemies':'enemy')+' · '+bonuses[rank],s=>{
+          apply(s);
+          if(rank===0){
+            s['art_'+boost]=(s['art_'+boost]||0)+1;
+            (s.artFocus??=[]).push(target);
+          }else if(rank===1)s.artSkill=(s.artSkill||0)+strength;
+          else s['art_'+power]=true;
+        },keys]);
+      return {name,base:path.name,finish,power,tiers};
+    });
+    trees.set(b,branches);return branches;
+  }
+  function read(t,id,s={}){
+    const b=book(t,id), d=T[t], count=b.count+(s.art_split||0);
+    // Shared budgets keep wide spells from multiplying the single-target damage.
+    const cooldown=6-(s.art_tempo||0)*.25, reach=(s.range||d.base.range)+12*(s.art_sight||0);
+    const duration=1.5+.25*(s.art_span||0);
+    const damage=Math.round((8+d.cost*.18)*(1+.18*(s.art_force||0)+.05*(s.art_span||0))/Math.sqrt(b.count));
+    return {b,count,cooldown,reach,duration,damage};
+  }
+  const distance=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
+  function move(e,delta){
+    if(e.cost>1||e.imm)return;
+    e.d=Math.max(0,Math.min(e.R.total,e.d+delta));
+    e.at=e.d>=e.R.total;Object.assign(e,posAt(e.R,e.d));
+  }
+  const heal=n=>{if(G.lives>0)G.lives=Math.min(G.capHp,G.lives+n);};
+  function cast(tw,id){
+    const s=tw.s, {b,count,cooldown,reach,duration,damage}=read(tw.t,id,s);
+    const score=aims[b.aim][1],targets=[];
+    for(const e of G.enemies){
+      if(e.dead)continue;
+      const d=distance(tw,e);if(d>reach*reach)continue;
+      targets.push({e,score:score(e,d)});
+    }
+    if(!targets.length)return false;
+    targets.sort((a,b)=>b.score-a.score);tw.artCd=cooldown;
+    const col=b.color, radius=reach*reach;
+    const draw=(from,to,h)=>G.fx.push({line:true,x:from.x,y:from.y,h,x2:to.x,y2:to.y,h2:to.size*1.3,t:0,dur:.32,col,w:2.8});
+    G.fx.push({x:tw.x,y:tw.y,r:32,t:0,dur:.42,col});
+    if(G.sel===tw&&(G.pops??=[]).length<8)G.pops.push({x:tw.x,y:tw.y,h:tw.top+22,t:0,s:b.name});
+    if(id==='angel')heal(2);
+    const skill=s.artSkill||0;
+    if(b.tech==='aegis')heal(3+skill);
+    if(s.art_heal)heal(6);
+    if(s.art_mint){if(G.cfg.raid)G.aiGold+=2;else G.gold+=2;}
+    if(s.art_guard)G.artGuard=3;
+    if(s.art_renew)G.artRenew=4;
+    if(s.art_swift||s.art_purge)for(const a of G.towers){
+      if(distance(tw,a)>radius)continue;
+      if(s.art_purge&&!(a.jammed>0)){a.off=0;a.cd=Math.max(0,a.cd-.5);}
+      if(s.art_swift)a.artRush=3;
+    }
+    for(const {e} of targets.slice(0,count)){
+      if(e.dead)continue;
+      const ordinary=!e.imm&&e.cost<=1,wet=e.soaked>0,armor=e.armor;
+      const stun=(o,time)=>{if(!o.imm)o.stun=Math.max(o.stun,time*(o.cost>1?.25:1));};
+      const chill=f=>{if(!e.imm){e.chill=Math.min(e.chill,f);e.chillT=Math.max(e.chillT,duration);}};
+      const base=damage*tw.buff*(G.storm&&!tw.stead?.55:1);
+      let dmg=base;
+      if(s.artFocus){
+        const d=distance(e,tw);
+        for(const target of s.artFocus)if(focus[target][1](e,d))dmg+=base*.12;
+      }
+      draw(tw,e,tw.top);
+      if(b.tech==='pin')chill(Math.max(.17,.65-skill));
+      if(b.tech==='stagger')stun(e,duration*.22+skill);
+      if(b.tech==='hush'||s.art_blind)e.disarm=Math.max(e.disarm||0,((s.art_blind?duration:0)+(b.tech==='hush'?duration+skill:0))*(ordinary?1:.25));
+      if(b.tech==='expose'||s.art_mark){
+        e.curse=Math.max(e.curseT>0?e.curse:0,(s.art_mark?.25:.12)+(b.tech==='expose'?skill:0));e.curseT=Math.max(e.curseT||0,duration);
+        e.vuln=Math.max(e.vuln||0,e.curse);
+      }
+      if(b.tech==='hunt')dmg*=1+(1-e.hp/e.max)*(1+skill);
+      if(b.tech==='breaker'||s.art_crack)e.armor=Math.max(0,e.armor-(b.tech==='breaker'?2+skill:0)-(s.art_crack?4:0));
+      if((s.art_first&&e.hp===e.max)||(s.art_finish&&e.hp<e.max*.5)||(s.art_giant&&e.cost>1))dmg*=2;
+      if(s.art_frost){chill(.45);if(b.tech==='pin')e.chillT+=.75;}
+      if(s.art_stasis)stun(e,duration*.4);
+      if(s.art_panic&&ordinary)e.fear=Math.max(e.fear||0,.75);
+      if(s.art_push)move(e,-22);
+      if(s.art_rewind)move(e,-30);
+      switch(id){
+        case 'warrior':move(e,-16);break;
+        case 'deep':e.armor=Math.max(0,e.armor-3);dmg+=Math.min(armor,6)*2;break;
+        case 'tideborn':if(!e.imm)e.soaked=Math.max(e.soaked||0,duration);if(wet)dmg*=1.6;break;
+        case 'devil':dmg*=1+.8*(1-e.hp/e.max);break;
+        case 'timekeeper':if(ordinary)move(e,-e.spd*.65);else chill(.72);break;
+        case 'starfarer':if(ordinary){e.floatT=Math.max(e.floatT||0,.5);stun(e,.5);}else dmg*=1.35;break;
+        case 'cyborg':e.disarm=Math.max(e.disarm||0,duration*.45);break;
+      }
+      if(b.tech==='scorch'||id==='devil'||s.art_burn){
+        const burn=Math.ceil(base*((b.tech==='scorch'?.15:0)+(id==='devil'?.12:0)+(s.art_burn?.3:0)))+(b.tech==='scorch'?skill:0);
+        if(!(e.burnT>0)||burn>=e.burn){e.burn=burn;e.burnBy=creditFor(tw);}
+        e.burnT=Math.max(e.burnT,s.art_burn?3:duration);
+      }
+      if(s.art_drain)heal(Math.min(e.hp,dmg)*.1);
+      const splash=(id==='deep'?.25:0)+(s.art_flare?.5:0),arcs=(id==='cyborg'?1:0)+(s.art_arc?2:0);
+      if(splash||arcs||s.art_quake||s.art_pull){
+        const near=G.enemies.filter(o=>o!==e&&!o.dead&&distance(e,o)<=85**2);
+        if(splash||s.art_quake||s.art_pull)G.fx.push({x:e.x,y:e.y,r:55,t:0,dur:.38,col});
+        for(const o of near)if(distance(e,o)<=55**2){
+          if(s.art_quake)stun(o,.4);
+          if(s.art_pull)move(o,Math.max(-25,Math.min(25,(o.R.total-o.d)-(e.R.total-e.d))));
+          if(splash)hurt(o,base*splash,tw);
+        }
+        if(arcs)for(const o of near.filter(o=>!o.dead).sort((x,y)=>distance(x,e)-distance(y,e)).slice(0,arcs)){
+          draw(e,o,e.size);hurt(o,base*.45,tw);
+        }
+      }
+      hurt(e,dmg,tw);if(s.art_echo&&!e.dead)hurt(e,dmg*.5,tw);
+    }
+    return true;
+  }
+  function tick(tw,dt){
+    if(!G.active||lesson?.saved)return;
+    if(tw.artRush>0)tw.artRush-=dt;
+    tw.artCd=(tw.artCd??1.5)-dt;
+    // Wait for a valid target, without scanning an empty lane every frame.
+    if(tw.artCd<=0&&!cast(tw,factionOf(G.cfg)))tw.artCd=.15;
+  }
+  function card(t,id,s){
+    const {b,count,cooldown,reach,damage}=read(t,id,s);
+    const text=damage+' damage'+(count>1?' × '+count:'')+' · '+aims[b.aim][0]+' · '+reach+' range';
+    let detail=b.text;
+    if(s?.artSkill){
+      const skill=s.artSkill;
+      if(b.tech==='pin')detail=detail.replace('35%',Math.min(83,35+Math.round(skill*100))+'%');
+      if(b.tech==='breaker')detail=detail.replace('2 armor',(2+skill)+' armor');
+      if(b.tech==='expose')detail=detail.replace('12%',((s.art_mark?25:12)+Math.round(skill*100))+'%');
+    }
+    return '<div class="artCard" style="--spell:'+FACTIONS[id].col+'"><b>'+b.name+'</b><strong>'+cooldown+'s</strong><div>'+text+'</div>'+detail+'</div>';
+  }
+  function guide(t,id){
+    return '<details class="artGuide"><summary>Compare all 8 paths</summary><p>Each rank improves the tower and its automatic signature. Finish two paths, or three with Grand Design.</p>'+
+      tree(t,id).map(p=>'<details><summary>'+p.base+' · '+p.finish+'</summary>'+
+        p.tiers.map((q,i)=>'<div><b>'+ROM[i]+'</b> '+q[2]+'</div>').join('')+'</details>').join('')+'</details>';
+  }
+  function passive(t,id){
+    const [name,text]=pwOf(t,BANDS[id]?.kit||id);
+    return '<p><b style="color:var(--lamp)">'+(BANDS[id]||LEGENDS[t]?'Passive':name)+'</b> · '+text+'</p>';
+  }
+  return {book,tree,read,tick,card,guide,passive,perks};
+})();
+
 function chooseFaction(k){
   if(!sideOpen(k))return;
   SAVE.faction=BANDS[k]?k:null;
@@ -2084,7 +2354,8 @@ const PWC={},pwOf=(t,side)=>{if(LEGENDS[t]){
   if(!PWC[key]){const tier=mkTier(power);PWC[key]=[tier[0],tier[2]+'.',tier[3]];}
   return PWC[key];
 }const k=(SIDES[side]||SIDES.angel).pw;if(k==='a'||k==='d')return PW[t][k];const key=k+t;if(!PWC[key]){const q=mkTier(SPW[k][t]);PWC[key]=[q[0],q[2]+'.',q[3]];}return PWC[key];};
-const paths=(t,side)=>sidePaths(t,side||(G&&G.cfg&&G.cfg.side)||'angel'),tcost=(t,p,i)=>Math.round((20+T[t].cost*[.5,1,2][i])*(bn('mason')?.85:1)*Math.pow(.92,bl('thrift'))/5)*5;
+const paths=(t,id)=>TowerArts.tree(t,id||(G?.cfg?factionOf(G.cfg):'angel'));
+const tcost=(t,p,i)=>Math.round((20+T[t].cost*[.5,1,2][i])*(bn('mason')?.85:1)*Math.pow(.92,bl('thrift'))/5)*5;
 
 // Each Armory slot retains its ownership, stars and upgrades across side changes.
 // Keys are explicit so adding a banner never shifts an existing tower's identity.
@@ -3491,7 +3762,7 @@ try{best=+localStorage.getItem('hallowgate.best')||0;}catch(e){}
 /* ---------- game rules ---------- */
 function stats(tw,side){
   const training=side?Mastery.level('tower.'+tw.t)-1:G.cfg.mastery?.towers?.[tw.t];
-  const id=(side?SAVE:G.cfg).faction,band=BANDS[id];side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({},d.base),ps=paths(tw.t,side);pwOf(tw.t,side)[2](s);
+  const id=(side?SAVE:G.cfg).faction,band=BANDS[id];side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({},d.base),ps=paths(tw.t,band?id:side);pwOf(tw.t,side)[2](s);
   /* the sides differ as a whole too: angels see further, devils hit harder */
   {const S=band||SIDES[side]||SIDES.angel,dm=S.d*(!band&&side==='warrior'&&G.cfg&&G.cfg.side==='warrior'?1+Math.min(.3,.03*(G.active?G.wave-1:G.wave)):1);if(s.dmg)s.dmg*=dm;if(s.aura)s.aura*=dm;s.range=Math.round(s.range*S.r);if(S.h&&s.rate)s.rate/=1+S.h;}
   for(let p=0;p<NP;p++)for(let i=0;i<tw.up[p];i++)ps[p].tiers[i][3](s);
@@ -3512,7 +3783,7 @@ function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.s
   for(const sh of G.towers){if(!sh.s.buff)continue;for(const tw of G.towers){if(tw===sh||tw.k==='shrine')continue;if((tw.x-sh.x)**2+(tw.y-sh.y)**2<=sh.s.range**2)tw.buff=Math.max(tw.buff,1+sh.s.buff);}}
   for(const sh of G.towers){if(!sh.s.haste)continue;for(const tw of G.towers){if(tw!==sh&&(tw.x-sh.x)**2+(tw.y-sh.y)**2<=sh.s.range**2)tw.haste=Math.max(tw.haste,1+sh.s.haste);}}
   G.blooms=G.towers.filter(t=>t.s.bloom);}
-/* every path can reach tier two, and any two of the four can be finished */
+/* All eight paths reach tier two. Finish two, or three with Grand Design. */
 function canUp(tw,p){const n=tw.up[p];return n<3&&(n<2||tw.up.filter((v,i)=>i!==p&&v>2).length<2+bn('design'));}
 function fresh(s){if(typeof leaveArena==='function')leaveArena();finishScene();s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.children[0]);
   if(s.cfg&&s.cfg.level===undefined)s.cfg.level=5;const lvl=s.cfg?s.cfg.level:LV.n,sd=s.cfg?(SIDES[s.cfg.side]?s.cfg.side:'angel'):SIDE,next=s.cfg?factionOf(s.cfg):sd,turn=sd!==SIDE||DEFENDER!==next;DEFENDER=next;SIDE=sd;if(turn&&scene)buildSpire();if(lvl!==LV.n)setLevel(lvl);else if(turn&&scene)buildIsland();
@@ -4529,9 +4800,11 @@ const Strategy=(()=>{
       Object.entries(orders).map(([key,label])=>'<button type="button" data-act="aim-'+key+'" aria-pressed="'+(current===key)+'">'+label+'</button>').join('')+'</div>':'';
     const team=Teams.note(t);
     if(!r)return modes+team;
-    if(t.evo)return modes+team+'<p class="evoNote"><b>✦ '+r[2]+'</b> · '+r[3]+'</p>';
+    // Keep the evolution's proper name intact through the side vocabulary pass.
+    const title=r[2].replace(' Archer',' Arch&#101;r');
+    if(t.evo)return modes+team+'<p class="evoNote"><b>✦ '+title+'</b> · '+r[3]+'</p>';
     const label=G.active?'Available between waves.':!rank(t)?'Upgrade this tower first.':!u?'Build and upgrade a '+T[r[1]].name+'.':'';
-    return modes+team+'<div class="evoNote"><b>✦ '+r[2]+'</b> · '+r[3]+'<br>'+
+    return modes+team+'<div class="evoNote"><b>✦ '+title+'</b> · '+r[3]+'<br>'+
       (label?label:'<button type="button" class="btn" data-act="evolve-'+u.id+'" '+(G.gold<cost()?'disabled':'')+'>Consume '+T[u.t].name+' '+cardSpot(u)+' · '+cost()+' gold</button>')+'</div>';
   }
   function order(key){
@@ -5938,6 +6211,10 @@ function sweep(tw,s,dmg){
 }
 function step0(dt){if(G.rallyT>0)G.rallyT-=dt;if(G.nanoT>0){G.nanoT-=dt;G.lives=Math.min(G.capHp,G.lives+G.maxHp*.02*dt);}if(G.mir)for(let i=0;i<3;i++)if(G.mir[i]>0)G.mir[i]=Math.max(0,G.mir[i]-dt);
   G.time+=dt;levelTick(dt);
+  if(G.active){
+    if(G.artGuard>0)G.artGuard-=dt;
+    if(G.artRenew>0){G.lives=Math.min(G.capHp,G.lives+2*Math.min(dt,G.artRenew));G.artRenew-=dt;}
+  }
   if(G.active){G.clock+=dt;while(G.queue.length&&G.queue[0].at<=G.clock){const q=G.queue.shift();spawn(q.type,q.lane,q.route);}}
   Strategy.tactics(dt);
   if(!G.cfg.raid)heroStep(dt);
@@ -5954,16 +6231,18 @@ function step0(dt){if(G.rallyT>0)G.rallyT-=dt;if(G.nanoT>0){G.nanoT-=dt;G.lives=
     if(e.heal&&!e.dead){const amt=e.heal*hpMul(G.wave+LV.shift)*dt;for(const o of G.enemies){if(o===e||o.dead||o.hp>=o.max)continue;if((o.x-e.x)**2+(o.y-e.y)**2<8100){o.hp=Math.min(o.max,o.hp+amt);if(Math.random()<.04)puff(o.x,o.size*2,o.y,1,0x6fffb0,8,30,.5,-10);}}}
     if(e.imm){e.stun=0;e.slow=1;e.fear=0;}if(e.sap>0&&(e.sap-=dt)<=0){e.sap=4;for(const tw of G.towers)if(!tw.stead&&(tw.x-e.x)**2+(tw.y-e.y)**2<=8100)tw.off=Math.max(tw.off||0,Strategy.skill(2)>=4?1.1:2.2);G.fx.push({x:e.x,y:e.y,r:90,t:0,dur:.5,col:0xc8a020});}if(e.stun>0)e.stun-=dt;else if(e.fear>0&&!e.at){e.fear-=dt;e.d=Math.max(0,e.d-e.spd*.9*dt);}else if(e.d<e.R.total)e.d=Math.min(e.R.total,e.d+e.spd*e.slow*(G.cfg.raid&&G.alertTime>0&&G.alertLane===e.lane&&e.type==='hound'?(.86-.018*LV.n):1)*(G.gale?1.5:1)*(G.rush>0?2:1)*dt);
     else if(!e.dead){e.at=true;G.hurt=true;
-      const lost=Math.min(G.lives,e.atk*e.slow*(1-(G.ward||0))*(1-(e.weak||0))*(e.disarm>0?0:1)*dt*(Strategy.skill(2)>=3?.9:1));
+      const lost=Math.min(G.lives,e.atk*e.slow*(G.artGuard>0?.88:1)*(1-(G.ward||0))*(1-(e.weak||0))*(e.disarm>0?0:1)*dt*(Strategy.skill(2)>=3?.9:1));
       Strategy.breach(e,lost);G.lives-=lost;if(pet('horn')&&lost>0)hurt(e,(9+2.5*G.wave)*dt,'pet');if(G.lives<=0)G.razed=true;if(Math.random()<dt*4)puff(e.x+Math.cos(e.ang)*e.size,e.size*1.5,e.y+Math.sin(e.ang)*e.size,3,0xffb060,60,50,.35,120);
       G.flashCd-=dt;if(G.flashCd<=0){G.flashCd=.45;G.fx.push({glow:true,x:SP.x,y:SP.y,h:50,r:170,col:0xff3a2a,t:0,dur:.4});}}
     const p=posAt(e.R,e.d);e.x=p.x;e.y=p.y;e.ang=p.ang;}
   G.spireCd-=dt;if(G.spireCd<=0){const wl=bn('wrath'),tgs=pick(SP,150,1+wl,false);if(tgs.length){const wr=G.cfg.perk==='bolt'?2:1;G.spireCd=.8/wr;for(const e of tgs){zap(SP.x,SP.y,125,e.x,e.y,e.size*1.4,0xffd76a);hit(e,(22+2*G.wave)*wr*(1+wl)*(1+.5*bl('bolt'))*(pet('drake')?1.4:1),true,'spire');}}}
-  for(const tw of G.towers){const s=tw.s,bf=tw.buff*(G.storm&&!tw.stead?.55:1);if(tw.jammed>0)tw.jammed-=dt;else if(tw.off>0&&tw.stead)tw.off=0;if(tw.off>0){tw.off-=dt;tw.tg=[];if(!still&&Math.random()<.2)puff(tw.x,tw.top,tw.y,1,0x777777,8,26,.9,-4);continue;}if(s.regen)G.lives=Math.min(G.capHp,G.lives+s.regen*dt);if(s.rites&&!tw.ritesUsed&&G.active&&G.lives<G.maxHp*.3){tw.ritesUsed=true;G.lives=Math.min(G.capHp,G.lives+s.rites);G.fx.push({glow:true,x:SP.x,y:SP.y,h:60,r:220,col:0xffe08a,t:0,dur:.9});}if(tw.k==='shrine')continue;
+  for(const tw of G.towers){const s=tw.s,bf=tw.buff*(G.storm&&!tw.stead?.55:1);if(tw.jammed>0)tw.jammed-=dt;else if(tw.off>0&&tw.stead)tw.off=0;if(tw.off>0){tw.off-=dt;tw.tg=[];if(!still&&Math.random()<.2)puff(tw.x,tw.top,tw.y,1,0x777777,8,26,.9,-4);continue;}
+    TowerArts.tick(tw,dt);
+    if(s.regen)G.lives=Math.min(G.capHp,G.lives+s.regen*dt);if(s.rites&&!tw.ritesUsed&&G.active&&G.lives<G.maxHp*.3){tw.ritesUsed=true;G.lives=Math.min(G.capHp,G.lives+s.rites);G.fx.push({glow:true,x:SP.x,y:SP.y,h:60,r:220,col:0xffe08a,t:0,dur:.9});}if(tw.k==='shrine')continue;
     if(tw.k==='choir'){tw.pulse=(tw.pulse+dt*.8)%1;if(s.aura)for(const e of G.enemies){if((e.x-tw.x)**2+(e.y-tw.y)**2<=s.range*s.range)hurt(e,s.aura*bf*dt*(s.pierce?1:soft(e))*(s.soak?1+(e.soak||0):1),tw);}continue;}
     if(tw.k==='beam'){const tg=pick(tw,s.range,s.beams,false);if(tg[0]&&tg[0]===tw.last)tw.ramp=Math.min(2,tw.ramp+dt);else tw.ramp=0;tw.last=tg[0]||null;tw.tg=tg;
       const m=1+(s.ramp-1)*tw.ramp/2;for(const e of tg){const bd=s.dmg*m*bf*dt*(s.pierce?1:soft(e))*(s.swat&&e.spd>=50?s.swat:1);if(s.mark)e.mark=1;if(s.disarm)e.disarm=.3;hurt(e,bd,tw);if(s.leech)G.lives=Math.min(G.capHp,G.lives+bd*s.leech);if(s.burn){if(s.burn>=e.burn||e.burnT<=0)e.burnBy=creditFor(tw);e.burn=Math.max(e.burnT>0?e.burn:0,s.burn);e.burnT=1.5;}if(s.chill){e.chill=Math.min(e.chill,s.chill);e.chillT=.4;}if(s.curse){e.curse=Math.max(e.curse||0,s.curse);e.curseT=1;}}continue;}
-    tw.cd-=dt*(G.storm&&!tw.stead?.55:1)*(tw.haste||1)*(G.rallyT>0?1.5:1);if(tw.cd>0)continue;const tg=pick(tw,s.range+(tw.gr||0),s.multi||1,s.strong);if(!tg.length)continue;
+    tw.cd-=dt*(G.storm&&!tw.stead?.55:1)*(tw.haste||1)*(tw.artRush>0?1.25:1)*(G.rallyT>0?1.5:1);if(tw.cd>0)continue;const tg=pick(tw,s.range+(tw.gr||0),s.multi||1,s.strong);if(!tg.length)continue;
     const e=tg[0],dmg=s.dmg*bf;tw.cd=s.rate/(s.frenzy?1+Math.min(10,G.enemies.reduce((a,o)=>a+(!o.dead&&(o.x-tw.x)**2+(o.y-tw.y)**2<=s.range*s.range?1:0),0))*s.frenzy:1);tw.ang=Math.atan2(e.y-tw.y,e.x-tw.x);
     if(LEGENDS[tw.t]){sweep(tw,s,dmg);continue;}
     if(tw.k==='archer'){for(const o of tg)G.shots.push({ball:true,x:tw.x,y:tw.y,e:o,dmg,st:s,tw,col:T[tw.t].col});}
@@ -8767,7 +9046,7 @@ function cybModel(p,k,P,d,g,hB){const st=STEEL(),dk=mat(0x20262e),cy=glow(0x2ab8
    might → blades on the parapet · speed → vanes · reach → a lookout mast · fire → braziers · frost → ice · hexes → rune stones · wealth → coin · guarding → shields. */
 const FEAT={dmg:'might',aura:'might',bossMul:'might',exec:'might',cull:'might',ramp:'might',crit:'might',rate:'speed',haste:'speed',echo:'speed',multi:'speed',beams:'speed',chain:'speed',jump:'speed',mini:'speed',
   range:'reach',nofall:'reach',pierce:'reach',shred:'reach',sunder:'reach',knock:'reach',burn:'fire',boom:'fire',splash:'fire',chill:'frost',slow:'frost',stun:'frost',curse:'hex',vuln:'hex',income:'wealth',bounty:'wealth',soul:'wealth',buff:'guard',lifeKill:'guard',regen:'guard',ward:'guard'};
-function upLook(t,up,sd,g,p,P,hB,nAll){const F={},PS=sidePaths(t,sd);for(let i=0;i<up.length;i++)for(let j=0;j<(up[i]|0);j++)for(const k of PS[i].tiers[j][4]||[]){const f=FEAT[k];if(f)F[f]=(F[f]||0)+1;}
+function upLook(t,up,sd,g,p,P,hB,nAll){const F={},PS=paths(t,sd);for(let i=0;i<up.length;i++)for(let j=0;j<(up[i]|0);j++)for(const k of PS[i].tiers[j][4]||[]){const f=FEAT[k];if(f)F[f]=(F[f]||0)+1;}
   const L=f=>Math.min(3,F[f]||0),M=P.metal,ring=(n,r,a0,fn)=>{for(let i=0;i<n;i++){const a=a0+i*Math.PI*2/n;fn(Math.cos(a)*r,Math.sin(a)*r,a,i);}},slot=(n,s0,fn)=>{for(let i=0;i<n;i++){const a=(s0+i*4)*Math.PI/8;fn(Math.cos(a)*23.4,Math.sin(a)*23.4,a,i);}};
   p.scale.setScalar(1+.03*Math.min(12,nAll));let l;
   if(l=L('might'))ring(2+l*2,16.6,.2,(x,z,a)=>{g.add(part(cone(1.25+l*.2,7+l*2.4,4),M,x,hB+3.4+l*1.2,z,Math.sin(a)*.32,-a,-Math.cos(a)*.32));g.add(part(cyl(1.7,2,1.4,6),P.stone,x,hB+.7,z));});
@@ -9922,10 +10201,16 @@ function statLine(tw){const s=tw.s,b=tw.buff,r=n=>Math.round(n*10)/10,o=[];
   else if(tw.k==='shrine'){o.push('Earns '+s.income+' gold a wave');if(s.soul)o.push('+'+s.soul+' gold on every kill');if(s.buff)o.push('+'+Math.round(s.buff*100)+'% damage nearby');}
   else{o.push(r(s.dmg*b)+' damage every '+r(s.rate)+'s');if(s.multi>1)o.push(s.multi+' targets');if(s.arcWidth)o.push(s.arcWidth+'° sweep');if(s.width)o.push(s.width*2+' wide');if(s.poison)o.push('poison +'+s.poison+'/s');if(s.chain)o.push('leaps to '+s.chain);if(s.splash)o.push('blast '+s.splash);}
   if(s.burn)o.push('burns for '+r(s.burn)+' a second');if(s.chill)o.push('chills to '+Math.round(s.chill*100)+'% speed');if(s.stun)o.push('stuns '+s.stun+'s');if(s.exec)o.push('finishes devils under '+Math.round(s.exec*100)+'%');if(s.crit)o.push(Math.round(s.crit*100)+'% triple hits');if(s.nth)o.push('every '+s.nth+'th shot ×'+s.nthMul);if(s.knock)o.push('knocks back');if(s.curse)o.push('curses +'+Math.round(s.curse*100)+'%');if(s.boom)o.push('kills burst');if(s.grow)o.push('+'+Math.round(Math.min(1,(tw.kills||0)*s.grow)*100)+'% from kills');if(s.soul)o.push('+1 gold on every kill');if(s.bossMul)o.push('×'+s.bossMul+' to bosses');if(s.bounty)o.push('+'+s.bounty+' gold a kill');if(s.shred)o.push('strips armor');if(s.vuln)o.push('devils take +'+Math.round(s.vuln*100)+'%');if(s.regen)o.push('mends the Spire '+s.regen+' a second');if(s.ward)o.push('shields the Spire '+Math.round(s.ward*100)+'%');if(s.buff&&tw.k!=='shrine')o.push('+'+Math.round(s.buff*100)+'% damage nearby');if(s.pierce&&tw.k!=='shrine')o.push('ignores armor');if(b>1)o.push('blessed');o.push('range '+s.range);return o.join(' · ');}
-function pathRow(tw,p){const d=paths(tw.t)[p],n=tw.up[p],nx=d.tiers[n],pips='●'.repeat(n)+'○'.repeat(3-n),k='QWER'[p]||'';
-  if(n>=3)return '<div class="pc done" title="'+d.tiers[2][0]+': '+d.tiers[2][2]+'"><b>'+d.name+'</b><span class="pips">'+pips+'</span><small>Complete</small></div>';
+function pathRow(tw,p){
+  const d=paths(tw.t)[p],n=tw.up[p],nx=d.tiers[n],pips='●'.repeat(n)+'○'.repeat(3-n),k='QWER'[p]||'';
+  const header='<b>'+d.base+'</b><span class="pips">'+pips+'</span>';
+  const finish='<small class="finalArt">'+d.finish+' · '+TowerArts.perks[d.power]+'</small>';
+  if(n>=3)return '<div class="pc done">'+header+'<em>Max</em>'+finish+'</div>';
   const c=tcost(tw.t,p,n),open=canUp(tw,p)&&!G.cfg.raid;
-  return '<button type="button" class="pc'+(open&&G.gold>=c?' can':'')+'"'+(open?' data-act="up'+p+'"':'')+(open&&G.gold>=c?'':' disabled')+' title="'+nx[0]+': '+nx[2]+(k?' (key '+k+')':'')+'"><b>'+d.name+'</b><span class="pips">'+pips+'</span><em>'+(open?c+'g':'closed')+'</em><small>'+(nx[0].indexOf(d.name+' ')===0?'Tier '+nx[0].slice(d.name.length+1):nx[0])+': '+tx(nx[2],G.cfg.side)+'</small></button>';}
+  return '<button type="button" class="pc'+(open&&G.gold>=c?' can':'')+'"'+(open?' data-act="up'+p+'"':'')+(open&&G.gold>=c?'':' disabled')+
+    ' title="'+nx[0]+': '+nx[2]+(k?' (key '+k+')':'')+'">'+header+'<em>'+(open?c+'g':'closed')+'</em><small>'+
+    (n===2?d.finish+' · ':'')+nx[2]+'</small>'+(n<2?finish:'')+'</button>';
+}
 let hudRaid=null;
 function ui(){
   if(G.cfg.quick)return;
@@ -9955,9 +10240,9 @@ function ui(){
   const key=s?[s.id,s.up,s.spec,s.order,s.evo,G.active,G.gold>=160,G.gold>=100,G.towers.length,G.gold>=60,s.buff,[0,1,2,3,4,5,6,7].map(aff)].join():'n'+G.build+G.wave+G.active+G.cfg.deck+G.cfg.diff;
   if(key===infoKey)return;infoKey=key;$('shop').parentElement.hidden=!!G.sel;$('hintp').hidden=!!G.sel;const el=$('info'),wv=G.active?'<p>Chain three strikes (J) to interrupt. Dodge (K) just before a pulse for an instant finisher.</p>':'<p>'+forecast()+'</p>';
   if(!s){const d=G.build&&T[G.build];
-    el.innerHTML=tx(d?'<h3>'+d.name+' · '+d.cost+'</h3><p><span style="color:'+RAR[d.rar][2]+'">'+RAR[d.rar][0]+' '+'★'.repeat((G.cfg.stars||{})[G.build]||1)+'</span> · '+tdesc(G.build,DEFENDER)+'</p><p><b style="color:var(--lamp)">'+pwOf(G.build,SIDE)[0]+'.</b> '+pwOf(G.build,SIDE)[1]+'</p><p>'+helpTower(G.build)+'</p>'+wv
+    el.innerHTML=tx(d?'<h3>'+d.name+' · '+d.cost+'</h3><p><span style="color:'+RAR[d.rar][2]+'">'+RAR[d.rar][0]+' '+'★'.repeat((G.cfg.stars||{})[G.build]||1)+'</span> · '+tdesc(G.build,DEFENDER)+'</p>'+TowerArts.card(G.build,DEFENDER,stats({t:G.build,k:d.kind,up:Array(NP).fill(0)}))+TowerArts.passive(G.build,DEFENDER)+'<p>'+helpTower(G.build)+'</p>'+wv
       :'<h3>The host awaits</h3><p>Pick a tower to build, or click one on the board to upgrade it.</p>'+wv);return;}
-  el.innerHTML=tx('<h3>'+T[s.t].name+' <span style="font:500 13px var(--body);color:'+RAR[T[s.t].rar][2]+'">'+'★'.repeat((G.cfg.stars||{})[s.t]||1)+'</span><button type="button" class="btn" data-act="desel" style="float:right;margin-left:5px;padding:1px 8px;font:600 12px var(--body)">‹ Build</button><button type="button" class="btn sell" data-act="sell" style="float:right;padding:1px 8px;font:600 12px var(--body)">Sell '+Math.floor(s.spent*(bn('mason')?1:.8))+'</button></h3><p class="clamp2" title="'+statLine(s)+'">'+statLine(s)+'</p><p class="clamp2"><b style="color:var(--lamp)">'+pwOf(s.t,SIDE)[0]+'.</b> '+pwOf(s.t,SIDE)[1]+'</p>'+Strategy.towerMenu(s)+specialization(s)+'<div class="pgrid" title="'+(bn('design')?'Any three':'Any two')+' paths can go all the way; the others stop at tier two.">'+[0,1,2,3,4,5,6,7].map(q=>pathRow(s,q)).join('')+'</div>'+
+  el.innerHTML=tx('<h3>'+T[s.t].name+' <span style="font:500 13px var(--body);color:'+RAR[T[s.t].rar][2]+'">'+'★'.repeat((G.cfg.stars||{})[s.t]||1)+'</span><button type="button" class="btn" data-act="desel" style="float:right;margin-left:5px;padding:1px 8px;font:600 12px var(--body)">‹ Build</button><button type="button" class="btn sell" data-act="sell" style="float:right;padding:1px 8px;font:600 12px var(--body)">Sell '+Math.floor(s.spent*(bn('mason')?1:.8))+'</button></h3><p class="clamp2" title="'+statLine(s)+'">'+statLine(s)+'</p>'+TowerArts.card(s.t,DEFENDER,s.s)+TowerArts.passive(s.t,DEFENDER)+Strategy.towerMenu(s)+specialization(s)+'<div class="pgrid" title="'+(bn('design')?'Any three':'Any two')+' paths can go all the way; the others stop at tier two.">'+[0,1,2,3,4,5,6,7].map(q=>pathRow(s,q)).join('')+'</div>'+
     '');}
 function upgrade(p){const s=G.sel;if(G.pick||G.result||G.cfg.raid||!s||!canUp(s,p))return;const c=tcost(s.t,p,s.up[p]);if(G.gold<c)return;G.gold-=c;s.spent+=c;s.up[p]++;qev('up',1);recalc();saveRun();if(s.up[p]===3){bump('tier3');checkTasks();}}
 function sell(){const s=G.sel;if(G.pick||G.result||G.cfg.raid||!s)return;G.gold+=Math.floor(s.spent*(bn('mason')?1:.8));G.towers=G.towers.filter(t=>t!==s);drop(s);G.sel=null;recalc();saveRun();}
@@ -10007,10 +10292,9 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;document.body.classList.
       '<p>Your character guards the Spire during battle.'+(live?' '+heroOf(G.cfg.hero,G.cfg.side).name+' is fighting the battle in progress; a change of side or character takes effect with your next new game.':'')+'</p>';}
   else if(LOB.tab==='towers'){const t=SAVE.owned[LOB.focus]?LOB.focus:'archer',d=T[t],eq=SAVE.equip.includes(t),fake={t,k:d.kind,up:[0,0,0,0,0,0,0,0],buff:1};fake.s=stats(fake,SAVE.side);const s=fake.s,pw=power(s,d.kind);
     b='<h3>Your towers · '+own+' of '+TKEYS.length+' collected · '+SAVE.equip.length+' of '+deckMax()+' taken into battle</h3><div class="deck">'+TKEYS.map(tcard).join('')+'</div>'+
-      '<div class="detail" style="--rar:'+RAR[d.rar][2]+'"><div><b>'+d.name+'</b> <span style="color:'+RAR[d.rar][2]+'">'+RAR[d.rar][0]+' '+KNAME[d.kind]+' · '+'★'.repeat(SAVE.owned[t]||1)+'</span><p>'+tdesc(t,factionOf(SAVE))+'</p><p><b style="color:var(--lamp)">'+pwOf(t,SAVE.side)[0]+'.</b> '+pwOf(t,SAVE.side)[1]+'</p>'+
-        Mastery.meter('tower.'+t,'Tower mastery','+1% range per level · Extra power at Lv 5 and 10')+
+      '<div class="detail" style="--rar:'+RAR[d.rar][2]+'"><div><b>'+d.name+'</b> <span style="color:'+RAR[d.rar][2]+'">'+RAR[d.rar][0]+' '+KNAME[d.kind]+' · '+'★'.repeat(SAVE.owned[t]||1)+'</span><p>'+tdesc(t,factionOf(SAVE))+'</p>'+TowerArts.card(t,factionOf(SAVE),s)+TowerArts.passive(t,factionOf(SAVE))+Mastery.meter('tower.'+t,'Tower mastery','+1% range per level · Extra power at Lv 5 and 10')+
         '<p class="meter"><span>Power</span>'+bar(Math.sqrt(pw/420),RAR[d.rar][2])+'<em>'+(pw?Math.round(pw)+' a second':'support')+'</em></p><p class="meter"><span>Range</span>'+bar(s.range/310,RAR[d.rar][2])+'<em>'+s.range+'</em></p><p class="meter"><span>Price</span>'+bar(d.cost/480,'#f5c451')+'<em>'+d.cost+' gold</em></p>'+
-        '<p>Upgrade paths: '+paths(t,SAVE.side).map(q=>q.name).join(' · ')+'</p></div><button type="button" class="btn go" data-menu="equip">'+(eq?'Leave behind':'Take into battle')+'</button></div>'+note+
+        TowerArts.guide(t,factionOf(SAVE))+'</div><button type="button" class="btn go" data-menu="equip">'+(eq?'Leave behind':'Take into battle')+'</button></div>'+note+
       (live?'<p>Changes to your towers reach the battle in progress as soon as you continue.</p>':'');}
   else if(LOB.tab==='summon')b=summonHall();
   else if(LOB.tab==='tower'){const climb=eventProgress('tower'),fl=towerFloor(),names=['The Gatehouse','The Armory Stair','The Bell Loft','The Star Chamber','The Warden’s Roof'],now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now,mm=Math.ceil(mid/6e4);
@@ -10046,11 +10330,11 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;document.body.classList.
 // Only persist simulation data. Render meshes are reconstructed by sync().
 // A shot can outlive its tower, so retain the original damage and credit.
 function checkpoint(){
-  const fields=['time','spireCd','flashCd','lt','bombT','ventT','pools','hurt','mir','rallyT',
+  const fields=['artGuard','artRenew','time','spireCd','flashCd','lt','bombT','ventT','pools','hurt','mir','rallyT',
     'nanoT','fighter2','loot','kegs','hare','rain','fever','feverT','chain','chainT','pick','result','autoT','report','fighter','heat','alertLane','alertTime','ledger','goal','notices','petCharge','petWait','ram','rams','past','pastT','duel','rescued','duelEdge'];
   const data=Object.fromEntries(fields.map(k=>[k,G[k]]));
   const links=['id','cd','ang','ramp','off','jammed','warn','gr','kills','n','nv','hg',
-    'teamT','salvoReady','ritesUsed','spec','order','evo'];
+    'artCd','artRush','teamT','salvoReady','ritesUsed','spec','order','evo'];
   data.timers=G.towers.map(t=>({...Object.fromEntries(links.map(k=>[k,t[k]])),target:G.enemies.indexOf(t.last)}));
   if(!G.cfg.raid){
     data.active=G.active;data.clock=G.clock;data.queue=G.queue;
@@ -11814,7 +12098,7 @@ function advanceLesson(choice=0){
       teach('upgrade',4,'Pick an upgrade','Widen the beam to catch groups or extend its range to hit earlier. Both choices spend practice gold.','Wider beam',true,'Longer reach');
       break;
     case 'upgrade':{
-      const p=paths('solar').findIndex(q=>q.name===(choice?'Long Shot':'Broadside'));
+      const p=choice?0:1; // Stable slots for reach and width on every side.
       upgrade(p);G.sel=null;sfx('chime');
       teach('ready',5,'Send the wave','Watch the two towers work together. Your hero can strike inside the dashed ring. We’ll slow down for the first heavy attack.','Send wave 1',true);
       break;
