@@ -8,12 +8,45 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-## New in v1.48
+## New in v1.49
 
 - **Run around the battlefield.** Move your hero with WASD, the arrow keys or the round stick on a phone. The camera follows. Strike dashes into the closest enemy, every third hit launches a group, and enemies knocked past the rim are gone. Dodge or walk away from a heavy enemy's pulse.
 - **Fever.** Hits fill the bar above your buttons. When it is full, hero damage doubles for eight seconds and towers fire harder.
 - **Things to grab and break.** Beaten enemies drop gold, hearts for the Spire and stars for Fever. Powder kegs explode when you hit them. Some waves bring shooting stars or a golden hare worth gold and 5 coins.
 - **Ride your pet** with **Ride** or **G**, in the lobby and in battle. Strike becomes a charge and Dodge becomes a leap that lands with a slam. All seven pets charge in their own way.
+
+## New in v1.48
+
+- **The Gate** puts Campaign, Raid, Arena and Challenges at the top. Start a game or continue your last wave there. Challenges groups the Endless Clock, Weekly, Daily challenge, Daily Tower and Sandbox.
+- **The Broken Hour** opens when you beat Level 10, World’s End. If you already won the finale or have a finale in progress, you keep access. Look for the new floor warnings in boss duels. Lord Paradox uses four patterns as he changes shape. Dodge just as a ring hits and counter to recover 6 HP.
+- **Hero talents** offer a choice every five levels. Open Character to switch for free. They work in Campaign, the Endless Clock and The Broken Hour.
+- **Team moves** now include four combinations per side. Open **The Gate → Teams** to find matches for your current deck.
+- **Pet commands** unlock at bond level 4. Tap the teal button or press **B** to use your pet’s ability. Automatic powers still work. The command recharges in 24 seconds, improving to 18 seconds at level 8.
+- **Endless** has changing rules and special encounters every fifth wave in both the Arena and the Clock.
+- **Fixes** cover duplicate rewards on replayed waves, lost hero levels after loading, storage errors, Rewind history, War Cry and Battle Cry duration, and skipping fight lessons by holding Strike. The Gate now puts the main campaign action above the level details on phones.
+
+### Hero talents
+
+| Level | First choice | Second choice |
+| --- | --- | --- |
+| 5 | Keen edge boosts hero strike damage by 12% | Wellspring repairs another 4% of the Spire after each wave |
+| 10 | Fleet foot shortens Dodge cooldown by 20% | Bounty adds 22 battle gold each wave |
+| 15 | Rekindle shortens Hero Power cooldown by 5 seconds | Aegis adds one block in boss duels |
+| 20 | Supernova increases duel special damage by 25% | Renewal heals 18 HP when you use your duel special |
+
+### Pet commands
+
+Use commands during campaign, Clock and Broken Hour defenses and boss duels. In Arena Battle and Endless, play as the hero. Take both banners before using Flare or Charge against the commander.
+
+| Pet | Command | Defense | Duel |
+| --- | --- | --- | --- |
+| Cloud Ray | Gust | Push attackers back | Clear incoming shots and gain a block |
+| Ember Moth | Flare | Burn up to four nearby enemies | Set the rival on fire |
+| Snow Hare | Frost | Freeze attackers | Stun the rival |
+| Owl | Mark | Make the strongest enemy take 30% more damage | Open a counter window |
+| Wisp | Gleam | Shorten power cooldowns | Restore special power |
+| Drakeling | Mend | Repair the Spire | Heal your fighter |
+| Spikey | Charge | Crack armor on up to three enemies | Break the shield and strike |
 
 ## New in v1.47
 
@@ -21,7 +54,7 @@ Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to 
 
 ## New in v1.45
 
-- **The Broken Hour.** A final battle for the whole game, open at the Gate once Level 6 is cleared. Lord Paradox stops and skips the clock while armies from all eight sides attack. In the last duel he takes the shapes of other sides' bosses. Winning shows the ending and pays 1,500 coins the first time and 300 after that.
+- **The Broken Hour.** A final battle for the whole game, now open at the Gate after clearing Level 10. Lord Paradox stops and skips the clock while armies from all eight sides attack. In the last duel he takes the shapes of other sides' bosses. Winning shows the ending and pays 1,500 coins the first time and 300 after that.
 - **A special move for every hero.** All 32 heroes have their own named special in fights, on top of their side's effect.
 - **Pets grow.** Pets change form at levels 4 and 8, and winning a boss fight gives 5 bond.
 - **Boss levels.** Every boss shows a level, along with easy, fair or hard compared with your hero.
@@ -30,7 +63,7 @@ Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to 
 
 ## Mastery
 
-Open **The Gate → Defend the Spire → Mastery** to see XP, levels and rewards. A star beside Mastery means you can collect coins. Bonuses from this screen apply to the next run, so returning to an existing battle keeps its original difficulty.
+Open **The Gate → Campaign → Mastery** to see XP, levels and rewards. A star beside Mastery means you can collect coins. Bonuses from this screen apply to the next run, so returning to an existing battle keeps its original difficulty.
 
 | Progress | Maximum | How to level up | Benefit |
 | --- | --- | --- | --- |
@@ -47,7 +80,7 @@ Earlier saves keep their unlocks, stars, hero XP, pet bonds and skills. Recorded
 
 ## Battle Arena
 
-Open **The Gate → Battle Arena** or [start here](https://tmhon6.github.io/hollow_island/?duel). Choose a side, then tap the hero or boss you want to control. Use the arrows to choose both fighters. Your campaign stays paused and its unlocks stay intact.
+Open **The Gate → Arena** or [start here](https://tmhon6.github.io/hollow_island/?duel). Choose a side, then tap the hero or boss you want to control. Use the arrows to choose both fighters. Your campaign stays paused and its unlocks stay intact.
 
 ### Battle
 
@@ -60,7 +93,9 @@ Lead two melee fighters, two ranged fighters and your pet. Your fighter has a **
 
 ### Endless arena
 
-[Start Endless](https://tmhon6.github.io/hollow_island/?endless) to face one army after another. Opponents rotate and get stronger. Watch for incoming volleys from wave three and an elite battle every fifth wave.
+[Start Endless](https://tmhon6.github.io/hollow_island/?endless) to face one army after another. Opponents rotate and get stronger. Watch for incoming volleys from wave three. On every fifth wave, dodge diagonally to escape the elite crossfire.
+
+Check the next wave’s rule when choosing your upgrade. Tailwind shortens captures to 0.8 seconds. Drums reduces Rally’s cooldown to 12 seconds. Siege brings in reserves twice as fast. Vanguard gives the enemy commander an extra shield to break.
 
 - **Rewards** go straight to your profile. Normal pays 14 coins on the first win, then 3 more per wave up to 50, with an extra 50 on every fifth win. Both arena modes apply the difficulty multiplier.
 - **Between waves** you recover up to 35 HP and keep your power. Choose Vitality for 24 more maximum and current HP, Might for 15% more attack damage, or Guard to block one more hit in each battle. Upgrades stack for this run.
@@ -108,9 +143,9 @@ Use **Pause** or **P** to pause a duel. **Save & exit** returns to the lobby. Re
 ## Heroes, team moves and endless mode
 
 - **Hero levels.** Waves and boss fights earn experience for the hero you play, up to level 20. Each level through 10 adds 6% damage. Each later level adds 2%, reaching +74% at level 20. Every level adds an ability. Level 15 upgrades your signature power and level 20 gives a free block in defense boss duels and a 22-second Hero Power cooldown. Weekly combat bonuses still cap at hero level 10. At level 4 the hero gains a power button in battle (H). See your progress at the Mirror.
-- **Team moves.** Build two towers of matching kinds side by side and they learn a move together. Each side has three, and the tower panel tells you which neighbor it needs.
+- **Team moves.** Place two compatible towers next to each other, including diagonally. Each tower can join one pair. The first attack fires after four seconds in combat, then every 11 seconds with enemies in range. The original three combinations on each side take priority over the new fourth pairing.
 - **Boss tricks.** Each of the 24 bosses has its own trick, such as flying over your towers, splitting up or digging under the ground.
-- **The Endless Clock.** Endless mode has an island of its own: a giant clock face with gears turning underneath, sweeping hands and a clock tower on every hour. It opens at the Gate once you clear Level 1. The waves never stop, and every 24 seconds the clock strikes and enemies freeze for a moment. Each wave pays coins, every 12th pays 100 extra, and your run and best wave are saved separately from your levels.
+- **The Endless Clock.** Endless mode has an island of its own: a giant clock face with gears turning underneath, sweeping hands and a clock tower on every hour. Find it under **The Gate → Challenges** after clearing Level 1. Check the forecast for faster enemies, extra armor, bonus gold or lower enemy health. Watch for a boss with an armored escort every fifth wave. The waves never stop, and every 24 seconds the clock strikes and enemies freeze for a moment. Each wave pays coins, every 12th pays 100 extra, and your run and best wave are saved separately from your levels.
 
 ## Sides
 
@@ -164,7 +199,7 @@ Chill or soak a shielded boss to break its shell. Stun a casting Warden before i
 
 ## Raids and progression
 
-- Choose **The Gate → Raid the Spire** to lead any of the eight enemy armies. Choose a gate and deploy a squad to start the two-minute siege. Supply refills over time. Repeated deployments at one gate draw guards. Switch gates or send armored troops while the gate is guarded. Tap a defending tower to temporarily disable it, and use Charge to speed up your troops. Raids save separately from defense.
+- Choose **The Gate → Raid** to lead any of the eight enemy armies. Choose a gate and deploy a squad to start the two-minute siege. Supply refills over time. Repeated deployments at one gate draw guards. Switch gates or send armored troops while the gate is guarded. Tap a defending tower to temporarily disable it, and use Charge to speed up your troops. Raids save separately from defense.
 - The four heroes on each side wear clothing and gear based on their selection art. Moving shadows follow the terrain, and the Mirror lets you inspect and customize your hero.
 - Your hero turns smoothly and plants each boot on the island. The six stations, companions, towers, enemies and eight faction Spires have 3D models. Drag the battle view to look around the island and zoom in to inspect towers and the Spire. Reduced motion keeps combat prompts active and limits camera movement.
 - At the Summoning Dais, choose a banner and select any tower to preview its art, ability, and odds. Ten summons cost the same as nine singles. Select a revealed tower to inspect it in the Armory.
@@ -177,11 +212,12 @@ On phones, drag to move around the island. During defense, hold an open tile to 
 
 ### Automatic and manual saves
 
-Progress stays in this browser. At **The Gate → Defend the Spire** you can see the time, island, wave and Spire health for each checkpoint.
+Progress stays in this browser. At **The Gate → Campaign** you can see the time, island, wave and Spire health for each checkpoint.
 
 - **Continue** resumes the latest campaign. Combat autosaves every four seconds of game time, including campaign duels and raids, and on key actions, pause and leaving the page. Each resumable mode keeps its own autosave.
 - **Save** pins a separate manual campaign checkpoint. It survives autosaves, starting another island and losing a battle. To replace it, select **Update save** and confirm.
-- **Load** restores the manual battle. If another campaign is active, confirm to replace the autosave. A restored fight starts paused. Your current collection, coins and progression stay with your profile.
+- **Load** restores the manual battle. If another campaign is active, confirm to replace the autosave. A restored fight starts paused. Your current collection, coins and progression stay with your profile. Replaying a cleared campaign wave from that run keeps the earned hero and pet levels without repeating the wave’s profile rewards.
+- If storage fails, the Gate warns you. Make space and try saving again before closing the game. A failed profile write leaves your previous checkpoints intact.
 - Practice and standalone arena battles never overwrite either campaign slot. Arena rewards save on victory.
 
 Quests only require unlocked factions.

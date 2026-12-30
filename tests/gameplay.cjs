@@ -627,12 +627,12 @@ assert.equal(G.duel.lv,10);assert.ok(G.duel.charge>=1.5);attackDuel();
 G.duel.hp=1;G.duel.me.inv=0;duelHurt(G.duel,30);assert.ok(G.duel.second&&G.duel.hp>1);
 G.duel.hp=1;G.duel.me.inv=0;duelHurt(G.duel,30);assert.equal(G.duel.phase,'end');
 console.log('Passed hero levels, four hero powers and boss fight abilities');
-// Team moves: 24 names, no repeats, every pair of roles really fires.
+// Team moves: 32 names, no repeats, every pair of roles really fires.
 {
-  const names=Object.values(Teams.moves).flat().map(m=>m[2]);
-  assert.equal(names.length,24);assert.equal(new Set(names).size,24);assert.deepEqual(Object.keys(Teams.moves).sort(),path.slice().sort());
+  const names=path.flatMap(k=>Teams.all(k)).map(m=>m[2]);
+  assert.equal(names.length,32);assert.equal(new Set(names).size,32);assert.deepEqual(Object.keys(Teams.moves).sort(),path.slice().sort());
   const sample=r=>TKEYS.find(t=>Teams.role[T[t].kind]===r);
-  for(const k of path)for(const m of Teams.moves[k]){
+  for(const k of path)for(const m of Teams.all(k)){
     clash(k);G.gold=9999;G.towers=[];
     const a=mkTower(sample(m[0]),7,6),b=mkTower(sample(m[1]),8,6);G.towers.push(a,b);recalc();
     assert.equal(Teams.list().length,1,k+' '+m[2]);assert.equal(Teams.list()[0].move[2],m[2]);
@@ -641,6 +641,14 @@ console.log('Passed hero levels, four hero powers and boss fight abilities');
     const hp=G.enemies.reduce((s,e)=>s+e.hp,0),money=G.gold;G.lives=G.maxHp*.5;const life=G.lives;
     a.teamT=0;Teams.tick(.01);assert.equal(a.teamT,11);
     const f=m[4],e=G.enemies;
+    if(f.burn){
+      // Rendering and beam targeting can both introduce circular references.
+      a.last=e[0];a.m={owner:a};
+      assert.deepEqual(e[0].burnBy,creditFor(a));assert.ok(saveRun());
+      const state=JSON.parse(memory.get('hallowgate.run')).battle;
+      assert.equal(state.timers[0].teamT,11);assert.deepEqual(state.enemies[0].burnBy,creditFor(a));
+      delete a.m;
+    }
     if(f.d)assert.ok(e.reduce((s,e)=>s+e.hp,0)<hp);
     if(f.stun)assert.ok(e.some(e=>e.stun>=f.stun));if(f.push)assert.ok(e.some(e=>e.d<e.R.total-60-f.push*.5));
     if(f.heal)assert.ok(G.lives>life);if(f.gold)assert.equal(G.gold,money+20);if(f.rally)assert.equal(G.rallyT,4);
@@ -648,7 +656,7 @@ console.log('Passed hero levels, four hero powers and boss fight abilities');
   }
   clash('angel');G.towers=[];G.towers.push(mkTower(sample('shooter'),4,4),mkTower(sample('piercer'),9,9));recalc();assert.equal(Teams.list().length,0);
 }
-console.log('Passed 24 team moves across eight sides');
+console.log('Passed 32 team moves across eight sides');
 // Boss tricks: 24 names, and each one leaves the battle in a sane state.
 {
   const names=path.flatMap(k=>Object.values(bossTricks[k]).map(t=>t[1]));assert.equal(new Set(names).size,24);
@@ -666,7 +674,8 @@ console.log('Passed 24 boss tricks');
   reset();G.won=true;G.wave=LV.waves+1;finishWave();G.wave=LV.waves+3;const coins=SAVE.coins;finishWave();
   assert.equal(SAVE.coins,coins+19);assert.equal(SAVE.endless[0],3);
   G.wave=LV.waves+2;finishWave();assert.equal(SAVE.endless[0],3);
-  G.wave=LV.waves+90;finishWave();const c2=SAVE.coins;finishWave();assert.equal((SAVE.coins-c2)%100,60);
+  G.wave=LV.waves+90;finishWave();const c2=SAVE.coins;finishWave();assert.equal(SAVE.coins,c2);
+  ++G.wave;finishWave();assert.equal(SAVE.coins-c2,60);
 }
 console.log('Passed endless rewards');
 // The Endless Clock has its own island, checkpoint, rewards and best wave.
@@ -1141,6 +1150,134 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   console.log('Passed autosave, manual recovery, mid-duel checkpoint, storage errors and replay XP isolation');
 }
 
+// Pin a real wave after the first kill. Reloading should never farm its profile rewards.
+{
+  reset();sendWave();until(()=>!G.queue.length&&G.enemies.length===1);
+  G.menu=true;assert.ok(saveRun(true));G.menu=false;
+  for(let n=0;n<11;n++){
+    if(n){G.menu=true;assert.ok(loadManual());G.menu=G.paused=false;}
+    until(()=>!G.active);
+  }
+  assert.equal(stv('waves'),1);assert.equal(stv('kills'),2);
+  assert.equal(SAVE.coins,300);assert.equal(Mastery.points('rank'),1);
+  assert.equal(Hero.xp(G.cfg.hero),6);
+  sendWave();until(()=>!G.active);assert.equal(stv('waves'),2);
+  reset();Hero.gain(175);sendWave();step(.05);G.menu=true;assert.ok(saveRun(true));G.menu=false;
+  until(()=>!G.active);assert.equal(Hero.now(),4);
+  G.menu=true;assert.ok(loadManual());assert.equal(Hero.now(),4);
+  const pin=memory.get(manualKey),auto=memory.get('hallowgate.run'),write=localStorage.setItem;
+  try{
+    localStorage.setItem=(k,v)=>{if(k==='hallowgate.save')throw Error('quota');write(k,v);};
+    SAVE.coins+=500;
+    assert.equal(saveRun(true),false);assert.equal(saveRun(),false);assert.ok(store.failed);
+    assert.equal(memory.get(manualKey),pin);assert.equal(memory.get('hallowgate.run'),auto);
+  }finally{localStorage.setItem=write;}
+  assert.ok(saveRun());assert.ok(!store.failed);
+  console.log('Passed replay payout limits, retained character levels and isolated profile write failures');
+}
+{
+  for(const [lv,seconds] of [[0,6],[4,8],[15,11]]){
+    reset(lv?'angel':'warrior','uriel');if(lv)Hero.gain(Hero.steps[lv-1]);
+    sendWave();until(()=>G.enemies.length);if(lv)Hero.power();else miracle(1);
+    assert.equal(G.rallyT,seconds);const start=G.time;
+    until(()=>G.rallyT<=0);assert.ok(Math.abs(G.time-start-seconds)<.02);
+  }
+  clash('timekeeper');sendWave();until(()=>G.enemies.length);
+  for(let i=0;i<72;i++)step(1/60);
+  G.lives-=135;const past=G.past.slice();assert.ok(saveRun());reload();
+  assert.deepEqual(G.past,past);miracle(0);assert.equal(G.lives,Math.max(...past));
+  console.log('Passed real duration of War Cry and Battle Cry, restored Timekeeper Rewind');
+}
+{
+  for(const hero of Object.keys(HEROES)){
+    reset('angel',hero);Hero.gain(4180);G.menu=true;
+    startQuick({mode:'train',side:'angel',hero,boss:'boss',asBoss:false,diff:'easy'});
+    attackDuel();const d=G.duel;
+    for(let i=0;i<1100&&d.phase==='fight';i++){
+      const aim=duelAim(d.me,d.it),far=duelGap(d)>28;
+      duelInput.x=far?Math.cos(aim):0;duelInput.z=far?Math.sin(aim):0;
+      duelInput.hold=true;step(1/60);
+    }
+    assert.equal(d.phase,'fight');assert.equal(d.train.step,2);
+    assert.ok(!SAVE.trained);duelInput.hold=false;leaveQuick();
+  }
+  console.log('Passed training requires the dodge, shield and special lessons for every hero');
+}
+
+{
+  reset();SAVE.lv=9;SAVE.st.lv=9;assert.ok(!Strategy.paradoxOpen());
+  SAVE.paradox=1;assert.ok(Strategy.paradoxOpen());SAVE.paradox=0;
+  memory.set('hallowgate.paradox',JSON.stringify({cfg:{paradox:true},towers:[],wave:6}));
+  assert.ok(Strategy.paradoxOpen());memory.delete('hallowgate.paradox');
+  Strategy.journal().clears.push(9);assert.ok(Strategy.paradoxOpen());
+  clash('angel');lastFight();attackDuel();
+  const d=G.duel;phaseTick(d,4);assert.equal(d.zones.length,0);
+  d.foe=d.max*.5;phaseTick(d,3);assert.equal(d.stage,2);
+  assert.ok(riftCue(d));assert.ok(saveRun());reload();
+  assert.deepEqual(G.duel.zones,d.zones);
+  for(let shift=1;shift<=4;shift++){
+    d.zones=[];d.stage=0;d.shift=shift;phaseTick(d,2);
+    assert.equal(d.zones.length,[1,3,2,3][shift-1]);
+    assert.ok(d.zones.every(z=>z.rift===shift&&z.t>1&&z.dmg>0));
+  }
+  console.log('Passed ten-island finale access, legacy finale saves and phase warnings');
+}
+{
+  reset();const h=G.cfg.hero;
+  assert.equal(Gifts.choose(h,0,'edge'),false);Hero.gain(4180);
+  assert.equal(Gifts.remaining(h),4);
+  assert.equal(Gifts.choose(h,0,'renew'),false);
+  for(const [i,key] of ['edge','fleet','spark','nova'].entries()){
+    assert.ok(Gifts.choose(h,i,key));assert.ok(Gifts.has(key));
+  }
+  assert.equal(Gifts.remaining(h),0);
+  for(const [i,key] of ['spring','bounty','guard','renew'].entries()){
+    assert.ok(Gifts.choose(h,i,key));assert.ok(Gifts.has(key));
+  }
+  assert.ok(!Gifts.has('edge'));G.cfg.weekly={};assert.ok(!Gifts.has('guard'));delete G.cfg.weekly;
+  G.lives=G.maxHp*.5;const money=G.gold;G.wave=1;finishWave();
+  assert.ok(G.lives>=G.maxHp*.64-1e-6);assert.equal(G.gold-money,68);
+  lastFight();assert.equal(G.duel.me.guard,2);
+  assert.match(Teams.pairsPanel(),/Dawn Chorus/);
+  console.log('Passed talent unlocks, free switches, battle bonuses and fixed mode isolation');
+}
+{
+  assert.deepEqual(Object.keys(PetCall.actions).sort(),Object.keys(PETS).sort());
+  for(const k of Object.keys(PETS)){
+    reset();SAVE.pets[k]=1;SAVE.pet=k;SAVE.bond={[k]:{xp:180}};
+    G.cfg.pet=k;G.cfg.petLevel=3;assert.ok(!PetCall.ready());G.cfg.petLevel=4;
+    sendWave();until(()=>G.enemies.length);const e=G.enemies[0];
+    e.d=75;e.armor=5;G.mir[0]=12;G.lives-=200;
+    assert.ok(PetCall.cast(),k);assert.equal(G.petWait,24);assert.ok(!PetCall.cast());
+    assert.ok(({ray:e.d<75,drake:G.lives>G.maxHp-200,horn:e.armor<5,moth:e.burnT>0,
+      hare:e.stun>0,owl:e.petMark>0,wisp:G.mir[0]<12})[k]);
+    reload();assert.equal(G.petWait,24);assert.ok(!PetCall.cast());
+    G.enemies=[];G.queue=[];lastFight();attackDuel();const d=G.duel;
+    d.hp-=40;d.charge=0;const hp=d.hp,foe=d.foe;
+    assert.ok(PetCall.cast(d),k);assert.equal(d.petWait,18);assert.ok(!PetCall.cast(d));
+    assert.ok(({ray:d.me.guard>0,drake:d.hp>hp,horn:d.foe<foe,moth:d.fire>0,hare:d.it.st==='stun',
+      owl:d.me.counter>0,wisp:d.charge>0})[k],k);
+    for(const mode of ['daily','tower','weekly','sandbox','raid']){
+      G.cfg[mode]=true;assert.ok(!PetCall.ready(d));delete G.cfg[mode];
+    }
+  }
+  console.log('Passed all seven evolved pet commands in defense and duels, cooldown saves and exclusions');
+}
+{
+  reset();fresh({cfg:Object.assign(newCfg(),{endless:true,level:10})});G.live=true;
+  for(const mode of ['clock','field']){
+    const rules=[1,2,3,4].map(w=>waveRule(mode,w)[0]);assert.equal(new Set(rules).size,4);
+  }
+  G.wave=4;const ahead=forecast();assert.match(ahead,/Boss escort/);
+  assert.ok(planWave(5).queue.some(e=>e.type==='boss'));assert.ok(saveRun());reload();
+  assert.equal(forecast(),ahead);sendWave();assert.equal(G.wave,5);
+  reset();G.menu=true;startQuick({mode:'endless',side:'angel',hero:SAVE.hero,boss:'boss',asBoss:false,diff:'normal'});
+  const d=G.duel;attackDuel();d.round=5;deployField(d,null);d.field.raidAt=0;
+  fieldTick(d,.01);assert.equal(d.zones.length,5);assert.equal(d.zones[4].span,1.85);
+  d.field.rule='Drums';fieldRally(d);assert.equal(d.field.rally,12);
+  leaveQuick();console.log('Passed seeded Endless rules, restored Clock forecasts and elite crossfire');
+}
+
 `;
 new Function("document","localStorage","memory","console","assert",setup+rules+common+tests)(document,localStorage,memory,console,require('node:assert/strict'));
 
@@ -1159,8 +1296,9 @@ assert.equal(legacy.SAVE.owned.archer,5);assert.equal(legacy.Strategy.points(),2
 assert.equal(legacy.Mastery.level('rank'),5);
 legacy.SAVE.heroXP.aldric=4180;legacy.SAVE.bond.owl.xp=180;
 legacy.SAVE.mastery.xp['fighter.fallen']=108;legacy.SAVE.mastery.claimed=1;
-legacy.store();
+legacy.SAVE.talents={aldric:['edge','bounty','spark','renew'],mira:['unknown']};legacy.store();
 const restored=boot();
+assert.deepEqual(restored.SAVE.talents,{aldric:['edge','bounty','spark','renew']});
 assert.equal(restored.Hero.level('aldric'),20);assert.equal(restored.Lodge.rank('owl'),10);
 assert.equal(restored.Mastery.level('fighter.fallen'),10);
 assert.equal(restored.SAVE.coins,73);assert.ok(!restored.Mastery.due());
