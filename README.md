@@ -8,6 +8,13 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.49
+
+- **Run around the battlefield.** Move your hero with WASD, the arrow keys or the round stick on a phone. The camera follows. Strike dashes into the closest enemy, every third hit launches a group, and enemies knocked past the rim are gone. Dodge or walk away from a heavy enemy's pulse.
+- **Fever.** Hits fill the bar above your buttons. When it is full, hero damage doubles for eight seconds and towers fire harder.
+- **Things to grab and break.** Beaten enemies drop gold, hearts for the Spire and stars for Fever. Powder kegs explode when you hit them. Some waves bring shooting stars or a golden hare worth gold and 5 coins.
+- **Ride your pet** with **Ride** or **G**, in the lobby and in battle. Strike becomes a charge and Dodge becomes a leap that lands with a slam. All seven pets charge in their own way.
+
 ## New in v1.48
 
 - **The Gate** puts Campaign, Raid, Arena and Challenges at the top. Start a game or continue your last wave there. Challenges groups the Endless Clock, Weekly, Daily challenge, Daily Tower and Sandbox.
@@ -231,3 +238,4 @@ Run the gameplay regression checks with `node tests/gameplay.cjs`. They use the 
 - `art/clock.webp`, `art/clocksky.webp`, `art/clockwork.webp` and `art/prop/clockwork.js`: the Endless Clock's dial, sky, metal textures and floating props.
 - `art/prop/pet_horn.js`: Spikey, sculpted from the author's own brick-built creature.
 - `art/broken.webp`, `art/brokensky.webp`, `art/petforms.webp`, `art/prop/pets2.js` and `art/prop/pets3.js`: the Broken Hour and the pets' later forms, painted with LCM Dreamshaper v7 (MIT License) from this game's own art, then made 3D with TripoSR (MIT License). `art/prop/pet_horn2.js` and `pet_horn3.js` are Spikey's later forms.
+- `art/prop/loot.js`: the kegs and pickups, sculpted for this game with signed distance fields.

@@ -168,7 +168,7 @@ boss.wind=.05;fight('dodge');heroStep(.06);assert.equal(G.fighter.combo,2);
 fight('strike');assert.ok(G.report.hero.damage>0);assert.equal(G.fighter.combo,3);
 boss.wind=.05;heroStep(.8);assert.ok(G.fighter.stun>0);
 reset();
-sendWave();spawn('brute');const e=G.enemies[0];e.x=SP.x+110;e.y=SP.y;e.wind=1.5;
+sendWave();spawn('brute');const e=G.enemies[0];e.d=e.R.total-60;e.x=SP.x+110;e.y=SP.y;e.wind=1.5;
 fight('strike');heroStep(.43);fight('strike');heroStep(.43);fight('strike');
 assert.equal(e.wind,0);assert.equal(G.fighter.combo,3);
 const tide=mkTower('tide',7,6),solar=mkTower('solar',8,6);
@@ -694,6 +694,55 @@ console.log('Passed endless rewards');
   setLevel(0);
 }
 console.log('Passed the Endless Clock island, rewards and checkpoint');
+// Heroes run free: dash strikes, launches, ring-outs, loot, kegs, Fever, the hare and riding.
+{
+  const field=(pet='',level=0)=>{reset('angel','seraphine',level);SAVE.pet=pet;if(pet)SAVE.pets[pet]=1;fresh({cfg:newCfg()});G.live=true;G.towers=[];G.wave=1;sendWave();G.queue=[{at:9e9,type:'imp',lane:0}];G.enemies=[];G.kegs=[];G.hare=null;G.rain=[];return G.fighter;};
+  const at=(type,x,y,back=200)=>{spawn(type,0,{x:SP.x+x,y:SP.y+y,stop:0});const e=G.enemies.filter(q=>q.type===type).at(-1);e.d=back;Object.assign(e,posAt(e.R,e.d));e.spd=0;return e;};
+  let f=field();assert.ok(!f.roam);
+  // The stick works from the camera's point of view and the hero stays on the island, out of the Spire and out of towers.
+  view.th=0;Field.input[0].x=1;for(let i=0;i<30;i++)step(1/30);assert.ok(f.roam&&f.x>SP.x+100);
+  for(let i=0;i<400;i++)step(1/30);assert.ok(Math.hypot(f.x-SP.x,f.y-SP.y)<=Rad(Math.atan2(f.y-SP.y,f.x-SP.x))*.9+1);
+  Field.input[0].x=-1;for(let i=0;i<400;i++)step(1/30);Field.input[0].x=0;assert.ok(Math.hypot(f.x-SP.x,f.y-SP.y)>39);
+  view.th=Math.PI/2;const y0=f.y;Field.input[0].x=1;for(let i=0;i<10;i++)step(1/30);assert.ok(f.y<y0-20);Field.input[0].x=0;view.th=0;
+  // A strike dashes to the enemy; the third one launches it.
+  f=field();Field.free(f);f.x=SP.x+100;f.y=SP.y;f.face=0;let e=at('brute',300,0,90);e.hp=e.max=9e4;
+  const start=e.d,hp=e.hp;fight('strike');for(let i=0;i<8;i++)step(1/30);assert.ok(f.x>SP.x+140&&e.hp<hp);
+  for(let n=0;n<2;n++){f.cd=0;fight('strike');for(let i=0;i<8;i++)step(1/30);}
+  assert.equal(f.combo,3);assert.ok(e.d<start-50&&G.chain>=3&&G.fever>0);
+  // Knocked past the rim, an ordinary enemy is gone. A boss never is.
+  f=field();e=at('brute',300,0,20);e.hp=e.max=9e4;const gold=G.gold;assert.ok(Field.launch(e,60));assert.ok(e.dead&&e.off&&G.gold>gold);
+  e=at('boss',300,0,20);assert.ok(!Field.launch(e,500)&&!e.dead);
+  // Loot: walk over it, or it comes to you when the wave ends.
+  f=field();Field.free(f);G.loot=[{k:'pouch',x:f.x+10,y:f.y,t:1,s:0},{k:'star',x:f.x-10,y:f.y,t:1,s:0}];const g1=G.gold;step(1/30);assert.ok(G.gold>g1&&G.fever>=18&&!G.loot.length);
+  G.lives=500;G.loot=[{k:'heart',x:5,y:5,t:1,s:0}];G.active=false;heroStep(1/30);assert.ok(G.lives>500&&!G.loot.length);
+  // Fever: full bar, double damage, then over.
+  f=field();Field.free(f);const base=Field.power(f);Field.fever(100);assert.equal(G.feverT,8);assert.equal(Field.power(f),base*2);assert.equal(G.fever,0);
+  for(let i=0;i<270;i++)step(1/30);assert.equal(G.feverT,0);
+  // Kegs chain into each other and hit everyone close.
+  f=field();Field.free(f);G.kegs=[{x:f.x+50,y:f.y,t:0},{x:f.x+170,y:f.y,t:0}];e=at('brute',0,0,1);e.x=f.x+80;e.y=f.y;e.d=150;Object.assign(e.R,{sx:f.x+230,sy:f.y,ang:Math.PI,total:300});e.hp=e.max=9e4;
+  fight('strike');for(let i=0;i<40;i++)step(1/30);assert.equal(G.kegs.length,0);assert.ok(e.hp<9e4);
+  // The golden hare pays once.
+  f=field();Field.free(f);f.ride=false;G.hare={a:0,t:1,dir:1};step(1/30);f.x=G.hare.x;f.y=G.hare.y;const c0=SAVE.coins,g0=G.gold;step(1/30);assert.equal(SAVE.coins,c0+5);assert.ok(G.gold>=g0+60&&!G.hare);
+  // Shooting stars hurt whoever is standing there.
+  f=field();Field.free(f);e=at('brute',300,0,120);e.hp=e.max=9e4;G.rain=[{x:e.x,y:e.y,at:0,t:0}];for(let i=0;i<60;i++)step(1/30);assert.ok(e.hp<9e4);
+  // Every pet can be ridden. A charge hits everything in the way; a leap lands with a slam.
+  for(const pet of Object.keys(PETS)){
+    f=field(pet);assert.ok(Field.canRide());Field.mount();assert.ok(f.ride&&SAVE.ride);f.x=SP.x+90;f.y=SP.y;f.face=0;f.cd=0;
+    const foes=[at('brute',330,0,150),at('brute',330,0,90)];for(const q of foes)q.hp=q.max=9e4;
+    fight('strike');for(let i=0;i<25;i++)step(1/30);assert.ok(foes.every(q=>q.hp<9e4),pet);assert.ok(f.cd>0);
+    if(pet==='moth')assert.ok(foes[0].burnT>0);if(pet==='hare')assert.ok(foes[0].chillT>0);
+    for(const q of foes){q.d=q.R.total*.4;Object.assign(q,posAt(q.R,q.d));}f.x=foes[0].x+20;f.y=foes[0].y;const was=foes[0].hp;f.dodge=0;fight('dodge');assert.ok(f.air>0);for(let i=0;i<30;i++)step(1/30);assert.ok(foes[0].hp<was&&!(f.air>0));
+    Field.mount();assert.ok(!f.ride);
+  }
+  field();assert.ok(!Field.canRide());
+  // A battle in the middle of all this comes back the same.
+  f=field('horn');Field.mount();f.x=SP.x+120;G.kegs=[{x:200,y:300,t:0}];G.loot=[{k:'heart',x:9,y:9,t:1,s:0}];G.fever=44;saveRun();const saved=JSON.parse(localStorage.getItem('hallowgate.run'));
+  fresh(saved);restoreBattle(saved.battle);assert.ok(G.fighter.ride&&G.fighter.x===SP.x+120&&G.kegs.length===1&&G.loot[0].k==='heart'&&G.fever===44);
+  // A pulse only staggers heroes who are close to it.
+  f=field();Field.free(f);e=at('boss',300,0,120);f.x=SP.x-200;f.y=SP.y;e.wind=.01;heroStep(.02);assert.ok(!(f.stun>0));f.x=e.x-40;f.y=e.y;e.wind=.01;heroStep(.02);assert.ok(f.stun>0);
+  SAVE.ride=false;
+}
+console.log('Passed free running, dash strikes, ring-outs, loot, kegs, Fever, the golden hare and riding every pet');
 // The Broken Hour: one army a wave, then all eight, then a rival who changes shape.
 {
   assert.ok(!LEVELS.includes(PARADOX));
