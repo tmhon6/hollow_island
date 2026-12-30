@@ -447,7 +447,11 @@ body:is(.cinema,.lobby,.learning) #islandGoal,#islandGoal[hidden],.stage:has(#fo
 #reveal .warrior .offeringMote{animation-name:shieldwall;height:17cqmin;clip-path:polygon(50% 0,100% 20%,65% 24%,65% 100%,35% 100%,35% 24%,0 20%)}
 #reveal .timekeeper .offeringMote{animation-name:coins;border:2px solid #fff0a3;border-radius:50%;width:4cqmin;height:4cqmin;background:#ef9b2a}
 #reveal .deep .offeringMote{animation-name:crystals;height:19cqmin;width:4cqmin;clip-path:polygon(50% 0,100% 22%,70% 90%,50% 100%,15% 80%,0 25%);background:linear-gradient(110deg,#fff,var(--shine),#6534c5)}
-#reveal .tideborn .offeringMote{animation-name:waves;height:24cqmin;width:24cqmin;border-radius:50%;background:none;border:3px solid var(--shine);border-width:4px 0 1px 4px;box-shadow:none}
+#reveal .tideborn .offeringMote{animation-name:waves;width:4cqmin;height:10cqmin;background:linear-gradient(155deg,#fff,var(--element));box-shadow:0 0 12px var(--element)}
+#reveal .tideborn .offeringMote:nth-of-type(4n+1){--element:#ff8052;border-radius:90% 10% 55% 45%}
+#reveal .tideborn .offeringMote:nth-of-type(4n+2){--element:#84f5cc;width:12cqmin;height:6cqmin;border-radius:50%;background:none;box-shadow:inset 0 1cqmin var(--element)}
+#reveal .tideborn .offeringMote:nth-of-type(4n+3){--element:#65c8ff;border-radius:70% 70% 90% 90%}
+#reveal .tideborn .offeringMote:nth-of-type(4n){--element:#ffd076;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%)}
 #reveal .starfarer .offeringMote{animation-name:freeze;clip-path:polygon(0 50%,39% 39%,50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%);width:8cqmin;height:8cqmin}
 #reveal .devil .offeringMote{animation-name:embers;background:linear-gradient(#ef3426,#ffe393);height:12cqmin;width:4cqmin}
 #reveal .cyborg .offeringMote{animation-name:circuit;animation-timing-function:steps(10);height:26cqmin;width:1cqmin;border-radius:0}
@@ -522,7 +526,8 @@ body:is(.cinema,.lobby,.learning) #islandGoal,#islandGoal[hidden],.stage:has(#fo
   #quickSetup .qPick{padding:10px 5px}
   #quickSetup .qLabel{font-size:11px}
   #quickSetup .qPick small{font-size:13px}
-  #quickSetup :is(.qSides,.qDiff) button{font-size:clamp(12px,3.65vw,15px)}
+  #quickSetup .qDiff button{font-size:clamp(12px,3.65vw,15px)}
+  #quickSetup .qSides button{font-size:clamp(11px,3.32vw,15px)}
 }
 @media(max-height:720px){
   #quickSetup{--pic:clamp(90px,17vh,128px)}
@@ -538,7 +543,8 @@ body:is(.cinema,.lobby,.learning) #islandGoal,#islandGoal[hidden],.stage:has(#fo
   #quickSetup .qTitle{position:absolute;top:12px;left:50%;transform:translateX(-50%)}
   #quickSetup .qTitle p{display:none}
   #quickSetup .qSides{grid-column:1/-1;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
-  #quickSetup :is(.qSides,.qDiff) button{font-size:clamp(11px,1.8vw,15px)}
+  #quickSetup .qDiff button{font-size:clamp(11px,1.8vw,15px)}
+  #quickSetup .qSides button{font-size:clamp(10px,1.62vw,15px)}
   #quickSetup .qCards{gap:12px}
   #quickSetup .qPick{padding:8px 4px;gap:1px}
   #quickSetup .qPick strong{font-size:18px}
@@ -787,7 +793,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.49</small>
+ <small>v1.51</small>
 </section>
 
 <main class="wrap">
@@ -1566,7 +1572,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.49</small>
+<small id="gameVersion" aria-label="Game version">v1.51</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -1978,7 +1984,8 @@ const SIDES={angel:{name:'Angels',one:'Angel',col:'#f5c451',r:1.08,d:1,g:0,h:0,p
   warrior:{name:'Warriors',one:'Warrior',col:'#d8743a',r:1.08,d:1.1,g:0,h:0,pw:'w',prev:'angel',need:1,text:'Spears, shields and siege engines from every age of war. Bronze, sandstone and red crests.',perk:'Reach +8%, damage +10%. Rally: towers grow 3% stronger with every wave cleared, up to +30%.'},
   devil:{name:'D&#101;vils',one:'D&#101;vil',col:'#ff5544',r:1.08,d:1.15,g:.1,h:0,pw:'d',prev:'warrior',need:2,text:'Hold the Obsidian Spire against the angels. Black stone, bat wings and fire.',perk:'Reach +8%, damage +15%, and 10% more gold from kills.'},
   cyborg:{name:'Cyborgs',one:'Cyborg',col:'#4ae0ff',r:1.1,d:1.2,g:.1,h:.12,pw:'c',prev:'devil',need:3,text:'Steel, circuitry and cold blue light. Machines that never tire.',perk:'Reach +10%, damage +20%, gold +10%, attacks 12% faster. Hardened: towers ignore storms and cannot be knocked out.'}};
-// A battle saves its faction separately from the existing art and upgrade set.
+// These keys and their order also index the art sheets and existing saves.
+// Keep the Elementals' original key and change progression through orderOfSides.
 const BANDS={
   timekeeper:{name:'Timekeepers',kit:'warrior',col:'#86dc7c',r:1.05,d:1.05,g:0,h:0,
     text:'Clockmakers who guard every age of history. When a fight goes wrong, they wind it back.',
@@ -1986,22 +1993,32 @@ const BANDS={
   deep:{name:'Deepkin',kit:'warrior',col:'#c49bf9',r:1.04,d:1.10,g:0,h:0,
     text:'Miners who carved a city below the Spire. Their picks split even the thickest plates.',
     perk:'+10% damage. Hits ignore up to 4 armor. Cave In cracks armor and stuns enemies.'},
-  tideborn:{name:'Tideborn',kit:'angel',col:'#77ebdf',r:1.10,d:1,g:0,h:0,
-    text:'Guardians of a drowned reef. Pull the front line back into the reach of your towers.',
+  tideborn:{name:'Elementals',kit:'angel',col:'#77ebdf',r:1.10,d:1,g:0,h:0,
+    text:'Fire, water, earth and wind meet at the Prism Spire. The Elementals defend it from the Abyss Fleet.',
     perk:'+10% range. Towers deal 30% more damage to soaked enemies. Undertow pulls foes back and soaks them.'},
   starfarer:{name:'Starfarers',kit:'cyborg',col:'#a9b8ff',r:1.05,d:1.05,g:0,h:0,
     text:'Astronauts who sailed in from a far galaxy. They bend gravity to keep the Spire safe.',
     perk:'Zero gravity! A tower’s first hit floats ordinary enemies for 0.7s, and the target takes 25% more damage for 3s. Black Hole drags the front line back and crushes it.'}
 };
 // Identity is independent of the hero wardrobe. A saved battle always keeps its own side.
-const orderOfSides=['angel','warrior','timekeeper','deep','tideborn','devil','starfarer','cyborg'];
+const previousSideOrder=['angel','warrior','timekeeper','deep','tideborn','devil','starfarer','cyborg'];
+const orderOfSides=['angel','warrior','deep','tideborn','devil','timekeeper','starfarer','cyborg'];
 const FACTIONS=Object.fromEntries(orderOfSides.map((id,i)=>{
   const side=SIDES[id]||BANDS[id];
   side.prev=orderOfSides[i-1];side.need=i?1:0;
   return [id,side];
 }));
 function legacyAccess(profile){
-  if(profile.sidePath>=1)return orderOfSides.filter(k=>profile.kept?.includes(k));
+  if(profile.sidePath>=1){
+    const kept=new Set(profile.kept||[]);
+    // An unlocked side may have no wins of its own yet. Keep those unlocks
+    // when a different win is now required, only for pre-v1.50 profiles.
+    if(profile.sidePath<3)previousSideOrder.forEach((id,i)=>{
+      const prev=previousSideOrder[i-1];
+      if(prev&&prev!==FACTIONS[id].prev&&profile.wins?.[prev]>0)kept.add(id);
+    });
+    return orderOfSides.filter(k=>kept.has(k));
+  }
   // v1.29 unlocked all four new sides together. Preserve only previously earned access.
   const wins=profile.wins||{};
   const unlocked=[];
@@ -2076,7 +2093,7 @@ const houseTowers={
   deep:catalogue(rosterKeys,
     'Shard Bow|Ore Sling|Auger|Slag Pot|Echo Cavern|Spike Pit|Arc Crystal|Mine Lift|Ice Pick|Coal Kiln|Anvil|Tunnel Bore|Geode Lens|Magnetite|Magma Vent|Crystal Bank|Drill Head|Gem Array|Vein Hunter|Fault Line|Nail Gun|Pit Lamp|Iron Tooth|Glowcap|Blast Mine|Forge|Rock Saw|Pile Driver|Gem Reader|Stone Hurler|Rune Guard|Mine Standard|Burrow|Basalt Pillar|Furnace|Lodestone|Shock Drum|Shard Fan|Diamond Drill|Quartz Bloom|Molten Spray|Core Sample|Root Cellar|Cave Breaker|Obsidian Saw|Borer|Fossil Clock|Crystal Teeth|Sinkhole|Earth Wyrm'),
   tideborn:catalogue(rosterKeys,
-    'Reef Bow|Pearl Sling|Narwhal Spear|Depth Charge|Sea Song|Kelp Bed|Rip Current|Tide Pool|Ice Floe|Fire Coral|Diving Bell|Whale Harpoon|Lighthouse|Storm Surge|Sea Mine|Pearl Vault|Marlin|Ocean Mirror|Sea Hawk|Conch Call|Reef Ballista|Crows Nest|Trident|Jelly Light|Shell Cannon|Drum Reef|Flying Fish|Breaker|Siren|Coral Bomb|Anchor Guard|Wave Banner|Shoal|Sea Stack|Sunfish|Sea Star|Whirlpool|Broadside|Water Jet|Anemone|Boiling Surf|Swordfish|Mangrove|Tidal Wave|Shark Fin|Barracuda|Ebb Tide|Sawfish|Maelstrom|Leviathan'),
+    'Gale Bow|Pebble Sling|Ice Lance|Cinder Pot|Wind Chimes|Briar Patch|Rip Current|Tide Pool|Ice Floe|Fire Coral|Quake Bell|Basalt Spear|Sun Prism|Storm Surge|Magma Bomb|Pearl Vault|Wind Spirit|Frost Mirror|Sky Hawk|Conch Call|Ember Bow|Windwatch|Trident|Wisp Light|Lava Cannon|Thunder Drum|Gale Disc|Stone Ram|Rain Oracle|Boulder Toss|Granite Guard|Wave Banner|Spark Swarm|Stone Pillar|Firebird|North Star|Whirlpool|Wind Fan|Water Jet|Lotus Spring|Boiling Surf|Frost Fang|Mangrove|Earthquake|Crescent Gale|Dune Stinger|Sands of Time|Flame Wheel|Maelstrom|Leviathan'),
   starfarer:catalogue(rosterKeys,
     'Star Blaster|Moon Slinger|Comet Lance|Plasma Pot|Gravity Well|Asteroid Patch|Saturn Ring|Moon Temple|Cryo Ranger|Rocket Boots|Sonic Boom|Mass Driver|Star Telescope|Ion Storm|Meteor Call|Star Map|Sky Captain|Nova Burst|Astro Knight|Launch Siren|Star Pilot|Space Station|Satellite Spear|Star Lamp|Rocket Silo|Warp Core|Disc Thrower|Moon Rover|Stargazer|Cargo Launcher|Solar Shield|Moon Flag|Drone Bay|Dark Monolith|Solar Flare|Pulsar|Nebula Cloud|Jetpack Ace|Sun Cannon|Cosmic Bloom|Star Dragon|Astro Hound|Biodome|Moonquake|Void Walker|Moon Lander|Orbit Clock|Ring Saw|Flying Saucer|Galaxy Serpent')
 };
@@ -2091,8 +2108,8 @@ const houses={
     army:'Hollow Swarm',word:'burrower',line:'The crystals sing. Break through the vault!',
     skill:'Molting · the boss grows a second shell. Chill or soak it.',
     roster:catalogue(enemyKeys,'cave mite|burrower|mole rat|rock troll|onyx crab|Geode Queen|cave bat|ore golem|spore priest|egg carrier|blind stalker|tunnel rat|Bedrock Titan|World Eater')},
-  tideborn:{fort:'Pearl Beacon',sigil:'Rising Tide',ink:0x104662,light:0x5cfff0,metal:0x138c9e,stone:0xd2eee1,
-    army:'Abyss Fleet',word:'corsair',line:'Drag the beacon down to the ocean floor!',
+  tideborn:{fort:'Prism Spire',sigil:'Elemental Convergence',ink:0x104662,light:0x5cfff0,metal:0x138c9e,stone:0xd2eee1,
+    army:'Abyss Fleet',word:'corsair',line:'Drown the Prism Spire before the four elements unite!',
     skill:'Riptide · the boss surges forward unless soaked.',
     roster:catalogue(enemyKeys,'deckhand|corsair|reef shark|crab giant|shell guard|Dread Admiral|storm gull|ironclad|tide witch|spawn raft|ghost sailor|wreck diver|Kraken Lord|Abyss Emperor')},
   starfarer:{fort:'Star Station',sigil:'Big Bang',ink:0x171a4a,light:0xa9b8ff,metal:0xf08a3c,stone:0xe9ecf6,
@@ -2105,7 +2122,7 @@ const houses={
 const sideTraits={
   timekeeper:['Perfect timing · first shots deal 30% extra damage.','Time is money · support towers earn 4 gold per wave.'],
   deep:['Bore · strikes strip 1 armor.','Deep veins · support towers gain 12% range.'],
-  tideborn:['Sea spray · strikes soak targets for 1.5s.','Undercurrent · support towers reach 12% farther.'],
+  tideborn:['Water · strikes soak targets for 1.5s.','Wind · support towers reach 12% farther.'],
   starfarer:['Comet tips · strikes deal 15% extra damage to floating, chilled or soaked targets.','Repair drones · support towers heal 1% of the Spire per wave.']
 };
 function tuneTower(id,t,s){
@@ -2187,7 +2204,11 @@ const matchFor=(lv,h)=>{const hero=Math.min(h,10)+Math.max(0,h-10)/3;return lv<=
 const lvChip=(lv,hero=Hero.level(SAVE.hero))=>'<i class="bossLv '+matchFor(lv,hero)[0]+'" title="'+matchFor(lv,hero)[1]+' for your hero">Lv '+lv+'</i>';
 
 /* The Broken Hour: eight waves, one from each side's enemies, then all of them together. */
-const paradoxArmies=()=>{const i=orderOfSides.indexOf(factionOf(G.cfg));return orderOfSides.map((k,j)=>orderOfSides[(i+j)%8]);};
+const paradoxOrder=()=>G.cfg.sidePath===2?previousSideOrder:orderOfSides;
+function paradoxArmies(){
+  const sides=paradoxOrder(),i=sides.indexOf(factionOf(G.cfg));
+  return sides.slice(i).concat(sides.slice(0,i));
+}
 const paradoxArmy=w=>w<LV.waves?paradoxArmies()[w-1]:null;
 function paradoxWave(w){
   const q=[],army=paradoxArmy(w),add=(type,n,gap,at,side=army)=>{for(let i=0;i<n;i++)q.push({type,at:at+i*gap,army:side});};
@@ -2378,8 +2399,7 @@ function boardTheStarship(){
   }catch(e){}
 }
 boardTheStarship();
-/* The Outlaws became the Timekeepers. They hold the same place in line, so every
-   saved win, unlock and battle simply takes the new name. */
+/* Translate the old Outlaw key before restoring unlocks from that era. */
 function windTheClocks(){
   for(const k of ['save','run','manual','raid','tower','daily','weekly','endless'])try{
     const key='hallowgate.'+k,raw=localStorage.getItem(key);
@@ -2763,7 +2783,7 @@ const Clash=(()=>{
   }
   return {read,begin,choose,tap,tick,can,cost,edge,side};
 })();
-let SAVE={forge:Beasts.read(),league:Clash.read(),coats:[],coat:'',wild:0,mastery:Mastery.read(),sidePath:2,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
+let SAVE={forge:Beasts.read(),league:Clash.read(),coats:[],coat:'',wild:0,mastery:Mastery.read(),sidePath:3,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
 try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){
   SAVE.mastery=Mastery.read(v);SAVE.talents=Gifts.read(v.talents);
   if(Number.isSafeInteger(v.manualProgress?.seed)&&Number.isSafeInteger(v.manualProgress.through))
@@ -3348,20 +3368,26 @@ const emblems={
   warrior:'M23 18 36 23 71 70 79 65 82 70 74 76 81 86 73 89 66 81 58 87 55 81 63 75 24 32ZM77 18 64 23 29 70 21 65 18 70 26 76 19 86 27 89 34 81 42 87 45 81 37 75 76 32ZM50 25 71 34 67 55 50 74 33 55 29 34ZM50 35 42 40 50 61 58 40Z',
   timekeeper:'M50 6A44 44 0 1 0 50 94 44 44 0 1 0 50 6ZM50 17A33 33 0 1 1 50 83 33 33 0 1 1 50 17ZM45 25H55V46L71 59 64 67 45 53Z',
   deep:'M50 6 67 34 50 88 33 34ZM50 18 44 34 50 64 56 34ZM12 32 30 41 43 83 19 62ZM88 32 70 41 57 83 81 62ZM21 78 50 90 79 78 76 88 50 96 24 88Z',
-  tideborn:'M12 63Q26 13 73 17 49 27 62 39 82 51 92 31 93 61 67 63 34 59 42 37 25 40 12 63ZM8 74Q27 46 49 63 70 80 90 62 77 89 52 79 25 64 8 74ZM31 81 51 88 71 85Q58 97 31 81Z',
+  tideborn:'M50 37 61 50 50 63 39 50Z',
   starfarer:'M50 26A24 24 0 1 0 50 74 24 24 0 1 0 50 26ZM50 33A17 17 0 1 1 50 67 17 17 0 1 1 50 33ZM74 38Q96 26 93 36 88 52 50 65 12 77 7 68 6 60 26 54L27 60Q15 65 17 67 24 69 49 59 79 48 84 38 82 36 75 43ZM80 10 83 18 91 21 83 24 80 32 77 24 69 21 77 18Z',
   devil:'M8 12Q28 39 42 33L50 15 58 33Q72 39 92 12 88 47 69 51L76 73 64 66 50 92 36 66 24 73 31 51Q12 47 8 12ZM29 43 39 58 48 56ZM71 43 61 58 52 56ZM50 63 43 65 50 78 57 65Z',
   cyborg:'M50 7 87 28 87 72 50 93 13 72 13 28ZM50 17 23 33 23 67 50 83 77 67 77 33ZM50 24 71 36 71 64 50 76 29 64 29 36ZM50 34 37 43 37 57 50 66 63 57 63 43ZM50 41 58 50 50 59 42 50Z'
 };
 const hexColor=n=>'#'+n.toString(16).padStart(6,'0');
 function insignia(id){
-  return '<svg class="insignia" aria-hidden="true" viewBox="0 0 100 100"><path d="'+emblems[id]+'" fill="'+hexColor(houses[id].light)+'" stroke="#fff4cd" stroke-width="1.3" fill-rule="evenodd" stroke-linejoin="round"/></svg>';
+  const elements=id==='tideborn'?
+    '<g stroke="#fff4cd" stroke-width="1.5" stroke-linejoin="round">'+
+    '<path fill="#ff8052" d="M50 3Q72 23 55 34L50 25 44 34Q32 26 40 14L44 20Q51 15 50 3Z"/>'+
+    '<path fill="#84f5cc" d="M62 43H81Q91 43 85 37L80 39Q83 28 92 34Q103 48 83 50H69ZM68 55H86Q96 56 90 66Q84 72 78 63Q87 65 84 61H62Z"/>'+
+    '<path fill="#65c8ff" d="M50 66Q77 93 50 97Q23 93 50 66Z"/>'+
+    '<path fill="#ffd076" d="M3 61 13 34 21 45 26 39 37 61ZM9 55 15 47 20 55Z" fill-rule="evenodd"/></g>':'';
+  return '<svg class="insignia" aria-hidden="true" viewBox="0 0 100 100">'+elements+'<path d="'+emblems[id]+'" fill="'+hexColor(houses[id].light)+'" stroke="#fff4cd" stroke-width="1.3" fill-rule="evenodd" stroke-linejoin="round"/></svg>';
 }
 function invocation(id){
-  const h=houses[id];
+  const h=houses[id],count=id==='tideborn'?16:18;
   return '<div class="invocation rite '+id+'" style="--shine:'+hexColor(h.light)+';--veil:'+hexColor(h.ink)+'">'+
     starSeal+'<div class="ritualMark">'+insignia(id)+'</div>'+
-    Array.from({length:18},(_,i)=>'<i class="offeringMote" style="--a:'+i*20+'deg;--wait:'+i%6*65+'ms;--x:'+(i*37%95-47)+'cqmin;--d:'+(27+i%4*4)+'cqmin"></i>').join('')+
+    Array.from({length:count},(_,i)=>'<i class="offeringMote" style="--a:'+i*360/count+'deg;--wait:'+i%6*65+'ms;--x:'+(i*37%95-47)+'cqmin;--d:'+(27+i%4*4)+'cqmin"></i>').join('')+
     '<strong>'+h.sigil+'</strong></div>';
 }
 
@@ -3493,6 +3519,8 @@ function fresh(s){if(typeof leaveArena==='function')leaveArena();finishScene();s
   (s.towers||[{t:'archer',c:6,r:6}]).forEach(t=>{if(!T[t.t])return;if(PLAY.has(t.c+','+t.r)&&!PATH.has(t.c+','+t.r))G.towers.push(mkTower(t.t,t.c,t.r,t.up,t.spent));else G.gold+=t.spent||0;});
   document.body.dataset.side=SIDE;G.rallyT=0;G.nanoT=0;
   G.mir=[0,0,0];G.pick=null;
+  // Resuming The Broken Hour must not skip or repeat armies midway through.
+  if(cfg.paradox)cfg.sidePath??=(s.battle||s.wave)?2:3;
   cfg.seed??=Math.floor(Math.random()*2000000000);
   $('bless').hidden=true;mirKey='';
   const captain=heroOf(cfg.hero,cfg.side,true);
@@ -4208,7 +4236,7 @@ const Teams=(()=>{
     warrior:[['shooter','piercer','Phalanx Rush','Shoves five enemies back',{n:5,d:.9,push:45}],['shooter','blaster','Fire Arrows','Sets six enemies on fire',{n:6,d:.5,burn:1}],['piercer','helper','War March','All towers hit harder for 4s',{n:0,d:0,rally:4}]],
     timekeeper:[['shooter','piercer','Clock Strike','Both hands hit the two toughest enemies',{n:2,d:2.6,tough:1}],['shooter','blaster','Frozen Second','A big blast that stops time for a group',{n:7,d:.9,stun:.8}],['blaster','helper','Overtime','Hits four enemies and finds 20 gold',{n:4,d:.7,gold:20}]],
     deep:[['piercer','blaster','Drill Blast','Cracks 3 armor on four enemies',{n:4,d:1.3,crack:3}],['shooter','piercer','Crystal Rain','Crystals fall on eight enemies',{n:8,d:.75}],['blaster','helper','Echo Slam','A shock wave stuns eight enemies',{n:8,d:.3,stun:1.4}]],
-    tideborn:[['shooter','piercer','Riptide Shot','Drags five enemies back',{n:5,d:.7,push:62}],['shooter','blaster','Tidal Crash','Soaks and hits eight enemies',{n:8,d:.7,soak:5}],['piercer','helper','Healing Rain','Chills enemies and mends the Spire',{n:6,d:.4,chill:3,heal:.03}]],
+    tideborn:[['shooter','piercer','Gale Shot','Blows five enemies back',{n:5,d:.7,push:62,col:0x84f5cc}],['shooter','blaster','Tidal Crash','Soaks and hits eight enemies',{n:8,d:.7,soak:5,col:0x65c8ff}],['piercer','helper','Glacier Ward','Chills enemies and mends the Spire',{n:6,d:.4,chill:3,heal:.03,col:0xffd076}]],
     devil:[['shooter','blaster','Hellstorm','Fire rains on eight enemies',{n:8,d:.4,burn:1.2}],['piercer','blaster','Soul Spear','One giant spear at the toughest enemy',{n:1,d:4.4,tough:1}],['blaster','helper','Blood Feast','Bites five enemies and feeds the Spire',{n:5,d:.8,heal:.02}]],
     starfarer:[['shooter','piercer','Comet Duet','A meteor on the toughest enemy and its friends',{n:4,d:1.7,tough:1}],['piercer','blaster','Gravity Beam','Pulls six enemies far back',{n:6,d:.5,push:80}],['blaster','helper','Stardust','Eight enemies take 30% more damage',{n:8,d:.4,curse:.3}]],
     cyborg:[['shooter','blaster','Overload','Shocks and stuns five enemies',{n:5,d:.9,stun:1}],['piercer','blaster','Mega Laser','Burns through three enemies',{n:3,d:2.1}],['shooter','helper','Drone Swarm','Drones chase eight enemies',{n:8,d:.8}]]
@@ -4219,7 +4247,7 @@ const Teams=(()=>{
     warrior:['piercer','blaster','Iron Rain','Shatters 2 armor on four targets',{n:4,d:.85,crack:2}],
     timekeeper:['piercer','helper','Time Lock','Stuns three targets for 1.2s',{n:3,d:.9,stun:1.2}],
     deep:['shooter','helper','Cavern Echo','Pushes four enemies away',{n:4,d:.85,push:38}],
-    tideborn:['blaster','helper','Sea Mist','Soaks seven targets for 4s',{n:7,d:.5,soak:4}],
+    tideborn:['blaster','helper','Steam Burst','Soaks seven targets for 4s',{n:7,d:.5,soak:4,col:0xff8052}],
     devil:['shooter','piercer','Ember Fang','Flaming arrows strike five enemies',{n:5,d:.65,burn:.9}],
     starfarer:['shooter','helper','Cold Orbit','Chills six targets for 3s',{n:6,d:.55,chill:3}],
     cyborg:['shooter','piercer','Arc Lance','Strikes the two strongest targets',{n:2,d:2,tough:1}]
@@ -4256,7 +4284,7 @@ const Teams=(()=>{
     let near=G.enemies.filter(e=>!e.dead&&(e.x-x)**2+(e.y-y)**2<reach*reach);
     if(!near.length)return false;
     near.sort(f.tough?(p,q)=>q.hp-p.hp:(p,q)=>(p.R.total-p.d)-(q.R.total-q.d));near=near.slice(0,f.n||0);
-    const dmg=(22+G.wave*5+((a.s.dmg||0)+(b.s.dmg||0))*1.15)*f.d,col=T[a.t].col;
+    const dmg=(22+G.wave*5+((a.s.dmg||0)+(b.s.dmg||0))*1.15)*f.d,col=f.col??T[a.t].col;
     for(const e of near){
       const boss=e.cost>1;
       zap(x,y,70,e.x,e.y,e.size*1.3,col);G.fx.push({x:e.x,y:e.y,r:30,t:0,dur:.4,col});
@@ -5025,7 +5053,7 @@ const duelistKits={
   warrior:  ['Shield Wall','War Cry','ward','fury',1],
   timekeeper:['Time Slash','Stopped Clock','burst','ward',1],
   deep:     ['Crystal Cage','Second Shell','stun','ward',1.10],
-  tideborn: ['Spring Tide','Riptide','heal','drain',1.02],
+  tideborn: ['Wellspring','Riptide','heal','drain',1.02],
   devil:    ['Soul Feast','Judgment','drain','burst',.96],
   starfarer:['Black Hole','Gamma Ray','stun','burn',1.02],
   cyborg:   ['Overclock','Mind Lock','fury','stun',.93]
@@ -5036,7 +5064,7 @@ const heroArts={
   warrior:  ['Arrow Storm','Spartan Wall','Nile Storm','Dragon Dash'],
   timekeeper:['Clock Volley','Gear Bash','Sand Fall','Time Slash'],
   deep:     ['Crystal Rain','Stone Cage','Gem Fall','Pickaxe Rush'],
-  tideborn: ['Spring Rain','Coral Wall','Tidal Fall','Wave Dash'],
+  tideborn: ['Gale Volley','Stone Wall','Ember Fall','Wave Dash'],
   devil:    ['Soul Arrows','Blood Guard','Hellfall','Reaper Dash'],
   starfarer:['Star Volley','Orbit Slam','Black Hole','Warp Slash'],
   cyborg:   ['Laser Volley','Overclock','Missile Fall','Turbo Slash']
@@ -5149,7 +5177,7 @@ function riftCue(d){
 function paradoxShift(d){
   const at=[.74,.46,.2][d.shift-1];
   if(!at||d.foe>d.max*at||d.phase!=='fight')return;
-  const others=orderOfSides.filter(k=>k!=='timekeeper'),n=G.cfg.seed%7;
+  const others=paradoxOrder().filter(k=>k!=='timekeeper'),n=G.cfg.seed%7;
   d.echo=[others[n],others[(n+3)%7],'timekeeper'][d.shift-1];d.shift++;
   d.zones=d.zones.filter(z=>z.own||z.rift);d.waves=[];d.shots=d.shots.filter(q=>q.own);
   d.it.turn=0;d.it.guard=d.shift===3?1:0;foeState(d,'rest',1.5);
@@ -9958,7 +9986,7 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;qSync();document.body.da
       (CFG.raid?'':'<div class="resume"><div class="who">'+portrait(SAVE.hero,factionOf(SAVE),52)+'<p><b>'+hero.name+' '+hero.title+'</b><br>'+hero.text+'</p></div></div>'+
       '<h3>Taken into battle · '+SAVE.equip.length+' of '+deckMax()+'</h3><div class="deck six">'+TKEYS.filter(t=>SAVE.equip.includes(t)).map(tcard).join('')+'</div>'+(!Strategy.paradoxOpen()?Strategy.finaleCard():''))+note;}
   else if(LOB.tab==='hero'){
-    b='<h3>Choose your side · '+orderOfSides.filter(sideOpen).length+' of 8</h3><p>Win one campaign battle with a side to unlock the next. Your tower stars carry over.</p><div class="sides">'+orderOfSides.map((k,i)=>{const S=FACTIONS[k],open=sideOpen(k),P=S.prev&&FACTIONS[S.prev];return '<button type="button" class="dc sd'+(open?'':' locked')+'" '+(open?'data-side="'+k+'"':'aria-disabled="true" data-menu="sidelock" data-id="'+k+'"')+' aria-pressed="'+(factionOf(SAVE)===k)+'" style="--rar:'+S.col+'">'+insignia(k)+'<b>'+(open?'':'🔒 ')+(i+1)+' · '+S.name+'</b><span>'+houses[k].fort+' · vs '+ARMIES[k].name.replace('Devils','D&#101;vils')+'</span><span>'+S.text+'</span><em>'+S.perk+'</em>'+(open?'':'<i>Win '+S.need+' campaign battle as the '+P.name+' to unlock · '+Math.min(S.need,SAVE.wins[S.prev]||0)+' / '+S.need+'</i>')+'</button>';}).join('')+'</div>'+
+    b='<h3>Choose your side · '+orderOfSides.filter(sideOpen).length+' of 8</h3><p>Win one campaign battle with a side to unlock the next. Your tower stars carry over.</p><div class="sides">'+orderOfSides.map((k,i)=>{const S=FACTIONS[k],open=sideOpen(k),P=S.prev&&FACTIONS[S.prev];return '<button type="button" class="dc sd'+(open?'':' locked')+'" '+(open?'data-side="'+k+'"':'aria-disabled="true" data-menu="sidelock" data-id="'+k+'"')+' aria-pressed="'+(factionOf(SAVE)===k)+'" style="--rar:'+S.col+'">'+insignia(k)+'<b>'+(open?'':'🔒 ')+(i+1)+' · '+S.name+'</b><span>'+houses[k].fort+' · vs '+ARMIES[k].name.replace('Devils','D&#101;vils')+'</span><span>'+S.text+'</span><em>'+S.perk+'</em>'+(open?'':'<i>Win one campaign battle as the '+P.name+'.</i>')+'</button>';}).join('')+'</div>'+
 
       '<h3>Choose your character</h3><div class="heroes">'+Object.keys(HEROES).map(k=>{const hd=heroOf(k,SAVE.side,true);return '<button type="button" class="hc" data-hero="'+k+'" aria-pressed="'+(k===SAVE.hero)+'" style="--rar:'+hd.acc+'">'+portrait(k,factionOf(SAVE),84)+'<b>'+hd.name+'</b><em>'+hd.title+'</em><span>'+hd.text+'</span><q>'+hd.say+'</q></button>';}).join('')+'</div>'+
       (LOB.msg?'<p class="note">'+LOB.msg+'</p>':'')+Hero.panel(SAVE.hero)+Gifts.panel(SAVE.hero)+'<h3>Companion</h3><button class="btn" type="button" data-menu="lodge">Pet Lodge · '+(PETS[SAVE.pet]?.[0]||'Choose a pet')+'</button>'+

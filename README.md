@@ -8,6 +8,12 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.50
+
+- **Elementals** take the place of the Tideborn. Defend the Prism Spire from the Abyss Fleet with fire, water, earth and wind. The four heroes use Gale Volley, Stone Wall, Ember Fall and Wave Dash. Undertow and the bonus against soaked enemies still work.
+- **Side progression** now goes from Deepkin to Elementals, Devils, Timekeepers and Starfarers. The Mirror shows the win needed for each locked side.
+- **Existing saves** keep earned sides, mastery, tower stars and battle progress. A Broken Hour run already underway finishes with its original army sequence.
+
 ## New in v1.49
 
 - **Run around the battlefield.** Move your hero with WASD, the arrow keys or the round stick on a phone. The camera follows. Strike dashes into the closest enemy, every third hit launches a group, and enemies knocked past the rim are gone. Dodge or walk away from a heavy enemy's pulse.
@@ -155,10 +161,10 @@ Use **Pause** or **P** to pause a duel. **Save & exit** returns to the lobby. Re
 | --- | --- | --- | --- | --- |
 | 1 | Angels | Sunspire | Devils | Dawn Chorus |
 | 2 | Warriors | Bronze Citadel | Raiders | March of Shields |
-| 3 | Timekeepers | Grand Clocktower | Lost Ages | Midnight Strike |
-| 4 | Deepkin | Amethyst Forge | Hollow Swarm | Crystal Bloom |
-| 5 | Tideborn | Pearl Beacon | Abyss Fleet | Rising Tide |
-| 6 | Devils | Obsidian Spire | Angels | Infernal Eclipse |
+| 3 | Deepkin | Amethyst Forge | Hollow Swarm | Crystal Bloom |
+| 4 | Elementals | Prism Spire | Abyss Fleet | Elemental Convergence |
+| 5 | Devils | Obsidian Spire | Angels | Infernal Eclipse |
+| 6 | Timekeepers | Grand Clocktower | Lost Ages | Midnight Strike |
 | 7 | Starfarers | Star Station | Void Horde | Big Bang |
 | 8 | Cyborgs | Signal Core | Aliens | Circuit Cascade |
 
@@ -168,9 +174,9 @@ Each side has its own names for the 50 tower slots. Tower ownership, stars and y
 
 | Side | How to play |
 | --- | --- |
-| Timekeepers | Ordinary enemies slide back the first time they drop below half health. **Rewind** sends everyone back and heals what the Spire lost in the last 10 seconds. Slow or stun enemies for 25% more damage. |
 | Deepkin | These underground miners ignore four points of armor on hits. **Cave In** removes six more and interrupts enemy spells. |
-| Tideborn | **Undertow** pulls enemies back and soaks them. Follow up with piercing attacks for extra damage. |
+| Elementals | Use **Undertow** to pull enemies back and soak them for six seconds. Towers deal 30% more damage to soaked enemies. Pair towers for Gale Shot, Tidal Crash, Glacier Ward or Steam Burst. |
+| Timekeepers | Ordinary enemies slide back the first time they drop below half health. **Rewind** sends everyone back and heals what the Spire lost in the last 10 seconds. Slow or stun enemies for 25% more damage. |
 | Starfarers | A tower's first hit floats ordinary enemies and leaves the target taking extra damage. **Black Hole** drags the front line back. |
 
 **Visit the Gate** for the following options.
@@ -234,7 +240,7 @@ Run the gameplay regression checks with `node tests/gameplay.cjs`. They use the 
 - `art/bandtowers.webp`, `art/prop/tower/*_set*.js` and `art/prop/base_*.js`: the 200 towers of the four new sides and the tower buildings of all eight, painted with LCM Dreamshaper v7 (MIT License) from this game's own art, then made 3D.
 - `art/people.js`: heads, hands and bodies adapted from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), (c) 2020 Microsoft, MIT License (full text in the file).
 - `art/hero/*.js` and `art/foe/*.js`: 3D shapes built from this game's own hero and enemy paintings with [TripoSR](https://github.com/VAST-AI-Research/TripoSR) (MIT License), then repainted from the same paintings. Files load only when needed. The hero and enemy picture sheets were enlarged with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD 3-Clause).
-- `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Timekeeper, Deepkin, Tideborn and Starfarer castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`). `art/champions.webp` was repainted in anime style the same way.
+- `art/bands.webp`, `art/bandfaces.webp`, `art/pets.webp` and the Deepkin, Elemental, Timekeeper and Starfarer castles: painted for this game with [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7) (MIT License), starting from this game's own hero pictures, then made 3D the same way (`art/prop/*.js`). `art/champions.webp` was repainted in anime style the same way.
 - `art/clock.webp`, `art/clocksky.webp`, `art/clockwork.webp` and `art/prop/clockwork.js`: the Endless Clock's dial, sky, metal textures and floating props.
 - `art/prop/pet_horn.js`: Spikey, sculpted from the author's own brick-built creature.
 - `art/broken.webp`, `art/brokensky.webp`, `art/petforms.webp`, `art/prop/pets2.js` and `art/prop/pets3.js`: the Broken Hour and the pets' later forms, painted with LCM Dreamshaper v7 (MIT License) from this game's own art, then made 3D with TripoSR (MIT License). `art/prop/pet_horn2.js` and `pet_horn3.js` are Spikey's later forms.
