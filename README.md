@@ -8,6 +8,14 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.51
+
+- **Monsters** is a new page at the Gate.
+  - **Wild Spikey** is Spikey swallowed by malice: giant, angry and full of quills. Beat him to calm him down. The first win gives 300 coins and a Royal color for your own Spikey, and Spikey joins you if you did not have him.
+  - **Pet battles** put your pet against ten trainers. Pick one of four moves, then tap as the ring closes to hit harder or block. Fire beats Frost, Frost beats Storm and Storm beats Fire. Two people can also battle each other.
+  - **Build a boss** lets you pick a body, horns, a tail, eyes, a color, a power and a size, and then fight it. Every part changes how it fights. You can keep three.
+- **Two players** can defend the Spire on one screen. Turn it on at the Gate or with the **1 player** button in battle. Player 1 uses WASD, F to strike, G to dodge and V to ride. Player 2 uses the arrows, comma, period and slash. On phones each player gets a stick and buttons. Game controllers work too. In boss fights, Player 2 controls the pet.
+
 ## New in v1.50
 
 - **Elementals** take the place of the Tideborn. Defend the Prism Spire from the Abyss Fleet with fire, water, earth and wind. The four heroes use Gale Volley, Stone Wall, Ember Fall and Wave Dash. Undertow and the bonus against soaked enemies still work.

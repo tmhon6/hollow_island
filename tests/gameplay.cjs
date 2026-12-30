@@ -764,6 +764,54 @@ console.log('Passed the Endless Clock island, rewards and checkpoint');
   SAVE.ride=false;
 }
 console.log('Passed free running, dash strikes, ring-outs, loot, kegs, Fever, the golden hare and riding every pet');
+// Monsters: every part makes a fair boss, saves survive junk, and pet battles follow their rules.
+{
+  reset();SAVE.coins=100;SAVE.pets={};SAVE.pet='';SAVE.coats=[];SAVE.coat='';SAVE.wild=0;SAVE.forge=Beasts.read();SAVE.league=Clash.read();
+  const junk=Beasts.clean({body:'constructor',horn:'nope',tail:7,eyes:null,color:'__proto__',power:'fire',name:'<b>Bob</b> the very long name'});
+  assert.equal(junk.body,'beast');assert.equal(junk.color,'emerald');assert.equal(junk.power,'burn');assert.ok(!/[<>]/.test(junk.name)&&junk.name.length<=16);
+  assert.equal(Beasts.read({slots:[null,{body:'crab'}],at:99}).at,2);assert.equal(Clash.read({at:999}).at,trainers.length);
+  for(const body of Object.keys(forgeParts.body))for(const tail of Object.keys(forgeParts.tail))for(const eyes of Object.keys(forgeParts.eyes))for(const size of Object.keys(forgeParts.size)){
+    const q=Beasts.clean({body,tail,eyes,size}),w=Beasts.traits(q);assert.ok(w.moves.length>=5&&w.moves.every(Boolean)&&w.hp>300&&w.lv>=1&&Beasts.title(q));
+  }
+  // Every monster move plays out, and a fight can be won for coins and a color.
+  const enter=(go)=>{reset();G.menu=true;practiceReturn=null;assert.ok(go());practiceReturn=practiceReturn||{};const d=G.duel;assert.ok(d&&d.beast);for(let i=0;i<400&&d.phase!=='fight';i++){duelTick(.05);duelAction('begin');}assert.equal(d.phase,'fight');return d;};
+  for(const move of ['charge','quills','stomp','ring','spin','sting','swipe','slam','lunge','volley','art']){
+    const d=enter(()=>Beasts.wild('easy'));d.beast.moves=[move];d.it.turn=0;d.hp=9999;d.startHP=9999;const seen=new Set();
+    for(let i=0;i<900;i++){duelTick(1/60);seen.add(d.it.move);assert.ok([d.it.x,d.it.z,d.me.x,d.me.z,d.hp,d.foe].every(Number.isFinite),move);}
+    assert.ok(seen.has(move),move);
+  }
+  {
+    const d=enter(()=>Beasts.wild('easy')),c0=SAVE.coins;d.foe=1;d.it.guard=0;
+    for(let i=0;i<3000&&d.phase==='fight';i++){d.hp=150;d.me.x=d.it.x-30;d.me.z=d.it.z;duelInput.hold=true;duelAction('strike');duelTick(1/60);}
+    duelInput.hold=false;assert.ok(d.won);for(let i=0;i<200;i++)duelTick(.05);
+    assert.equal(SAVE.coins,c0+300);assert.ok(SAVE.pets.horn&&SAVE.coats.includes('royal')&&SAVE.wild===1);
+  }
+  // Pet battles: energy, type edges, taps, trainers and rewards.
+  reset();SAVE.pets={horn:1};SAVE.pet='horn';SAVE.bond={horn:{xp:0}};SAVE.league=Clash.read();
+  const play=(n,tap)=>{const q=Clash.begin(n);for(let i=0;i<20000&&!q.over;i++){if(q.turn==='pick')Clash.choose(q,Clash.can(q.a,3)?3:Clash.can(q.a,1)?1:0);if(q.turn==='ring'&&tap&&q.t<=.15)Clash.tap(q);Clash.tick(q,1/60);assert.ok(q.a.en>=0&&q.a.en<=5&&q.b.en<=5);}assert.ok(q.over);return q;};
+  const first=Clash.begin(0);assert.ok(!Clash.choose(first,3));assert.ok(Clash.choose(first,0));assert.ok(!Clash.choose(first,0));assert.ok(Clash.tap(first)&&!Clash.tap(first));
+  let wins=0;for(let i=0;i<30;i++){SAVE.league.at=0;SAVE.bond.horn.xp=0;wins+=play(0,true).won?1:0;}assert.ok(wins>=24,'first trainer is easy: '+wins);
+  SAVE.league.at=0;SAVE.bond.horn.xp=0;const c1=SAVE.coins;let q;do q=play(0,true);while(!q.won);assert.equal(SAVE.coins,c1+25);assert.equal(SAVE.league.at,1);assert.ok(SAVE.bond.horn.xp>=3);
+  SAVE.bond.horn.xp=180;let last=0;for(let i=0;i<40;i++)last+=play(trainers.length-1,true).won?1:0;assert.ok(last>=8,'the champion can be beaten: '+last);console.log('  pet battle wins: first '+wins+'/30, champion '+last+'/40');
+  let lazy=0;for(let i=0;i<40;i++)lazy+=play(trainers.length-1,false).won?1:0;assert.ok(lazy<last,'tapping helps');console.log('  champion without taps '+lazy+'/40');
+  assert.equal(Clash.edge({k:'moth'},{k:'hare'}),1.25);assert.equal(Clash.edge({k:'hare'},{k:'moth'}),.85);
+  // Friends take turns and win nothing.
+  const pals=Clash.begin(0),c2=SAVE.coins;pals.friend=true;let turns='';for(let i=0;i<20000&&!pals.over;i++){if(pals.turn==='pick'){turns+=pals.pick||'a';Clash.choose(pals,Clash.can(pals[pals.pick||'a'],1)?1:0);}Clash.tick(pals,1/60);}
+  assert.ok(pals.over&&/ab/.test(turns));assert.equal(SAVE.coins,c2);
+  practiceReturn=null;duelInput.hold=false;SAVE.bond={};SAVE.pets={};SAVE.pet='';SAVE.coats=[];SAVE.wild=0;
+}
+console.log('Passed Wild Spikey, every boss part, monster moves, pet battles and friend battles');
+// Two players: a second hero with their own controls, strikes and dodge, saved with the run.
+{
+  reset();SAVE.coop=true;SAVE.pet='horn';SAVE.pets.horn=1;fresh({cfg:newCfg()});G.live=true;G.wave=1;sendWave();G.enemies=[];G.rain=[];G.hare=null;step(1/30);
+  const a=G.fighter,b=G.fighter2;assert.ok(b&&G.cfg.hero2!==G.cfg.hero);view.th=0;
+  const ax=a.x,bx=b.x;Field.input[1].keys.right=true;for(let i=0;i<20;i++)step(1/30);Field.input[1].keys.right=false;assert.ok(b.x>bx+40);assert.equal(a.x,ax);
+  Field.mount(a);assert.ok(a.ride);Field.mount(b);assert.ok(!b.ride);Field.mount(a);Field.mount(b);assert.ok(b.ride);
+  Field.act(1,'dodge');step(1/30);assert.ok(b.dodge>0&&!(a.dodge>0));
+  saveRun();const saved=JSON.parse(localStorage.getItem('hallowgate.run'));assert.ok(saved.cfg.coop&&saved.cfg.hero2);
+  SAVE.coop=false;fresh({cfg:newCfg()});assert.ok(!G.cfg.coop&&Field.heroes().length===1);SAVE.ride=false;SAVE.pet='';SAVE.pets={};reset();
+}
+console.log('Passed two players on one screen');
 // The Broken Hour: one army a wave, then all eight, then a rival who changes shape.
 {
   assert.ok(!LEVELS.includes(PARADOX));
