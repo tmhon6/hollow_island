@@ -8,6 +8,10 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.46
+
+- **King Spikey has a new shape.** At level 8 Spikey grows long tusks, black pincers, two back spines and a second pair of eyes on his tail, sculpted from a new Lego model. His sleepy malice eyes stay.
+
 ## New in v1.45
 
 - **The Broken Hour.** A final battle for the whole game, open at the Gate once Level 6 is cleared. Lord Paradox stops and skips the clock while armies from all eight sides attack. In the last duel he takes the shapes of other sides' bosses. Winning shows the ending and pays 1,500 coins the first time and 300 after that.
