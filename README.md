@@ -8,6 +8,11 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.56
+
+- **Pets branch.** At level 4 each pet picks one of two paths. At level 8 that path splits again, so every pet has four final forms. All 42 branches have their own name and power, and all but Spikey's have their own 3D model. Spikey keeps his shape and changes color. Choose in the Pet Lodge. Switching is free. Paths also count in pet battles and boss fights, and trainers' pets have them too.
+- **The Elementals have their own art.** Each hero is an element: Seraphine is wind, Aldric is earth, Mira is water and Uriel is fire. There is a new four-crystal Prism Spire, a new tower building, and 35 repainted towers. The other 15 already matched.
+
 ## New in v1.55
 
 - **Start with two paths.** You can build both in either order. Each path branches into two specialties. Pick one, then choose one of its two finishers. Your choices stay with that tower until you sell it.
