@@ -810,10 +810,10 @@ console.log('Passed free running, dash strikes, ring-outs, loot, kegs, Fever, th
     assert.ok(q.b.hp<9999);
   }
   SAVE.pets={horn:1};SAVE.pet='horn';
-  const rate=(n,xp,skill,N=30)=>{let w=0,t=0;for(let i=0;i<N;i++){SAVE.league.at=0;SAVE.bond.horn={xp};const q=play(n,skill);w+=q.won?1:0;t+=q.secs;}return [w,Math.round(t/N)];};
-  const easy=rate(0,0,1),mash=rate(0,0,0),mid=rate(4,40,1),champ=rate(trainers.length-1,180,1),lazy=rate(trainers.length-1,180,0);
-  console.log('  pet battle wins of 30, seconds: first '+easy+' | first mashing '+mash+' | fifth '+mid+' | champion '+champ+' | champion mashing '+lazy);
-  assert.ok(easy[0]>=24&&champ[0]>=8&&lazy[0]<=champ[0]);
+  const rate=(n,xp,skill,N=30,path='')=>{let w=0,t=0;for(let i=0;i<N;i++){SAVE.league.at=0;SAVE.bond.horn={xp,path};const q=play(n,skill);w+=q.won?1:0;t+=q.secs;}return [w,Math.round(t/N)];};
+  const easy=rate(0,0,1),mash=rate(0,0,0),mid=rate(4,40,1),champ=rate(trainers.length-1,180,1),grown=rate(trainers.length-1,180,1,30,'a1'),lazy=rate(trainers.length-1,180,0);
+  console.log('  pet battle wins of 30, seconds: first '+easy+' | first mashing '+mash+' | fifth '+mid+' | champion '+champ+' | champion with a path '+grown+' | champion mashing '+lazy);
+  assert.ok(easy[0]>=24&&champ[0]>=8&&lazy[0]<=champ[0]&&grown[0]>=16);
   SAVE.league.at=0;SAVE.bond.horn.xp=0;let c1,q;do{c1=SAVE.coins;q=play(0,1);}while(!q.won);assert.equal(SAVE.coins,c1+25);assert.equal(SAVE.league.at,1);assert.ok(SAVE.bond.horn.xp>=3);
   assert.equal(Clash.edge({k:'moth'},{k:'hare'}),1.25);assert.equal(Clash.edge({k:'hare'},{k:'moth'}),.85);
   // Friends fight at the same time and win nothing.
@@ -865,6 +865,36 @@ console.log('Passed two players on one screen');
   SAVE.coats=[];reset();
 }
 console.log('Passed the secret island: bottles, runes, mirrors, guardians and treasure');
+// Pet paths: two branches at level 4, two more on each at level 8, and every one does what it says.
+{
+  const own=(k,xp,path='')=>{reset();SAVE.coins=9000;SAVE.pets={[k]:1};SAVE.pet=k;SAVE.bond={[k]:{xp,path}};fresh({cfg:newCfg()});G.live=true;G.wave=3;return k;};
+  const names=new Set();
+  for(const k of Object.keys(PETS)){
+    assert.deepEqual(Object.keys(petPaths[k]),['a','a1','a2','b','b1','b2']);for(const p of Object.values(petPaths[k])){assert.ok(!names.has(p[0]),p[0]);names.add(p[0]);assert.ok(p[1].endsWith('.'));}
+    own(k,12);assert.equal(Lodge.rank(k),3);assert.ok(!Lodge.choose(k,'a'));
+    SAVE.bond[k].xp=24;assert.ok(Lodge.waiting(k));assert.ok(!Lodge.choose(k,'a1')&&!Lodge.choose(k,'zz')&&Lodge.choose(k,'a'));assert.ok(!Lodge.waiting(k));assert.equal(petPathOf(k),'a');
+    SAVE.bond[k].xp=112;assert.ok(Lodge.waiting(k));assert.ok(!Lodge.choose(k,'b1')&&Lodge.choose(k,'a2'));assert.equal(petPathOf(k),'a2');
+    // Switching is free at any time, and a new branch asks for its own final form.
+    assert.ok(Lodge.choose(k,'b'));assert.ok(Lodge.waiting(k));assert.ok(Lodge.choose(k,'b2'));assert.equal(SAVE.coins,9000);
+    // A stored path never works below its level or with junk in the save.
+    SAVE.bond[k]={xp:24,path:'b2'};assert.equal(petPathOf(k),'b');SAVE.bond[k].path='constructor';assert.equal(petPathOf(k),'');
+    for(const p of Object.keys(petPaths[k])){
+      own(k,180,p);G.towers=[];for(let i=0;i<4;i++)spawn(i?'imp':Object.keys(E).find(q=>E[q].cost>1),i%3);for(const e of G.enemies){e.imm=false;e.hp=e.max=1e6;e.d=300;Object.assign(e,posAt(e.R,e.d));}
+      G.lives=500;G.mir=G.mir.map(()=>20);const gold=G.gold;G.petCharge=Lodge.threshold()-1;Lodge.trigger();for(let i=0;i<90;i++)Lodge.tick(1/60);
+      const has=key=>petPerk(key)>0,any=f=>G.enemies.some(f),all=f=>G.enemies.every(f);
+      if(has('hit'))assert.ok(all(e=>e.hp<1e6),k+p);if(has('claw'))assert.ok(any(e=>e.hp<1e6),k+p);if(has('stun'))assert.ok(any(e=>e.stun>1),k+p);
+      if(has('burn'))assert.ok(any(e=>e.burnT>=4),k+p);if(has('chill'))assert.ok(any(e=>e.chillT>=3),k+p);if(has('heal'))assert.ok(G.lives>500,k+p);
+      if(has('find'))assert.ok(G.gold>=gold+60,k+p);if(has('spell'))assert.ok(G.mir.every(t=>t<=17),k+p);if(has('twice'))assert.equal(G.rams,2);if(has('soon'))assert.equal(Lodge.threshold(),6);
+      if(has('mark'))assert.ok(all(e=>e.curse>=.4),k+p);
+      assert.ok(all(e=>[e.x,e.y,e.d,e.hp].every(Number.isFinite)),k+p);
+    }
+  }
+  own('moth',180,'b2');G.lives=0;assert.ok(Lodge.rebirth());assert.ok(G.lives>=G.maxHp*.29);G.lives=0;assert.ok(!Lodge.rebirth());
+  const hpOf=p=>{own('hare',180,p);return G.maxHp;};assert.equal(hpOf('b')-hpOf('a'),80);
+  own('wisp',180,'');assert.equal(petPerk('gold'),0);
+  reset();
+}
+console.log('Passed pet paths: choices, levels, saves and all 42 branches');
 // The Broken Hour: one army a wave, then all eight, then a rival who changes shape.
 {
   assert.ok(!LEVELS.includes(PARADOX));
