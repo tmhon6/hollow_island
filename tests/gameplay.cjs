@@ -1485,6 +1485,16 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
       trees.add(tree.map(p=>p.tiers.map(q=>q[2]).join('/')).join('|'));
       assert.equal(new Set(tree.map(p=>p.power)).size,8);
       trigger(tw);
+      // Every Armory model must have the same parts as the purchased tower.
+      const routes=[0,1].map(r=>TowerTree.routes(t,id,r)),looks=new Set(),keys=new Set();
+      for(const line of routes)assert.equal(line.length,7);
+      for(const first of [null,...routes[0]])for(const second of [null,...routes[1]]){
+        const model=TowerTree.preview(t,[first?.path,second?.path]);
+        const pieces=TowerTree.appearance(model,id);
+        assert.equal(pieces.length,Number(!!first)+Number(!!second));
+        looks.add(JSON.stringify(pieces));keys.add(TowerTree.lookKey(model));
+      }
+      assert.equal(looks.size,64);assert.equal(keys.size,64);
       const builds=new Set(),specialties=new Map();
       assert.deepEqual(TowerTree.options(tw).map(o=>o.p),[0,1]);
       assert.equal((TowerTree.guide(t,id).match(/class="treeLeaf"/g)||[]).length,8);
@@ -1501,6 +1511,13 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
           const choice=options.find(o=>o.p===slot);
           assert.equal(choice.rank,j);
           const before=canonical(check.s);TowerTree.take(check,choice);recalc();
+          const routeNow=route.slice(0,j+1),sampleBuild=[];
+          sampleBuild[i%2]=routeNow;
+          const expected=TowerTree.preview(t,sampleBuild);
+          assert.equal(TowerTree.lookKey(expected),TowerTree.lookKey(check));
+          assert.deepEqual(TowerTree.appearance(check,id),[{
+            root:i%2,depth:j+1,alt:j>=1&&route[1]>=2,power:j===2?p.power:null
+          }]);
           if(j===1)specialties.set(slot,canonical(check.s));
           assert.notEqual(canonical(check.s),before,id+' '+t+' path '+i+' tier '+j);
           for(const v of Object.values(check.s))if(typeof v==='number')assert.ok(Number.isFinite(v),id+' '+t+' tier '+j);
@@ -1555,18 +1572,25 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
     assert.deepEqual(choices(),[0,2,1]);upgradeKey('w');
     assert.deepEqual(TowerTree.steps(a,0),[0,2]);assert.deepEqual(choices(),[2,6,1]);
     const remaining=G.gold;upgrade(0);upgrade(4);assert.equal(G.gold,remaining);
+    const initialLook=TowerTree.appearance(a,id);
     assert.ok(saveRun(true));upgrade(2);assert.deepEqual(TowerTree.earned(a),[2]);
     G.menu=true;assert.ok(loadManual());G.menu=G.paused=false;G.sel=G.towers[0];
     assert.deepEqual(choices(),[2,6,1]);assert.equal(G.gold,remaining);
+    assert.deepEqual(TowerTree.appearance(G.sel,id),initialLook);
     upgrade(6);upgrade(1);upgrade(3);upgrade(7);assert.deepEqual(choices(),[]);
     assert.deepEqual(TowerTree.earned(G.sel),[6,7]);
     const panel=TowerTree.panel(G.sel);
     for(const i of [6,7])assert.ok(panel.includes(paths('archer')[i].tiers[2][2]));
     const spent=G.sel.spent;upgrade(2);assert.equal(G.sel.spent,spent);
+    const two=TowerTree.lookKey(G.sel);
     G.cfg.boon.design=1;assert.deepEqual(choices(),[2,3]);upgradeKey('q');
+    assert.notEqual(TowerTree.lookKey(G.sel),two);
+    const full=TowerTree.appearance(G.sel,id);
+    assert.deepEqual(full.map(p=>p.power),[6,7,2].map(p=>paths('archer',id)[p].power));
     assert.deepEqual(choices(),[]);const saved=canonical(G.sel.s);
     assert.equal(G.sel.spent,spent+tcost('archer',2,2));reload();G.sel=G.towers[0];
     assert.deepEqual(TowerTree.earned(G.sel),[6,7,2]);assert.equal(canonical(G.sel.s),saved);
+    assert.deepEqual(TowerTree.appearance(G.sel,id),full);
     assert.deepEqual(choices(),[]);
     const gold=G.gold,refund=Math.floor(G.sel.spent*.8);sell();assert.equal(G.gold,gold+refund);
   }
@@ -1592,6 +1616,8 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   assert.ok(saveRun(true));fresh(JSON.parse(localStorage.getItem(manualKey)));G.live=true;
   assert.equal(G.towers[0].artCd,5.75);assert.equal(G.enemies[0].hp,before);
   TowerArts.tick(G.towers[0],.5);assert.equal(G.enemies[0].hp,before);
+  assert.deepEqual(TowerTree.appearance(loaded,'tideborn'),[{root:0,depth:3,alt:false,power:'push'}]);
+  console.log('Passed 64 tower appearances for each of 400 variants, saved specialties and Grand Design');
   console.log('Passed both roots, both forks and all eight distinct builds on 400 tower variants');
   console.log('Passed all eight side effects, boss protections, disabled towers and mid-cast saves');
 }

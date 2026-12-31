@@ -820,7 +820,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.56</small>
+ <small>v1.57</small>
 </section>
 
 <main class="wrap">
@@ -1115,6 +1115,24 @@ body[data-side="warrior"]{--lamp:#f0974a}body[data-side="devil"]{--lamp:#ff6f5a}
 .artCard strong{float:right;font-variant-numeric:tabular-nums;color:var(--lamp)}
 .artCard div{color:var(--dim);font-size:12px;margin:2px 0}
 #menu .artCard b,#info .artCard b{color:var(--spell);font:700 15px/1.15 var(--display)}
+#menu .tryLook{width:100%;margin:6px 0;min-height:40px;color:var(--lamp)}
+#towerLooks{inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));border:0;background:transparent;color:var(--ink);box-sizing:border-box}
+#towerLooks[open]{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px}
+#towerLooks::backdrop{background:linear-gradient(#07102269,transparent 27%,transparent 55%,#060d21a8)}
+#towerLooks :is(header,section){background:#101b32f5;border:1px solid #b8d3ee66;border-radius:14px;box-shadow:0 5px 16px #03061555;width:min(460px,100%);padding:9px 14px}
+#towerLooks header,#towerLooks .lookTools{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#towerLooks h2{font:700 21px var(--display);margin:0;color:var(--lamp)}
+#towerLooks label{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:5px;margin:7px 0;font:700 14px/1.2 var(--display);overflow-wrap:anywhere;color:var(--kelp)}
+#towerLooks select{min-width:0;width:100%;background:#20324d;border:1px solid #83a1b9;border-radius:8px;padding:7px 4px;color:#fff;min-height:42px;font:500 15px var(--body)}
+#towerLooks button{min-width:44px;min-height:40px;padding:5px 12px}
+#towerLooks [data-turn]{font:22px Georgia,serif}
+#towerLooks small{display:block;text-align:center;color:var(--dim);font:500 12px var(--body)}
+@media(orientation:landscape) and (max-height:540px){
+  #towerLooks[open]{align-items:flex-end;justify-content:center}
+  #towerLooks :is(header,section){width:min(48%,390px);padding:6px 10px}
+  #towerLooks h2{font-size:17px}
+  #towerLooks small{display:none}
+}
 .artGuide{font:500 13px/1.4 var(--body);margin-block:5px}
 .artGuide summary{padding:7px 0;cursor:pointer;color:var(--lamp)}
 .artGuide details{border-top:1px solid #b2cfef33}
@@ -1640,7 +1658,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> pick a displayed upgrade · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view with no tower selected</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.56</small>
+<small id="gameVersion" aria-label="Game version">v1.57</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -4072,6 +4090,37 @@ const TowerTree=(()=>{
     const choice=pick(tw,r);
     return [r,choice%4,choice].slice(0,tw.up[r]);
   }
+  function lookKey(tw){return tw.up.join()+'|'+(tw.fork?.join()||'');}
+  // Read the same choices as combat. No second set of ranks in the save.
+  function appearance(tw,id){
+    const ps=paths(tw.t,id),parts=[];
+    for(const root of roots){
+      const trail=steps(tw,root),depth=trail.length;
+      if(depth)parts.push({root,depth,alt:trail[1]>=2,power:depth===3?ps[trail[2]].power:null});
+    }
+    if(tw.fork?.[2]!=null)parts.push({root:2,depth:3,alt:false,power:ps[tw.fork[2]].power});
+    return parts;
+  }
+  // Build a display-only tower for the Armory, independent of campaign gold.
+  function preview(t,choices){
+    const tw={t,up:Array(NP).fill(0),fork:[0,1]};
+    for(const r of roots){
+      const path=choices[r];
+      if(!path||path.length>3||path[0]!==r)continue;
+      if(path.some((p,i)=>i&&!children(path[i-1],i).includes(p)))continue;
+      tw.up[r]=path.length;tw.fork[r]=path[path.length-1];
+    }
+    return tw;
+  }
+  function routes(t,id,r){
+    const ps=paths(t,id),list=[];
+    function walk(p,trail){
+      const path=trail.concat(p),label=path.map((k,i)=>name(ps,k,i)).join(' › ');
+      list.push({path,label});
+      if(path.length<3)for(const child of children(p,path.length))walk(child,path);
+    }
+    walk(r,[]);return list;
+  }
   function earned(tw){
     const out=[];
     for(const r of roots)if(tw.up[r]===3)out.push(pick(tw,r));
@@ -4170,7 +4219,7 @@ const TowerTree=(()=>{
       (tw.up[0]+tw.up[1]===0?'<div class="forkPrompt">You can build both paths.</div>':'')+
       group(0)+group(1)+group(2)+(legacy.length?'<div class="priorRanks">Kept from your save · '+legacy.join(' · ')+'</div>':'')+'</div>';
   }
-  return {options,take,apply,guide,panel,steps,earned};
+  return {options,take,apply,guide,panel,steps,earned,appearance,lookKey,preview,routes};
 })();
 function fresh(s){if(typeof leaveArena==='function')leaveArena();finishScene();s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.children[0]);
   if(s.cfg&&s.cfg.level===undefined)s.cfg.level=5;const lvl=s.cfg?s.cfg.level:LV.n,sd=s.cfg?(SIDES[s.cfg.side]?s.cfg.side:'angel'):SIDE,next=s.cfg?factionOf(s.cfg):sd,turn=sd!==SIDE||DEFENDER!==next;DEFENDER=next;SIDE=sd;if(turn&&scene)buildSpire();if(lvl!==LV.n)setLevel(lvl);else if(turn&&scene)buildIsland();
@@ -8783,7 +8832,11 @@ function chaseTick(dt){
 }
 function placeCam(){const k=Math.max(.86,1.4/cam.aspect);
   if(G&&G.menu){const y=HUB.y;
-    if(!LOB.open){const zoom=cam.aspect<1?k*.86:k;CAMS.look.set(HUB.x*.77,y+79,HUB.z*.73-34);CAMS.pos.set(HUB.x*.77,y+322*zoom,HUB.z*.73+542*zoom);}
+    if(SHOW.tryOn){
+      const w=cv.clientWidth,h=cv.clientHeight,wide=matchMedia('(orientation:landscape) and (max-height:540px)').matches;
+      const d=344*Math.max(1,h/Math.max(120,h-(wide?36:296)),h/(wide?w*.45:w));
+      CAMS.look.set(0,y+94,0);CAMS.pos.set(.16*d,y+94+.37*d,.94*d);
+    }else if(!LOB.open){const zoom=cam.aspect<1?k*.86:k;CAMS.look.set(HUB.x*.77,y+79,HUB.z*.73-34);CAMS.pos.set(HUB.x*.77,y+322*zoom,HUB.z*.73+542*zoom);}
     else{const t=inForge()?'forge':LOB.tab,s=STN.find(q=>q.id===t)||STN[1];let px=s.x,pz=s.z,ly=44,dist=250,hgt=110;
       if(t==='hero'){px=HUB.x;pz=HUB.z;ly=45;dist=204;hgt=68;}else if(t==='tower'){px+=60;ly=96;dist=380;hgt=150;}else if(t==='forge'){px=0;pz=0;ly=48;dist=235;hgt=98;}else if(t==='towers'||t==='summon'){px=0;pz=0;ly=58;dist=390;hgt=140;}else if(t==='play'){px+=Math.sin(.35)*40;pz+=Math.cos(.35)*40;ly=73;dist=402;hgt=154;}
       CAMS.look.set(px,y+ly,pz);CAMS.pos.set(px+Math.sin(.35)*dist*k,y+hgt,pz+Math.cos(.35)*dist*k);}}
@@ -8807,24 +8860,60 @@ function buildShow(){const g=new THREE.Group();g.position.set(0,SHOW.y,0);g.visi
   SHOW.g=g;scene.add(g);}
 // The boss workshop borrows the dais, so nothing else may stand in the way.
 const inForge=()=>LOB.open&&LOB.tab==='play'&&LOB.book==='forge';
+// Reuse the Armory dais and the game's renderer, including on phones.
+function tryTowerLook(){
+  if(!LOB.open||LOB.tab!=='towers'||!SHOW.g||SHOW.tryOn)return;
+  const t=SAVE.owned[LOB.focus]?LOB.focus:'archer',id=factionOf(SAVE);
+  const dlg=document.createElement('dialog'),lists=[0,1].map(r=>TowerTree.routes(t,id,r));
+  dlg.id='towerLooks';dlg.setAttribute('aria-labelledby','looksTitle');
+  dlg.innerHTML=tx('<header><h2 id="looksTitle">'+T[t].name+'</h2><button type="button" class="btn" data-close>Done</button></header>'+
+    '<section><div class="lookTools"><button type="button" class="btn" data-turn="-1" aria-label="Turn left">↶</button>'+
+    '<button type="button" class="btn" data-reset>Reset model</button><button type="button" class="btn" data-turn="1" aria-label="Turn right">↷</button></div>'+
+    lists.map((list,r)=>'<label>'+list[0].label+'<select><option value="">No upgrades</option>'+
+      list.map(({label},i)=>{
+        const tags=label.split(' › ');
+        return '<option value="'+i+'">'+(tags.length>1?tags.slice(1).reverse().join(' · '):'First upgrade')+'</option>';
+      }).join('')+'</select></label>').join('')+
+    '<small>Preview only · Try both paths together for free.</small></section>',SAVE.side,id);
+  const menus=[...dlg.querySelectorAll('select')],angle=SHOW.spin.rotation.y;
+  function update(){
+    SHOW.tryOn=TowerTree.preview(t,menus.map((m,r)=>lists[r][m.value]?.path));
+    setShow();shiftView();
+  }
+  dlg.onkeydown=e=>e.stopPropagation();
+  dlg.onchange=update;
+  dlg.onclick=e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    if(btn.hasAttribute('data-close'))dlg.close();
+    if(btn.hasAttribute('data-reset')){for(const m of menus)m.value='';SHOW.spin.rotation.y=0;update();}
+    if(btn.dataset.turn)SHOW.spin.rotation.y+=Number(btn.dataset.turn)*Math.PI/4;
+  };
+  dlg.onclose=()=>{
+    SHOW.tryOn=null;SHOW.spin.rotation.y=angle;$('menu').style.visibility='';dlg.remove();
+    setShow();shiftView();$('menu').querySelector('[data-trylook]')?.focus({preventScroll:true});
+  };
+  document.body.append(dlg);dlg.showModal();$('menu').style.visibility='hidden';
+  SHOW.spin.rotation.y=0;update();
+}
 function setShow(){if(!SHOW.g)return;const on=!!(G&&G.menu);setLighting(on);SHOW.g.visible=on;if(HUB.g)HUB.g.visible=on;if(!on){SHOW.key='';return;}
   if(inForge()){const b=Monsters.cur(),{name,power,...look}=b,id='forge'+JSON.stringify(look);if(id===SHOW.key)return;SHOW.key=id;if(SHOW.model)SHOW.spin.remove(SHOW.model);const m=forgeMesh(b);m.scale.setScalar({small:20,big:25,giant:30}[b.size]);SHOW.model=m;SHOW.spin.add(m);for(const child of SHOW.g.children)child.visible=![SHOW.ring2,SHOW.ring3,SHOW.orb].includes(child);SHOW.t=.5;return;}
-  const tab=LOB.open?LOB.tab:'',tw=tab==='towers'?(SAVE.owned[LOB.focus]?LOB.focus:'archer'):tab==='summon'&&LOB.best?LOB.best:'',id=(tw?tab[0]+':'+tw+SHOW.n:'c')+factionOf(SAVE);
+  const tab=LOB.open?LOB.tab:'',tw=tab==='towers'?(SAVE.owned[LOB.focus]?LOB.focus:'archer'):tab==='summon'&&LOB.best?LOB.best:'',trial=tab==='towers'?SHOW.tryOn:null,ranks=trial?.up||[0,0,0],id=(tw?tab[0]+':'+tw+SHOW.n:'c')+factionOf(SAVE)+(trial?TowerTree.lookKey(trial):'');
   if(id===SHOW.key)return;SHOW.key=id;if(SHOW.model)SHOW.spin.remove(SHOW.model);let m;
   if(!tw){
     m=landmark('summon');m.userData=named(m,['spin','ring1','ring2']);
     m.userData.dais=true;SHOW.spin.rotation.y=0;
   }
-  else{m=towerProto(tw,[0,0,0],SAVE.side,factionOf(SAVE)).clone();const f=m.getObjectByName('found');if(f)f.visible=false;m.userData=named(m,['pivot','pennant','wingL','wingR','flame','bell','ring1','ring2','spin','spin2','orbit','crown']);m.scale.setScalar(1.75);if(tab==='towers')SHOW.t=0;}
+  else{m=towerProto(tw,ranks,SAVE.side,factionOf(SAVE)).clone();const f=m.getObjectByName('found');if(f)f.visible=false;m.userData=named(m,['pivot','pennant','wingL','wingR','flame','bell','ring1','ring2','spin','spin2','orbit','crown']);m.scale.setScalar(1.75);if(tab==='towers')SHOW.t=trial ? .8 : 0;}
   {
     for(const child of SHOW.g.children)child.visible=child===SHOW.spin||!!tw;
 
+    if(trial)SHOW.ring2.visible=SHOW.ring3.visible=false;
     SHOW.ring.scale.setScalar(.7);
   }
   if(tw)m.scale.setScalar(2.15);
-  SHOW.model=m;SHOW.spin.add(m);if(tw)dressTower(m,tw,[0,0,0],SAVE.side,true,factionOf(SAVE));}
+  SHOW.model=m;SHOW.spin.add(m);if(tw)dressTower(m,tw,ranks,SAVE.side,true,factionOf(SAVE),trial);}
 function showTick(dt){if(!SHOW.g||!SHOW.g.visible)return;const a=performance.now()/1000,m=SHOW.model;SHOW.t+=dt;
-  if(!still){if(m&&!m.userData.dais)SHOW.spin.rotation.y+=dt*.55;SHOW.ring.rotation.z=a*.4;SHOW.ring2.rotation.set(a*.5,a*.3,0);SHOW.ring3.rotation.set(-a*.4,0,a*.35);SHOW.orb.rotation.y=-a*.25;if(m){animParts(m.userData,a);m.userData.monster?.(a,0,0);}
+  if(!still){if(m&&!m.userData.dais&&!SHOW.tryOn)SHOW.spin.rotation.y+=dt*.55;SHOW.ring.rotation.z=a*.4;SHOW.ring2.rotation.set(a*.5,a*.3,0);SHOW.ring3.rotation.set(-a*.4,0,a*.35);SHOW.orb.rotation.y=-a*.25;if(m){animParts(m.userData,a);m.userData.monster?.(a,0,0);}
     if(Math.random()<.6){const q=Math.random()*7,r=20+Math.random()*60;puffW(Math.cos(q)*r,SHOW.y+4,Math.sin(q)*r,1,Math.random()<.3?0xc9a0ff:0xffdc80,4,24,2.2,-2);}}
   const k=Math.min(1,SHOW.t/.8),e=still?1:1-Math.pow(1-k,3),rise=LOB.open&&LOB.tab==='summon'&&LOB.best;const seated=m&&m.userData.dais;
   SHOW.spin.scale.setScalar(seated?1:.25+.75*e);
@@ -9463,7 +9552,8 @@ function cybModel(p,k,P,d,g,hB){const st=STEEL(),dk=mat(0x20262e),cy=glow(0x2ab8
    might → blades on the parapet · speed → vanes · reach → a lookout mast · fire → braziers · frost → ice · hexes → rune stones · wealth → coin · guarding → shields. */
 const FEAT={dmg:'might',aura:'might',bossMul:'might',exec:'might',cull:'might',ramp:'might',crit:'might',rate:'speed',haste:'speed',echo:'speed',multi:'speed',beams:'speed',chain:'speed',jump:'speed',mini:'speed',
   range:'reach',nofall:'reach',pierce:'reach',shred:'reach',sunder:'reach',knock:'reach',burn:'fire',boom:'fire',splash:'fire',chill:'frost',slow:'frost',stun:'frost',curse:'hex',vuln:'hex',income:'wealth',bounty:'wealth',soul:'wealth',buff:'guard',lifeKill:'guard',regen:'guard',ward:'guard'};
-function upLook(t,up,sd,g,p,P,hB,nAll){const F={},PS=paths(t,sd);for(let i=0;i<up.length;i++)for(let j=0;j<(up[i]|0);j++)for(const k of PS[i].tiers[j][4]||[]){const f=FEAT[k];if(f)F[f]=(F[f]||0)+1;}
+// Only pre-tree purchases in slots 2–7 still use the old stat ornaments.
+function upLook(t,up,sd,g,p,P,hB,nAll){const F={},PS=paths(t,sd);for(let i=2;i<up.length;i++)for(let j=0;j<(up[i]|0);j++)for(const k of PS[i].tiers[j][4]||[]){const f=FEAT[k];if(f)F[f]=(F[f]||0)+1;}
   const L=f=>Math.min(3,F[f]||0),M=P.metal,ring=(n,r,a0,fn)=>{for(let i=0;i<n;i++){const a=a0+i*Math.PI*2/n;fn(Math.cos(a)*r,Math.sin(a)*r,a,i);}},slot=(n,s0,fn)=>{for(let i=0;i<n;i++){const a=(s0+i*4)*Math.PI/8;fn(Math.cos(a)*23.4,Math.sin(a)*23.4,a,i);}};
   p.scale.setScalar(1+.03*Math.min(12,nAll));let l;
   if(l=L('might'))ring(2+l*2,16.6,.2,(x,z,a)=>{g.add(part(cone(1.25+l*.2,7+l*2.4,4),M,x,hB+3.4+l*1.2,z,Math.sin(a)*.32,-a,-Math.cos(a)*.32));g.add(part(cyl(1.7,2,1.4,6),P.stone,x,hB+.7,z));});
@@ -9839,14 +9929,184 @@ function towerFigure(sheet,n,shown){
     base.call(this,f);};
   return o;
 }
-function dressTower(g,t,up,sd,shown,front=DEFENDER){
+// The painted tower can arrive after the tower was built. Clip each upgrade
+// to the parapet itself so the painted figure and the fallback share a fit.
+const TowerTrim=(()=>{
+  const cache=new Map();
+  // Each finisher uses the power from the actual side's spellbook.
+  const gems={
+    burn:0xff6225,flare:0xffac25,frost:0x77deff,stasis:0x9995ff,arc:0xffeb60,
+    heal:0xa7ff8b,renew:0x47efae,purge:0xfff5aa,guard:0x72ddff,mint:0xffce40,
+    push:0x68ffed,swift:0xc2ff90,split:0xbffff8,echo:0xcaaaff,mark:0xff85d3,
+    first:0xffe981,finish:0xff4066,quake:0xff9744,crack:0xffaa78,giant:0xffc55b,
+    panic:0xff5588,drain:0xf4375b,blind:0xb879ff,rewind:0x72ffba,pull:0xbfa1ff
+  };
+  function make(id,{root,depth,alt,power}){
+    const group=new THREE.Group(),h=houses[id],ink=h.ink,metal=h.metal;
+    const accent=power?gems[power]:alt?0xffbb61:h.light;
+    const light=glow(accent),edge=glow(lerpHue(accent,0xffffff,.68));
+    const trim=lerpHue(metal,0xffe6ac,.48),enamel=lerpHue(ink,accent,.42);
+    const add=(...args)=>{const o=part(...args);group.add(o);return o;};
+    // A tapered four-sided cut, used for the fluted ribs, blades and crystals.
+    const cut=geo('tower-cut',()=>{
+      const a=[0,0,0],b=[0,1,0],v=[[1,.34,0],[0,.34,1],[-1,.34,0],[0,.34,-1]],pos=[];
+      for(let i=0;i<4;i++){const p=v[i],q=v[(i+1)%4];pos.push(...a,...p,...q,...b,...q,...p);}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g;
+    });
+    // Keep bright crystals faceted even where the island is in shade.
+    const crystal=geo('tower-crystal',()=>{
+      const g=cut.clone(),colors=[];
+      for(const f of [.82,1,.55,.76,.45,.65,.67,.93]){
+        for(let i=0;i<3;i++)colors.push(f*f,f,f);
+      }
+      g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));return g;
+    });
+    const Y=new THREE.Vector3(0,1,0);
+    function blade(x,y,z,dx,dy,dz,w,m,d=w*.68){
+      const v=new THREE.Vector3(dx,dy,dz),o=add(m===light||m===edge?crystal:cut,m,x,y,z);
+      o.scale.set(w,v.length(),d);o.quaternion.setFromUnitVectors(Y,v.normalize());
+    }
+    const band=(x,y,z,r,m,l=1.5)=>add(cyl(r,r*.94,l,8),m,x,y,z);
+    const halo=(x,y,z,r,m)=>add(geo('crest'+r,()=>new THREE.TorusGeometry(r,.82,4,14)),m,x,y,z);
+    // A solid silhouette first, then a lit centre. The colours are secondary
+    // cues so two similarly coloured spells still read differently.
+    function crest(x,y,z,s){
+      const ray=(dx,dy,w=2,m=light,dz=0)=>blade(x,y,z,s*dx,dy,dz,w,m);
+      const jewel=()=>blade(x,y-2,z,0,11,0,3.5,light,3.5);
+      switch(power){
+        case 'burn':case 'flare':
+          for(let i=-1;i<=1;i++)blade(x+2*i,y-1,z,4*i,i?8:13,i,3.6,i===-1?0xeb4421:light);
+          if(power==='flare')halo(x,y+5,z,7,trim);
+          blade(x,y-1,z+2,0,9,1,3,edge);break;
+        case 'heal':case 'renew':case 'purge':
+          for(let i=0;i<5;i++){const a=i*2*Math.PI/5;ray(6*Math.sin(a),power==='renew'?7:4,2.9,i%2?enamel:light,6*Math.cos(a));}
+          if(power==='purge')halo(x,y+5,z,6,trim);
+          ray(0,power==='heal'?12:9,3,edge);break;
+        case 'frost':case 'stasis':
+          for(let i=-1;i<=1;i++)ray(5*i,i?8:14,i?2.6:3.5,i?light:edge,i*2);
+          if(power==='stasis')halo(x,y+5,z,6,light);break;
+        case 'arc':
+          blade(x-3*s,y-2,z,7*s,8,0,3,light);blade(x+3*s,y+4,z,-4*s,10,0,3,edge);
+          ray(-5,6,1.3,light,-2);break;
+        case 'guard':
+          add(cyl(6.2,6.2,3,6),trim,x,y+4,z,Math.PI/2);
+          add(cyl(5,5,3.6,6),ink,x,y+4,z,Math.PI/2);
+          blade(x,y-2,z+2,0,12,0,3.4,light);break;
+        case 'mark':case 'blind':case 'pull':case 'mint':case 'rewind':
+          halo(x,y+5,z,6.2,light);
+          if(power==='mint')add(cyl(4.5,4.5,2.4,10),metal,x,y+5,z,Math.PI/2);
+          else if(power==='rewind'){ray(0,11,1.4,edge);blade(x,y+5,z,5*s,2,0,1.2,trim);}
+          else{ray(0,10,3.2,power==='blind'?ink:edge);if(power==='pull')add(tor(6,.8),trim,x,y+5,z,1.2);}
+          break;
+        case 'push':case 'swift':case 'split':case 'echo':
+          if(power==='split'){
+            ray(-5,12,2.6,light,-1);ray(5,12,2.6,light,1);ray(0,7,2,edge);
+          }else for(let i=0;i<3;i++)blade(x-3*s,y+i*3.1,z,9*s,i===2?6:3,i-1,1.85,i===2?edge:light);
+          if(power==='echo')halo(x,y+5,z,6,trim);break;
+        case 'quake':case 'crack':case 'giant':
+          for(let i=-1;i<=1;i++)blade(x+3*i,y-2,z,2*i,i?8:power==='giant'?14:11,i,3.4,i?metal:light,3.4);
+          if(power==='crack')ray(-6,10,1.6,edge);break;
+        case 'drain':case 'panic':case 'finish':
+          for(const i of [-1,1])blade(x+3*i,y-2,z,3*i,12,0,2.8,ink);
+          jewel();if(power==='panic')ray(0,15,1.7,edge);break;
+        case 'first':jewel();ray(5,7,2,trim);ray(-5,7,2,trim);break;
+        default:jewel();
+      }
+    }
+    if(root===2){
+      // Grand Design puts the extra spell on the front keystone.
+      add(box(9,5,8),ink,0,-3,20);band(0,0,22,5,trim,2);
+      for(const s of [-1,1])blade(0,-2,23,10*s,1,-2,2,metal);
+      crest(0,1,22,1);
+    }else for(const s of [-1,1]){
+      if(root===0){
+        // Swept side vanes. The second rank opens a fan or a curved bow.
+        const x=s*21;
+        add(box(10,6,11),ink,s*17,-3,4,0,-s*.18);
+        band(x,0,5,5.6,trim);band(x,2,5,4.8,metal,3);
+        blade(s*14,-14,5,s*10,17,0,3.7,ink);
+        blade(s*16,-11,7,s*8,14,0,1.9,trim);
+        const feather=(y,z,dx,dy,dz)=>{
+          blade(x,y,z,s*dx,dy,dz,4.25,ink,2.7);
+          blade(x+s*.4,y+1,z+1.05,s*dx,dy-.2,dz,3.25,trim,2.3);
+          blade(x+s*.6,y+1.7,z+1.8,s*(dx-.2),dy-2,dz,2.5,enamel,1.95);
+          blade(x+s*1.4,y+2,z+3.1,s*(dx-1),dy-3,dz,1.05,light);
+        };
+        if(!alt){
+          feather(1,4,depth===1?8:9,depth===1?13:20,-5);
+          if(depth>1){feather(-1,7,10,14,2);feather(-3,10,8,9,6);}
+        }else{
+          feather(0,4,7,15,0);
+          blade(s*27,10,4,-s*5,13,0,3.1,trim);
+          blade(s*27,10,5,-s*5,13,0,1.9,light);
+          halo(s*23,9,9,5.7,trim);
+        }
+        if(power){
+          add(box(6,2.2,7),metal,x,2.2,8);
+          band(x,3.5,11,3.6,trim);
+          crest(x,4.3,11,s);
+        }
+        else blade(x,0,9,0,alt?15:10,1,3,light);
+      }else{
+        // Two buttresses carry the vertical path. A lance or a lantern
+        // replaces each finial once the specialty is chosen.
+        const x=s*22.4,z=-10;
+        // Carry the house colours down the front corners as well. At a
+        // high camera angle a wide guardian can hide one rear pinnacle.
+        const a=s*.68,fx=s*12.6;
+        add(box(5.8,11,6.2),ink,fx,-6,15.7,0,a);
+        add(box(6.6,1.6,6.4),trim,fx,-1.4,15.7,0,a);
+        blade(s*12.9,-1,16.2,s*1.8,-16,2.2,3.7,metal);
+        blade(s*14.1,-3,17.7,s*1.3,-11,1.75,2.3,light);
+        blade(x,-7,z,-s*10,-12,3,4.5,metal);
+        add(box(12,12,8),ink,s*17,-5,-8.4,0,s*.42);
+        const rise=depth===1?15:alt?23:28;
+        add(cyl(3.2,5,rise+10,6),ink,x,(rise-10)/2,z);
+        band(x,-6,z,5.6,metal,3);band(x,0,z,5,trim,2);
+        blade(x,-5,z+4,0,rise+7,-1,2.1,light);
+        band(x,rise,z,4.8,trim,2.5);
+        if(depth>1&&alt){
+          for(const k of [-1,1]){
+            blade(x,1,z,k*7,10,0,2.8,metal);
+            blade(x+k*6,8,z,-k*6,rise-7,0,2.7,trim);
+          }
+          blade(x,2,z,0,rise-1,0,4.3,light);
+          add(cyl(3,7,4,6),enamel,x,rise+2,z);
+        }else if(depth>1){
+          blade(x,3,z,6*s,26,0,3.2,metal);
+          blade(x,2,z+1,6*s,24,0,2.1,light);
+          blade(x,-7,z,-s*3,35,0,3.2,trim);
+        }
+        if(power)crest(x,rise+(alt?4:1),z,s);
+        else blade(x,rise,z,0,depth===1?10:14,0,4,light,4);
+      }
+    }
+    return batchParts(group);
+  }
+  function attach(g,tw,id){
+    const y=g.getObjectByName('pivot').position.y;
+    for(const piece of TowerTree.appearance(tw,id)){
+      const key=[id,piece.root,piece.depth,piece.alt,piece.power].join('/');
+      if(!cache.has(key))cache.set(key,make(id,piece));
+      const item=cache.get(key).clone();
+      item.name='branch'+piece.root;item.position.y=y;g.add(item);
+    }
+  }
+  return {attach};
+})();
+function dressTower(g,t,up,sd,shown,front=DEFENDER,build){
   const house=BANDS[front]?front:sd,[sheet,n]=BANDS[front]?[front,rosterKeys.indexOf(t)]:towerFrame(t,sd),own=g.children.slice();
+  if(build)TowerTrim.attach(g,build,house);
   needProps('base_'+house,()=>needProps('tower/'+sheet+'_'+(BANDS[front]?'set'+(n/5|0):n),()=>{if(!PROP3D['t_'+sheet+'_'+n]||!PROP3D['base_'+house])return;
     const bare=towerProto(t,up,sd,house,true).clone(),hid=own.some(o=>o.name==='found'&&!o.visible);
     for(const o of own)g.remove(o);for(const o of [...bare.children]){if(hid&&o.name==='found')o.visible=false;g.add(o);}
     const u=g.userData;for(const k of TOWER_BITS)delete u[k];const fresh=named(g,TOWER_BITS);for(const k of TOWER_BITS)if(fresh[k])u[k]=fresh[k];
     delete u.height;const {g:shape,m}=propSolid('base_'+house),b=new THREE.Mesh(shape,m),fit=PROP3D['base_'+house],top=u.pivot.position.y;
-    b.name='painted';b.castShadow=b.receiveShadow=true;b.scale.set(fit.w,(top+1)/fit.top,fit.w);g.add(b);u.pivot.add(towerFigure(sheet,n,shown));}));
+    b.name='painted';b.castShadow=b.receiveShadow=true;b.scale.set(fit.w,(top+1)/fit.top,fit.w);g.add(b);
+    // The Armory preview starts still. Face the painted side toward the
+    // viewer before the player rotates it, without changing battle aim.
+    if(shown&&build&&sheet!=='veterans'&&!RIGHT3D[sheet]?.includes(n))u.pivot.rotation.y=Math.PI;
+    u.pivot.add(towerFigure(sheet,n,shown));}));
   return g;
 }
 function towerProto(t,up,sd,front=DEFENDER,bare=false){sd=sd||SIDE;
@@ -9904,7 +10164,7 @@ function towerProto(t,up,sd,front=DEFENDER,bare=false){sd=sd||SIDE;
   const rank=Math.max(...up);
   g.add(part(tor(20,.68),glow(rank===3?0xffcd56:rank===2?0x7decff:rank?0x74efb7:d.col),0,hB,0,Math.PI/2));
   return protoT[key]=inkify(batchParts(g),.62);}
-function towerMesh(tw){const g=dressTower(towerProto(tw.t,tw.up).clone(),tw.t,tw.up,SIDE);g.position.set(tw.x-HX,hAt(tw.x,tw.y,25),tw.y-HZ);tiltAt(g,tw.x,tw.y,25,.4);
+function towerMesh(tw){const g=dressTower(towerProto(tw.t,tw.up).clone(),tw.t,tw.up,SIDE,false,DEFENDER,tw);g.position.set(tw.x-HX,hAt(tw.x,tw.y,25),tw.y-HZ);tiltAt(g,tw.x,tw.y,25,.4);
   foothold(g,tw.x-HX,tw.y-HZ,25,25);g.userData.lean=g.rotation.z;
   const u=g.userData=named(g,['art','pivot','pennant','wingL','wingR','flame','bell','ring1','ring2','spin','spin2','orbit','crown']);
   u.lean=g.rotation.z;if(tw.k==='choir'){u.pr=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:T[tw.t].col,transparent:true,opacity:0,depthWrite:false}));u.pr.position.y=1.6;g.add(u.pr);}
@@ -10380,7 +10640,7 @@ function sync(rdt){const t=G.time,a=performance.now()/1000;
     if(hubRiding()&&u.rode)poseRider(HUB.hero,u.beat||0);else{poseWalker(HUB.hero,rdt,u.beat||0);settleShade(HUB.hero);}
   }
   if(!still&&(G.menu||!G.paused))stirIsland(G.menu?HUB.g:ISLE,a);
-  for(const tw of G.towers){const key=tw.up.join();if(!tw.m||tw.mk!==key){if(tw.m)dyn.remove(tw.m);tw.m=towerMesh(tw);tw.mk=key;dyn.add(tw.m);}
+  for(const tw of G.towers){const key=TowerTree.lookKey(tw);if(!tw.m||tw.mk!==key){if(tw.m)dyn.remove(tw.m);tw.m=towerMesh(tw);tw.mk=key;dyn.add(tw.m);}
     const u=tw.m.userData,ph=t+tw.id;tw.m.rotation.z=u.lean+(tw.off>0?.16:0);tw.m.scale.y=tw.off>0?.86:1;
     if(!still&&!G.paused&&u.pennant){
       u.pennant.rotation.y=-.3-.28*windAt(a,tw.x-HX,tw.y-HZ);
@@ -10606,7 +10866,10 @@ function labels(){const w=lb.width,h=lb.height,dpr=w/(lb.clientWidth||w);lx.setT
   tmp.set(SP.x-HX,154,SP.y-HZ).project(cam);if(tmp.z<1&&!G.cfg.secret){const bw=110*dpr,x=(tmp.x+1)/2*w-bw/2,y=(1-tmp.y)/2*h,k=Math.min(1,G.lives/G.maxHp);
     lx.fillStyle='rgba(18,15,31,.85)';lx.fillRect(x-2*dpr,y-2*dpr,bw+4*dpr,11*dpr);lx.fillStyle=k>.3?'#f5c451':'#ff5544';lx.fillRect(x,y,bw*k,7*dpr);}
   if(G.paused&&$('overlay').hidden){lx.fillStyle='rgba(18,15,31,.55)';lx.fillRect(0,0,w,h);lx.fillStyle='#ece6f5';lx.font='900 '+40*dpr+'px "Spire Serif",Georgia,serif';lx.textAlign='center';lx.textBaseline='middle';lx.fillText('Paused',w/2,h/2);}}
-function shiftView(){if(!cam)return;const w=cv.clientWidth||960,h=cv.clientHeight||600;if(G&&G.menu&&LOB.open&&w>900)cam.setViewOffset(w,h,-w*(LOB.tab==='play'&&LOB.book!=='forge'?.17:.22),0,w,h);else if(G&&G.menu&&inForge())cam.setViewOffset(w,h,w>h?-w*.25:0,w>h?0:h*.31,w,h);else cam.clearViewOffset();}
+function shiftView(){if(!cam)return;const w=cv.clientWidth||960,h=cv.clientHeight||600;if(SHOW.tryOn){
+    const wide=matchMedia('(orientation:landscape) and (max-height:540px)').matches;
+    cam.setViewOffset(w,h,wide?w*.24:0,wide?0:Math.min(h*.13,56),w,h);
+  }else if(G&&G.menu&&LOB.open&&w>900)cam.setViewOffset(w,h,-w*(LOB.tab==='play'&&LOB.book!=='forge'?.17:.22),0,w,h);else if(G&&G.menu&&inForge())cam.setViewOffset(w,h,w>h?-w*.25:0,w>h?0:h*.31,w,h);else cam.clearViewOffset();}
 function fit(){const w=cv.clientWidth||960,h=cv.clientHeight||600,dpr=Math.max(1,Math.min(window.devicePixelRatio||1,PHONE?1.5:2)*[1,.93,.82,.72][QL]);Rn.setPixelRatio(dpr);Rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();placeCam();const labelRatio=Math.min(2,window.devicePixelRatio||1);if(lb.width!==Math.round(w*labelRatio))lb.width=Math.round(w*labelRatio);if(lb.height!==Math.round(h*labelRatio))lb.height=Math.round(h*labelRatio);shiftView();}
 
 /* ---------- interface ---------- */
@@ -10718,7 +10981,7 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;document.body.classList.
     b='<h3>Your towers · '+own+' of '+TKEYS.length+' collected · '+SAVE.equip.length+' of '+deckMax()+' taken into battle</h3><div class="deck">'+TKEYS.map(tcard).join('')+'</div>'+
       '<div class="detail" style="--rar:'+RAR[d.rar][2]+'"><div><b>'+d.name+'</b> <span style="color:'+RAR[d.rar][2]+'">'+RAR[d.rar][0]+' '+KNAME[d.kind]+' · '+'★'.repeat(SAVE.owned[t]||1)+'</span><p>'+tdesc(t,factionOf(SAVE))+'</p>'+TowerArts.card(t,factionOf(SAVE),s)+TowerArts.passive(t,factionOf(SAVE))+Mastery.meter('tower.'+t,'Tower mastery','+1% range per level · Extra power at Lv 5 and 10')+
         '<p class="meter"><span>Power</span>'+bar(Math.sqrt(pw/420),RAR[d.rar][2])+'<em>'+(pw?Math.round(pw)+' a second':'support')+'</em></p><p class="meter"><span>Range</span>'+bar(s.range/310,RAR[d.rar][2])+'<em>'+s.range+'</em></p><p class="meter"><span>Price</span>'+bar(d.cost/480,'#f5c451')+'<em>'+d.cost+' gold</em></p>'+
-        TowerArts.guide(t,factionOf(SAVE))+'</div><button type="button" class="btn go" data-menu="equip">'+(eq?'Leave behind':'Take into battle')+'</button></div>'+note+
+        '<button type="button" class="btn tryLook" data-trylook>Try upgrades in 3D</button>'+TowerArts.guide(t,factionOf(SAVE))+'</div><button type="button" class="btn go" data-menu="equip">'+(eq?'Leave behind':'Take into battle')+'</button></div>'+note+
       (live?'<p>Changes to your towers reach the battle in progress as soon as you continue.</p>':'');}
   else if(LOB.tab==='summon')b=summonHall();
   else if(LOB.tab==='tower'){const climb=eventProgress('tower'),fl=towerFloor(),names=['The Gatehouse','The Armory Stair','The Bell Loft','The Star Chamber','The Warden’s Roof'],now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now,mm=Math.ceil(mid/6e4);
@@ -10990,6 +11253,7 @@ function closeLobby(){if(!G.cfg.raid)switchMode(false);document.body.dataset.sid
   G.menu=false;LOB.open=false;setShow();$('menu').hidden=true;document.body.classList.remove('lobby');if(LOB.view)Object.assign(view,LOB.view);shiftView();placeCam();}
 function newGame(){if(CFG.raid){enterRaid(false);return;}fresh({cfg:Strategy.prepare(newCfg()),speed:G.speed,auto:G.auto});G.live=true;G.menu=true;saveRun();LOB.view=Object.assign({},VIEW);closeLobby();startDuel('opening');}
 $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset,arm=LOB.arm,confirmSlot=LOB.confirmSlot;let sel='';LOB.confirmSlot=LOB.slotError='';LOB.arm=LOB.saved=false;LOB.msg='';
+  if(b.hasAttribute('data-trylook')){tryTowerLook();return;}
   if(ds.talent){
     const y=$('menu').querySelector('.lobbody').scrollTop;
     if(Gifts.choose(SAVE.hero,+ds.tier,ds.talent)){
