@@ -7138,8 +7138,15 @@ const REALGL=`
     vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*n-k*g);}
 `;
 // Use the same soft light on painted units, pets and props.
+// Animated-film light: soft wrapped sun, cool sky in the shade, warm edges where light
+// turns to shadow, a gentle shine and a bright rim. Shared by heroes, enemies, towers, pets and props.
 const paintedBands=`
-  vec3 paintedColor=diffuseColor.rgb*mix(vec3(.80,.82,.92),vec3(1.12,1.08,1.02),smoothstep(.15,.95,key*.6+top*.4))*mix(.84,1.,hs);
+  vec3 albedo=diffuseColor.rgb,sunV=normalize((viewMatrix*vec4(-.49,.75,-.33,0.)).xyz),upV=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),eyeV=normalize(vEye);
+  float lum=dot(albedo,vec3(.3,.59,.11));albedo=clamp(mix(vec3(lum),albedo,1.16),0.,1.);albedo=mix(albedo,albedo*albedo*(3.-2.*albedo),.18)+.018;
+  float nl=dot(hn,sunV),wrap=clamp((nl+.42)/1.42,0.,1.)*mix(.5,1.,hs),sky=.5+.5*dot(hn,upV),turnE=smoothstep(.02,.3,wrap)*(1.-smoothstep(.3,.62,wrap));
+  vec3 light=mix(vec3(.50,.52,.72),vec3(.80,.86,1.0),sky)*.74+vec3(1.0,.90,.72)*wrap*.72+vec3(.20,.07,.02)*turnE;
+  float nv=clamp(dot(hn,eyeV),0.,1.),rim=pow(1.-nv,3.2)*smoothstep(-.1,.7,dot(hn,upV)*.6+.45),nh=max(dot(hn,normalize(sunV+eyeV)),0.);
+  vec3 paintedColor=albedo*light+(albedo*.55+.45*vec3(.92,.96,1.))*rim*.34+vec3(1.,.96,.88)*(pow(nh,22.)*.13+pow(nh,90.)*.12)*hs;
 `;
 function celPaint(shader){
   paintedFinish(shader);
@@ -9296,6 +9303,22 @@ function needHero(n,ok,bad){if(window.HERO3D&&HERO3D[n])return ok(HERO3D[n]);
   if(heroWait[n]){heroWait[n].push(ok);return;}heroWait[n]=[ok];
   const s=document.createElement('script');s.src='art/hero/'+n+'.js';s.onerror=()=>{heroWait[n]=null;bad();};document.head.appendChild(s);}
 const heroParts={};
+// Storybook proportions: a bigger head, a little shorter and rounder. The joints move
+// with the skin, so every walk, swing and pose still bends in the right place.
+function plump(g,d,big){
+  const p=g.attributes.position.array,ids=g.attributes.skinIndex.array,ws=g.attributes.skinWeight.array,tall=d.kind==='quad'?1:.94,wide=d.kind==='quad'?1.03:1.05;
+  let x=0,y=0,z=0,n=0,low=1e9;
+  for(let i=0;i<ids.length;i++)if(ids[i]===2&&ws[i]>120){const j=3*(i>>2),w=ws[i]*ws[i];x+=p[j]*w;y+=p[j+1]*w;z+=p[j+2]*w;n+=w;}
+  if(!n||!d.j?.neck)return;x/=n;y/=n;z/=n;
+  const nk=d.j.neck,reach=Math.max(1e-4,Math.hypot(x-nk[0],y-nk[1],z-nk[2])),R=reach*1.75,px=d.kind==='quad'?nk[0]:x,py=nk[1],pz=nk[2];
+  const move=(a,i)=>{
+    const dist=Math.hypot(a[i]-x,(a[i+1]-y)*.9,a[i+2]-z),t=Math.min(1,Math.max(0,(dist-R)/(R*.95))),k=(big-1)*(1-t*t*(3-2*t))*Math.min(1,Math.max(0,(a[i+1]-py+reach*.5)/(reach*.7)));
+    a[i]=(a[i]+(a[i]-px)*k)*wide;a[i+1]=(a[i+1]+(a[i+1]-py)*k)*tall;a[i+2]=(a[i+2]+(a[i+2]-pz)*k)*wide;
+  };
+  for(let i=0;i<p.length;i+=3)move(p,i);
+  for(const k in d.j){const q=d.j[k];if(k!=='neck')move(q,0);else{q[0]*=wide;q[1]*=tall;q[2]*=wide;}}
+  if(d.top){const q=[x,d.top,z];move(q,0);d.top=q[1];}
+}
 function heroMesh(n,d){
   if(!heroParts[n]){const raw=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);};
     const q=raw(d.p,Int16Array),p=new Float32Array(q.length),g=new THREE.BufferGeometry();for(let i=0;i<q.length;i++)p[i]=q[i]*d.s;
@@ -9303,13 +9326,13 @@ function heroMesh(n,d){
     g.setAttribute('uv',new THREE.BufferAttribute(raw(d.f,Uint16Array),2,true));g.setAttribute('uvB',new THREE.BufferAttribute(raw(d.b,Uint16Array),2,true));
     g.setAttribute('sideC',new THREE.BufferAttribute(raw(d.c,Uint8Array),4,true));g.setAttribute('frontW',new THREE.BufferAttribute(raw(d.m,Uint8Array),1,true));
     g.setAttribute('skinIndex',new THREE.BufferAttribute(raw(d.bi,Uint8Array),4));g.setAttribute('skinWeight',new THREE.BufferAttribute(raw(d.bw,Uint8Array),4,true));
-    g.computeVertexNormals();
+    plump(g,d,1.26);g.computeVertexNormals();
     const sheet=u=>{const im=new Image(),t=new THREE.Texture(im);t.flipY=false;t.anisotropy=8;im.onload=()=>{t.needsUpdate=true;};im.src=u;return t;};
     const back=sheet(d.tb),m=new THREE.MeshLambertMaterial({map:sheet(d.tf),skinning:true});
     m.customProgramCacheKey=()=>'painted3d';
     m.onBeforeCompile=sh=>{sh.uniforms.backMap={value:back};
-      sh.vertexShader='attribute vec2 uvB;attribute vec4 sideC;attribute float frontW;varying vec2 vB;varying vec4 vS;varying float vF;varying vec3 vPN;\n'+sh.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvPN=transformedNormal;vB=uvB;vS=sideC;vF=frontW;');
-      sh.fragmentShader='uniform sampler2D backMap;varying vec2 vB;varying vec4 vS;varying float vF;varying vec3 vPN;\n'+sh.fragmentShader
+      sh.vertexShader='attribute vec2 uvB;attribute vec4 sideC;attribute float frontW;varying vec2 vB;varying vec4 vS;varying float vF;varying vec3 vPN,vEye;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvEye=-mvPosition.xyz;').replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvPN=transformedNormal;vB=uvB;vS=sideC;vF=frontW;');
+      sh.fragmentShader='uniform sampler2D backMap;varying vec2 vB;varying vec4 vS;varying float vF;varying vec3 vPN,vEye;\n'+sh.fragmentShader
         .replace('#include <map_fragment>','diffuseColor.rgb=mix(mix(vS.rgb,texture2D(map,vUv,-.7).rgb,smoothstep(.35,.65,vF)),texture2D(backMap,vB,-.7).rgb,smoothstep(.35,.65,vS.a));')
         .replace('#include <envmap_fragment>',`float hs=1.;
           #ifdef USE_SHADOWMAP
@@ -10289,12 +10312,12 @@ function paintedSolid(d,skin){
   g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(unpack(d.i,Uint16Array),1));
   g.setAttribute('uv',new THREE.BufferAttribute(unpack(d.f,Uint16Array),2,true));g.setAttribute('sideC',new THREE.BufferAttribute(unpack(d.c,Uint8Array),4,true));
   if(skin){g.setAttribute('skinIndex',new THREE.BufferAttribute(unpack(d.bi,Uint8Array),4));g.setAttribute('skinWeight',new THREE.BufferAttribute(unpack(d.bw,Uint8Array),4,true));}
-  g.computeVertexNormals();
+  if(skin)plump(g,d,1.2);g.computeVertexNormals();
   const im=new Image(),t=new THREE.Texture(im);t.flipY=false;t.anisotropy=PHONE?4:8;im.onload=()=>{t.needsUpdate=true;};im.src=d.t;
   const m=new THREE.MeshLambertMaterial({map:t,skinning:!!skin});m.customProgramCacheKey=()=>'solid'+(skin?1:0);
   m.onBeforeCompile=sh=>{
-    sh.vertexShader='attribute vec4 sideC;varying vec4 vS;varying vec3 vPN;\n'+sh.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvPN=transformedNormal;vS=sideC;');
-    sh.fragmentShader='varying vec4 vS;varying vec3 vPN;\n'+sh.fragmentShader
+    sh.vertexShader='attribute vec4 sideC;varying vec4 vS;varying vec3 vPN,vEye;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvEye=-mvPosition.xyz;').replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvPN=transformedNormal;vS=sideC;');
+    sh.fragmentShader='varying vec4 vS;varying vec3 vPN,vEye;\n'+sh.fragmentShader
       .replace('#include <map_fragment>','diffuseColor.rgb*=mix(vS.rgb,texture2D(map,vUv,-.6).rgb,smoothstep(.35,.65,vS.a));')
       .replace('#include <envmap_fragment>',`float hs=1.;
         #ifdef USE_SHADOWMAP
