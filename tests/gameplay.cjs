@@ -71,6 +71,9 @@ function wave(dt=1/30){
 }
 `;
 const tests=`
+function advanceTower(t){
+  upgrade(!t.up[0]?0:t.up[0]<3?2:1);specialize('power');
+}
 function reload(){
   const state=JSON.parse(localStorage.getItem('hallowgate.'+eventKey(G.cfg)));
   assert.ok(state?.battle);
@@ -142,7 +145,7 @@ assert.equal(G.towers[0].up[1],1);assert.equal(G.lives,785);
 reset();
 G.gold=4000;
 for(const [t,c,r] of [['solar',6,7],['tide',8,7],['fan',7,8],['solar',7,6],['fan',8,6],['archer',6,8],['solar',8,8]]){
-  assert.ok(build(t,c,r));G.sel=towerAt(c,r);upgrade(2);specialize('power');
+  assert.ok(build(t,c,r));G.sel=towerAt(c,r);upgrade(0);specialize('power');
 }
 for(let i=0;i<5;i++)wave();
 assert.equal(G.pick.length,3);
@@ -284,7 +287,7 @@ console.log('Passed three objective types, one-time rewards, skill limits and ca
 reset();sendWave();step(.1);const campaignState=G;
 G.menu=true;Strategy.startSpecial('sandbox');assert.equal(G.gold,Infinity);
 const playerBefore=JSON.stringify(SAVE),campaignSave=localStorage.getItem('hallowgate.run');
-for(const [c,r] of [[7,6],[8,7],[7,8],[6,7]]){build('solar',c,r);G.sel=towerAt(c,r);upgrade(2);upgrade(2);}
+for(const [c,r] of [[7,6],[8,7],[7,8],[6,7]]){build('solar',c,r);G.sel=towerAt(c,r);upgrade(0);upgrade(2);}
 Strategy.chooseDrill('rush');assert.equal(planWave(1).queue.length,12);
 wave();assert.equal(G.wave,0);assert.ok(G.drillFinished);assert.equal(G.gold,Infinity);
 Strategy.chooseDrill('seal');assert.equal(planWave(1).queue[0].type,'warden');
@@ -313,7 +316,7 @@ for(const date of ['2026-12-21','2026-12-14','2026-12-7']){
   for(let i=0;i<8&&!G.over;i++){
     if(G.pick)takeBless(0);
     while(spots.length&&build(w.deck[G.towers.length%3],...spots[0]))spots.shift();
-    for(let p=0;p<3;p++)for(const t of G.towers){G.sel=t;upgrade(2);specialize('power');if(t.up[2]===3)upgrade(0);}
+    for(let p=0;p<3;p++)for(const t of G.towers){G.sel=t;advanceTower(t);}
     wave();
   }
   assert.ok(G.won,w.name);assert.equal(G.wave,8);
@@ -412,7 +415,7 @@ for(const [i,k] of path.entries()){
   for(let w=1;w<=10;w++){
     if(G.pick)takeBless(0);
     while(spots.length&&build(['solar','fan','tide','solar','fan','archer','solar'][G.towers.length-1],...spots[0]))spots.shift();
-    for(const tower of G.towers){G.sel=tower;upgrade(2);specialize('power');if(tower.up[2]===3)upgrade(0);}
+    for(const tower of G.towers){G.sel=tower;advanceTower(tower);}
     wave();
     assert.ok(!G.over,k+' lost on wave '+w);
   }
@@ -1482,23 +1485,38 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
       trees.add(tree.map(p=>p.tiers.map(q=>q[2]).join('/')).join('|'));
       assert.equal(new Set(tree.map(p=>p.power)).size,8);
       trigger(tw);
+      const builds=new Set(),specialties=new Map();
+      assert.deepEqual(TowerTree.options(tw).map(o=>o.p),[0,1]);
+      assert.equal((TowerTree.guide(t,id).match(/class="treeLeaf"/g)||[]).length,8);
       for(const [i,p] of tree.entries()){
         assert.equal(p.tiers.length,3);
         const steps=[],sample={rate:1,aura:10,slow:1,income:10,dmg:10,burn:10,range:10,chill:1,crit:0,ward:0};
         // Exercise the three functions against the same representative input
         // for every branch, separately from the full live stat calculation.
         const check=mkTower(t,6,6);G.towers=[check];recalc();
-        for(const [j,q] of p.tiers.entries()){
-          const before=canonical(check.s);check.up[i]++;recalc();
+        const route=[i%2,i%4,i];
+        for(const [j,slot] of route.entries()){
+          const q=tree[slot].tiers[j],options=TowerTree.options(check).filter(o=>o.root===i%2);
+          assert.equal(options.length,j===0?1:2);
+          const choice=options.find(o=>o.p===slot);
+          assert.equal(choice.rank,j);
+          const before=canonical(check.s);TowerTree.take(check,choice);recalc();
+          if(j===1)specialties.set(slot,canonical(check.s));
           assert.notEqual(canonical(check.s),before,id+' '+t+' path '+i+' tier '+j);
           for(const v of Object.values(check.s))if(typeof v==='number')assert.ok(Number.isFinite(v),id+' '+t+' tier '+j);
           q[3](sample);
           steps.push(canonical(sample));
         }
+        assert.deepEqual(TowerTree.steps(check,i%2),route);
+        assert.deepEqual(TowerTree.earned(check),[i]);
+        builds.add(canonical(check.s));
         assert.ok(check.s['art_'+p.power]);
         effects.add(steps.join('|')+art.tech);
         finishes.add(p.power);trigger(check);
       }
+      assert.equal(builds.size,8,t+' '+id+' finishers');
+      assert.notEqual(specialties.get(0),specialties.get(2));
+      assert.notEqual(specialties.get(1),specialties.get(3));
     }
     // Open the same slot, actually buy a path, save the live timer and load it again.
     const a=stage(id,'archer');upgrade(0);upgrade(0);upgrade(0);
@@ -1522,6 +1540,45 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   }
   assert.equal(names.size,400);assert.equal(moves.size,400);assert.equal(trees.size,400);
   assert.equal(effects.size,3200);assert.equal(finishes.size,25);
+  // Exercise real buttons, keyboard navigation and purchases. A stale button
+  // cannot buy another rank, even when both ranks share the same slot number.
+  for(const id of orderOfSides){
+    const a=stage(id,'archer'),choices=()=>TowerTree.options(G.sel).map(o=>o.p);
+    G.cfg.boon={};const startGold=G.gold;
+    assert.deepEqual(choices(),[0,1]);
+    upgrade(2);upgrade(4);upgrade(7);assert.equal(G.gold,startGold);
+    G.gold=0;upgrade(0);assert.equal(a.spent,T.archer.cost);
+    G.gold=startGold;
+    const click='branch-'+a.id+'-0-0';
+    assert.ok(TowerTree.panel(a).includes(click));act(click);act(click);
+    assert.deepEqual(TowerTree.steps(a,0),[0]);assert.equal(G.gold,startGold-tcost(a.t,0,0));
+    assert.deepEqual(choices(),[0,2,1]);upgradeKey('w');
+    assert.deepEqual(TowerTree.steps(a,0),[0,2]);assert.deepEqual(choices(),[2,6,1]);
+    const remaining=G.gold;upgrade(0);upgrade(4);assert.equal(G.gold,remaining);
+    assert.ok(saveRun(true));upgrade(2);assert.deepEqual(TowerTree.earned(a),[2]);
+    G.menu=true;assert.ok(loadManual());G.menu=G.paused=false;G.sel=G.towers[0];
+    assert.deepEqual(choices(),[2,6,1]);assert.equal(G.gold,remaining);
+    upgrade(6);upgrade(1);upgrade(3);upgrade(7);assert.deepEqual(choices(),[]);
+    assert.deepEqual(TowerTree.earned(G.sel),[6,7]);
+    const panel=TowerTree.panel(G.sel);
+    for(const i of [6,7])assert.ok(panel.includes(paths('archer')[i].tiers[2][2]));
+    const spent=G.sel.spent;upgrade(2);assert.equal(G.sel.spent,spent);
+    G.cfg.boon.design=1;assert.deepEqual(choices(),[2,3]);upgradeKey('q');
+    assert.deepEqual(choices(),[]);const saved=canonical(G.sel.s);
+    assert.equal(G.sel.spent,spent+tcost('archer',2,2));reload();G.sel=G.towers[0];
+    assert.deepEqual(TowerTree.earned(G.sel),[6,7,2]);assert.equal(canonical(G.sel.s),saved);
+    assert.deepEqual(choices(),[]);
+    const gold=G.gold,refund=Math.floor(G.sel.spent*.8);sell();assert.equal(G.gold,gold+refund);
+  }
+  // A pre-tree build can already own both finishers of one specialty.
+  const paired=stage('tideborn','archer');paired.up=[3,2,0,0,3,0,0,0];
+  G.cfg.boon={};G.sel=paired;recalc();
+  assert.deepEqual(TowerTree.options(paired),[]);
+  assert.ok(TowerTree.panel(paired).includes('Finisher limit reached'));
+  G.cfg.boon.design=1;assert.deepEqual(TowerTree.options(paired).map(o=>o.p),[1,5]);
+  upgrade(5);assert.deepEqual(TowerTree.earned(paired),[0,5,4]);
+  assert.deepEqual(TowerTree.options(paired),[]);
+  console.log('Passed locked branches, keyboard and touch purchases, save recovery, Grand Design and refunds');
   // A manually resumed v1.50 battle already has purchased upgrades but no spell timers.
   const older=stage('tideborn','archer');older.up[0]=3;older.up[2]=2;recalc();
   const original=JSON.parse(JSON.stringify(runData()));
@@ -1535,7 +1592,7 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   assert.ok(saveRun(true));fresh(JSON.parse(localStorage.getItem(manualKey)));G.live=true;
   assert.equal(G.towers[0].artCd,5.75);assert.equal(G.enemies[0].hp,before);
   TowerArts.tick(G.towers[0],.5);assert.equal(G.enemies[0].hp,before);
-  console.log('Passed 400 tower signatures and 3200 distinct upgrade paths across all 9600 ranks');
+  console.log('Passed both roots, both forks and all eight distinct builds on 400 tower variants');
   console.log('Passed all eight side effects, boss protections, disabled towers and mid-cast saves');
 }
 `;

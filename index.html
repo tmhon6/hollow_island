@@ -820,7 +820,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.54</small>
+ <small>v1.56</small>
 </section>
 
 <main class="wrap">
@@ -1083,8 +1083,34 @@ body[data-side="warrior"]{--lamp:#f0974a}body[data-side="devil"]{--lamp:#ff6f5a}
 #info{border:1px solid var(--line);background:var(--panel);padding:8px 12px}
 #info h3{font:900 17px/1.25 var(--display);margin:0 0 4px}
 #info p{margin:0 0 6px;color:var(--dim);font-size:14px;line-height:1.3}
-.pgrid{display:grid;grid-template-columns:1fr;gap:3px;margin:3px 0 0}
-.pc{display:grid;grid-template-columns:1fr auto auto;gap:0 6px;align-items:baseline;text-align:left;padding:0 7px 1px;border:1px solid var(--line);border-left:3px solid var(--line);background:rgba(20,16,36,.75);color:var(--ink);font:inherit;min-width:0;cursor:pointer}
+.towerTree{margin:8px 0 4px;color:var(--ink);font:500 12.5px/1.3 var(--body)}
+.treeTitle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px;color:var(--dim);margin-bottom:4px}
+.treeTitle b{font:700 16px var(--display);color:var(--lamp)}
+.treeArm{margin-top:8px}
+.forkTitle{font:700 13px/1.35 var(--display);color:var(--dim);overflow-wrap:anywhere}
+.grown .forkTitle,.priorRanks{color:var(--kelp)}
+.forkPrompt{color:var(--dim);margin:1px 0 4px}
+.forkChoices{display:grid;gap:6px;margin-top:4px}
+.grown .forkChoices,.twigs{margin-left:4px;border-left:1px solid #a7cbde75;padding-left:11px}
+.forkBuy,.twigs>.treeNode,.treeLeaf{position:relative}
+.grown .forkBuy:before,.twigs>.treeNode:before,.treeLeaf:before{content:'';position:absolute;top:16px;left:-12px;width:11px;border-top:1px solid #a7cbde75}
+.forkBuy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px;align-items:center;width:100%;min-height:50px;padding:7px 9px;text-align:left;border-radius:8px;background:linear-gradient(120deg,#314564,#15243d);border:1px solid #e8ce8b96;cursor:pointer;color:var(--ink);font:inherit}
+.forkBuy:enabled:is(:hover,:focus-visible){border-color:var(--lamp);background:#3a4e68}
+.forkBuy:disabled{cursor:default;background:#101e35;border-color:#b1c4de42}
+.forkBuy:disabled em{color:var(--dim)}
+.forkBuy em{color:var(--lamp);font-style:normal;font-weight:800}
+.forkName{font:700 14px/1.24 var(--display);overflow-wrap:anywhere}
+.forkName kbd{display:inline-block;font:700 11px var(--body);color:var(--dim);margin-right:5px}
+.forkEffect,.forkNext{grid-column:1/-1;overflow-wrap:anywhere}
+.forkEffect{color:var(--dim)}
+.forkNext,.treeNode small{color:var(--kelp);font:600 12px/1.32 var(--body)}
+@media(pointer:coarse){.forkName kbd{display:none}}
+.treeNode summary{font-weight:700}
+.treeNode small{display:block;margin:2px 0 0 14px}
+.treeNode[open]>summary small{display:none}
+.treeNode .twigText{color:var(--dim);padding-bottom:7px}
+.treeLeaf{padding:6px 0;border-top:1px solid #a5c6eb33}
+#menu .artGuide .treeLeaf b{color:var(--lamp);font-size:14px}
 .artCard{margin:6px 0;padding:6px 8px;border-left:3px solid var(--spell);background:linear-gradient(95deg,#081322bb,#08132233);color:var(--ink);font:500 13px/1.35 var(--body)}
 .artCard strong{float:right;font-variant-numeric:tabular-nums;color:var(--lamp)}
 .artCard div{color:var(--dim);font-size:12px;margin:2px 0}
@@ -1093,13 +1119,7 @@ body[data-side="warrior"]{--lamp:#f0974a}body[data-side="devil"]{--lamp:#ff6f5a}
 .artGuide summary{padding:7px 0;cursor:pointer;color:var(--lamp)}
 .artGuide details{border-top:1px solid #b2cfef33}
 .artGuide details summary{color:var(--ink)}
-.artGuide details div{display:grid;grid-template-columns:24px 1fr;padding-bottom:5px;color:var(--dim)}
-#menu .artGuide details b{color:var(--lamp);font-size:13px}
-.pc small.finalArt{color:var(--kelp)}
-.pc b{overflow-wrap:anywhere;font:600 12.5px "Spire Serif",Georgia,serif}.pc .pips{color:var(--lamp);font-size:9px;letter-spacing:1px}.pc em{font-style:normal;font-weight:700;font-size:12.5px;color:var(--dim)}
 .clamp2{font-size:12.5px;line-height:1.25;margin:2px 0}
-.pc small{grid-column:1/4;font-size:11px;line-height:1.25;color:var(--dim)}
-.pc.can{border-left-color:var(--lamp);background:rgba(58,44,16,.6)}.pc.can em{color:var(--lamp)}.pc.can:hover{background:rgba(88,66,20,.7)}.pc[disabled]{cursor:default;opacity:.72}.pc.done{border-left-color:var(--kelp);opacity:.8;cursor:default}.pc.done small{color:var(--kelp)}
 .path{border-top:1px solid var(--line);padding:3px 0;display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center}
 .path b{font-weight:700}
 .path .pips{letter-spacing:.12em;color:var(--lamp);margin-left:6px}
@@ -1617,10 +1637,10 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
       <label for="auto"><input type="checkbox" id="auto"> Auto-send</label>
     </section>
 
-    <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> upgrade a path · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view</span></p>
+    <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> pick a displayed upgrade · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view with no tower selected</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.54</small>
+<small id="gameVersion" aria-label="Game version">v1.56</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -1795,7 +1815,7 @@ const PATH=new Set(['7,7']);
 function posAt(R,d){return{x:R.sx+Math.cos(R.ang)*d,y:R.sy+Math.sin(R.ang)*d,ang:R.ang};}
 const SP={x:7*CS+30,y:7*CS+30};
 
-/* Upgrade paths belong to each tower: four paths of three tiers, no two with the same name.
+/* Original tower effects. TowerTree maps their tiers to the two branching paths.
    A tier is written 'Name:changes'. A change is a stat, then * multiply, + add, ^ raise to at least, _ lower to at most, or nothing to switch it on.
    The description shown to the player is built from the changes, so it always says what the tier really does. */
 const PSRC={
@@ -1849,7 +1869,10 @@ const OPSAY={dmg:{'*':v=>v<1?'−'+pct(1-v)+' damage':v<2?'+'+pct(v-1)+' damage'
   regen:{'+':v=>'The Spire regains '+v+' health a second'},ward:{'^':v=>'Devils hit the Spire '+pct(v)+' less hard'},soul:{'+':v=>'+'+v+' gold on every kill anywhere'}};
 function mkTier(src){const [name,ops]=src.split(':'),list=ops.split(' ').map(o=>{const m=/^([a-zA-Z]+)([*+^_]?)(.*)$/.exec(o);return [m[1],m[2],m[3]===''?0:+m[3]];});
   return [name,0,list.map(([k,o,v])=>OPSAY[k][o](v)).join(', '),s=>{for(const [k,o,v] of list){const c=s[k];
-    if(o==='*')s[k]=k==='income'?Math.round((c||0)*v):(c||0)*v;else if(o==='+')s[k]=(c==null?(k==='multi'?1:0):c)+v;else if(o==='^')s[k]=Math.max(c||0,v);else if(o==='_')s[k]=Math.min(c==null?1:c,v);else s[k]=true;}},list.map(q=>q[0])];}
+    // A finisher can now be reached without the old fire or aura primer.
+    if(o==='*'&&k==='dmg'&&!c)s.artImpact=(s.artImpact||1)*v;
+    else if(o==='*')s[k]=k==='income'?Math.round((c||0)*v):(c||(['burn','aura'].includes(k)?6:0))*v;
+    else if(o==='+')s[k]=(c==null?(k==='multi'?1:0):c)+v;else if(o==='^')s[k]=Math.max(c||0,v);else if(o==='_')s[k]=Math.min(c==null?1:c,v);else s[k]=true;}},list.map(q=>q[0])];}
 /* four more paths for every tower. Their three tiers are named by rank, so only the path and its changes are written here. */
 const PSRC2={
  archer:{Falconer:'range+30|multi+1|range+40 dmg*1.5',Firebrand:'burn^6|burn^12|burn*2 dmg*1.3',Warden:'lifeKill+1|ward^.06|lifeKill+2 regen+1',Duelmaster:'echo^.12|crit^.2|echo^.25 dmg*1.4'},
@@ -2201,18 +2224,30 @@ const TowerArts=(()=>{
       const [label,unit]=training[b.tech];
       const strength=unit*(4-b.count);
       const amount=unit>=1?strength:['hush','stagger'].includes(b.tech)?+strength.toFixed(2)+'s':Math.round(strength*100)+'%';
-      const bonuses=[perks[boost]+' · +12% '+focus[target][0], '+'+amount+' '+label, perks[power]];
+      const alt=i===2||i===3;
+      const bonuses=[perks[boost]+' · +12% '+focus[target][0],'+'+amount+' '+label+(alt?' · '+perks[boost]:''),perks[power]];
+      function describe(desc,keys){
+        if(!T[t].base.dmg&&keys.includes('dmg'))desc=desc.replace(' damage',' signature damage');
+        if(!T[t].base.burn&&desc.includes('Burn ×'))desc=desc.replace(/Burn ×([.0-9]+)/,(_,m)=>'Burn ×'+m+' (starts at '+6*m+'/s)');
+        if(!T[t].base.aura&&keys.includes('aura')&&desc.includes('Damage ×'))desc=desc.replace(/Damage ×([.0-9]+)/,(_,m)=>'Aura ×'+m+' (starts at '+6*m+'/s)');
+        return desc.replace(/devils?/g,x=>x==='devils'?'enemies':'enemy');
+      }
       const name=path.name+' · '+finish;
       const tiers=path.tiers.map(([,n,desc,apply,keys],rank)=>
-        [name+' '+ROM[rank],n,desc.replace(/devils?/g,x=>x==='devils'?'enemies':'enemy')+' · '+bonuses[rank],s=>{
+        [name+' '+ROM[rank],n,describe(desc,keys)+' · '+bonuses[rank],s=>{
           apply(s);
           if(rank===0){
             s['art_'+boost]=(s['art_'+boost]||0)+1;
             (s.artFocus??=[]).push(target);
-          }else if(rank===1)s.artSkill=(s.artSkill||0)+strength;
+          }else if(rank===1){
+            s.artSkill=(s.artSkill||0)+strength;
+            if(alt)s['art_'+boost]=(s['art_'+boost]||0)+1;
+          }
           else s['art_'+power]=true;
         },keys]);
-      return {name,base:path.name,finish,power,tiers};
+      const specialty=path.tiers[1][0].replace(/ II$/,'');
+      const legacySecond=s=>{path.tiers[1][3](s);s.artSkill=(s.artSkill||0)+strength;};
+      return {name,base:path.name,specialty:specialty===path.name?'Greater '+specialty:specialty,finish,power,tiers,legacySecond};
     });
     trees.set(b,branches);return branches;
   }
@@ -2221,7 +2256,7 @@ const TowerArts=(()=>{
     // Shared budgets keep wide spells from multiplying the single-target damage.
     const cooldown=6-(s.art_tempo||0)*.25, reach=(s.range||d.base.range)+12*(s.art_sight||0);
     const duration=1.5+.25*(s.art_span||0);
-    const damage=Math.round((8+d.cost*.18)*(1+.18*(s.art_force||0)+.05*(s.art_span||0))/Math.sqrt(b.count));
+    const damage=Math.round((8+d.cost*.18)*(s.artImpact||1)*(1+.18*(s.art_force||0)+.05*(s.art_span||0))/Math.sqrt(b.count));
     return {b,count,cooldown,reach,duration,damage};
   }
   const distance=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
@@ -2335,11 +2370,7 @@ const TowerArts=(()=>{
     }
     return '<div class="artCard" style="--spell:'+FACTIONS[id].col+'"><b>'+b.name+'</b><strong>'+cooldown+'s</strong><div>'+text+'</div>'+detail+'</div>';
   }
-  function guide(t,id){
-    return '<details class="artGuide"><summary>Compare all 8 paths</summary><p>Each rank improves the tower and its automatic signature. Finish two paths, or three with Grand Design.</p>'+
-      tree(t,id).map(p=>'<details><summary>'+p.base+' · '+p.finish+'</summary>'+
-        p.tiers.map((q,i)=>'<div><b>'+ROM[i]+'</b> '+q[2]+'</div>').join('')+'</details>').join('')+'</details>';
-  }
+  function guide(t,id){return TowerTree.guide(t,id);}
   function passive(t,id){
     const [name,text]=pwOf(t,BANDS[id]?.kit||id);
     return '<p><b style="color:var(--lamp)">'+(BANDS[id]||LEGENDS[t]?'Passive':name)+'</b> · '+text+'</p>';
@@ -3823,7 +3854,7 @@ const BOONS=[
   ['gild','Golden Touch',[2000,4000],'Devils drop 25% more gold.',n=>'+'+25*n+'% gold from kills'],
   ['crews','Veteran Crews',[2000,4000,8000],'Every tower deals 10% more damage.',n=>'+'+10*n+'% tower damage'],
   ['mason','Master Mason',[3000],'Upgrades cost 15% less, and selling a tower returns its full price.',n=>'Cheaper upgrades, full refunds'],
-  ['design','Grand Design',[8000],'A third upgrade path can be finished on every tower.',n=>'Three finished paths'],
+  ['design','Grand Design',[8000],'Take a second finisher on either path once both are complete.',n=>'Three finishers'],
   ['dawn','Second Dawn',[6000],'Once a battle, when the Spire falls it rises again at half health and every devil on the island is stunned.',n=>'One revival a battle']];
 const boonLv=k=>(SAVE.boon[k]||0),bn=k=>((G&&G.cfg&&G.cfg.boon)||{})[k]||0,deckMax=()=>BASE_SLOTS+boonLv('slot');
 /* Quests: three daily and three weekly, each a small job with a bar to fill and coins to claim. One quest a day can be swapped.
@@ -4012,7 +4043,7 @@ function stats(tw,side){
   const id=(side?SAVE:G.cfg).faction,band=BANDS[id];side=side||G.cfg.side;const d=T[tw.t],s=Object.assign({},d.base),ps=paths(tw.t,band?id:side);pwOf(tw.t,side)[2](s);
   /* the sides differ as a whole too: angels see further, devils hit harder */
   {const S=band||SIDES[side]||SIDES.angel,dm=S.d*(!band&&side==='warrior'&&G.cfg&&G.cfg.side==='warrior'?1+Math.min(.3,.03*(G.active?G.wave-1:G.wave)):1);if(s.dmg)s.dmg*=dm;if(s.aura)s.aura*=dm;s.range=Math.round(s.range*S.r);if(S.h&&s.rate)s.rate/=1+S.h;}
-  for(let p=0;p<NP;p++)for(let i=0;i<tw.up[p];i++)ps[p].tiers[i][3](s);
+  TowerTree.apply(tw,ps,s);
   if(band)tuneTower(id,tw.t,s);
   if(tw.spec==='reach')s.range=Math.round(s.range*1.24);
   if(tw.spec==='power'){
@@ -4024,21 +4055,130 @@ function stats(tw,side){
   const m=(1+.1*(((G.cfg.stars||{})[tw.t]||1)-1))*(1+.1*bn('crews'))*(1+.12*bl('might'));if(m>1){if(s.dmg)s.dmg*=m;if(s.aura)s.aura*=m;if(s.income)s.income=Math.round(s.income*m);if(d.kind==='choir')s.range=Math.round(s.range*(1+(m-1)*.6));}
   Mastery.towerStats(s,training);
   return Strategy.modify(tw,s);}
-function mkTower(t,c,r,up,spent){return{id:uid++,t,k:T[t].kind,c,r,up:[0,1,2,3,4,5,6,7].map(i=>(up&&up[i])|0),spent:spent||T[t].cost,x:c*CS+30,y:r*CS+30,cd:0,ang:-Math.PI/2,pulse:0,ramp:0,last:null,tg:[],buff:1};}
+function mkTower(t,c,r,up,spent,fork){return{id:uid++,t,fork,k:T[t].kind,c,r,up:[0,1,2,3,4,5,6,7].map(i=>(up&&up[i])|0),spent:spent||T[t].cost,x:c*CS+30,y:r*CS+30,cd:0,ang:-Math.PI/2,pulse:0,ramp:0,last:null,tg:[],buff:1};}
 function recalc(){G.ward=0;G.soul=0;for(const tw of G.towers){tw.s=stats(tw);G.soul+=tw.s.soul||0;tw.buff=1;tw.haste=1;tw.stead=G.cfg.side==='cyborg';tw.salvoOn=0;tw.top=(56+2*Math.min(6,tw.up.reduce((a,b)=>a+b,0)))*(1+.03*Math.min(12,tw.up.reduce((a,b)=>a+b,0)));if(tw.s.ward)G.ward=Math.max(G.ward,tw.s.ward);}
   {const kinds=new Set(G.towers.map(t=>t.t)).size;for(const sh of G.towers){const near=()=>G.towers.filter(t=>t!==sh&&(t.x-sh.x)**2+(t.y-sh.y)**2<=sh.s.range**2);if(sh.s.variety)sh.s.buff+=Math.min(.2,kinds*sh.s.variety);if(sh.s.phalanx)sh.s.buff+=Math.min(.24,near().length*sh.s.phalanx);if(sh.s.stead)near().forEach(t=>t.stead=true);if(sh.s.salvo)near().forEach(t=>t.salvoOn=Math.max(t.salvoOn,sh.s.salvo));}}
   for(const sh of G.towers){if(!sh.s.buff)continue;for(const tw of G.towers){if(tw===sh||tw.k==='shrine')continue;if((tw.x-sh.x)**2+(tw.y-sh.y)**2<=sh.s.range**2)tw.buff=Math.max(tw.buff,1+sh.s.buff);}}
   for(const sh of G.towers){if(!sh.s.haste)continue;for(const tw of G.towers){if(tw!==sh&&(tw.x-sh.x)**2+(tw.y-sh.y)**2<=sh.s.range**2)tw.haste=Math.max(tw.haste,1+sh.s.haste);}}
   G.blooms=G.towers.filter(t=>t.s.bloom);}
-/* All eight paths reach tier two. Finish two, or three with Grand Design. */
-function canUp(tw,p){const n=tw.up[p];return n<3&&(n<2||tw.up.filter((v,i)=>i!==p&&v>2).length<2+bn('design'));}
+// The two trunks keep the first two upgrade counters. A specialty selects
+// one of four tier-II effects. Its two leaves provide the tier-III choices.
+// Old saves have no fork field. Their eight original counters still apply.
+const TowerTree=(()=>{
+  const roots=[0,1];
+  const children=(p,rank)=>[p,p+(rank===1?2:4)];
+  const pick=(tw,r)=>tw.fork?.[r]??r;
+  function steps(tw,r){
+    const choice=pick(tw,r);
+    return [r,choice%4,choice].slice(0,tw.up[r]);
+  }
+  function earned(tw){
+    const out=[];
+    for(const r of roots)if(tw.up[r]===3)out.push(pick(tw,r));
+    for(let p=2;p<NP;p++)if(tw.up[p]===3)out.push(p);
+    if(tw.fork?.[2]!=null)out.push(tw.fork[2]);
+    return out;
+  }
+  function options(tw){
+    const done=earned(tw),choices=[];
+    const add=(root,p,rank)=>choices.push({root,p,rank,cost:tcost(tw.t,p,rank)});
+    for(const r of roots){
+      const rank=tw.up[r];
+      if(!rank)add(r,r,0);
+      if(rank===1)for(const p of children(r,1)){
+        // Never sell a returning player a tier they already own.
+        if(p===r||tw.up[p]<2)add(r,p,1);
+      }
+      // Older saves may own both finishers of one pair already. In
+      // that case Grand Design can complete a different trained specialty.
+      const paired=done.length===2&&(done[0]^4)===done[1];
+      if(rank===2&&(done.length<2||(paired&&bn('design'))))for(const p of children(pick(tw,r),2)){
+        if(!done.includes(p))add(r,p,2);
+      }
+    }
+    if(bn('design')&&done.length===2&&tw.fork?.[2]==null){
+      for(const p of done){
+        const other=p^4;
+        if(!done.includes(other))add(2,other,2);
+      }
+    }
+    return choices;
+  }
+  function take(tw,choice){
+    const {root,p,cost}=choice;
+    tw.fork??=[0,1];
+    tw.fork[root]=p;
+    if(root<2)tw.up[root]++;
+    tw.spent+=cost;
+  }
+  function apply(tw,ps,s){
+    for(let p=0;p<NP;p++){
+      for(let i=0;i<tw.up[p];i++){
+        const slot=p<2?pick(tw,p)%[2,4,8][i]:p;
+        if(p>=2&&i===1&&p<4){
+          // Preserve the original technique bonus from pre-tree purchases.
+          ps[slot].legacySecond(s);
+        }else ps[slot].tiers[i][3](s);
+      }
+    }
+    if(tw.fork?.[2]!=null)ps[tw.fork[2]].tiers[2][3](s);
+  }
+  function name(ps,p,rank){
+    const a=ps[p];
+    return rank===0?a.base:rank===1?a.specialty:a.finish;
+  }
+  const text=(ps,p,rank)=>ps[p].tiers[rank][2];
+  // The same hierarchy drives the Armory, battlefield buttons, hotkeys and AI.
+  function guide(t,id){
+    const ps=paths(t,id);
+    function node(p,rank){
+      const label=name(ps,p,rank),detail='<div class="twigText">'+text(ps,p,rank)+'</div>';
+      if(rank===2)return '<div class="treeLeaf"><b>'+label+'</b>'+detail+'</div>';
+      const preview=children(p,rank+1).map(i=>name(ps,i,rank+1)).join(' / ');
+      return '<details class="treeNode"><summary>'+label+'<small>'+preview+'</small></summary>'+detail+
+        '<div class="twigs">'+children(p,rank+1).map(i=>node(i,rank+1)).join('')+'</div></details>';
+    }
+    return '<details class="artGuide"><summary>Preview upgrade tree</summary><p>Start both paths in either order. Choose one specialty and one finisher per path. Choices last until you sell the tower.</p>'+
+      roots.map(r=>node(r,0)).join('')+(boonLv('design')?'<p>Grand Design lets you take a third finisher.</p>':'')+'</details>';
+  }
+  function panel(tw){
+    const ps=paths(tw.t),offered=options(tw),done=earned(tw);
+    function button(option){
+      const {p,rank,cost}=option,hot='QWER'[offered.indexOf(option)];
+      const next=rank<2?children(p,rank+1).map(i=>name(ps,i,rank+1)).join(' / '):'';
+      const enabled=G.gold>=cost&&!G.cfg.raid;
+      return '<button type="button" class="forkBuy" data-act="branch-'+tw.id+'-'+rank+'-'+p+'"'+(enabled?'':' disabled')+'>'+
+        '<span class="forkName">'+(hot?'<kbd>'+hot+'</kbd>':'')+name(ps,p,rank)+'</span><em>'+cost+'g</em>'+
+        '<span class="forkEffect">'+text(ps,p,rank)+'</span>'+
+        (next?'<span class="forkNext">↳ '+next+'</span>':'')+'</button>';
+    }
+    function group(r){
+      const trail=r<2?steps(tw,r):[],depth=trail.length,owned=trail.map((p,i)=>name(ps,p,i));
+      const optionsHere=offered.filter(o=>o.root===r);
+      if(r===2&&!optionsHere.length&&tw.fork?.[2]==null)return '';
+      const heading=r===2?'Grand Design':depth?owned.join(' › '):'Path '+(r+1);
+      const title=r===2&&tw.fork?.[2]!=null?heading+' › '+name(ps,tw.fork[2],2):heading;
+      const prompt=optionsHere.length?(r===2?'Choose a third finisher':depth===1?'Choose one specialty':depth===2?'Choose one finisher':''):'';
+      const finish=r===2?tw.fork?.[2]:trail[2];
+      const detail=finish!=null?text(ps,finish,2):optionsHere.length?prompt:'Finisher limit reached';
+      return '<section class="treeArm'+(depth||r===2?' grown':'')+'"><div class="forkTitle">'+title+
+        (finish!=null?' ✓':'')+'</div>'+(detail?'<div class="forkPrompt">'+detail+'</div>':'')+
+        (optionsHere.length?'<div class="forkChoices">'+optionsHere.map(button).join('')+'</div>':'')+'</section>';
+    }
+    const legacy=tw.up.flatMap((n,p)=>p>=2&&n?[ps[p].base+' '+ROM[n-1]]:[]);
+    return '<div class="towerTree"><div class="treeTitle"><b>Upgrade tree</b><span>'+done.length+' / '+(2+Number(!!bn('design')))+' finishers</span></div>'+
+      (tw.up[0]+tw.up[1]===0?'<div class="forkPrompt">You can build both paths.</div>':'')+
+      group(0)+group(1)+group(2)+(legacy.length?'<div class="priorRanks">Kept from your save · '+legacy.join(' · ')+'</div>':'')+'</div>';
+  }
+  return {options,take,apply,guide,panel,steps,earned};
+})();
 function fresh(s){if(typeof leaveArena==='function')leaveArena();finishScene();s=s||{};if(dyn)while(dyn.children.length)dyn.remove(dyn.children[0]);
   if(s.cfg&&s.cfg.level===undefined)s.cfg.level=5;const lvl=s.cfg?s.cfg.level:LV.n,sd=s.cfg?(SIDES[s.cfg.side]?s.cfg.side:'angel'):SIDE,next=s.cfg?factionOf(s.cfg):sd,turn=sd!==SIDE||DEFENDER!==next;DEFENDER=next;SIDE=sd;if(turn&&scene)buildSpire();if(lvl!==LV.n)setLevel(lvl);else if(turn&&scene)buildIsland();
   if(s.cfg)Mastery.stamp(s.cfg,s.wave||s.battle||s.siege);
   const cfg=s.cfg||{side:SIDE,level:LV.n,diff:'normal',deck:['archer','lance','censer','choir','halo','beam','shrine'],stars:{},perk:'none'},df=DIFF[cfg.diff]||DIFF.normal,bo=cfg.boon||{},maxHp=Math.round((df.spire+10*(cfg.mastery?.spire||0)+(cfg.pet==='hare'?120+petPerk('hp','hare',cfg.petLevel||1,cfg.petPath):0)+(cfg.skills?.[2]?100:0)+(cfg.perk==='hp'?300:0))*(1+.25*(bo.heart||0))*(cfg.daily==='glass'?.5:1));
   G={cfg,df,maxHp,capHp:Math.round(maxHp*(bo.over?1.5:1)),menu:false,live:false,gold:s.gold??df.gold+LV.bonus+(cfg.perk==='gold'?150:0)+100*(bo.chest||0),lives:s.hp??maxHp,flashCd:0,spireCd:0,wave:s.wave??0,towers:[],enemies:[],shots:[],fx:[],queue:[],clock:0,active:false,
      speed:s.speed??1,auto:!!s.auto,paused:false,over:false,won:!!s.won,sel:null,build:'archer',hover:null,time:0,autoT:0};
-  (s.towers||[{t:'archer',c:6,r:6}]).forEach(t=>{if(!T[t.t])return;if(PLAY.has(t.c+','+t.r)&&!PATH.has(t.c+','+t.r))G.towers.push(mkTower(t.t,t.c,t.r,t.up,t.spent));else G.gold+=t.spent||0;});
+  (s.towers||[{t:'archer',c:6,r:6}]).forEach(t=>{if(!T[t.t])return;if(PLAY.has(t.c+','+t.r)&&!PATH.has(t.c+','+t.r))G.towers.push(mkTower(t.t,t.c,t.r,t.up,t.spent,t.fork));else G.gold+=t.spent||0;});
   document.body.dataset.side=SIDE;G.rallyT=0;G.nanoT=0;
   G.mir=[0,0,0];G.pick=null;
   // Resuming The Broken Hour must not skip or repeat armies midway through.
@@ -4265,10 +4405,10 @@ function raidDeck(n){let s=n*7919+13;const rnd=()=>(s=(s*1103515245+12345)&0x7ff
   const kinds={};while(out.length<Math.min(7,4+Math.floor(n/2))&&pool.length){const t=pool.splice(Math.floor(rnd()*pool.length),1)[0];if((kinds[T[t].kind]||0)>=2)continue;kinds[T[t].kind]=(kinds[T[t].kind]||0)+1;out.push(t);}return out;}
 function keeper(){if(!G.cfg.raid||G.over)return;const deck=G.cfg.deck,free=[];for(const key of PLAY)if(!PATH.has(key)){const q=key.split(','),c=+q[0],r=+q[1];if(!towerAt(c,r))free.push([c,r,Math.hypot(c-7,r-7)+Math.random()*1.6]);}
   free.sort((a,b)=>a[2]-b[2]);let did=G.towers.length>0;
-  for(let n=0;n<60;n++){const can=deck.filter(t=>T[t].cost<=G.aiGold),ups=[];for(const tw of G.towers)for(let i=0;i<NP;i++)if(tw.up[i]<3&&canUp(tw,i)){const c=tcost(tw.t,i,tw.up[i]);if(c<=G.aiGold)ups.push([tw,i,c]);}
+  for(let n=0;n<60;n++){const can=deck.filter(t=>T[t].cost<=G.aiGold),ups=[];for(const tw of G.towers)for(const option of TowerTree.options(tw))if(option.cost<=G.aiGold)ups.push([tw,option]);
     const wantNew=free.length&&can.length&&(G.towers.length<3+G.wave*.9||!ups.length||Math.random()<.3);
     if(wantNew){can.sort((a,b)=>T[b].cost-T[a].cost);const t=can[Math.floor(Math.random()*Math.min(3,can.length))],f=free.shift();G.aiGold-=T[t].cost;G.towers.push(mkTower(t,f[0],f[1]));did=true;}
-    else if(ups.length){const u=ups[Math.floor(Math.random()*ups.length)];G.aiGold-=u[2];u[0].spent+=u[2];u[0].up[u[1]]++;did=true;}else break;}
+    else if(ups.length){const [tw,option]=ups[Math.floor(Math.random()*ups.length)];G.aiGold-=option.cost;TowerTree.take(tw,option);did=true;}else break;}
   if(did){recalc();infoKey='';}}
 // Generate a route once. Preview, spawn, auto-send and reload all share it.
 const compass=['E','SE','S','SW','W','NW','N','NE'];
@@ -10455,16 +10595,6 @@ function statLine(tw){const s=tw.s,b=tw.buff,r=n=>Math.round(n*10)/10,o=[];
   else if(tw.k==='shrine'){o.push('Earns '+s.income+' gold a wave');if(s.soul)o.push('+'+s.soul+' gold on every kill');if(s.buff)o.push('+'+Math.round(s.buff*100)+'% damage nearby');}
   else{o.push(r(s.dmg*b)+' damage every '+r(s.rate)+'s');if(s.multi>1)o.push(s.multi+' targets');if(s.arcWidth)o.push(s.arcWidth+'° sweep');if(s.width)o.push(s.width*2+' wide');if(s.poison)o.push('poison +'+s.poison+'/s');if(s.chain)o.push('leaps to '+s.chain);if(s.splash)o.push('blast '+s.splash);}
   if(s.burn)o.push('burns for '+r(s.burn)+' a second');if(s.chill)o.push('chills to '+Math.round(s.chill*100)+'% speed');if(s.stun)o.push('stuns '+s.stun+'s');if(s.exec)o.push('finishes devils under '+Math.round(s.exec*100)+'%');if(s.crit)o.push(Math.round(s.crit*100)+'% triple hits');if(s.nth)o.push('every '+s.nth+'th shot ×'+s.nthMul);if(s.knock)o.push('knocks back');if(s.curse)o.push('curses +'+Math.round(s.curse*100)+'%');if(s.boom)o.push('kills burst');if(s.grow)o.push('+'+Math.round(Math.min(1,(tw.kills||0)*s.grow)*100)+'% from kills');if(s.soul)o.push('+1 gold on every kill');if(s.bossMul)o.push('×'+s.bossMul+' to bosses');if(s.bounty)o.push('+'+s.bounty+' gold a kill');if(s.shred)o.push('strips armor');if(s.vuln)o.push('devils take +'+Math.round(s.vuln*100)+'%');if(s.regen)o.push('mends the Spire '+s.regen+' a second');if(s.ward)o.push('shields the Spire '+Math.round(s.ward*100)+'%');if(s.buff&&tw.k!=='shrine')o.push('+'+Math.round(s.buff*100)+'% damage nearby');if(s.pierce&&tw.k!=='shrine')o.push('ignores armor');if(b>1)o.push('blessed');o.push('range '+s.range);return o.join(' · ');}
-function pathRow(tw,p){
-  const d=paths(tw.t)[p],n=tw.up[p],nx=d.tiers[n],pips='●'.repeat(n)+'○'.repeat(3-n),k='QWER'[p]||'';
-  const header='<b>'+d.base+'</b><span class="pips">'+pips+'</span>';
-  const finish='<small class="finalArt">'+d.finish+' · '+TowerArts.perks[d.power]+'</small>';
-  if(n>=3)return '<div class="pc done">'+header+'<em>Max</em>'+finish+'</div>';
-  const c=tcost(tw.t,p,n),open=canUp(tw,p)&&!G.cfg.raid;
-  return '<button type="button" class="pc'+(open&&G.gold>=c?' can':'')+'"'+(open?' data-act="up'+p+'"':'')+(open&&G.gold>=c?'':' disabled')+
-    ' title="'+nx[0]+': '+nx[2]+(k?' (key '+k+')':'')+'">'+header+'<em>'+(open?c+'g':'closed')+'</em><small>'+
-    (n===2?d.finish+' · ':'')+nx[2]+'</small>'+(n<2?finish:'')+'</button>';
-}
 let hudRaid=null;
 function ui(){
   if(G.cfg.quick){if(G.cfg.secret)battleControls();return;}
@@ -10490,15 +10620,32 @@ function ui(){
   if(siege)return;
   $('auto').parentElement.hidden=!!G.cfg.sandbox;
   if(G.cfg.sandbox)setText($('send'),G.active?'Testing…':'Send drill');
-  const s=G.sel,aff=p=>s&&s.up[p]<3?G.gold>=tcost(s.t,p,s.up[p]):0;
-  const key=s?[s.id,s.up,s.spec,s.order,s.evo,G.active,G.gold>=160,G.gold>=100,G.towers.length,G.gold>=60,s.buff,[0,1,2,3,4,5,6,7].map(aff)].join():'n'+G.build+G.wave+G.active+G.cfg.deck+G.cfg.diff;
+  const s=G.sel,aff=s?[0,1,2].map(n=>G.gold>=tcost(s.t,0,n)):[];
+  const key=s?[s.id,s.up,s.fork,s.spec,s.order,s.evo,G.active,G.gold>=160,G.gold>=100,G.towers.length,G.gold>=specializationCost(),s.buff,aff].join():'n'+G.build+G.wave+G.active+G.cfg.deck+G.cfg.diff;
   if(key===infoKey)return;infoKey=key;$('shop').parentElement.hidden=!!G.sel;$('hintp').hidden=!!G.sel;const el=$('info'),wv=G.active?'<p>Chain three strikes (J) to interrupt. Dodge (K) just before a pulse for an instant finisher.</p>':'<p>'+forecast()+'</p>';
   if(!s){const d=G.build&&T[G.build];
     el.innerHTML=tx(d?'<h3>'+d.name+' · '+d.cost+'</h3><p><span style="color:'+RAR[d.rar][2]+'">'+RAR[d.rar][0]+' '+'★'.repeat((G.cfg.stars||{})[G.build]||1)+'</span> · '+tdesc(G.build,DEFENDER)+'</p>'+TowerArts.card(G.build,DEFENDER,stats({t:G.build,k:d.kind,up:Array(NP).fill(0)}))+TowerArts.passive(G.build,DEFENDER)+'<p>'+helpTower(G.build)+'</p>'+wv
       :'<h3>The host awaits</h3><p>Pick a tower to build, or click one on the board to upgrade it.</p>'+wv);return;}
-  el.innerHTML=tx('<h3>'+T[s.t].name+' <span style="font:500 13px var(--body);color:'+RAR[T[s.t].rar][2]+'">'+'★'.repeat((G.cfg.stars||{})[s.t]||1)+'</span><button type="button" class="btn" data-act="desel" style="float:right;margin-left:5px;padding:1px 8px;font:600 12px var(--body)">‹ Build</button><button type="button" class="btn sell" data-act="sell" style="float:right;padding:1px 8px;font:600 12px var(--body)">Sell '+Math.floor(s.spent*(bn('mason')?1:.8))+'</button></h3><p class="clamp2" title="'+statLine(s)+'">'+statLine(s)+'</p>'+TowerArts.card(s.t,DEFENDER,s.s)+TowerArts.passive(s.t,DEFENDER)+Strategy.towerMenu(s)+specialization(s)+'<div class="pgrid" title="'+(bn('design')?'Any three':'Any two')+' paths can go all the way; the others stop at tier two.">'+[0,1,2,3,4,5,6,7].map(q=>pathRow(s,q)).join('')+'</div>'+
-    '');}
-function upgrade(p){const s=G.sel;if(G.pick||G.result||G.cfg.raid||!s||!canUp(s,p))return;const c=tcost(s.t,p,s.up[p]);if(G.gold<c)return;G.gold-=c;s.spent+=c;s.up[p]++;qev('up',1);recalc();saveRun();if(s.up[p]===3){bump('tier3');checkTasks();}}
+  el.innerHTML=tx('<h3>'+T[s.t].name+' <span style="font:500 13px var(--body);color:'+RAR[T[s.t].rar][2]+'">'+'★'.repeat((G.cfg.stars||{})[s.t]||1)+'</span><button type="button" class="btn" data-act="desel" style="float:right;margin-left:5px;padding:1px 8px;font:600 12px var(--body)">‹ Build</button><button type="button" class="btn sell" data-act="sell" style="float:right;padding:1px 8px;font:600 12px var(--body)">Sell '+Math.floor(s.spent*(bn('mason')?1:.8))+'</button></h3><p class="clamp2" title="'+statLine(s)+'">'+statLine(s)+'</p>'+TowerArts.card(s.t,DEFENDER,s.s)+TowerArts.passive(s.t,DEFENDER)+TowerTree.panel(s)+specialization(s)+Strategy.towerMenu(s));}
+function upgrade(p){
+  const s=G.sel;
+  if(G.pick||G.result||G.cfg.raid||G.over||!s||!G.towers.includes(s))return;
+  const choice=TowerTree.options(s).find(o=>o.p===p);
+  if(!choice||G.gold<choice.cost)return;
+  G.gold-=choice.cost;TowerTree.take(s,choice);
+  qev('up',1);recalc();infoKey='';
+  if(choice.rank===2){bump('tier3');checkTasks();}
+  saveRun();
+}
+function chooseBranch(action){
+  const [,id,rank,p]=action.split('-'),s=G.sel;
+  if(s&&s.id===+id&&TowerTree.options(s).some(opt=>opt.rank===+rank&&opt.p===+p))upgrade(+p);
+}
+function upgradeKey(key){
+  if(!G.sel)return;
+  const pick=TowerTree.options(G.sel)['qwer'.indexOf(key)];
+  if(pick)upgrade(pick.p);
+}
 function sell(){const s=G.sel;if(G.pick||G.result||G.cfg.raid||!s)return;G.gold+=Math.floor(s.spent*(bn('mason')?1:.8));G.towers=G.towers.filter(t=>t!==s);drop(s);G.sel=null;recalc();saveRun();}
 function build(t,c,r){if(G.duel||G.cfg.raid||!G.cfg.deck.includes(t)||!canBuild(c,r)||G.gold<T[t].cost)return false;G.gold-=T[t].cost;G.towers.push(mkTower(t,c,r));Strategy.built();qev('build',1);recalc();saveRun();if(G.towers.length>stv('towers')){peak('towers',G.towers.length);checkTasks();}return true;}
 const LOB={tab:'play',focus:'archer',msg:'',arm:false,saved:false,drawn:[],best:'',view:null,ban:'classic'};
@@ -10619,7 +10766,7 @@ function restoreBattle(data){
 function runData(){
   return {aiGold:G.aiGold,siege:G.cfg.raid?raidData():undefined,cfg:G.cfg,gold:G.gold,
     hp:G.lives,wave:G.wave,speed:G.speed,auto:G.auto,won:G.won,battle:checkpoint(),
-    towers:G.towers.map(({t,c,r,up,spent})=>({t,c,r,up,spent}))};
+    towers:G.towers.map(({t,c,r,up,spent,fork})=>({t,c,r,up,spent,fork:fork?.slice()}))};
 }
 /* Limited-time modes have their own checkpoints. While this page is open,
    switching modes also preserves the exact live wave and its scene nodes. */
@@ -10899,7 +11046,7 @@ function act(a){
   if(a==='ride'){Field.act(0,'ride');return;}
   if(G.pick&&!/^bl[0-2]$/.test(a))return;
   if(a==='power'||a==='reach'){specialize(a);return;}
-  if(a==='desel'){G.sel=null;return;}if(a==='raidagain'){enterRaid(false);return;}if(/^bl[0-2]$/.test(a)){takeBless(+a[2]);return;}if(/^mir[0-2]$/.test(a)){miracle(+a[3]);return;}if(a==='zin'){zoomTo(view.dist*.8);return;}if(a==='zout'){zoomTo(view.dist*1.25);return;}if(a==='up0')upgrade(0);else if(a==='up1')upgrade(1);else if(a==='up2')upgrade(2);else if(a==='up3')upgrade(3);else if(/^up[4-7]$/.test(a))upgrade(+a[2]);else if(a==='sell')sell();else if(a==='restart'){saveRun();openLobby();}else if(a==='levels'){saveRun();openLobby('play');}else if(a==='resume'){G.result=null;G.paused=false;$('overlay').hidden=true;saveRun();}else if(a==='endless'){openLobby('play');Strategy.startEndless();return;}else if(a==='paradox'){openLobby('play');Strategy.startParadox();return;}if(a==='next'){switchMode(false);CFG.level=SAVE.level=Math.min(LEVELS.length-1,LV.n+1);store();newGame();}}
+  if(a==='desel'){G.sel=null;return;}if(a==='raidagain'){enterRaid(false);return;}if(/^bl[0-2]$/.test(a)){takeBless(+a[2]);return;}if(/^mir[0-2]$/.test(a)){miracle(+a[3]);return;}if(a==='zin'){zoomTo(view.dist*.8);return;}if(a==='zout'){zoomTo(view.dist*1.25);return;}if(a.startsWith('branch-'))chooseBranch(a);else if(a==='sell')sell();else if(a==='restart'){saveRun();openLobby();}else if(a==='levels'){saveRun();openLobby('play');}else if(a==='resume'){G.result=null;G.paused=false;$('overlay').hidden=true;saveRun();}else if(a==='endless'){openLobby('play');Strategy.startEndless();return;}else if(a==='paradox'){openLobby('play');Strategy.startParadox();return;}if(a==='next'){switchMode(false);CFG.level=SAVE.level=Math.min(LEVELS.length-1,LV.n+1);store();newGame();}}
 function cellAt(ev){const r=cv.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,1-(ev.clientY-r.top)/r.height*2);ray.setFromCamera(ndc,cam);
   const hitP=ray.intersectObject(terrain)[0],p=hitP&&hitP.point;return p?{c:Math.floor((p.x+HX)/CS),r:Math.floor((p.z+HZ)/CS),x:p.x+HX,y:p.z+HZ}:null;}
 function tap(ev){if(G.over)return;const h=cellAt(ev);if(h&&!G.cfg.raid&&Secret.tapAt(h.x,h.y))return;if(G.cfg.secret)return;
@@ -11032,10 +11179,7 @@ document.addEventListener('keydown',ev=>{if(ev.metaKey||ev.ctrlKey||ev.altKey||!
   else if(key===' '){if(ev.target.closest('button,input'))return;ev.preventDefault();if(G.cfg.raid)raidRush();else if(!G.active)sendWave();else if($('overlay').hidden)pauseGame();}
   else if(key==='p'){if(!G.over&&$('overlay').hidden)pauseGame();}
   else if(key==='f')G.speed=G.speed%3+1;
-  else if(key==='q')upgrade(0);
-  else if(key==='w')upgrade(1);
-  else if(key==='e')upgrade(2);
-  else if(key==='r'&&G.sel)upgrade(3);
+  else if(G.sel&&['q','w','e','r'].includes(key)){if(!ev.repeat)upgradeKey(key);}
   else if(key==='l')openLobby();
   else if(key==='x')sell();
   else if(key==='r')resetView();
@@ -12429,7 +12573,7 @@ function advanceLesson(choice=0){
     case 'pair':
       if(!build(G.build,8,8))return;
       G.hover=null;G.build=null;G.sel=G.towers.find(tw=>tw.t==='solar');
-      teach('upgrade',4,'Pick an upgrade','Widen the beam to catch groups or extend its range to hit earlier. Both choices spend practice gold.','Wider beam',true,'Longer reach');
+      teach('upgrade',4,'Pick an upgrade','Start with a wider beam or longer reach. Each path splits into two specialties, then two finishers.','Wider beam',true,'Longer reach');
       break;
     case 'upgrade':{
       const p=choice?0:1; // Stable slots for reach and width on every side.
