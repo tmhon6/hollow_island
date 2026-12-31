@@ -329,7 +329,7 @@ body.hideaway #zoomer{top:64px}@media(max-height:480px){.secretFoot{top:auto;bot
 #menu .petTree{display:grid;gap:6px;margin:8px 0;padding:8px;border-radius:9px;background:#0b1730aa;border:1px solid #6f8fc055}#menu .petTree.ready{border-color:#ffd976;box-shadow:0 0 10px #ffd97655}#menu .petTree h5{margin:0;font:700 14px var(--display);color:#ffdf94}
 #menu .petTree>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #menu .petNode{display:grid;justify-items:center;align-content:start;gap:3px;padding:7px 6px;border-radius:9px;border:2px solid #4c6492;background:#16254a;color:#f2f6ff;text-align:center;cursor:pointer;font:500 13px/1.25 var(--body)}
-#menu .petNode b{font:700 15px/1.1 var(--display);color:var(--n)}#menu .petNode small{font-size:13px;color:#d5e0f4}#menu .petNode[aria-pressed=true]{border-color:var(--n);background:#22386a;box-shadow:0 0 9px var(--n)}#menu .petNode:disabled{cursor:default;opacity:.72}#menu .petNode:disabled .cel{filter:brightness(.5)}
+#menu .petNode b{font:700 15px/1.1 var(--display);color:var(--n)}#menu .petNode small{font-size:13px;color:#d5e0f4}#menu .petNode[aria-pressed=true]{border-color:var(--n);background:#22386a;box-shadow:0 0 9px var(--n)}#menu .petNode:disabled{cursor:default;opacity:.86}#menu .petNode:disabled .cel{filter:brightness(.5)}
 #menu .petDot{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,var(--n) 45%);border:2px solid #0008}
 .wildCard{border-color:#b83a6a!important}
 #combat button:active{transform:translateY(2px)}
@@ -3413,12 +3413,12 @@ const petPaths={
   hare:{a:['Blizzard','Chill lasts 2 seconds longer.',0xbfe4ff,{chill:2,pow:.12}],a1:['Deep Freeze','Its power freezes enemies for 1.5 seconds.',0x4a68ff,{stun:1.5,pow:.12}],a2:['Avalanche','Its power hits every enemy.',0x9aa3b4,{hit:26,pow:.16}],
     b:['Burrow','The Spire starts with 80 more health.',0xb98252,{hp:80,hp2:.14}],b1:['Ice Wall','The Spire takes 12% less damage.',0x35d6d2,{guard:.12,hp2:.18}],b2:['Snowberry','Its power heals 3% of the Spire.',0xff86ac,{heal:3,hp2:.12}]},
   wisp:{a:['Fortune','Enemies drop 5% more gold.',0xffc531,{gold:.05,pow:.1}],a1:['Golden King','Enemies drop 8% more gold.',0xffd860,{gold:.08,pow:.12}],a2:['Lucky Star','Its power finds 30 more gold.',0x9a6cff,{find:30,pow:.14}],
-    b:['Lantern','Your spells are ready 3 seconds sooner after its power.',0x58e08a,{spell:3,hp2:.12}],b1:['Beacon','Your spells are ready 4 more seconds sooner.',0xe4f4ff,{spell:4,hp2:.12}],b2:['Healing Glow','Its power heals 4% of the Spire.',0xff7fbb,{heal:4,hp2:.14}]},
+    b:['Lamp Spirit','Your spells are ready 3 seconds sooner after its power.',0x58e08a,{spell:3,hp2:.12}],b1:['Beacon','Your spells are ready 4 more seconds sooner.',0xe4f4ff,{spell:4,hp2:.12}],b2:['Healing Glow','Its power heals 4% of the Spire.',0xff7fbb,{heal:4,hp2:.14}]},
   owl:{a:['Hunter','Marked enemies take 10% more damage.',0xc8683c,{mark:10,pow:.12}],a1:['Eagle Eye','Its mark lasts 3 seconds longer.',0xffb638,{markT:3,pow:.12}],a2:['Night Talon','Its power also claws the strongest enemy.',0x7d8098,{claw:60,pow:.18}],
     b:['Royal Guard','Towers reach 3% farther.',0x5f97ec,{range:.03,hp2:.13}],b1:['High Tower','Towers reach 5% farther.',0xa9b2c2,{range:.05,hp2:.16}],b2:['Quick Scout','Its power comes 2 kills sooner.',0x62c878,{soon:2,hp2:.1}]},
   drake:{a:['Flame','The Spire’s bolt hits 20% harder.',0xff7a28,{bolt:.2,pow:.13}],a1:['Lava Breath','Its power burns every enemy for 4 seconds.',0xff5a1c,{burn:4,pow:.15}],a2:['Thunder Drake','The Spire’s bolt hits 40% harder.',0x55a0ff,{bolt:.4,pow:.14}],
     b:['Guardian','Its power heals 3% more.',0x45c26a,{heal:3,hp2:.14}],b1:['Golden Scales','The Spire takes 12% less damage.',0xffcb48,{guard:.12,hp2:.18}],b2:['Life Dragon','Its power comes 2 kills sooner.',0xffb4d2,{soon:2,hp2:.14}]},
-  horn:{a:['Rampage','Rhino Charge hits 40% harder.',0xe04a2c,{ram:.4,pow:.13}],a1:['Earthshaker','Everyone he rams is stunned for 1.5 more seconds.',0xd89038,{stun:1.5,pow:.14}],a2:['Double Charge','He charges twice.',0x3f8cff,{twice:1,pow:.14}],
+  horn:{a:['Rampage','Rhino Charge hits 40% harder.',0xe04a2c,{ram:.4,pow:.13}],a1:['Ground Pound','Everyone he rams is stunned for 1.5 more seconds.',0xd89038,{stun:1.5,pow:.14}],a2:['Double Charge','He charges twice.',0x3f8cff,{twice:1,pow:.14}],
     b:['Quill Armor','His spikes hurt twice as much.',0x35b56a,{spike:1,hp2:.14}],b1:['Fortress','The Spire takes 12% less damage.',0x9aa6ba,{guard:.12,hp2:.2}],b2:['Malice Lord','Everyone he rams burns and slows for 4 seconds.',0xb04ae8,{burn:4,chill:4,hp2:.12}]}
 };
 // Which part of the chosen path is open at this level.
