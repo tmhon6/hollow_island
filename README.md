@@ -8,6 +8,13 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.55
+
+- **Start with two paths.** You can build both in either order. Each path branches into two specialties. Pick one, then choose one of its two finishers. Your choices stay with that tower until you sell it.
+- **Try the Elementals’ Gale Bow.** Start with **Volley**. Choose **Twin Shot** to hit an extra enemy, then pick **Gale** for knockback or **Mist** to protect the Spire. Choose **Marked Prey** for extra boss damage and you can finish with **Ember** to ignite enemies or **Spring** to heal the Spire. You can still build **Piercing** alongside Volley.
+- **Plan in the Armory.** Open a tower’s **Preview upgrade tree** to explore all eight endings. In battle you see the next choices, their costs and what they unlock. Tap a choice or press its displayed key (Q, W, E or R).
+- **Finish both paths.** With **Grand Design**, you can then buy the other finisher from either chosen specialty. Manual saves and autosaves remember each choice. Upgrades bought in older versions stay active.
+
 ## New in v1.54
 
 - **A secret island.** Glowing bottles are hidden on Levels 1, 3, 5 and 7. Run to one or tap it during a campaign battle to read a clue. All four open **The Sleeping Garden** at the Gate. Strike the rune stones in the order from your clues, turn the mirrors to carry the light, and push the two guardians onto the star plates. The first treasure is 500 coins, a Gold color for Spikey and the Treasure Hunter title. After that the chest refills with 60 coins each day. The rune order is different for every player. Two players can go together.
@@ -28,9 +35,9 @@ Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to 
 
 Every tower has an automatic signature ability. Its tower type determines who it targets and its technique. Its side determines the spell and which finishing upgrades you can choose. For example, the Gale Bow soaks enemies and scalds wet targets. The Clock Archer rewinds enemies instead. Both slow the lead attacker.
 
-- **Compare before building.** Open the Armory, select a tower and expand **Compare all 8 paths**. Tap a path to see its three ranks. In battle, select a tower to see its current signature and what each path unlocks.
+- **Check your signature.** Select a tower in battle to see its automatic ability, damage, reach and cooldown.
 - **Time your upgrades.** Signatures charge after 1.5 seconds in combat and wait for a target in range. The starting cooldown is six seconds. Disabled towers cannot cast. Your target order controls normal attacks while each signature keeps its own targeting rule.
-- **Choose your finishers.** Rank I improves the signature and adds a conditional damage bonus. Rank II strengthens its technique. Rank III adds a finishing effect such as a chain strike, a heal or a freeze. You can finish two paths per tower, or three with Grand Design.
+- **Choose your finishers.** Rank I improves the signature and adds a conditional damage bonus. Rank II strengthens its technique. Rank III adds a finishing effect such as a chain strike, a heal or a freeze. Each side has its own set of eight finishers.
 - **Keep your progress.** Collected towers, stars, mastery, normal attacks and purchased ranks carry over. An existing battle uses the side you started with. Autosaves and manual saves keep the remaining cooldowns.
 
 | Side | Signature effect |
@@ -236,7 +243,7 @@ Chill or soak a shielded boss to break its shell. Stun a casting Warden before i
 - Before sending a wave, open the forecast to see the types and numbers approaching from each direction. Dashed arrows mark their routes on the island. The forecast covers the initial wave. Bosses can call for help during combat.
 - Your hero follows nearby attackers. Tap **Strike** or press **J** three times in quick succession for an area attack that can interrupt a heavy enemy. When the pulse warning says **Dodge now**, tap **Dodge** or press **K**. A successful dodge readies a finisher immediately. A missed dodge briefly staggers the hero.
 - The Tidecaller soaks enemies. Piercing line, lance and explosive attacks do 45% more damage to soaked, stunned or chilled targets. Fan attacks deal 35% more damage to burning targets and keep the fire going.
-- Upgrade a tower once, then spend 60 gold (45 with Apprentices) on either **Power** or **Reach**. Power adds damage or strengthens nearby allies for support towers. Reach extends range. The choice stays with that tower and the existing eight upgrade paths remain available.
+- Upgrade a tower once, then spend 60 gold (45 with Apprentices) on either **Power** or **Reach**. Power adds damage or strengthens nearby allies for support towers. Reach extends range. Power and Reach are separate from the two branches of the upgrade tree.
 - Bosses summon an escort and become faster and stronger at low health. Select a blessing when offered to continue. After battle, expand the damage and kill totals to compare each tower by grid position. In raids the breakdown shows the Keeper’s defense.
 
 ## Raids and progression
