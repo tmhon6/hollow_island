@@ -8,6 +8,13 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.58
+
+- New art style: realistic but cartoony, like a 3D animated movie.
+- All 32 heroes have new paint for their front, back and face. They keep the same clothes, weapons, colors and walk.
+- New portraits match the 3D heroes.
+- Softer film light, smooth faces and slightly bigger heads for heroes and enemies.
+
 ## New in v1.57
 
 - **Your towers change shape as you upgrade them.** The first path adds sweeping side blades that grow into fans or curved bows. The second raises twin spires topped with lances or lanterns. Build both and you’ll see both on the same tower.
