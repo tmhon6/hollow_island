@@ -8,6 +8,13 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.64
+
+- All 32 heroes are rebuilt as real 3D characters, round from every side, with their own clothes, armor, hair and weapons.
+- New walking, jogging, running, sword, bow, spell, dodge and riding animations. Capes, skirts and hair swing as they move.
+- New dressing room: costumes, colors, hair, hats, clothes, wings, weapons and magic. Try anything on, spin your hero around, and save three outfits.
+- Base bodies and motion clips are by [Quaternius](https://quaternius.com) (CC0). The clothes, hair, armor and weapons are made for this game.
+
 ## New in v1.63
 
 - Heroes, enemies, pets and buildings now use three bands of light, violet shadows and warm highlights. Fine ink outlines follow the animated fighters and frame key buildings. The game reduces extra outlines on slower devices.
