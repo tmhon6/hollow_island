@@ -8,6 +8,11 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.59
+
+- All 92 enemies are repainted in the realistic cartoon style to match the heroes. They keep the same shapes, colors and moves.
+- New enemy pictures in the Codex and wave previews.
+
 ## New in v1.58
 
 - New art style: realistic but cartoony, like a 3D animated movie.
