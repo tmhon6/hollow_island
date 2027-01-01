@@ -8,6 +8,15 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.61
+
+- Fights are much harder and more fun. Bosses have more health, hit in combos, mix slow and fast swings, and get angry twice with new attacks: a sweeping beam, rings of fire, and a stance that punishes careless hits.
+- New moves for you: parry by swinging Heavy as a hit lands, dodge at the last moment for a slow-motion Flurry, finish a stunned boss with a Crusher, and build a hit streak for up to 50% more damage.
+- Every difficulty feels different now. Training, the warm-up fight and the last stand stay gentle.
+- Pet battles: three bites in a row make a Triple Bite, rivals get fired up at half health, and a rival that misses its big move is stunned.
+- All fights happen on a round stone ring, with a different one for each side.
+- New players see a "You" tag over their character and a short explanation of what it does.
+
 ## New in v1.60
 
 - A full walkthrough: 11 short chapters light up the real buttons and let you try things yourself. 25 coins for each chapter and 200 more for finishing them all.
