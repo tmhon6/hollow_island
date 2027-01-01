@@ -33,15 +33,18 @@ function reset(sd='angel',hero='seraphine',level=0,diff='normal',raid=false,rand
 function duelBot(d){
   const m=d.me,o=d.it,gap=duelGap(d),away=Math.atan2(m.z-o.z,m.x-o.x);
   duelInput.x=duelInput.z=0;duelInput.hold=false;
-  let danger=o.st==='wind'&&o.t<.12&&o.move!=='volley'&&!(o.move==='art'&&['heal','ward'].includes(o.art));
+  let danger=o.st==='wind'&&o.t<.12&&!['volley','stance','nova','sweep'].includes(o.move)&&!(o.move==='art'&&['heal','ward'].includes(o.art));
   danger||=o.st==='go'&&o.move==='art'&&['fury','drain'].includes(o.art)&&gap<52;
   danger||=!!d.rival&&d.rival.st==='go'&&!d.rival.hit&&!(d.rival.down>0)&&Math.hypot(d.rival.x-m.x,d.rival.z-m.z)<48;
   danger||=d.zones.some(z=>!z.own&&(z.t>0&&z.t<.14||z.hot>0)&&Math.hypot(z.x-m.x,z.z-m.z)<z.r+4);
   danger||=d.waves.some(w=>!w.own&&!w.hit&&Math.abs(Math.hypot(w.x-m.x,w.z-m.z)-w.r)<9);
   danger||=d.shots.some(s=>!s.own&&Math.hypot(s.x-m.x,s.z-m.z)<26);
+  danger||=duelSweep(d,15);
   if(danger&&m.dodge<=0){
     const side=m.z>0?-1:1;duelInput.x=Math.cos(away)*.3;duelInput.z=side;duelAction('dodge');return;
   }
+  if(o.move==='stance'&&o.st==='wind'&&m.st==='idle')return duelAction('heavy');
+  if(o.st==='stun'&&o.crush&&o.t<1&&m.st==='idle')return duelAction('heavy');
   if(d.charge>=5&&gap<80)return duelAction('special');
   if((o.guard>0||o.st==='wind'&&o.move==='art'&&o.art==='heal')&&m.st==='idle')return duelAction('heavy');
   if(gap>40){duelInput.x=-Math.cos(away);duelInput.z=-Math.sin(away);}
@@ -584,7 +587,7 @@ clash('starfarer');lastFight();loseDuel();duelAction('continue');
 assert.ok(G.over&&!G.won);assert.ok(!SAVE.wins.starfarer);
 assert.equal(localStorage.getItem('hallowgate.run'),null);
 clash('devil',true);raidBuy('fiend');G.lives=.8*G.maxHp;G.clock=RAID_TIME;step(.02);
-assert.equal(G.duel.hp,63);assert.equal(G.duel.foe,720);
+assert.equal(G.duel.hp,63);assert.equal(G.duel.foe,G.duel.max);assert.ok(G.duel.foe>720);
 loseDuel();duelAction('retry');assert.equal(G.duel.phase,'end');duelAction('continue');
 assert.ok(!G.won&&G.over);
 clash('cyborg',true);raidBuy('fiend');G.lives=0;step(.025);
@@ -626,8 +629,29 @@ clash('warrior',false,0,{hero:'uriel'});lastFight();attackDuel();
   // Emptying the guard bar leaves the rival open for half again the damage.
   o.st='stalk';o.poise=1;duelHit(d,1,2);assert.equal(o.st,'stun');const open=d.foe;duelHit(d,10,1);assert.equal(open-d.foe,15);
 }
+// The tricks of a harder fight: parry, crusher, stance, streaks and the angry phases.
+clash('warrior',false,2,{hero:'uriel',diff:'hard'});lastFight();attackDuel();
+{
+  const d=G.duel,o=d.it,m=d.me;assert.ok(d.brain===2&&d.hit>1&&d.max>1200);
+  m.x=0;m.z=0;o.x=28;o.z=0;o.a=Math.PI;m.inv=0;
+  duelAction('heavy');step(.05);assert.equal(m.st,'heavy');const hp=d.hp;duelHurt(d,16,12);
+  assert.equal(d.hp,hp);assert.ok(d.parries===1&&m.counter>0&&['rest','stun'].includes(o.st));
+  // Too slow, and the swing gets hit instead.
+  step(2);m.st='heavy';m.hit=false;m.span=.66;m.t=.2;m.inv=0;m.guard=0;duelHurt(d,16,12);assert.ok(d.hp<hp&&d.streak===0);
+  d.stop=d.slow=d.flurry=0;o.guard=0;o.st='stalk';o.poise=1;duelHit(d,1,2);assert.ok(o.st==='stun'&&o.crush);
+  m.counter=m.rage=0;const a=d.foe;duelHit(d,20,0);const plain=a-d.foe,b=d.foe;duelHit(d,20,0,'',true);assert.ok(b-d.foe>plain*2&&!o.crush);
+  o.move='stance';o.trap=false;o.st='wind';o.t=1;o.guard=0;duelHit(d,10,1);assert.ok(o.move==='lunge'&&o.st==='wind');
+  o.move='stance';o.trap=false;o.st='wind';o.t=1;duelHit(d,10,1,'',true);assert.ok(o.st==='stun'&&o.crush);
+  o.st='stalk';d.streak=24;assert.equal(duelHeat(d),.4);d.streak=99;assert.equal(duelHeat(d),.5);
+  d.foe=Math.round(d.max*.6);o.st='stalk';o.poise=99;duelHit(d,1,0);assert.ok(o.st==='roar'&&d.roars===1);
+}
+for(const diff of ['easy','normal','hard','nightmare']){
+  clash('devil',false,5,{hero:'aldric',diff});lastFight();globalThis.grit=[...(globalThis.grit||[]),[G.duel.max,G.duel.hit]];
+}
+assert.ok(grit.every((g,i)=>!i||g[0]>grit[i-1][0]&&g[1]>grit[i-1][1]),'every difficulty is harder than the last');
+console.log('Passed parries, crushers, stances, streaks, angry phases and rising difficulty');
 // Fights saved by the older, turn-based version start again instead of breaking.
-clash('warrior');lastFight();G.duel={kind:'final',phase:'wind',hp:4,foe:9};step(.02);assert.equal(G.duel.v,3);assert.equal(G.duel.kind,'final');
+clash('warrior');lastFight();G.duel={kind:'final',phase:'wind',hp:4,foe:9};step(.02);assert.equal(G.duel.v,4);assert.equal(G.duel.kind,'final');
 for(const hero of ['seraphine','aldric','mira','uriel']){clash('angel',false,0,{hero});lastFight();playDuel();}
 clash('warrior');startDuel('opening');step(3);duelAction('pause');duelAction('skip');
 assert.ok(G.duel.pause);duelAction('pause');duelAction('skip');assert.ok(!G.duel);
