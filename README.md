@@ -8,6 +8,11 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.65
+
+- All 50 towers now have their own look on every side: 150 different Warrior, Devil and Cyborg towers, where many used to share one.
+- 29 Timekeeper, Deepkin, Elemental and Starfarer towers were repainted because they looked like another side's tower.
+
 ## New in v1.64
 
 - All 32 heroes are rebuilt as real 3D characters, round from every side, with their own clothes, armor, hair and weapons.
