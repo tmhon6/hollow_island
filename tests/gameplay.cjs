@@ -406,7 +406,7 @@ assert.equal(FACTIONS.starfarer.prev,'timekeeper');
 assert.equal(ARMIES.tideborn.target,'Elementals');
 assert.equal(houses.tideborn.fort,'Prism Spire');
 assert.match(invocation('tideborn'),/Elemental Convergence/);
-assert.equal(new Set(Teams.all('tideborn').map(m=>m[4].col)).size,4);
+assert.equal(new Set(Teams.all('tideborn').map(m=>m[4].col)).size,6);
 assert.deepEqual(heroArts.tideborn,['Gale Volley','Stone Wall','Ember Fall','Wave Dash']);
 assert.deepEqual(path.filter(sideOpen),['angel']);
 for(const [i,k] of path.entries()){
@@ -675,10 +675,10 @@ assert.equal(G.duel.lv,10);assert.ok(G.duel.charge>=1.5);attackDuel();
 G.duel.hp=1;G.duel.me.inv=0;duelHurt(G.duel,30);assert.ok(G.duel.second&&G.duel.hp>1);
 G.duel.hp=1;G.duel.me.inv=0;duelHurt(G.duel,30);assert.equal(G.duel.phase,'end');
 console.log('Passed hero levels, four hero powers and boss fight abilities');
-// Team moves: 32 names, no repeats, every pair of roles really fires.
+// Team moves: 48 names, no repeats, every pair of roles really fires.
 {
   const names=path.flatMap(k=>Teams.all(k)).map(m=>m[2]);
-  assert.equal(names.length,32);assert.equal(new Set(names).size,32);assert.deepEqual(Object.keys(Teams.moves).sort(),path.slice().sort());
+  assert.equal(names.length,48);assert.equal(new Set(names).size,48);assert.deepEqual(Object.keys(Teams.moves).sort(),path.slice().sort());
   const sample=r=>TKEYS.find(t=>Teams.role[T[t].kind]===r);
   for(const k of path)for(const m of Teams.all(k)){
     clash(k);G.gold=9999;G.towers=[];
@@ -704,7 +704,7 @@ console.log('Passed hero levels, four hero powers and boss fight abilities');
   }
   clash('angel');G.towers=[];G.towers.push(mkTower(sample('shooter'),4,4),mkTower(sample('piercer'),9,9));recalc();assert.equal(Teams.list().length,0);
 }
-console.log('Passed 32 team moves across eight sides');
+console.log('Passed 48 team moves across eight sides');
 // Boss tricks: 24 names, and each one leaves the battle in a sane state.
 {
   const names=path.flatMap(k=>Object.values(bossTricks[k]).map(t=>t[1]));assert.equal(new Set(names).size,24);
@@ -1469,6 +1469,169 @@ if(process.env.FIGHTS)console.log(fights.map(f=>f.join(' ')).join('  |  '));
   leaveQuick();console.log('Passed seeded Endless rules, restored Clock forecasts and elite crossfire');
 }
 
+// Cosmetic choices are independent from the active pet and its powers.
+{
+  reset();
+  const keys=Object.keys(PETS),styles=['nebula','koi','tiger','blossom','surf'];
+  assert.equal(keys.length,7);assert.deepEqual(Object.keys(PetSkins.styles),styles);
+  assert.equal(new Set(styles.map(PetSkins.name)).size,5);
+  assert.ok(!PetSkins.equip('ghost','tiger'));
+  for(const id of keys){
+    assert.deepEqual(PetSkins.options(id),['',...styles]);
+    assert.ok(!PetSkins.equip(id,'koi'));
+    SAVE.pets[id]=1;
+    for(const bad of ['royal','gold','wild','nope','constructor',undefined])assert.ok(!PetSkins.equip(id,bad));
+  }
+  SAVE.pet='owl';SAVE.coats=['royal','gold'];SAVE.bond={};
+  const coins=SAVE.coins;
+  assert.deepEqual(PetSkins.options('horn'),['',...styles,'royal','gold']);
+  assert.ok(!PetSkins.equip('owl','gold'));
+  for(const id of keys){
+    SAVE.bond[id]={xp:180};
+    for(const style of styles){
+      assert.ok(PetSkins.equip(id,style));
+      for(const path of ['a','a1','a2','b','b1','b2']){
+        assert.ok(Lodge.choose(id,path));
+        assert.equal(petPathOf(id),path);
+        assert.equal(PetSkins.selected(id),style);
+        assert.equal(Lodge.xp(id),180);
+      }
+    }
+  }
+  assert.equal(SAVE.coins,coins);assert.equal(SAVE.pet,'owl');
+  assert.ok(PetSkins.equip('horn','royal'));assert.equal(SAVE.coat,'royal');
+  const write=localStorage.setItem;
+  try{
+    localStorage.setItem=()=>{throw Error('Full');};
+    assert.ok(!PetSkins.equip('horn','koi'));assert.equal(PetSkins.selected('horn'),'royal');
+    assert.ok(!PetSkins.equip('owl',''));assert.equal(PetSkins.selected('owl'),'surf');
+  }finally{localStorage.setItem=write;}
+  G.cfg.sandbox=true;assert.ok(!PetSkins.equip('horn','koi'));G.cfg.sandbox=false;
+  const before=JSON.stringify(G.cfg);
+  assert.ok(PetSkins.equip('horn','koi'));assert.equal(SAVE.coat,'');
+  assert.ok(PetSkins.equip('owl',''));assert.equal(PetSkins.selected('owl'),'');
+  assert.equal(PetSkins.selected('horn'),'koi');assert.equal(PetSkins.selected('moth'),'surf');
+  assert.equal(JSON.stringify(G.cfg),before);
+  console.log('Passed five skins on all seven pets and 42 branches, reward locks and failed writes');
+}
+
+// Gear belongs to its wearer. Claiming a slot never charges twice.
+{
+  reset();SAVE.pets={owl:1,ray:1};SAVE.pet='ray';SAVE.coins=650;fresh({cfg:newCfg()});G.live=true;
+  const v=SAVE.voyage,k=SAVE.hero,base=Clash.begin(0).a,rate=Lodge.threshold(),p=Field.power(G.fighter);
+  assert.equal(Voyage.trial('moth'),null);
+  for(const a of ['saber','cloak','boot'])assert.ok(Voyage.wear(k,a));
+  assert.equal(Field.power(G.fighter),p*1.08);
+  assert.ok(!Voyage.wear('moth','bell')&&!Voyage.wear('ray','cloak')&&!Voyage.wear(k,'sun')&&!Voyage.wear(k,'bell'));
+  assert.ok(Voyage.wear('ray','braid')&&Voyage.wear('ray','wrap')&&Voyage.wear('ray','bell'));
+  assert.equal(Lodge.threshold(),rate-1);
+  assert.ok(Voyage.wear('ray','fang'));assert.ok(!Voyage.has('ray','braid'));assert.equal(SAVE.coins,480);
+  assert.ok(Voyage.wear('owl','fang'));assert.equal(SAVE.coins,480);
+  assert.ok(Voyage.wear('owl','fang'));assert.ok(Voyage.has('ray','fang')&&!Voyage.has('owl','fang'));
+  const a=Clash.begin(0).a;assert.equal(a.max,Math.round(base.max*1.1));assert.equal(a.pow,base.pow*1.16);
+  spawn('imp',0);const e=G.enemies.at(-1);e.hp=1000;hurt(e,100,'pet');assert.equal(e.hp,884);
+  for(const flag of ['weekly','daily','tower','raid','sandbox']){
+    G.cfg[flag]=true;assert.equal(Voyage.power(),1);assert.equal(Voyage.attack(),1);assert.equal(Lodge.threshold(),rate);G.cfg[flag]=false;
+  }
+  SAVE.coins=1;assert.ok(!Voyage.wear('ray','hour'));assert.ok(Voyage.pet('bell'));
+  const put=localStorage.setItem;
+  try{SAVE.coins=200;localStorage.setItem=()=>{throw Error('full')};assert.ok(!Voyage.wear('ray','hour'));}
+  finally{localStorage.setItem=put;}
+  assert.equal(SAVE.coins,200);assert.ok(!Voyage.owned('hour')&&Voyage.pet('bell'));assert.ok(store());
+}
+console.log('Passed hero and pet equipment, shared unlocks, slot swaps, restricted modes and failed purchases');
+// Try every trial with ordinary movement and attacks, no forced victory.
+{
+  reset();const league=JSON.stringify(SAVE.league),coins=SAVE.coins,I=Field.input[0];
+  SAVE.pets=Object.fromEntries(Voyage.pets.map(k=>[k,1]));SAVE.pet='ray';
+  const lost=Voyage.trial('ray');lost.limit=.01;lost.wait=0;Clash.tick(lost,.04);
+  assert.ok(lost.over&&!lost.won&&!SAVE.voyage.medals.length);
+  for(const k of Voyage.pets){
+    assert.ok(!PetSkins.equip(k,'legend'));assert.ok(Voyage.wear(k,'braid')&&Voyage.wear(k,'wrap'));
+    const q=Voyage.trial(k),A=q.a,B=q.b;assert.equal(A.k,k);assert.equal(A.lv,B.lv);
+    practiceReturn={game:G};G.cfg.sandbox=true;G.clash=q;
+    for(let i=0;i<5400&&!q.over;i++){
+      const m=B.mark,d=Math.hypot(A.x-B.x,A.z-B.z);I.x=I.z=0;
+      if(m||d>60){const w=m?(m.strip?m.a+1.57:Math.atan2(A.z-m.z,A.x-m.x)):Math.atan2(B.z-A.z,B.x-A.x);I.x=Math.cos(w);I.z=Math.sin(w);}
+      for(const j of [2,3,1,0])if((j!==2||A.hp<A.max*.72)&&(j!==0||d<80)&&Clash.choose(q,j))break;
+      Clash.tick(q,1/30);
+    }
+    I.x=I.z=0;
+    assert.ok(q.over&&q.won,k+' trial, hp '+A.hp+' vs '+B.hp);
+    assert.ok(JSON.parse(memory.get('hallowgate.save')).voyage.medals.includes(k));
+    G.cfg.sandbox=false;G.clash=null;practiceReturn=null;
+    assert.ok(PetSkins.equip(k,'legend'));Voyage.medal(q);
+  }
+  assert.equal(SAVE.voyage.medals.length,7);assert.equal(SAVE.coins,coins);assert.equal(JSON.stringify(SAVE.league),league);
+}
+console.log('Passed seven real-time Pet Trials, timeouts, repeated medals, Legendary skins and league isolation');
+{
+  reset();assert.ok(!Voyage.decorate(1,'cup')&&!Voyage.decorate(8,'inn')&&Voyage.decorate(1,'tree'));
+  assert.equal(Voyage.trip('reef'),null);assert.equal(Voyage.trip('vault'),null);assert.ok(!Voyage.world('crown'));
+  saveRun();const raw=memory.get('hallowgate.run'),coins=SAVE.coins;practiceReturn={game:G};
+  const visit=k=>{
+    const s=Voyage.trip(k);assert.ok(s);
+    fresh({cfg:{...newCfg(),secret:true,sandbox:true,quick:{mode:'secret'},level:s.level},towers:[]});
+    G.live=true;G.secret=s;Field.free(G.fighter);return s;
+  };
+  const move=p=>{G.fighter.x=SP.x+p.x;G.fighter.y=SP.y+p.y;Secret.step(.03);};
+  const clear=k=>{
+    const s=visit(k);move(s.cache);assert.ok(!s.opened);
+    for(const p of s.nodes)move(p);
+    if(s.need){move(s.cache);assert.ok(!s.opened);}
+    for(const e of s.foes.slice(0,s.need)){
+      move(e);for(let i=0;i<5&&e.life;i++){G.fighter.cd=0;Secret.act('strike',G.fighter);}
+      assert.equal(e.life,0);
+    }
+    move(s.cache);assert.ok(s.opened&&s.prize);const c=SAVE.coins;move(s.cache);assert.equal(SAVE.coins,c);
+  };
+  let s=visit('trail');for(const p of s.clues)move(p);
+  assert.ok(Voyage.available('reef')&&Voyage.available('vault'));
+  assert.ok(JSON.parse(memory.get('hallowgate.save')).voyage.wins.includes('east'));
+  const e=s.foes[0];move(e);e.wind=.01;Secret.act('dodge',G.fighter);Secret.step(.03);assert.equal(s.hp,s.max);
+  e.wind=.01;G.fighter.evade=0;Secret.step(.03);assert.equal(s.hp,s.max-1);
+  clear('trail');clear('trail');assert.equal(SAVE.coins,coins+110);
+  clear('reef');clear('vault');assert.equal(SAVE.coins,coins+330);
+  s=visit('event');s.limit=.01;Secret.step(.03);assert.ok(s.failed&&!Voyage.eventWon());
+  clear('event');clear('event');assert.ok(Voyage.eventWon());assert.equal(SAVE.coins,coins+510);
+  assert.ok(Voyage.owned('heart')&&Voyage.owned('mail')&&Voyage.owned('star'));
+  assert.equal(visit('trail').max,5);assert.equal(memory.get('hallowgate.run'),raw);
+  G=practiceReturn.game;practiceReturn=null;SAVE.pets={owl:1};assert.ok(PetSkins.equip('owl',Voyage.season()));
+  assert.ok(Voyage.wear(SAVE.hero,'heart'));assert.equal(Voyage.trip('trail').max,6);
+  console.log('Passed Windpost charts, both secret routes, sentries, dodging, festival deadline, treasure and companion rewards');
+  for(const k of ['titan','shoal','leviathan','crown']){
+    const held=G;held.menu=true;const amount=SAVE.coins;
+    assert.ok(Beasts.start(Voyage.world(k)));const d=G.duel;
+    for(let i=0;i<400&&d.phase!=='fight';i++){duelTick(.05);duelAction('begin');}
+    assert.equal(d.phase,'fight');assert.equal(d.beast.stage,1);
+    const stages=new Set(),rifts=new Set();
+    for(let i=0;i<7200&&d.phase==='fight';i++){
+      duelBot(d);duelTick(1/60);stages.add(d.beast.stage);
+      for(const z of d.zones)if(z.rift)rifts.add(z.rift);
+    }
+    assert.deepEqual([...stages],[1,2,3]);assert.ok(rifts.has(2)&&rifts.has(3));
+    assert.ok(d.won);duelVerdict(d,true);assert.equal(SAVE.coins,amount+250);assert.ok(Voyage.owned(Voyage.bosses[k][7]));
+    assert.ok(JSON.parse(memory.get('hallowgate.save')).voyage.wins.includes(k));
+    leaveQuick();assert.equal(G,held);assert.equal(memory.get('hallowgate.run'),raw);assert.ok(Voyage.decorate(2,'cup'));
+  }
+}
+console.log('Passed all world boss gates, phase changes, rifts, one-time gear and exact campaign restoration');
+{
+  for(const role of Object.keys(Fusion.core)){
+    reset();const a=G.towers[0],t=TKEYS.find(id=>Teams.role[T[id].kind]===role);
+    const b=mkTower(t,7,6,[3,3],560,[1,0]);G.towers.push(b);G.sel=a;
+    assert.ok(!Fusion.join(a.id,b.id));a.up[0]=a.up[1]=3;a.fork=[0,1];recalc();const dmg=a.s.dmg,spent=a.spent+b.spent;
+    G.active=true;assert.ok(!Fusion.join(a.id,b.id));G.active=false;
+    assert.ok(Fusion.join(a.id,b.id));assert.equal(a.fusion,role);assert.equal(a.spent,spent);assert.equal(G.towers.length,1);
+    assert.equal(a.s.dmg,dmg*1.25);assert.ok(!Fusion.join(a.id,b.id));reload();
+    const f=G.towers[0];assert.equal(f.fusion,role);assert.equal(f.fuseT,1);assert.equal(f.spent,spent);
+    spawn('brute',0);const e=G.enemies.at(-1);e.x=f.x;e.y=f.y;e.hp=50000;G.active=true;f.fuseT=0;Teams.tick(.03);
+    assert.ok(e.hp<50000&&f.fuseT===5);if(role==='blaster')assert.ok(e.burn>0);
+    if(role==='helper')assert.ok(e.stun>0);
+  }
+}
+console.log('Passed all four fusion weapons, between-wave restrictions, combined value and cooldown restoration');
+
 // Compare mechanics separately from labels. Never use tower names, colors or prices as evidence.
 {
   const names=new Set(),moves=new Set(),effects=new Set(),trees=new Set(),finishes=new Set();
@@ -1650,7 +1813,7 @@ new Function("document","localStorage","memory","console","assert",setup+rules+c
 
 // Boot the real profile loader twice, including a save made before Mastery.
 const bootProfile=new Function('document','localStorage','memory','console','assert',
-  setup+rules+';return {SAVE,Mastery,Hero,Lodge,Strategy,store,sideOpen,factionOf};');
+  setup+rules+';return {SAVE,Mastery,Hero,Lodge,Strategy,store,sideOpen,factionOf,PetSkins,Voyage};');
 const boot=()=>bootProfile(document,localStorage,memory,console,require('node:assert/strict'));
 const assert=require('node:assert/strict');
 memory.clear();
@@ -1695,3 +1858,69 @@ console.log('Passed full profile reload with old stars, XP, bond, skills and cla
   const fresh=boot();assert.ok(fresh.sideOpen('deep'));assert.ok(!fresh.sideOpen('timekeeper'));
   console.log('Passed v1.48 and v1.49 migration for every side without granting early Timekeepers to new players');
 }
+
+// Reload a real pre-skins profile and keep earned Spikey colors when changing outfits.
+{
+  memory.clear();
+  memory.set('hallowgate.save',JSON.stringify({owned:{archer:1},pets:{horn:1,owl:1},pet:'owl',
+    bond:{horn:{xp:180,path:'b2'}},coats:['royal','gold'],coat:'royal',coins:54}));
+  let p=boot();
+  assert.equal(p.PetSkins.selected('horn'),'royal');
+  assert.deepEqual(p.SAVE.petSkins,{});
+  assert.ok(p.PetSkins.equip('owl','blossom'));assert.ok(p.PetSkins.equip('horn','tiger'));
+  p=boot();
+  assert.equal(p.PetSkins.selected('owl'),'blossom');assert.equal(p.PetSkins.selected('horn'),'tiger');
+  assert.equal(p.SAVE.pet,'owl');assert.equal(p.SAVE.coins,54);
+  assert.deepEqual(p.SAVE.bond.horn,{xp:180,path:'b2'});
+  assert.deepEqual(p.SAVE.coats,['royal','gold']);assert.ok(p.PetSkins.equip('horn','gold'));
+  p=boot();
+  assert.equal(p.PetSkins.selected('horn'),'gold');assert.deepEqual(p.SAVE.petSkins,{owl:'blossom'});
+  p.SAVE.petSkins={drake:'surf',owl:'gold',horn:'missing',ghost:'koi'};p.store();
+  p=boot();assert.deepEqual(p.SAVE.petSkins,{});assert.equal(p.PetSkins.selected('horn'),'gold');
+  assert.ok(p.PetSkins.equip('horn',''));assert.equal(boot().PetSkins.selected('horn'),'');
+  console.log('Passed pet skin migration, independent profile reload and original color restoration');
+}
+
+{
+  memory.clear();const blank=boot();assert.deepEqual(blank.SAVE.voyage.home,Array(4).fill('empty'));
+  memory.set('hallowgate.save',JSON.stringify({owned:{archer:1},pets:{owl:1,ray:1},pet:'owl',guide:{fight:1},
+    voyage:{medals:['owl','owl','bogus'],spirits:['winter','bad'],spirit:'winter',bag:['fang','rune'],wins:['trail','ghost'],
+      home:['pool','inn','cup','constructor'],dress:{owl:['fang','wrap','sun','bell','hour'],ray:['rune'],evil:['saber']}},
+    petSkins:{owl:'legend',ray:'legend'}}));
+  let p=boot();assert.ok(p.store());p=boot();const v=p.SAVE.voyage;
+  assert.deepEqual(v.medals,['owl']);assert.equal(p.PetSkins.selected('owl'),'legend');assert.equal(p.PetSkins.selected('ray'),'');
+  assert.deepEqual(v.home,['pool','inn','empty','empty']);assert.deepEqual(v.dress,{owl:['fang','wrap','bell']});
+  assert.deepEqual(v.wins,['trail']);assert.equal(v.spirit,'winter');assert.ok(p.SAVE.guide.fight);
+}
+console.log('Passed adventure profile migration, saved gear and locked cosmetic filtering');
+
+// Render every real menu body with the station camera and canvas stubbed.
+memory.clear();
+const tabRules=[
+ setup.replace('renderMenu=noop,','').replace('openStation=noop','ART={pets:true},petFrame=noop,fsCan=noop,towerFrame=noop,showQuickSetup=noop,openTimeSettings=noop').replace('window={}', 'window={addEventListener:noop}'),
+ rules,common,between('const KI=','// Only persist'),between('function openStation(','function closeCard()'),
+ between('const STN=[','const HR='),between('const inForge=',';')+';',
+ between('const Monsters=','document.addEventListener(\'input\',e=>{if(e.target.id!==\'forgeName'),
+ between('function secretPanel()', "$('tripHud').addEventListener"),between('const Guide=','function endLesson(')
+].join('\n');
+new Function('document','localStorage','memory','console','assert',tabRules+`
+  document.body.classList.toggle=noop;
+  const target={querySelector:()=>target,focus:noop};$('menu').querySelector=()=>target;$('menu').classList.toggle=noop;
+  const keys=Sections.groups.flatMap(([,tabs])=>Object.keys(tabs));
+  assert.equal(new Set(keys).size,keys.length);assert.equal(Sections.groups.length,8);
+  for(const side of orderOfSides){
+    reset(side);G.menu=true;
+    if(side!=='angel'){SAVE.pets={ray:1,horn:1};SAVE.pet='ray';}
+    for(const id of keys){
+      Sections.select(id);assert.equal(Sections.current(),id);
+      const html=$('menu').innerHTML;
+      assert.equal(html.split('aria-selected="true"').length,3,id);
+      assert.ok(html.includes('aria-labelledby="nav-'+id+'"'),id);
+      assert.ok(html.split('aria-labelledby="nav-'+id+'">')[1]?.length>50,side+' '+id);
+      if(id==='learn')assert.ok(html.includes('data-chapter="save"'));
+      if(id==='museum')assert.ok(html.includes('Play this version'));
+      if(id==='petgear')assert.ok(html.includes(side==='angel'?'Open the Lodge':'Scout collar'));
+    }
+  }
+  console.log('Passed '+keys.length+' menu tabs across all eight sides, including walkthrough and playable versions');
+`)(document,localStorage,memory,console,require('node:assert/strict'));

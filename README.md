@@ -8,7 +8,7 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
-## New in v1.61
+## New in v1.62
 
 - Fights are much harder and more fun. Bosses have more health, hit in combos, mix slow and fast swings, and get angry twice with new attacks: a sweeping beam, rings of fire, and a stance that punishes careless hits.
 - New moves for you: parry by swinging Heavy as a hit lands, dodge at the last moment for a slow-motion Flurry, finish a stunned boss with a Crusher, and build a hit streak for up to 50% more damage.
@@ -16,6 +16,40 @@ Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to 
 - Pet battles: three bites in a row make a Triple Bite, rivals get fired up at half health, and a rival that misses its big move is stunned.
 - All fights happen on a round stone ring, with a different one for each side.
 - New players see a "You" tag over their character and a short explanation of what it does.
+
+## New in v1.61
+
+Open any station and choose a section, then a tab. The gold tab shows your section, and the turquoise tab shows the page. On a keyboard, use the arrow keys to move between tabs and Enter or Space to open one.
+
+| Section | Tabs |
+| --- | --- |
+| Play | Campaign, Raid, Arena, Endless, Sandbox, Saves |
+| Adventure | Windpost, Islands, Garden, Bosses, Festival |
+| Heroes | Heroes, Sides, Talents, Look, Gear |
+| Pets | Lodge, Skins, Gear, Trials, Battles, Sanctuary, Decor |
+| Towers | Deck, Summon, Teams, Fusion, Evolution |
+| Events | Challenges, Daily, Weekly, Daily Tower, Monsters, Workshop |
+| Progress | Quests, Gifts, Milestones, Mastery, Skills, Boons, Titles |
+| Library | Guide, Codex, Records, Versions, Settings |
+
+### Explore on foot
+
+- **Adventure → Windpost** starts a treasure hunt. Walk with the stick or WASD, light four beacons in order and open the chest. Look along both coasts for blue charts. Your discoveries stay with you even if you leave early. Your defense waits for you while you explore.
+- **Islands** takes you to Whisper Reef and Cinder Vault once you find their charts. Dodge the red circles, strike the sentries and follow the compass to the treasure.
+- **Bosses** opens a three-phase fight after each expedition. Beat Atlas of Storms, Breakwater and Ash Leviathan to face the Sky Tyrant. Each first victory pays 250 coins and unlocks rare gear. You can earn 50 more coins per boss on a later day.
+- **Festival** changes with the season. Take the 65-second lantern challenge to earn 180 coins, a seasonal skin and a little companion who adds a heart on expeditions. Choose your seasonal friend in the Sanctuary.
+
+### Pets and equipment
+
+- **Pets → Lodge** lets you adopt Cloud Ray for free. **Gear** gives each pet its own collar, harness and charm. **Heroes → Gear** has weapons, armor and accessories. Equip free starter items, buy upgrades once for everyone who can use them or win rare pieces. Each pet keeps its gear as it evolves.
+- **Skins** lets you turn each pet in 3D and preview Starfall, Sunset Koi, Sun Tiger, Sakura and Sea Glass before adopting. Winning that pet’s **Trial** unlocks its animated Legendary skin. Skins are cosmetic. Choose Original to restore natural colors. Spikey also keeps its earned Royal and Gold colors.
+- **Battles** opens the trainer league and friendly matches. Pet Trials have their own rules and rewards, separate from league standings.
+- **Sanctuary** lets adopted pets roam the home island while your active companion follows you. Use **Decor** to place blossom trees, windmills, fountains and trophies from world bosses in four spots.
+
+### Towers and saved games
+
+- **Towers → Teams** lists six adjacent-tower attacks per side, 48 in all. For **Fusion**, finish both upgrade paths on two neighboring towers. Between waves, select the tower to keep and absorb the other. The partner grants one of four special attacks. The fused tower keeps its branches, gains 25% strength and 12% range, and frees the partner’s tile. **Evolution** has separate recipes.
+- **Play → Saves** keeps the autosave and manual checkpoint together. Gear, pet skins, adventure rewards and home decorations belong to your profile. Loading a checkpoint keeps those unlocks.
 
 ## New in v1.60
 
