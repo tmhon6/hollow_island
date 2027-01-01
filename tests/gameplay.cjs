@@ -1924,3 +1924,52 @@ new Function('document','localStorage','memory','console','assert',tabRules+`
   }
   console.log('Passed '+keys.length+' menu tabs across all eight sides, including walkthrough and playable versions');
 `)(document,localStorage,memory,console,require('node:assert/strict'));
+
+// Exercise the material hooks without a browser or a WebGL context.
+{
+  class Material{constructor(options){Object.assign(this,options);}}
+  class Mesh{
+    constructor(geometry,material){Object.assign(this,{geometry,material,userData:{},children:[]});}
+    add(child){this.children.push(child);}
+  }
+  class Rig extends Mesh{
+    get isSkinnedMesh(){return true;}
+    bind(skeleton,bindMatrix){Object.assign(this,{skeleton,bindMatrix});}
+  }
+  const art=new Function('THREE',`let QL=2;
+    ${between('function paintedGround(map)','// Small-scale ambient occlusion')}
+    ${between('const CEL_GL=','const lathe=')}
+    return {paintedGround,celPaint,traceInk,inkUnit};
+  `)({Mesh,SkinnedMesh:Rig,MeshLambertMaterial:Material,MeshPhongMaterial:class extends Material{},BackSide:1});
+  const shader=()=>({uniforms:{},vertexShader:'#include <defaultnormal_vertex>\n#include <project_vertex>',
+    fragmentShader:'#include <shadowmap_pars_fragment>\nvoid main() {\n#include <envmap_fragment>\n}'});
+  for(const metal of [true,false]){
+    const sh=shader();
+    art.celPaint.call({isMeshPhongMaterial:metal},sh);
+    assert.ok(sh.vertexShader.includes('vNatN=transformedNormal'));
+    assert.ok(sh.fragmentShader.includes('getShadowMask()')&&sh.fragmentShader.includes('outgoingLight=celLight('));
+    assert.equal(sh.fragmentShader.split('#include <shadowmask_pars_fragment>').length,2);
+    assert.doesNotMatch(sh.fragmentShader,/NaN|undefined/);
+  }
+  const arena=art.paintedGround(null),island=art.paintedGround({}),a=shader(),b=shader();
+  arena.onBeforeCompile(a);island.onBeforeCompile(b);
+  assert.equal(a.fragmentShader,b.fragmentShader);
+  assert.match(a.fragmentShader,/float shade=castShade\(\)/);
+  console.log('Passed shared cel lighting and arena shadow hooks');
+
+  const hero=new Rig({}),tower=new Mesh({});
+  hero.bind({},{});hero.bindMode='detached';hero.frustumCulled=false;
+  art.traceInk(hero,1.65,true);art.traceInk(tower,1.05);
+  const [line]=hero.children;
+  assert.equal(line.geometry,hero.geometry);assert.equal(line.skeleton,hero.skeleton);
+  assert.equal(line.bindMode,hero.bindMode);assert.equal(line.bindMatrix,hero.bindMatrix);
+  assert.equal(line.frustumCulled,false);assert.equal(line.visible,true);
+  assert.equal(tower.children[0].visible,false,'drop secondary outlines at low frame rates');
+  assert.equal(tower.children[0].geometry,tower.geometry);
+  const sh=shader();line.material.onBeforeCompile(sh);
+  art.inkUnit.value=2/844;
+  assert.equal(sh.uniforms.inkUnit.value,2/844);
+  assert.ok(sh.vertexShader.indexOf('gl_Position.xy')>sh.vertexShader.indexOf('#include <project_vertex>'));
+  assert.notEqual(line.material.customProgramCacheKey(),tower.children[0].material.customProgramCacheKey());
+  console.log('Passed animated ink pose, screen scaling and reduced-detail fallback');
+}

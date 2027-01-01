@@ -8,6 +8,12 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.63
+
+- Heroes, enemies, pets and buildings now use three bands of light, violet shadows and warm highlights. Fine ink outlines follow the animated fighters and frame key buildings. The game reduces extra outlines on slower devices.
+- Choose a hero from four colorful illustrated cards. A gold border and check mark show your pick. Tower controls and duel health bars use the same cartoon style.
+- All eight sides keep their painted arenas. The new lighting preserves the painted floor patterns, cast shadows, pet markings and costumes. Combat, movement and saves work as in v1.62.
+
 ## New in v1.62
 
 - Fights are much harder and more fun. Bosses have more health, hit in combos, mix slow and fast swings, and get angry twice with new attacks: a sweeping beam, rings of fire, and a stance that punishes careless hits.
