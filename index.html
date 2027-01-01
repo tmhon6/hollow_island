@@ -218,6 +218,51 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp);outline-o
 .wrap{height:100%;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* Walkthrough: a dark veil with one lit window, and a card that stays beside it. */
+#tour{position:fixed;inset:0;z-index:99996;color:#fff6e0;overflow:hidden}
+#tour[hidden],#tour [hidden]{display:none!important}
+#tour.dim{background:#050c1fa6}
+#tour.free{pointer-events:none}
+.tourSpot{position:absolute;padding:0;background:transparent;border:3px solid #ffdc8a;border-radius:12px;box-shadow:0 0 0 9999px #050c1fb8,0 0 18px #ffc95a80;transition:left .22s,top .22s,width .22s,height .22s;cursor:default;min-height:0}
+.tourSpot:focus{outline:none}.tourSpot:focus-visible{outline:3px solid #9ce5ff;outline-offset:3px}
+.tourSpot.press{cursor:pointer;animation:tourPress 1.1s ease-in-out infinite alternate}
+.tourSpot.press:after{content:'Tap here';position:absolute;left:50%;bottom:-5px;transform:translate(-50%,50%);background:#ffd877;color:#16233c;font:700 14px/1 var(--body);padding:6px 10px;border-radius:20px;white-space:nowrap}
+@keyframes tourPress{to{border-color:#fff8dc;box-shadow:0 0 0 9999px #050c1fb8,0 0 30px 6px #ffd061cc}}
+.tourCard{position:absolute;left:0;top:0;box-sizing:border-box;width:min(390px,calc(100vw - 20px));pointer-events:auto;padding:13px 17px 14px;display:grid;gap:9px;background:linear-gradient(113deg,#1b3150,#0e1a34);border:1px solid #f6cc87;border-top:3px solid #ffda8c;border-radius:12px;box-shadow:0 10px 34px #030818b0;transition:transform .22s;text-align:left}
+.tourCard header,.tourCard footer{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0}
+.tourName{font:700 13px/1.2 var(--body);color:#ffc966;flex:1}
+.tourCard h2{margin:0 0 3px;font:800 23px/1.15 var(--display);color:#ffefd1}
+.tourCard p{margin:0;font:500 17px/1.4 var(--body);color:#eaf1fc;text-wrap:pretty}
+.tourDots{flex:1;font:600 14px var(--body);color:#b9c9e2}
+#tour .tourLeave,.tourBack,.tourNext{min-height:44px;border-radius:9px;cursor:pointer;touch-action:manipulation;font:700 17px/1.1 var(--display)}
+#tour .tourLeave{background:none;border:0;color:#dbe5f6;font:600 14px var(--body);padding:0 4px;min-height:32px}
+.tourBack{background:#22385a;border:1px solid #7f95b5;color:#fff;padding:8px 16px}
+.tourNext{background:linear-gradient(#fff0b9,#f9be56);border:1px solid #ffe4a2;color:#131b31;padding:8px 22px}
+.tourNext.quiet{background:none;border:1px solid #6f86a8;color:#d5e1f3;font:600 15px var(--body);padding:8px 14px}
+#tour button:focus-visible,#tourEnd button:focus-visible,.nextUp:focus-visible,.chapters button:focus-visible{outline:3px solid #9ce5ff;outline-offset:2px}
+@media(max-height:520px){.tourCard{width:min(330px,calc(100vw - 20px));padding:8px 13px 10px;gap:5px}.tourCard h2{font-size:19px}.tourCard p{font-size:15px;line-height:1.32}#tour .tourLeave{min-height:28px}.tourBack,.tourNext{min-height:40px;padding:6px 15px}}
+@media(prefers-reduced-motion:reduce){.tourSpot,.tourCard{transition:none}.tourSpot.press{animation:none}}
+#tourEnd{position:fixed;inset:0;z-index:99996;display:grid;place-items:center;background:#050c1fc4;padding:12px}
+#tourEnd>div{width:min(400px,100%);box-sizing:border-box;display:grid;gap:10px;text-align:center;padding:20px 22px;background:linear-gradient(113deg,#1b3150,#0e1a34);border:1px solid #f6cc87;border-top:3px solid #ffda8c;border-radius:14px;color:#eaf1fc}
+#tourEnd small{font:600 14px var(--body);color:#b9c9e2}#tourEnd h2{margin:0;font:800 27px/1.15 var(--display);color:#ffefd1}#tourEnd p{margin:0;font:500 17px/1.4 var(--body)}#tourEnd .tourPay{font:800 22px var(--display);color:#ffd877}
+@media(max-height:400px){#tourEnd>div{padding:10px 18px;gap:6px}}
+.nextUp{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:grid;gap:1px;min-height:52px;max-width:min(360px,62vw);padding:7px 20px;border-radius:12px;border:1px solid #fff1c4;background:linear-gradient(#ffe9b0,#f9bf58);color:#182338;cursor:pointer;box-shadow:0 4px 16px #0a122c8a;text-align:center;touch-action:manipulation}
+.nextUp small{font:600 13px/1.2 var(--body)}.nextUp b{font:800 19px/1.15 var(--display)}
+#menu .nextUp~p.hubhint{bottom:78px}
+@media(max-height:700px),(max-width:979px){#menu .nextUp~p.hubhint{display:none}}
+@media(max-width:660px){.nextUp{max-width:82vw}#menu:has(.nextUp) .hero-tag{bottom:84px}}
+@media(max-height:520px){.nextUp{bottom:8px;min-height:44px;padding:4px 16px}.nextUp b{font-size:16px}}
+.chapters{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.chapters button{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;background:#1b3150;border:1px solid #d1b16d9e;border-radius:10px;color:#fff;cursor:pointer;touch-action:manipulation}
+.chapters button:hover{background:#25406a}
+.chapters i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--display);background:#ffd877;color:#16233c}
+.chapters .had i{background:#6fcf8e}.chapters span{flex:1;display:grid;gap:1px}
+.islandBook .chapters b{font:700 17px/1.2 var(--display);color:#ffefd1}.chapters small{font:500 15px/1.3 var(--body);color:#c6d4ea}
+.chapters em{font:600 15px var(--body);color:#ffd877}.chapters .had em{color:#a9bbd6}
+.museum article{grid-template-columns:minmax(0,1fr)}.museum img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#0b1730}
+.museum article>div{display:grid;gap:6px;justify-items:start}.museum a.btn{text-decoration:none;display:inline-block;color:#1b2540}
+</style>
 <style>body.learning .side,body.learning #menu,body.learning #toast,body.learning #zoomer,body.learning #miracles,body.learning #lvname{display:none!important}
 body.learning .board{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
 #training{position:fixed;inset:0;z-index:99997;background:linear-gradient(#07112757,transparent 17%,transparent 68%,#05112588);color:#fff6e0;isolation:isolate}
@@ -820,7 +865,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.59</small>
+ <small>v1.60</small>
 </section>
 
 <main class="wrap">
@@ -1648,6 +1693,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
       <button type="button" class="btn" id="speed">Speed 1×</button>
       <button type="button" class="btn" id="view">Reset view</button>
       <button type="button" class="btn" id="lobby">Lobby</button>
+      <button type="button" class="btn" id="helpBtn" hidden>Help</button>
       <button type="button" class="btn" id="coopBtn">1 player</button>
       <button type="button" class="btn" data-time-settings>Settings</button>
       <button type="button" class="btn" id="music" aria-pressed="true">Music on</button>
@@ -1658,7 +1704,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> pick a displayed upgrade · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view with no tower selected</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.59</small>
+<small id="gameVersion" aria-label="Game version">v1.60</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -3286,12 +3332,13 @@ const Secret=(()=>{
   }
   return {read,open,bottle,clue,find,begin,beam,use,near,things,check,push,step,act,tapAt,note,isles,lands,names,stones,lamp,mirrors,goal,plates,answer};
 })();
-let SAVE={secret:Secret.read(),forge:Beasts.read(),league:Clash.read(),coats:[],coat:'',wild:0,mastery:Mastery.read(),sidePath:3,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
+let SAVE={guide:{},secret:Secret.read(),forge:Beasts.read(),league:Clash.read(),coats:[],coat:'',wild:0,mastery:Mastery.read(),sidePath:3,kept:[],heroXP:{},endless:{},fieldNotes:{},coins:300,expanded:true,owned:Object.fromEntries(STARTERS.map(t=>[t,1])),equip:STARTERS.slice(),st:{},done:{},rep:0,hero:'seraphine',diff:'normal',music:true,lv:0,level:0,side:'angel',look:{},pity:{},q:{day:'',week:'',daily:[],weekly:[],rr:''},gift:{day:'',n:0},boon:{},kills:{},pets:{},pet:'',daily:'',wins:{},tower:{day:'',floor:0}};let NEWT='';
 try{const v=JSON.parse(localStorage.getItem('hallowgate.save')||'null');if(v&&v.owned){
   SAVE.mastery=Mastery.read(v);SAVE.talents=Gifts.read(v.talents);
   if(Number.isSafeInteger(v.manualProgress?.seed)&&Number.isSafeInteger(v.manualProgress.through))
     SAVE.manualProgress={seed:v.manualProgress.seed,through:Math.max(0,v.manualProgress.through)};
   SAVE.arenaBest=Math.max(0,v.arenaBest|0);SAVE.paradox=Math.max(0,v.paradox|0);SAVE.trained=!!v.trained;SAVE.ride=!!v.ride;SAVE.coop=!!v.coop;SAVE.forge=Beasts.read(v.forge);SAVE.league=Clash.read(v.league);SAVE.wild=Math.max(0,v.wild|0);SAVE.secret=Secret.read(v.secret);
+  if(v.guide&&typeof v.guide==='object')for(const k in v.guide)if(v.guide[k])SAVE.guide[k]=1;if(SAVE.trained)SAVE.guide.fight=1;
   SAVE.coats=['royal','gold'].filter(k=>Array.isArray(v.coats)&&v.coats.includes(k));SAVE.coat=SAVE.coats.includes(v.coat)?v.coat:'';SAVE.roamed=!!v.roamed;
   if(v.journal&&['clears','learned','bonus','titles'].every(k=>Array.isArray(v.journal[k])))SAVE.journal=v.journal;
   if(v.q&&Array.isArray(v.q.daily)&&Array.isArray(v.q.weekly))SAVE.q=v.q;if(v.gift)SAVE.gift={day:''+(v.gift.day||''),n:v.gift.n|0};if(v.boon)for(const k in v.boon)SAVE.boon[k]=Math.max(0,v.boon[k]|0);if(v.kills&&typeof v.kills==='object')for(const k in v.kills)SAVE.kills[k]=v.kills[k]|0;if(v.bond&&typeof v.bond==='object')SAVE.bond=v.bond;if(v.endless&&typeof v.endless==='object')for(const k in v.endless)if(k==='clock'||+k>=0&&+k<10)SAVE.endless[k]=Math.max(0,v.endless[k]|0);if(v.heroXP&&typeof v.heroXP==='object')for(const k in HEROES)SAVE.heroXP[k]=Math.max(0,Math.min(heroSteps.at(-1),v.heroXP[k]|0));if(v.pets&&typeof v.pets==='object')for(const k in v.pets)SAVE.pets[k]=1;if(typeof v.pet==='string'&&SAVE.pets[v.pet])SAVE.pet=v.pet;SAVE.daily=''+(v.daily||'');if(v.tower&&typeof v.tower==='object')SAVE.tower={day:''+(v.tower.day||''),floor:Math.max(0,Math.min(5,v.tower.floor|0))};SAVE.coins=Math.max(0,+v.coins||0);for(const t in v.owned)if(T[t])SAVE.owned[t]=Math.min(5,Math.max(1,v.owned[t]|0));SAVE.equip=(v.equip||[]).filter(t=>SAVE.owned[t]).slice(0,BASE_SLOTS+Math.min(2,SAVE.boon.slot||0));if(!SAVE.equip.length)SAVE.equip=['archer'];
@@ -5514,7 +5561,7 @@ const Strategy=(()=>{
   // Everything a new player needs, on one page. Each part says it in a sentence or two.
   function learnPanel(){
     const part=(title,body,extra='')=>'<article><h4>'+title+'</h4><p>'+body+'</p>'+extra+'</article>';
-    return '<div class="islandBook"><h3>How to play</h3><p>Enemies walk to your Spire. Build towers to stop them, then beat the boss at the end.</p><div class="awardGrid">'+
+    return '<div class="islandBook">'+Guide.panel()+'<h3>Quick answers</h3><div class="awardGrid">'+
       part('1 · Build','Pick a tower, tap a tile, and send the wave. Every enemy you beat gives gold for more towers and upgrades.','<button type="button" class="btn go" data-menu="practice">Practice building</button>')+
       part('2 · Run and hit','Move your hero with '+(COARSE?'the round stick':'WASD')+'. Strike dashes into enemies, and every third hit launches them. Knock them off the edge for a ring-out! Hits fill Fever for double damage. Red kegs explode, and golden hares drop coins.')+
       part('3 · Boss fights','In boss fights you control your hero. Hold Strike, dodge out of red ground, break shields with your heavy attack, and use your special when it is full.','<button type="button" class="btn go" data-special="train">Practice fighting'+(SAVE.trained?'':' · 50 coins')+'</button>')+
@@ -5540,6 +5587,7 @@ const Strategy=(()=>{
         '</div></section>';
     }
     if(page==='learn')return learnPanel();
+    if(page==='museum')return Museum.panel();
     if(page==='beasts'||page==='clash')return Monsters.panel();
     if(page==='forge')return Monsters.forge();
     if(page==='secret')return secretPanel();
@@ -5566,7 +5614,7 @@ const Strategy=(()=>{
   }
   function routes(){
     const j=journal();
-    return '<div class="routeTabs">'+[['mastery','Mastery '+Mastery.level('rank')+(Mastery.due()?' ✦':'')],['skills','Skills · '+points()],['pairs','Teams'],['titles','Titles'],['pets','Pets'],['learn','Learn'],['beasts','Monsters']].map(([id,n])=>
+    return '<div class="routeTabs">'+[['mastery','Mastery '+Mastery.level('rank')+(Mastery.due()?' ✦':'')],['skills','Skills · '+points()],['pairs','Teams'],['titles','Titles'],['pets','Pets'],['learn','Guide'],['museum','Old versions'],['beasts','Monsters']].map(([id,n])=>
       '<button type="button" class="btn" data-book="'+id+'">'+n+'</button>').join('')+'</div>'+
       (feats[j.wear]?'<p class="playerBadge">✦ '+feats[j.wear][0]+'</p>':'');
   }
@@ -10762,7 +10810,7 @@ function battleControls(){
   $('coopBtn').hidden=!Field.wild();setText($('coopBtn'),G.cfg.coop?'2 players':'1 player');
   const duo=COARSE&&!!G.cfg.coop&&!hidden;$('duoPads').hidden=!duo;document.body.classList.toggle('twoPads',duo);
   if(duo)for(const b of $('duoPads').querySelectorAll('button')){const q=Field.heroes()[+b.dataset.p],a=b.dataset.pad;if(!q)continue;b.hidden=a==='ride'&&!Field.canRide();b.classList.toggle('wait',(a==='strike'?q.cd:a==='dodge'?q.dodge:0)>0||q.stun>0);setText(b,a==='ride'?(q.ride?'Walk':'Ride'):a==='strike'?(q.ride?'Ram':'Strike'):q.ride?'Leap':'Dodge');}
-  $('fieldStick').hidden=hidden||!COARSE||!!lesson?.saved||duo;
+  $('fieldStick').hidden=hidden||!COARSE||!!lesson?.saved&&!lesson.tour||duo;$('helpBtn').hidden=G.menu||!!G.cfg.raid||!!G.cfg.secret||!!lesson;
   if(prep.hidden)prep.open=false;
   else if(prep.plan!==planWave(G.wave+1)){
     const p=prep.plan=G.preview;
@@ -11016,7 +11064,8 @@ function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;document.body.classList.
   if(store.failed)b='<p class="note" role="alert">Progress not saved. Check browser storage before leaving.</p>'+b;
   const card='<div class="card"><div class="lobhead">'+portrait(SAVE.hero,factionOf(SAVE),52)+'<div><h2>'+(STN.find(q=>q.id===LOB.tab)||{name:LOB.tab==='codex'?'The Library':'The Sanctum'}).name+'</h2><p>'+hero.name+' '+hero.title+' · best wave '+Math.max(best,stv('best'))+'</p></div><ul class="chips"><li>'+SEA.name+'</li><li class="mus"><button type="button" data-time-settings>Settings</button></li><li class="mus"><button type="button" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button></li><li><b>'+SAVE.coins+'</b> coins</li><li><b>'+own+'</b> / '+TKEYS.length+' towers</li><li><b>'+done+'</b> / '+(TASKS.length-1)+' tasks</li><li class="mus"><button type="button" data-menu="close">Close ✕</button></li></ul></div><div class="tabs">'+
     [['play','Play'],['hero','Character'],['towers','Towers'],['summon','Summon'],['tasks','Tasks'],['tower','Tower'],['boons','Boons'],['codex','Codex']].map(([k,n])=>'<button type="button" class="tab" data-tab="'+k+'" aria-pressed="'+(k===LOB.tab)+'">'+n+(k==='tasks'?qDot():'')+'</button>').join('')+'</div><div class="lobbody">'+b+'</div></div>';
-  const nav='<button type="button" data-go="hero" class="hero-tag" title="Open the Mirror">'+portrait(SAVE.hero,factionOf(SAVE),106)+'<span><b>'+hero.name+'</b><em>'+hero.title+'</em></span></button><div class="hubnav">'+STN.map(s=>'<button type="button" class="btn'+(HUB.near===s?' go':'')+'" data-go="'+s.id+'">'+icon(['sanctum',STN.indexOf(s)],30)+s.name+(s.id==='tasks'?qDot():'')+'</button>').join('')+(live?'<button type="button" class="btn go" data-menu="resume">Resume defense</button>':'')+'<button type="button" class="btn" data-time-settings>Settings</button><button type="button" class="btn" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button>'+(fsCan()?'<button type="button" class="btn" data-menu="full">'+(fsOn()?'Exit full screen':'Full screen')+'</button>':'')+'</div>'+
+  const nav='<button type="button" data-go="hero" class="hero-tag" title="Open the Mirror">'+portrait(SAVE.hero,factionOf(SAVE),106)+'<span><b>'+hero.name+'</b><em>'+hero.title+'</em></span></button><div class="hubnav">'+STN.map(s=>'<button type="button" class="btn'+(HUB.near===s?' go':'')+'" data-go="'+s.id+'">'+icon(['sanctum',STN.indexOf(s)],30)+s.name+(s.id==='tasks'?qDot():'')+'</button>').join('')+(live?'<button type="button" class="btn go" data-menu="resume">Resume defense</button>':'')+'<button type="button" class="btn" data-menu="guide">Guide'+(Guide.count()<Guide.chapters.length?' <small>'+Guide.count()+'/'+Guide.chapters.length+'</small>':'')+'</button><button type="button" class="btn" data-time-settings>Settings</button><button type="button" class="btn" data-menu="music" aria-pressed="'+SAVE.music+'">'+(SAVE.music?'Music on':'Music off')+'</button>'+(fsCan()?'<button type="button" class="btn" data-menu="full">'+(fsOn()?'Exit full screen':'Full screen')+'</button>':'')+'</div>'+
+    Guide.chip()+
     '<p class="hubhint"><span class="touch-hint">Tap a station to visit it. Start at the Gate.</span><span class="key-hint">Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys, drag anywhere to steer, or click the ground. Walk up to a station and press <kbd>E</kbd>'+(live?'':'. Start at the Gate')+'.</span></p>';
   $('menu').classList.toggle('wishing',LOB.open&&LOB.tab==='summon');
   $('menu').innerHTML=(LOB.open&&LOB.tab==='play'&&CFG.raid?card:tx((LOB.open?card:nav).replace(/(data-(?:side|id)=")devil"/g,'$1__dark__"'),SAVE.side).replace(/__dark__/g,'devil'));$('menu').classList.toggle('open',!!LOB.open);$('menu').classList.toggle('play',!!LOB.open&&LOB.tab==='play');buildHub();hubHero();setShow();
@@ -11231,7 +11280,7 @@ function leaveQuick(){
   document.body.dataset.side=SAVE.side;document.body.classList.add('lobby');
   $('menu').hidden=false;setShow();shiftView();fit();ui();
   if(monster)store();
-  if(training||monster){LOB.book=training?'learn':workshop?'forge':mode==='secret'?'secret':'beasts';openStation('play');return;}
+  if(training||monster){LOB.book=training?'learn':workshop?'forge':mode==='secret'?'secret':'beasts';openStation('play');if(training&&lessonDone&&(Guide.chain||!Guide.done('fight')))Guide.complete('fight');return;}
   if(game.menu&&practicePick?.mode!=='practice')renderMenu();
   showQuickSetup();
 }
@@ -11272,6 +11321,7 @@ $('menu').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
     }
     return;
   }
+  if(Guide.menu(ds))return;
   if(ds.menu==='quick'){showQuickSetup();return;}
   if(ds.menu==='secret'){enterSecret();return;}
   if(ds.menu==='coop'){setCoop(!SAVE.coop);renderMenu();return;}
@@ -12796,7 +12846,7 @@ function frame(ts){if(window.__stop)return;const dt=Math.min(.05,(ts-last)/1000|
   }
   const jolt=!G.menu&&!G.duel&&!still&&G.shake>0?G.shake*G.shake*5:0,jx=jolt*Math.sin(ts*.09),jy=jolt*Math.cos(ts*.117);
   if(jolt){cam.position.x+=jx;cam.position.y+=jy;}
-  Rn.render(scene,cam);labels();ui();if(jolt){cam.position.x-=jx;cam.position.y-=jy;}if(lesson)guideTick(ts);
+  Rn.render(scene,cam);labels();ui();if(jolt){cam.position.x-=jx;cam.position.y-=jy;}if(lesson)guideTick(ts);Guide.tick();
   if(cover.hidden===false&&!Rn.getContext().isContextLost())cover.hidden=true;
   requestAnimationFrame(frame);}
 // The first choice belongs to the next adventure. A saved battle keeps
@@ -12839,15 +12889,19 @@ function teach(step,number,title,message,action,button=false,alt=''){
   (action?target:t.root.querySelector('.leave')).focus({preventScroll:true});
 }
 function practiceBoard(){
+  borrowBoard(['tide','solar'],350);
+  teach('choose',2,'Read the approach','Three enemies are coming from the southeast. Start with a Sunlance to pierce the line or a Tidecaller to push them back.','Pierce · 90',true,'Push · 65');
+}
+// Set the real game aside, untouched, and lay out a practice board in its place.
+function borrowBoard(deck,gold){
   const t=lesson;
   t.saved={state:G,profile:SAVE,nodes:dyn.children.slice(),view:{...view},side:SIDE,level:LV.n,seq:uid};
   SAVE=JSON.parse(JSON.stringify(SAVE));
-  const cfg={...newCfg(),level:0,diff:'normal',deck:['tide','solar'],stars:{tide:1,solar:1},boon:{},pet:null,bl:{}};
-  fresh({cfg,towers:[],speed:1,gold:350});
+  const cfg={...newCfg(),level:0,diff:'normal',deck,stars:Object.fromEntries(deck.map(k=>[k,1])),boon:{},pet:null,bl:{},coop:0};
+  fresh({cfg,towers:[],speed:1,gold});
   G.menu=false;G.live=false;G.build=null;G.hover=null;
   $('menu').hidden=true;document.body.classList.remove('lobby');Object.assign(view,{ph:.86,th:.13,dist:816});
   setShow();fit();ui();
-  teach('choose',2,'Read the approach','Three enemies are coming from the southeast. Start with a Sunlance to pierce the line or a Tidecaller to push them back.','Pierce · 90',true,'Push · 65');
 }
 function advanceLesson(choice=0){
   const t=lesson;if(!t)return;
@@ -12891,7 +12945,7 @@ function advanceLesson(choice=0){
       fight('strike');t.hold=false;
       teach('resolve',5,'Protect the Spire','Each defeat earns gold. Use it to strengthen the next approach.');
       break;
-    case 'done':endLesson(true);if(choice)startTraining();break;
+    case 'done':endLesson(!!choice);if(choice){SAVE.guide.build=1;SAVE.coins+=25;store();renderMenu();}else Guide.complete('build');break;
   }
 }
 function guideTick(ts){
@@ -12903,7 +12957,7 @@ function guideTick(ts){
     return;
   }
   if((t.step==='resolve'||t.step==='watch')&&!G.active){
-    teach('done',6,'The Spire stands!','In a full defense, enemies can come from any direction. Use your gold between waves to cover the other approaches.','Open the Gate',true,'Learn to fight');
+    teach('done',6,'The Spire stands!','You did it! Real enemies come from every side, so spread your towers out. Next, learn how to fight them yourself.','Keep going',true,'Play now');
     return;
   }
   if(t.marker.hidden)return;
@@ -12915,6 +12969,322 @@ function guideTick(ts){
   t.marker.style.left=Math.min(innerWidth-67,Math.max(67,x))+'px';
   t.marker.style.top=Math.max(120,Math.min(t.root.querySelector('.coach').getBoundingClientRect().top-29,y))+'px';
 }
+/* ---------------------------------------------------------------- walkthrough
+   Short chapters that light up the real buttons, one at a time. Players do the
+   important steps themselves. Each chapter pays a few coins the first time. */
+const Guide=(()=>{
+  const PAY=25,BONUS=200;
+  const KEY=COARSE?(t,k)=>t:(t,k)=>k;
+  const dom=s=>[...document.querySelectorAll(s)].find(e=>e.getClientRects().length);
+  const inMenu=s=>()=>dom('#menu '+s);
+  const page=(tab,book='')=>()=>{if(CFG.raid)switchMode(false);LOB.book=book;openStation(tab);};
+  const reveal=()=>!$('reveal').hidden;
+  const tile=(x,y)=>()=>{
+    const b=cv.getBoundingClientRect(),p=new THREE.Vector3(x,groundY(terrain,x,y)+3,y).project(cam),r=30;
+    const X=b.left+b.width*(p.x+1)/2,Y=b.top+b.height*(1-p.y)/2;
+    return {left:X-r,top:Y-r,right:X+r,bottom:Y+r,width:2*r,height:2*r};
+  };
+  let cur=null,chain=false,walk=null;
+  /* Steps: t title · p text · at what to light up · go runs first · tap the player
+     presses the lit button · free lets them play · until moves on by itself ·
+     hold hides the guide · skip leaves the step out · only 'tour' or 'live'. */
+  const battle=[
+    {t:'This is a battle',p:'Your castle is called the Spire. Enemies walk up to it from every side. You stop them with towers, and your hero fights too.'},
+    {t:'Gold',p:'Gold buys towers and upgrades. Every enemy you beat gives you more. Gold only lasts for this battle.',at:()=>$('gold').parentElement},
+    {t:'Spire health',p:'This is how healthy your Spire is. If it hits zero, you lose the battle.',at:()=>$('lives').parentElement},
+    {t:'Waves',p:'Enemies come in groups called waves. Clear the last wave to win the island.',at:()=>$('wave').parentElement},
+    {t:'Who is coming?',p:'Before each wave, this tells you how many enemies are coming and from which side. Tap it any time to see more.',at:()=>dom('#forecast')},
+    {t:'Pick a tower',p:'These are the towers you brought. The number is the price in gold. Tap one.',only:'tour',at:()=>dom('#shop button[data-t]'),tap:b=>b.click()},
+    {t:'Your towers',p:'These are the towers you brought. The number is the price in gold. Pick one, then tap a tile to build it.',only:'live',at:()=>dom('#shop')},
+    {t:'Build it',p:'Now tap a tile to put your tower there. Towers close to the Spire help guard every side.',only:'tour',at:tile(120,60),tap:()=>build(G.build||G.cfg.deck[0],9,8)},
+    {t:'Tap your tower',p:'Nice! It shoots by itself. Tap it to see what it can do.',only:'tour',at:tile(120,60),tap:()=>{G.build=null;G.sel=G.towers.at(-1)||null;infoKey='';ui();}},
+    {t:'Upgrade it',p:'Upgrades make a tower stronger and change how it looks. Each path splits into new choices. Tap one to buy it.',only:'tour',at:()=>dom('#info [data-act^="branch-"]:not(:disabled)'),tap:b=>b.click()},
+    {t:'More about this tower',p:'You can also choose who it shoots first, find the partner it teams up with, or sell it to get gold back.',only:'tour',at:()=>dom('#info')},
+    {t:'Send the wave',p:'Ready? You choose when the enemies come. Tap to start!',only:'tour',at:()=>dom('#send'),tap:()=>{G.sel=null;sendWave();G.queue=practiceWave();}},
+    {t:'Send the wave',p:'You choose when the next enemies come. Build first, then press this.',only:'live',at:()=>dom('#send')},
+    {t:'Here they come!',p:'Watch your tower work.',only:'tour',free:true,until:s=>s>4},
+    {t:'Your hero can fight',p:KEY('Strike hits enemies close by. Every third hit is a big one. Dodge keeps you safe when a red warning shows up.','Press J to strike enemies close by. Every third hit is a big one. Press K to dodge when a red warning shows up.'),at:()=>dom('#combat')},
+    {t:'Walk around',p:KEY('Drag this round stick to run around the island. In real battles you can pick up loot, ride your pet and knock enemies off the edge!','Use W A S D to run around the island. In real battles you can pick up loot, ride your pet and knock enemies off the edge!'),at:()=>COARSE?dom('#fieldStick'):null},
+    {t:'Miracles',p:'These are big powers. They are free, but each one needs time to recharge. Save one for when things go wrong.',at:()=>dom('#miracles')},
+    {t:'Pause and speed',p:'Stop the battle any time to think. You can even build while it is paused. Speed makes easy waves go faster.',at:()=>dom('#pause')},
+    {t:'Auto-send',p:'Turn this on and the waves send themselves. Leave it off while you are learning.',at:()=>dom('.ctl label')},
+    {t:'Look around',p:KEY('Use these to zoom. Drag the island with one finger to turn it.','Use these or scroll to zoom. Drag the island to turn it.'),at:()=>dom('#zoomer')},
+    {t:'Leave when you want',p:'Your battle saves by itself. Go to the lobby and come back later to keep playing.',at:()=>dom('#lobby')},
+    {t:'Blessings and bosses',p:'Some waves let you pick a blessing, like stronger towers. At the end you fight the boss yourself. Beat it to win the island!'}
+  ];
+  const chapters=[
+    {id:'build',name:'Build and defend',about:'Place two towers and stop your first wave.',run:()=>startLesson()},
+    {id:'fight',name:'Fight like a hero',about:'Move, hit, dodge, break shields and use your power.',run:()=>startTraining()},
+    {id:'lobby',name:'Around the lobby',about:'What every place is for.',steps:[
+      {t:'Welcome to your lobby!',p:'This is your home between battles. Every place here does something different.',go:()=>closeCard()},
+      {t:'Try walking',p:KEY('Drag anywhere to walk your hero around.','Press W A S D, or click the ground, to walk your hero around.'),free:true,at:null,
+        go:()=>{walk={x:HUB.x,z:HUB.z,n:0};},until:()=>{walk.n+=Math.hypot(HUB.x-walk.x,HUB.z-walk.z);walk.x=HUB.x;walk.z=HUB.z;return walk.n>70&&!LOB.open;}},
+      {t:'The Gate',p:'Start here to play! You pick an island, pick how hard it is, and go.',go:()=>closeCard(),at:inMenu('.hubnav [data-go="play"]')},
+      {t:'Summoning Dais',p:'Spend coins here to get new towers.',at:inMenu('.hubnav [data-go="summon"]')},
+      {t:'Armory',p:'See your towers and choose which ones to bring.',at:inMenu('.hubnav [data-go="towers"]')},
+      {t:'Task Board',p:'Get a free gift every day and do quests for coins. A red dot means something is ready for you.',at:inMenu('.hubnav [data-go="tasks"]')},
+      {t:'Mirror',p:'Change your hero, your side and your look.',at:inMenu('.hubnav [data-go="hero"]')},
+      {t:'Daily Tower',p:'A five-floor climb that is new every day. Each floor pays coins.',at:inMenu('.hubnav [data-go="tower"]')},
+      {t:'Coins',p:'Coins are yours to keep. Use them for towers, pets and boons. Gold is different: it is only for the battle you are in.',at:()=>$('coins').parentElement},
+      {t:'Lost? Tap Guide',p:'You can come back to this walkthrough any time.',at:inMenu('.hubnav [data-menu="guide"]')}]},
+    {id:'battle',name:'The battle screen',about:'Every button in a battle, with a practice wave.',steps:[
+      {t:'Opening the Gate',p:'This is where you get ready for a battle.',go:page('play'),at:inMenu('.gateStart')},
+      {t:'Pick an island',p:'There are ten islands. Win one to open the next.',at:inMenu('.lvseg')},
+      {t:'Pick how hard it is',p:'Easy is great while you learn. You can change it every time you start a battle.',at:inMenu('.dcards')},
+      {t:'Boss level',p:'This shows how strong the boss is next to your hero. Green is easy, yellow is even and red is tough.',at:inMenu('.bossLine'),opt:true},
+      {t:'Let’s practice!',p:'Next you will try a pretend battle. Nothing you do in it changes your real game.'},
+      {go:()=>borrow(),t:battle[0].t,p:battle[0].p},...battle.slice(1).filter(s=>s.only!=='live')]},
+    {id:'towers',name:'Get new towers',about:'Summon one, then choose your team.',steps:[
+      {t:'Summoning Dais',p:'Every summon gives you a surprise tower. There are 50 to find!',go:page('summon'),at:null},
+      {t:'Banners',p:'Each banner has different towers and a different price. Classic is the cheapest.',at:inMenu('.dais .paths')},
+      {t:'Your chances',p:'This shows how likely each tower is. Rare ones are hard to get. Tap one to see it up close.',at:inMenu('.dais .rates')},
+      {t:'Lucky meter',p:'Every summon fills this. When it is full, you get a rare tower for sure.',at:inMenu('.guarantee')},
+      {t:'A gift for you',p:'Here are 100 coins for your first summon. Tap to use them!',go:()=>{if(!SAVE.guide.gift){SAVE.guide.gift=1;SAVE.coins+=100;store();}LOB.ban='classic';LOB.inspect=null;renderMenu();},skip:()=>!!SAVE.guide.towers||!!SAVE.guide.gift,at:inMenu('[data-menu="roll"]'),tap:b=>b.click()},
+      {t:'Same tower twice?',p:'That is good! You get a star, and each star makes the tower 10% stronger.',hold:reveal,at:null},
+      {t:'The Armory',p:'All your towers live here. Tap one to read about it.',go:page('towers'),at:inMenu('.deck')},
+      {t:'Your team',p:'You can bring 8 towers to a battle. Use this button to add one or leave it behind.',at:inMenu('.detail [data-menu="equip"]')},
+      {t:'Try it first',p:'See a tower’s upgrades in 3D before you spend any gold.',at:inMenu('[data-trylook]')}]},
+    {id:'hero',name:'Heroes and sides',about:'Who you play as and how to grow stronger.',steps:[
+      {t:'Pick a side',p:'There are eight sides, like Angels, Warriors and Elementals. Each has its own towers, enemies and powers. Win a battle with one to open the next.',go:page('hero'),at:inMenu('.sides')},
+      {t:'Pick a hero',p:'Each hero is good at something different. Read the line under the name.',at:inMenu('.heroes')},
+      {t:'Hero level',p:'Your hero gets stronger by clearing waves and beating bosses. Higher levels unlock new powers.',at:inMenu('.heroLevel')},
+      {t:'Talents',p:'When your hero levels up, you get to pick a talent here. You can change your mind for free.',at:inMenu('.giftPaths')},
+      {t:'Your look',p:'Change colors, wings and what is on your head. This is just for fun.',at:inMenu('.lookrow')}]},
+    {id:'pets',name:'Pets',about:'Adopt one, feed it, ride it and battle with it.',steps:[
+      {t:'The Pet Lodge',p:'A pet follows you, helps in battle and grows up. Cloud Ray is free!',go:page('play','pets'),at:null},
+      {t:'Adopt Cloud Ray',p:'Tap to bring your first pet home.',skip:()=>!!SAVE.pets.ray,at:inMenu('[data-care="equip"][data-id="ray"]'),tap:b=>b.click()},
+      {t:'Give a treat',p:'One free treat a day makes your pet like you more. That is called bond, and it levels up your pet.',at:inMenu('[data-care="feed"][data-id="ray"]'),opt:true},
+      {t:'Growing up',p:'At level 4 and level 8 your pet changes shape. You choose which way it grows!',at:inMenu('.petTree')},
+      {t:'Ride it!',p:'Walk around the lobby and tap Ride to hop on. In battle, riding turns Strike into a ram and Dodge into a big leap.',go:()=>closeCard(),at:()=>dom('#hubRide')},
+      {t:'Pet battles',p:'Battle other trainers’ pets under Monsters. Run around, use four moves and stay out of the red.',go:page('play','beasts'),at:inMenu('[data-monster="clash"]')}]},
+    {id:'coins',name:'Earning coins',about:'Gifts, quests, boons and the Daily Tower.',steps:[
+      {t:'Daily gift',p:'Come back each day for a bigger gift. Tap Claim when it is ready!',go:page('tasks'),at:inMenu('.gifts')},
+      {t:'Quests',p:'Play normally and these fill up. Claim your coins when one is full. You can swap one quest a day.',at:inMenu('.quests:last-of-type')},
+      {t:'Daily challenge',p:'A battle with a twist. Clear 12 waves to win 300 coins.',at:inMenu('.quests')},
+      {t:'Milestones',p:'Big goals that pay a lot, like clearing a level or owning 12 towers. You get these automatically.',at:inMenu('.miles')},
+      {t:'Boons',p:'Boons cost a lot of coins, but they help you in every battle forever. Save up for them!',go:page('boons'),at:inMenu('.boons')},
+      {t:'Daily Tower',p:'Climb five floors. Every floor you clear pays coins once a day.',go:page('tower'),at:inMenu('.tfloors')}]},
+    {id:'power',name:'Getting stronger',about:'Mastery, skills, team moves and the Codex.',steps:[
+      {t:'Mastery',p:'The more you use something, the better it gets. Your rank, Spire, side and towers all level up as you play.',go:page('play','mastery'),at:inMenu('.rankCard')},
+      {t:'Skills',p:'Winning islands gives you skill points. Spend them here. Taking them back is free, so try things out!',go:page('play','skills'),at:inMenu('.skillGrid')},
+      {t:'Team moves',p:'Some towers are best friends. Build them side by side and they do a special move together.',go:page('play','pairs'),at:inMenu('.islandBook article, .islandBook')},
+      {t:'Titles',p:'Finish hard goals to earn a title to show off.',go:page('play','titles'),at:inMenu('.awardGrid')},
+      {t:'The Codex',p:'Forgot what an enemy does? Look it up here once you have met it.',go:page('codex'),at:inMenu('.codex')}]},
+    {id:'modes',name:'More ways to play',about:'Raids, arena, monsters, friends and secrets.',steps:[
+      {t:'Raid',p:'Play as the bad guys! Send enemies to break the Spire in two minutes.',go:page('play'),at:inMenu('[data-mode="r"]')},
+      {t:'Arena',p:'Jump straight into a fight. Pick any hero or boss you like.',at:inMenu('[data-menu="quick"]')},
+      {t:'Challenges',p:'The Endless Clock never stops, the Weekly changes every Monday, and the Sandbox gives you unlimited gold to test things.',go:page('play','challenges'),at:inMenu('.awardGrid')},
+      {t:'Wild Spikey',p:'A giant angry Spikey! Calm him down and he becomes your pet.',go:page('play','beasts'),at:inMenu('.wildCard')},
+      {t:'Build a boss',p:'Make your own monster from parts, then try to beat it.',at:inMenu('[data-book="forge"]')},
+      {t:'Play with a friend',p:'Two players can play on one screen.',go:page('play'),at:inMenu('.coopRow')},
+      {t:'The secret island',p:'Look for glowing bottles on the islands. Find all four to open a place that is not on the map.',at:inMenu('.secretRow')},
+      {t:'Lord Paradox',p:'Clear Level 10 to face the final boss, who can call every army at once.'}]},
+    {id:'save',name:'Saving and settings',about:'Keep your game safe and make it comfy.',steps:[
+      {t:'Saving',p:'The game saves by itself on this device. In a battle you can also keep your own save at the Gate.',go:()=>closeCard(),at:null},
+      {t:'Settings',p:'Change the time of day, sound and more.',at:inMenu('.hubnav [data-time-settings]')},
+      {t:'Full screen',p:'Makes everything bigger. Great on a phone.',at:inMenu('.hubnav [data-menu="full"]'),opt:true},
+      {t:'How the game grew',p:'Want to see what Skybound looked like at the start? You can play old versions here.',go:page('play','museum'),at:inMenu('.museum article')}]}
+  ];
+  const done=id=>!!SAVE.guide[id],count=()=>chapters.filter(c=>done(c.id)).length,byId=id=>chapters.find(c=>c.id===id);
+  const open=()=>!!cur,ready=()=>G&&G.menu&&!movie&&!practiceReturn&&!lesson&&!$('arrival');
+  const nextAfter=id=>{const i=chapters.findIndex(c=>c.id===id);return [...chapters.slice(i+1),...chapters.slice(0,i)].find(c=>!done(c.id));};
+  function borrow(){
+    closeCard();
+    lesson={root:document.createElement('i'),step:'tour',tour:true,saved:null,hold:false,marker:{hidden:true}};
+    borrowBoard(SAVE.equip.slice(0,6),900);G.build=null;
+  }
+  function begin(id){
+    const c=byId(id);if(!c||!ready()||cur)return;
+    chain=true;HUB.keys={};HUB.joy=null;HUB.tx=null;HUB.go=null;
+    if(c.run){if(LOB.open)closeCard();c.run();return;}
+    mount(c,c.steps);
+  }
+  // In a real battle the same lights explain the screen. Time stops while you read.
+  function live(){
+    if(cur||G.menu||G.duel||G.over||G.pick||G.result||G.cfg.raid||G.cfg.secret||lesson||movie)return;
+    const was=G.paused;G.paused=true;
+    mount({id:'',name:'The battle screen'},battle.filter(s=>s.only!=='tour').map(s=>({...s,opt:true})),()=>{G.paused=was;});
+  }
+  function mount(c,steps,after){
+    const root=document.createElement('section');
+    root.id='tour';root.setAttribute('role','dialog');root.setAttribute('aria-label','Walkthrough · '+c.name);
+    root.innerHTML='<button type="button" class="tourSpot" tabindex="-1"></button>'+
+      '<section class="tourCard"><header><span class="tourName"></span><button type="button" class="tourLeave">Leave ✕</button></header>'+
+      '<div aria-live="polite"><h2></h2><p></p></div><footer><span class="tourDots" aria-hidden="true"></span><button type="button" class="tourBack">Back</button><button type="button" class="tourNext">Next</button></footer></section>';
+    document.body.append(root);document.body.classList.add('touring');
+    steps=steps.filter(s=>!(s.skip&&s.skip()));
+    cur={c,steps,after,root,i:-1,spot:root.querySelector('.tourSpot'),card:root.querySelector('.tourCard'),next:root.querySelector('.tourNext'),back:root.querySelector('.tourBack')};
+    root.querySelector('.tourLeave').onclick=()=>leave();
+    cur.next.onclick=()=>step(1);cur.back.onclick=()=>step(-1);cur.spot.onclick=press;
+    root.querySelector('.tourName').textContent=c.name;
+    step(1);
+  }
+  function step(d){
+    const t=cur;if(!t)return;
+    const i=t.i+d;
+    if(i<0)return;
+    if(!t.steps[i]){finish();return;}
+    t.i=i;const s=t.s=t.steps[i];t.at=performance.now();t.seen=false;t.pressed=false;
+    if(lesson?.tour)lesson.hold=!s.free;
+    if(s.go)s.go();
+    if(lesson?.tour)lesson.hold=!s.free;
+    if(cur!==t)return;
+    const n=i;
+    t.root.querySelector('h2').textContent=s.t;t.root.querySelector('p').textContent=s.p;
+    t.root.querySelector('.tourDots').textContent=(n+1)+' / '+t.steps.length;
+    // A step you can redo safely may be reached with Back; building and sending may not.
+    t.back.hidden=n<1||!!lesson?.tour||!!t.steps[i-1]?.tap;
+    t.next.textContent=s.tap?'Skip step':s.free?'Skip step':i===t.steps.length-1?'Finish':'Next';
+    t.next.classList.toggle('quiet',!!(s.tap||s.free));
+    t.root.classList.toggle('free',!!s.free);t.spot.classList.toggle('press',!!s.tap);
+    t.spot.setAttribute('aria-label',s.tap?s.t:'Next');
+    place();if(!s.free)(s.tap?t.spot:t.next).focus({preventScroll:true});
+  }
+  function press(){
+    const t=cur;if(!t||t.pressed)return;
+    if(t.s.tap){const e=typeof t.s.at==='function'?t.s.at():null;if(!e)return;t.pressed=true;t.s.tap(e);}
+    step(1);
+  }
+  function box(){
+    const s=cur.s;if(!s.at)return null;
+    const e=s.at();if(!e)return null;
+    if(!(e instanceof Element))return e;
+    const hold=scroller(e);
+    if(!cur.seen){cur.seen=true;if(hold)bring(e,hold);}
+    const q=e.getBoundingClientRect();if(!hold)return q;
+    // Only light the part of a long list that is really on screen.
+    const h=hold.getBoundingClientRect(),left=Math.max(q.left,h.left),top=Math.max(q.top,h.top),right=Math.min(q.right,h.right),bottom=Math.min(q.bottom,h.bottom);
+    return {left,top,right,bottom,width:right-left,height:bottom-top};
+  }
+  const scroller=e=>{for(let n=e.parentElement;n&&n!==document.body;n=n.parentElement){const o=getComputedStyle(n);if(/auto|scroll/.test(o.overflowY+o.overflowX)&&(n.scrollHeight>n.clientHeight+2||n.scrollWidth>n.clientWidth+2))return n;}return null;};
+  // Scroll the panel itself and never the page behind it.
+  function bring(e,hold){
+    const q=e.getBoundingClientRect(),h=hold.getBoundingClientRect();
+    hold.scrollTop+=q.height>h.height-20?q.top-h.top-6:q.top-h.top-(h.height-q.height)/2;
+    if(q.width<h.width)hold.scrollLeft+=q.left-h.left-(h.width-q.width)/2;
+  }
+  function place(){
+    const t=cur,W=innerWidth,H=innerHeight,M=10,g=14;
+    t.root.hidden=!!(t.s.hold&&t.s.hold());if(t.root.hidden)return;
+    let r=box();
+    // Nothing to light up yet. Optional steps move on; others show the card alone.
+    if(!r&&t.s.at&&t.s.opt&&performance.now()-t.at>500){step(1);return;}
+    if(r){
+      const l=Math.max(4,r.left-7),y=Math.max(4,r.top-7),R=Math.min(W-4,r.right+7),B=Math.min(H-4,r.bottom+7);
+      r=R-l>12&&B-y>12?{left:l,top:y,right:R,bottom:B}:null;
+    }
+    const cw=t.card.offsetWidth,ch=t.card.offsetHeight,fit=(v,a,b)=>Math.max(a,Math.min(b,v));
+    t.spot.hidden=!r;t.root.classList.toggle('dim',!r&&!t.s.free);
+    let x=(W-cw)/2,y=t.s.free?M+8:(H-ch)/2;
+    if(t.s.free)y=H-ch-M-(H<520?0:20);
+    if(r){
+      Object.assign(t.spot.style,{left:r.left+'px',top:r.top+'px',width:r.right-r.left+'px',height:r.bottom-r.top+'px'});
+      const cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,mx=fit(cx-cw/2,M,W-cw-M),my=fit(cy-ch/2,M,H-ch-M);
+      const spots=[[r.right+g,my],[r.left-g-cw,my],[mx,r.bottom+g],[mx,r.top-g-ch]];
+      if(W<H)spots.push(...spots.splice(0,2));
+      const inside=([a,b])=>a>=M&&b>=M&&a+cw<=W-M&&b+ch<=H-M;
+      let pick=spots.find(inside);
+      if(!pick){ // the lit part is huge: cover as little of it as possible
+        const over=([a,b])=>Math.max(0,Math.min(a+cw,r.right)-Math.max(a,r.left))*Math.max(0,Math.min(b+ch,r.bottom)-Math.max(b,r.top));
+        pick=[[W-cw-M,H-ch-M],[M,H-ch-M],[(W-cw)/2,H-ch-M],[W-cw-M,M],[M,M],[(W-cw)/2,M]].sort((a,b)=>over(a)-over(b))[0];
+      }
+      [x,y]=pick;
+    }
+    t.card.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+  }
+  function tick(){
+    if(!cur)return;
+    const s=cur.s;
+    if(s.until&&s.until((performance.now()-cur.at)/1000)){sfx('chime');step(1);return;}
+    place();
+  }
+  function unmount(){
+    const t=cur;cur=null;if(!t)return;
+    t.root.remove();document.body.classList.remove('touring');
+    if(lesson?.tour)endLesson(false);
+    if(t.after)t.after();
+    if(CFG.raid)switchMode(false);
+  }
+  function leave(){const inBattle=!G.menu&&!lesson;chain=false;unmount();if(!inBattle){closeCard();}}
+  function finish(){
+    const {c}=cur;unmount();
+    if(c.id)complete(c.id);
+  }
+  // Pays the chapter once, then offers the next one.
+  function complete(id){
+    const first=!done(id),c=byId(id);let pay=0;
+    if(first){SAVE.guide[id]=1;pay=PAY;}
+    const all=count()===chapters.length;
+    if(all&&!SAVE.guide.all){SAVE.guide.all=1;pay+=BONUS;}
+    if(pay){SAVE.coins+=pay;}store();
+    if(!ready())return;
+    closeCard();sfx('chime');
+    const next=nextAfter(id),end=document.createElement('section');
+    end.id='tourEnd';end.setAttribute('role','dialog');end.setAttribute('aria-modal','true');end.setAttribute('aria-label','Chapter done');
+    end.innerHTML='<div><small>'+count()+' of '+chapters.length+' chapters</small><h2>'+(all&&pay>=BONUS?'You know it all!':c.name+' ✓')+'</h2>'+
+      (pay?'<p class="tourPay">+'+pay+' coins</p>':'')+
+      (next?'<p>Next: <b>'+next.name+'</b><br>'+next.about+'</p><button type="button" class="tourNext" data-on>Keep going</button><button type="button" class="tourBack" data-off>Play now</button>':
+        '<p>That is everything. Have fun!</p><button type="button" class="tourNext" data-off>Play now</button>')+'</div>';
+    document.body.append(end);
+    end.onclick=e=>{const b=e.target.closest('button');if(!b)return;end.remove();if(b.hasAttribute('data-on'))begin(next.id);else{chain=false;page('play')();}};
+    end.querySelector('button').focus({preventScroll:true});
+  }
+  /* One clear suggestion for the lobby. New players get the walkthrough first;
+     after that it points at whatever is ready to use. */
+  function goal(){
+    const pro=stv('lv')>=2||SAVE.lv>=2,ch=id=>{const c=byId(id);return {text:c.name,go:()=>begin(id)};};
+    if(!pro)for(const id of ['build','fight','lobby','battle'])if(!done(id))return ch(id);
+    if(G.live&&!G.over)return null;
+    if(!stv('lv')&&!SAVE.lv)return {text:'Win your first island',go:page('play')};
+    if(giftReady())return {text:'Claim your daily gift',go:page('tasks')};
+    if(qDot())return {text:'Claim a finished quest',go:page('tasks')};
+    if(Gifts.remaining(SAVE.hero))return {text:'Pick a hero talent',go:()=>{page('hero')();const g=dom('#menu .giftPaths'),b=g?.closest('.lobbody');if(b)b.scrollTop+=g.getBoundingClientRect().top-b.getBoundingClientRect().top;}};
+    if(SAVE.pet&&Lodge.waiting(SAVE.pet))return {text:'Choose how your pet grows',go:page('play','pets')};
+    if(Strategy.points()>0)return {text:'Spend a skill point',go:page('play','skills')};
+    if(!pro){const c=chapters.find(c=>!done(c.id));if(c)return ch(c.id);}
+    if(!Object.keys(SAVE.pets).length)return {text:'Adopt a free pet',go:page('play','pets')};
+    const n=LEVELS.findIndex((l,i)=>islandOpen(i)&&i>=Math.max(SAVE.lv,stv('lv')));
+    if(n>=0&&n<LEVELS.length&&(SAVE.lv||0)<9)return {text:'Play '+LEVELS[n].name,go:()=>{page('play')();pickLevel(n);}};
+    return null;
+  }
+  const chip=()=>{const g=goal();return g?'<button type="button" class="nextUp" data-menu="nextup"><small>Next up</small><b>'+g.text+' ›</b></button>':'';};
+  const panel=()=>'<h3>Walkthrough · '+count()+' / '+chapters.length+'</h3><p>Short chapters that show you how everything works. '+PAY+' coins for each one, and '+BONUS+' more when you finish them all.</p>'+
+    '<ol class="chapters">'+chapters.map((c,i)=>'<li><button type="button" data-chapter="'+c.id+'" class="'+(done(c.id)?'had':'')+'"><i>'+(done(c.id)?'✓':i+1)+'</i><span><b>'+c.name+'</b><small>'+c.about+'</small></span><em>'+(done(c.id)?'Again':'Start')+'</em></button></li>').join('')+'</ol>';
+  function menu(ds){
+    if(ds.menu==='guide'){page('play','learn')();return true;}
+    if(ds.menu==='nextup'){goal()?.go();return true;}
+    if(ds.chapter){begin(ds.chapter);return true;}
+    return false;
+  }
+  window.addEventListener('keydown',e=>{
+    if($('tourEnd')){if(!['Tab','Enter',' '].includes(e.key))e.stopImmediatePropagation();return;}
+    if(!cur||cur.root.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();leave();return;}
+    if(cur.s.free)return;
+    if(e.key==='ArrowRight'&&!cur.s.tap)step(1);else if(e.key==='ArrowLeft'&&!cur.back.hidden)step(-1);
+    e.stopImmediatePropagation();
+  },true);
+  return {begin,live,tick,complete,open,panel,chip,menu,goal,chapters,done,count,get chain(){return chain;},step,press,leave,get cur(){return cur;}};
+})();
+$('helpBtn').onclick=()=>Guide.live();
+/* Old versions of the game, kept playable. They live on the website with their
+   own separate saves, so nothing done there can touch today's progress. */
+const Museum=(()=>{
+  const SITE='https://tmhon6.github.io/hollow_island/versions/';
+  const list=[
+    ['first','December 11','Hollow Island','The very first version. One island, simple shapes, angels and devils.'],
+    ['sides','December 15','Four sides','Warriors and cyborgs joined in. The lobby got snowmen, trees and a Daily Tower.'],
+    ['anime','December 20','Painted islands','Painted skies and islands, raids, and winter.'],
+    ['skybound','December 22','It becomes Skybound','A new name, full-color islands and a character screen.'],
+    ['painted','December 23','Heroes from their pictures','Heroes turned into real 3D versions of their paintings.'],
+    ['timekeepers','December 28','Fights and pets','Boss fights in real time, pets that grow and eight sides.',1],
+    ['today','Now','The game today','Cartoon movie heroes, monsters, two players and a secret island.',1]
+  ];
+  const panel=()=>'<div class="islandBook museum"><h3>How the game grew</h3><p>Skybound started small. Here is how it changed, and you can still play the old ones. They keep their own saves, so your game is safe.</p>'+
+    list.map(([id,when,name,text,view])=>'<article><img loading="lazy" alt="'+name+'" src="versions/shots/'+id+'.webp" width="640" height="360"><div><small>'+when+'</small><h4>'+name+'</h4><p>'+text+'</p>'+
+      (view?'':'<a class="btn go" target="_blank" rel="noopener" href="'+SITE+id+'/">Play this version</a>')+'</div></article>').join('')+'</div>';
+  return {panel,list};
+})();
 function endLesson(gate){
   if(!lesson)return;
   const {root,saved}=lesson;
