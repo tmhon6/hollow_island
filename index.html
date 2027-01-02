@@ -12675,7 +12675,7 @@ const TowerTrim=(()=>{
 function dressTower(g,t,up,sd,shown,front=DEFENDER,build){
   const house=BANDS[front]?front:sd,[sheet,n]=BANDS[front]?[front,rosterKeys.indexOf(t)]:towerFrame(t,sd),own=g.children.slice();
   if(build)TowerTrim.attach(g,build,house);
-  needProps('base_'+house,()=>needProps('tower/'+sheet+'_'+(BANDS[front]||sheet==='sidetowers'?'set'+(n/5|0):n),()=>{if(!PROP3D['t_'+sheet+'_'+n]||!PROP3D['base_'+house])return;
+  needProps('base_'+house,()=>needProps('tower/'+sheet+'_'+('set'+(n/5|0)),()=>{if(!PROP3D['t_'+sheet+'_'+n]||!PROP3D['base_'+house])return;
     const bare=towerProto(t,up,sd,house,true).clone(),hid=own.some(o=>o.name==='found'&&!o.visible);
     for(const o of own)g.remove(o);for(const o of [...bare.children]){if(hid&&o.name==='found')o.visible=false;g.add(o);}
     const u=g.userData;for(const k of TOWER_BITS)delete u[k];const fresh=named(g,TOWER_BITS);for(const k of TOWER_BITS)if(fresh[k])u[k]=fresh[k];
