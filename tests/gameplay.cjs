@@ -2192,3 +2192,105 @@ new Function('document','localStorage','memory','console','assert',tabRules.repl
   }
   console.log('Passed splash back, skip, direct play, full tutorial, chapter jump and one scene start');
 }
+
+// Exercise the shipped side mechanics in real waves and sandbox sessions.
+new Function('document','localStorage','memory','console','assert',setup+rules+common+`
+  dyn={children:[],add(){},remove(){}};
+  function startSide(id){
+    reset();SAVE.kept=orderOfSides.slice();chooseFaction(id);
+    fresh({cfg:newCfg()});G.live=true;sendWave();G.queue=[];spawn('brute',0);
+    const e=G.enemies[0];Object.assign(e,{hp:5000,max:5000,armor:6,d:100});
+    return e;
+  }
+  const spells=new Set(),names=new Set();
+  for(const id of orderOfSides){
+    const e=startSide(id);
+    for(const m of mirs()){spells.add(m[0]);names.add(m[2]);}
+    assert.ok(Realms.label(id));
+    for(let i=0;i<3;i++){miracle(i);assert.ok(G.mir[i]>0,id+' power '+i);}
+    assert.ok(Number.isFinite(e.hp));
+    const old=JSON.stringify(G.realm);
+    fresh(JSON.parse(JSON.stringify(runData())));G.live=true;
+    assert.equal(JSON.stringify(G.realm),old,id+' did not restore');
+    assert.equal(factionOf(G.cfg),id);
+    step(.05);
+  }
+  assert.equal(spells.size,24);assert.equal(names.size,24);
+  console.log('Passed 24 distinct side powers and eight mid-wave reloads');
+  {
+    const e=startSide('angel');e.x=SP.x+190;
+    hurt(e,6000,'hero');assert.equal(G.realm.ward,8);
+    assert.equal(Realms.absorb(3),0);assert.equal(Realms.absorb(8),3);
+    assert.equal(G.realm.ward,0);
+  }
+  {
+    const e=startSide('warrior');Realms.tick(.3);assert.equal(e.hp,5000);
+    G.towers.push(mkTower('archer',6,7));Realms.tick(.3);
+    assert.equal(e.hp,4950);G.towers.pop();Realms.tick(6);assert.equal(e.hp,4950);
+  }
+  {
+    startSide('deep');const seams=G.realm.seams;
+    assert.equal(new Set(seams.map(p=>p.c+','+p.r)).size,3);
+    G.towers=[];
+    for(const p of seams){assert.ok(canBuild(p.c,p.r));G.towers.push(mkTower('archer',p.c,p.r));}
+    const gold=G.gold;G.active=false;sendWave();sendWave();assert.equal(G.gold,gold+30);
+    miracle(2);assert.equal(G.realm.ward,120);
+  }
+  {
+    const e=startSide('tideborn'),t=G.towers[0];
+    hurt(e,20,t);assert.ok(e.soaked>0);Realms.tick(5);hurt(e,20,t);assert.ok(e.burnT>0);
+    Realms.tick(5);hurt(e,20,t);hurt(e,20,t);assert.equal(e.armor,3);
+    Realms.tick(5);hurt(e,20,t);assert.equal(e.d,65);
+    G.lives=200;miracle(2);assert.ok(G.lives>200);
+  }
+  {
+    startSide('devil');spawn('imp',0);spawn('imp',0);
+    miracle(0);for(const e of G.enemies.slice())hurt(e,6000,'hero');
+    const hp=G.lives;assert.equal(G.realm.souls,3);miracle(2);
+    assert.equal(G.realm.souls,0);assert.equal(G.lives,hp);G.mir[2]=0;miracle(2);
+    assert.ok(G.lives<hp);
+  }
+  {
+    const e=startSide('timekeeper');miracle(2);assert.equal(G.mir[2],0);
+    hurt(e,100,G.towers[0]);Realms.tick(1.9);assert.equal(e.hp,4900);
+    fresh(JSON.parse(JSON.stringify(runData())));G.live=true;
+    Realms.tick(.15);const f=G.enemies[0];assert.equal(f.hp,4875);
+    hurt(f,100,G.towers[0]);miracle(1);const cd=G.mir[1];miracle(2);
+    assert.equal(G.mir[1],cd-12);assert.equal(f.echo,0);assert.ok(f.hp<4725);
+  }
+  {
+    const e=startSide('starfarer');e.x=SP.x+142;e.y=SP.y;
+    Realms.tick(.05);assert.ok(e.hp<5000);miracle(2);
+    assert.equal(G.realm.suns,10);Realms.tick(.1);assert.ok(G.realm.suns<10);
+  }
+  {
+    const e=startSide('cyborg');G.towers=[mkTower('archer',5,5)];Realms.tick(.2);assert.equal(e.hp,5000);
+    G.towers.push(mkTower('archer',6,6));miracle(1);Realms.tick(.3);assert.equal(e.hp,4928);
+    G.towers.pop();Realms.tick(5);assert.equal(e.hp,4928);
+  }
+  console.log('Passed side-specific shields, formations, seams, seasons, souls, echoes, orbits and power links');
+  for(const id of orderOfSides){
+    reset();sendWave();step(.1);const campaign=G,hero=SAVE.hero,gold=G.gold,coins=SAVE.coins;
+    G.menu=true;Strategy.startSpecial('sandbox',id);
+    assert.equal(factionOf(G.cfg),id);assert.ok(G.cfg.sandbox);
+    assert.equal(G.cfg.level,0);assert.ok(G.towers.length>=1);
+    sendWave();step(.3);returnFromEvent();
+    assert.equal(G,campaign);assert.equal(G.gold,gold);assert.equal(SAVE.coins,coins);assert.equal(SAVE.hero,hero);
+    assert.equal(factionOf(SAVE),'angel');assert.equal(sideOpen(id),id==='angel');
+  }
+  reset('angel','seraphine',0,'normal',true);assert.equal(Realms.label('angel'),'');
+  assert.equal(Realms.absorb(14),14);
+  console.log('Passed eight reward-free side previews with an active campaign, faction locks and raid isolation');
+`)(document,localStorage,memory,console,assert);
+new Function('document','localStorage','memory','console','assert',tabRules+`
+  document.body.classList.toggle=noop;
+  const target={querySelector:()=>target,focus:noop};$('menu').querySelector=()=>target;$('menu').classList.toggle=noop;
+  reset();G.menu=true;Sections.select('sides');
+  const html=$('menu').innerHTML;
+  for(const id of orderOfSides)assert.ok(html.includes('data-demo="'+id+'"'),id);
+  assert.equal((html.match(/class="realmSpell"/g)||[]).length,24);
+  assert.equal((html.match(/data-side="/g)||[]).length,1);
+  assert.ok(html.includes('data-id="devil"'));
+  Sections.select('play');assert.ok($('menu').innerHTML.includes('realmGate'));
+  console.log('Passed Mirror previews, Gate shortcut and three power descriptions per side');
+`)(document,localStorage,memory,console,assert);

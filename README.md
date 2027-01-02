@@ -12,6 +12,23 @@ Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to 
 - Dyes, hats, hair and outfits in the dressing room still work on the painted heroes.
 - New painted hero pictures in the menus that match.
 
+## New in v1.70
+
+Open **Heroes → Sides** at the Mirror or tap **Change** at the Gate. Expand a side’s powers for details and choose **Try side** to practice on Dawn Shoal, even if that side is locked. Send a drill and use all three powers. Practice costs nothing and pays no rewards. Return to the lobby to resume your campaign. Changing sides affects new battles. A battle already in progress keeps its original defenders.
+
+Each side has its own courtyard, Gate towers, island landmarks and three powers. In defense waves the label above the power buttons tracks your side’s ability.
+
+| Side | How to play |
+| --- | --- |
+| Angels | Stop enemies far from the Sunspire to bank up to 120 shield. |
+| Warriors | Place towers edge to edge for spear volleys. Use War Cry to double their pace. |
+| Deepkin | Build on the three marked seams for 10 gold each per wave and a stronger Gem Ward. Shatter armor before casting Fault Line. |
+| Elementals | Time attacks with the five-second cycle of water, fire, earth and wind. Use Undertow before Wildfire for double impact damage. |
+| Devils | Collect three burning kills to pay for Blood Pact with souls. Otherwise it costs 8% of Spire health. |
+| Timekeepers | Let tower damage echo after two seconds or use Stasis and Replay together to cash in early and shorten cooldowns. |
+| Starfarers | Pull enemies into the moons’ orbit. Use Twin Suns for extra reach and Comet to hit a group around a strong enemy. |
+| Cyborgs | Build a continuous line out from the Spire. Diagonals count. EMP doubles the next surge against stunned enemies. |
+
 ## New in v1.69
 
 - Towers, castles, enemies and pets have a soft hand-painted look with less tiny scratchy detail. Their pictures in the menus match.
