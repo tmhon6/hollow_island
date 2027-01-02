@@ -6,6 +6,10 @@ Choose a character on the opening screen. Select **Tutorial** to learn the game 
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.69
+
+- Towers, castles, enemies and pets have a soft hand-painted look with less tiny scratchy detail. Their pictures in the menus match.
+
 ## New in v1.68
 
 **Tutorial** opens a list of 17 chapters on the character screen. Start with a practice defense and a training duel, jump to a topic, or continue from the first unfinished chapter. The guide visits all 57 tabs, including airship boarding, the custom map editor, pet ascension and achievements. Locked activities explain how to unlock them.
