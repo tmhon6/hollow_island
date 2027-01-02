@@ -1960,3 +1960,235 @@ new Function('document','localStorage','memory','console','assert',tabRules+`
   assert.doesNotMatch(source,/traceInk|userData\.inkM/,'models are drawn without black outlines');
   console.log('Passed clean models without outlines');
 }
+
+// Frontiers uses the real battle rules with no renderer or outside storage.
+new Function('document','localStorage','memory','console','assert',setup+rules+common+`
+{
+  const f=Front,dt=1/30;
+  dyn={children:[],add(){},remove(){}};
+  reset();G.menu=true;const held=G;
+  const original=JSON.stringify(runData());
+  const old=f.read();assert.equal(old.land,1);assert.equal(old.wood,12);
+  assert.deepEqual(f.read({custom:'fake',level:-20,weapon:-1,war:{side:-3,map:[99]}}),old);
+  assert.ok(f.build(0,1));assert.ok(!f.build(0,2));assert.ok(f.build(1,0));assert.ok(!f.build(1,1));
+  assert.ok(f.build(1,2));assert.equal(SAVE.front.wood,0);assert.ok(!f.build(2,0));
+  assert.equal(f.create('vaults',0),null);
+  assert.equal(f.create('war',0),null);assert.equal(f.create('war',5),null);
+  const turn=(r,n)=>{for(let i=0;i<n;i++)f.tick(r,dt);};
+  const cruise=f.create('fleet');cruise.paused=true;turn(cruise,120);assert.equal(cruise.clock,0);
+  cruise.paused=false;
+  for(let i=0;i<2400&&cruise.phase==='fight';i++){
+    if(cruise.wave<3)f.action(cruise,'strike');
+    if(cruise.zones.some(q=>q.t<.12)&&cruise.hero.roll<=0)f.action(cruise,'dodge');
+    if(cruise.wave===3)f.action(cruise,'ult');
+    f.tick(cruise,dt,{z:cruise.wave===3&&cruise.hero.z>1.7?-1:0});
+  }
+  assert.ok(cruise.won,'a fresh hero must be able to board and win');
+  assert.equal(cruise.wave,3);assert.equal(cruise.tiles[31],0);assert.ok(cruise.hero.z<3.2);
+  const funds=SAVE.coins;assert.equal(SAVE.front.wood,6);assert.equal(funds,405);
+  f.finish(cruise,true);assert.equal(funds,SAVE.coins);assert.equal(f.badges().length,20);
+  assert.ok(f.claim(5));assert.ok(!f.claim(5));assert.ok(!f.claim(18));assert.equal(SAVE.coins,funds+100);
+  assert.equal(f.read(JSON.parse(memory.get('hallowgate.save')).front).honors,32);
+  console.log('Passed settlement costs, fleet boarding, ship rewards and one-time achievement claims');
+
+  const d=f.create('depths'),shapes=new Set();
+  for(let room=1;room<=5;room++){
+    assert.equal(d.room,room);assert.ok(!d.path.includes(undefined));
+    shapes.add(d.tiles.join(''));assert.ok(d.tiles.every((k,i)=>k||d.path[i]<99));
+    Object.assign(d.hero,f.spot(d.treasure.z*7+d.treasure.x));turn(d,1);assert.equal(d.gems,room*2);
+    for(let i=0;i<4000&&d.phase==='fight';i++){
+      if(d.power===100)f.action(d,'ult');
+      if(d.zones.some(q=>q.t<.1&&Math.hypot(q.x-d.hero.x,q.z-d.hero.z)<q.rad))f.action(d,'dodge');
+      f.tick(d,dt);
+    }
+    if(room<5){assert.equal(d.phase,'choose');f.choose(d,room===2?'well':'forge');}
+  }
+  assert.equal(shapes.size,5);assert.ok(d.won);assert.equal(SAVE.front.owned,3);
+  for(let k=0;k<2;k++){
+    const r=f.create('vaults',k);
+    assert.equal(r.tiles[52],0,'the hero must start on solid ground');
+    const answer=k?[3,1,2,0]:[0,2,1,3];
+    for(const n of [(answer[0]+1)%4,...answer]){
+      const i=f.runes[n];assert.equal(r.tiles[i],0);assert.ok(r.path[i]<99);
+      Object.assign(r.hero,f.spot(i));turn(r,2);
+    }
+    assert.equal(r.step,4);
+    for(let i=0;i<2200&&r.phase==='fight';i++){f.action(r,'ult');f.tick(r,dt);}
+    assert.ok(r.won);
+  }
+  assert.equal(SAVE.front.vault,3);assert.ok(SAVE.front.owned&8);
+  console.log('Passed randomized reachable rooms, chest loot, passage choices and both seal puzzles');
+
+  const war=f.create('war',1);turn(war,2100);assert.ok(war.won);
+  assert.equal(SAVE.front.war.map[1],0);assert.ok(f.canTake(2));
+  f.finish(f.create('war',2),false);assert.notEqual(SAVE.front.war.map[1],0);
+  for(let i=0;i<15;i++){
+    const j=SAVE.front.war.map.findIndex((_,at)=>f.canTake(at));if(j<0)break;
+    f.finish(f.create('war',j),true);
+  }
+  assert.equal(SAVE.front.united,1);assert.ok(SAVE.front.war.map.every(q=>q===0));
+  assert.equal(G,held);assert.equal(JSON.stringify(runData()),original);
+  console.log('Passed border defense, counterattack, unification and exact campaign isolation');
+
+  const map=f.board();map.sky=2;map.boss=2;map.waves=[1,4,3];map.tiles[16]=4;
+  const code=f.encode(map);assert.deepEqual(f.decode(code.toLowerCase()),map);
+  for(const bad of ['','bad',code+'0',code.slice(0,-2)+'ZZ',code.replace('SB1','SB2'),' '.repeat(200)+code])assert.equal(f.decode(bad),null);
+  const trap=f.board();trap.tiles.fill(1,7,14);assert.equal(f.encode(trap),'');assert.equal(f.create('maker',0,trap),null);
+  const wealth=[SAVE.coins,SAVE.front.wood,SAVE.front.kills],match=f.create('maker',0,f.board());
+  turn(match,2500);assert.equal(match.phase,'result');assert.ok(match.won);
+  assert.deepEqual([SAVE.coins,SAVE.front.wood,SAVE.front.kills],wealth);
+  console.log('Passed custom battle victory, code round trip, invalid route rejection and reward isolation');
+
+  const variants=new Set();
+  for(const side of orderOfSides)for(const id of Object.keys(HEROES)){
+    const r=f.create('depths');r.side=side;r.id=id;r.power=100;turn(r,40);
+    const a=f.action(r,'ult');assert.equal(a.name,heroArts[side][a.role]);assert.ok(r.power<100);
+    variants.add(a.school+'/'+a.role);assert.equal(f.action(r,'ult'),undefined);
+  }
+  assert.equal(variants.size,32);
+  SAVE.bond={};
+  for(const k of Voyage.pets){
+    SAVE.pets[k]=1;SAVE.pet=k;SAVE.bond[k]={xp:179,path:'a1'};SAVE.front.forms[k]=2;
+    assert.equal(f.form(k),0);SAVE.bond[k].xp=180;assert.equal(f.create('depths').form,2);
+    SAVE.front.forms[k]=1;assert.equal(f.create('depths').form,1);assert.equal(f.create('maker',0,map).form,0);
+  }
+  SAVE.front.owned=31;
+  for(let k=1;k<=5;k++){
+    SAVE.front.weapon=k;assert.equal(newCfg().legend,k);assert.equal(f.create('depths').weapon,k);
+    assert.equal(f.create('maker',0,map).weapon,0);assert.equal(newCfg(true).legend,undefined);
+  }
+  console.log('Passed 32 unique ultimate combinations, 14 pet ascensions and legendary loadout restrictions');
+
+  // Exercise each school with live campaign enemies, including the status fields.
+  for(const side of orderOfSides)for(const id of Object.keys(HEROES)){
+    reset(BANDS[side]?.kit||side,id);
+    SAVE.faction=BANDS[side]?side:null;SAVE.heroXP[id]=180;
+    fresh({cfg:newCfg()});G.live=true;
+    build('archer',7,6);sendWave();G.queue=[];
+    for(let k=0;k<2;k++){
+      spawn('brute');
+      const e=G.enemies.at(-1);
+      e.d=e.R.total-40;Object.assign(e,posAt(e.R,e.d));e.hp=e.max=9000;
+    }
+    const [e,q]=G.enemies;
+    G.lives=G.maxHp/2;
+    Hero.power();assert.ok(G.fighter.power>0);
+    assert.equal(factionOf(G.cfg),side);
+    for(let i=1;i<=5;i++){
+      Object.assign(q,{x:e.x+12,y:e.y});G.cfg.legend=i;const hp=e.hp,other=q.hp,life=G.lives;
+      f.proc(G.fighter,e,24,true,heroPoint());
+      if(i===1||i===4)assert.ok(other>q.hp,[side,id,i,other,q.hp,e.hp,e.x,e.y,q.x,q.y,G.cfg.daily,G.cfg.tower].join(' '));
+      if(i===2)assert.ok(hp>e.hp);
+      if(i===3)assert.ok(e.chillT>0&&e.chill<1);
+      if(i===5)assert.ok(G.lives>life);
+      assert.ok([G.lives,e.hp,q.hp,G.fighter.power].every(Number.isFinite));
+    }
+  }
+  console.log('Passed campaign effects and five equipped weapon attacks across all 32 heroes');
+
+  reset();G.menu=true;
+  SAVE.front.wood=150;
+  for(let i=0;i<6;i++){if(i)assert.ok(f.build(i,0));assert.ok(f.build(i,i+1));}
+  assert.ok(f.claim(12));assert.ok(!f.claim(12));
+  const routeMap=f.create('war',1);f.finish(routeMap,true);
+  Object.assign(SAVE.front,{custom:code,weapon:3,guns:[2,0,2]});
+  SAVE.front.forms.owl=2;assert.ok(store());
+  const record=JSON.parse(memory.get('hallowgate.save'));
+  assert.deepEqual(f.read(record.front),SAVE.front);
+  assert.deepEqual(record.front.lots,[1,2,3,4,5,6]);
+  const loss=f.create('maker',0,{...f.board(),tiles:Array(63).fill(0)});
+  loss.auto=false;loss.hero.x=0;loss.hero.z=8;
+  turn(loss,3000);assert.equal(loss.won,false);assert.equal(loss.core,0);
+  assert.equal(SAVE.coins,record.coins);
+  console.log('Passed save round trip for six buildings, equipment, campaign rewards, map and custom defeat');
+
+  reset();G.menu=true;const saved=G,purse=SAVE.coins;
+  const pick={mode:'rush',side:'angel',hero:SAVE.hero,boss:'boss',diff:'normal',asBoss:false};
+  startQuick(pick);
+  for(let round=1;round<=6;round++){
+    const d=G.duel;assert.equal(d.round,round);assert.ok(d.rush);assert.ok(d.max>0);
+    for(let i=0;i<14400&&d.phase!=='end';i++){
+      if(d.phase==='ready')duelAction('begin');
+      if(d.phase==='fight')duelBot(d);
+      step(1/60);
+    }
+    assert.ok(d.won,'rush '+round+' hp '+d.hp+' foe '+d.foe);
+    const coins=SAVE.coins;f.rushResult(d,true);assert.equal(SAVE.coins,coins);
+    step(1.2);assert.equal(!!nextMatch(d),round<6);
+    if(round<6){duelAction('retry');assert.equal(G.duel.hp,Math.min(135,d.hp+8));}
+  }
+  assert.equal(SAVE.front.best,6);assert.equal(SAVE.coins,purse+350);assert.equal(SAVE.front.owned,16);
+  leaveQuick();assert.equal(G,saved);
+  assert.equal(JSON.parse(memory.get('hallowgate.save')).front.best,6);
+  console.log('Passed six consecutive live boss fights, carryover health, one reward and campaign return');
+}
+`)(document,localStorage,memory,console,require('node:assert/strict'));
+
+// The splash screen and Library both use Guide. Require actual tab coverage as the game grows.
+memory.clear();
+new Function('document','localStorage','memory','console','assert',tabRules.replace('showQuickSetup=noop,openTimeSettings=noop',
+  'showQuickSetup=()=>assert.fail("unexpected arena dialog"),openTimeSettings=()=>assert.fail("unexpected settings dialog")')+`
+  reset();G.menu=true;
+  document.body.classList.toggle=noop;
+  const target={querySelector:()=>target,focus:noop};$('menu').querySelector=()=>target;$('menu').classList.toggle=noop;
+  const chapters=Guide.chapters,ids=chapters.map(c=>c.id),start=Guide.splash(),book=Guide.panel();
+  assert.equal(new Set(ids).size,17);assert.equal(Guide.count(),0);
+  assert.match(start,/data-course="build"/);assert.ok(start.includes('Skip tutorial'));
+  for(const id of ids)for(const screen of [start,book])assert.ok(screen.includes('data-chapter="'+id+'"'));
+  assert.ok(chapters[0].run&&chapters[1].run);
+  const listed=Sections.groups.flatMap(([,tabs])=>Object.keys(tabs)).sort();
+  const stops=chapters.flatMap(c=>c.steps||[]).filter(s=>s.go?.dest);
+  assert.deepEqual([...new Set(stops.map(s=>s.go.dest))].sort(),listed);
+  const before=JSON.stringify(runData()),money=SAVE.coins,original=G;
+  for(const s of stops){
+    assert.ok(s.t&&s.p&&s.at);s.go();
+    assert.equal(Sections.current(),s.go.dest);
+    assert.ok($('menu').innerHTML.includes('aria-labelledby="nav-'+s.go.dest+'"'),s.go.dest);
+    assert.equal(G,original);assert.equal(SAVE.coins,money);
+  }
+  assert.equal(JSON.stringify(runData()),before);
+  console.log('Passed tutorial links to all '+listed.length+' tabs without opening dialogs, spending coins or replacing a run');
+
+  Guide.complete('build',true);assert.equal(SAVE.coins,money+25);
+  Guide.complete('build',true);assert.equal(SAVE.coins,money+25);
+  assert.match(Guide.splash(),/data-course="fight"/);
+  for(const c of chapters.slice(1))Guide.complete(c.id,true);
+  assert.equal(Guide.count(),17);assert.equal(SAVE.coins,money+25*17+200);
+  assert.match(Guide.splash(),/Replay tutorial/);
+  for(const c of chapters)Guide.complete(c.id,true);
+  assert.equal(SAVE.coins,money+25*17+200);
+  assert.ok(JSON.parse(memory.get('hallowgate.save')).guide.all);
+  console.log('Passed tutorial resume, first-clear payments, full course bonus and no replay payouts');
+`)(document,localStorage,memory,console,require('node:assert/strict'));
+
+// Drive the real splash event handlers with a small, isolated set of controls.
+{
+  const launch=between('function chooseChampion(){','function start(saved)');
+  for(const action of ['enter','skip','course','chapter']){
+    const events={},opened=[],queued=[],stub={querySelector(){return this;},focus(){},append(){},setAttribute(){},children:[]};
+    const study={...stub,dataset:{}},picker={...stub},course={...stub,querySelector:()=>stub};
+    const sheet={...stub,querySelector:q=>({'.study':study,'.arrivalPage':picker,'.course':course})[q]||stub,
+      querySelectorAll:()=>[],addEventListener:(k,fn)=>events[k]=fn,remove(){this.gone=true;}};
+    const main={},fake={createElement:()=>sheet,body:stub,querySelector:q=>q==='main'?main:{cloneNode:()=>stub}};
+    const profile={hero:'aldric',side:'angel'};
+    new Function('document','SAVE','opened','queued',`
+      const G={live:false},HUB={},FACTIONS={angel:{}},BANDS={},SIDES={angel:{}},HEROES={aldric:{}};
+      const factionOf=s=>s.side,sideOpen=()=>true,heroOf=()=>({text:'Guard'}),tx=s=>s;
+      const Guide={chapters:[{id:'build'}],splash:()=>'<p>Course</p>',begin:(...a)=>opened.push(a)};
+      const $=()=>({querySelector:()=>null}),frame=()=>{},requestAnimationFrame=fn=>queued.push(fn);
+      ${launch}
+      chooseChampion();
+    `)(fake,profile,opened,queued);
+    const click=b=>events.click({target:{closest:()=>b}});
+    const button=(key,value='')=>({dataset:{[key]:value},hasAttribute:k=>k==='data-'+key,classList:{contains:k=>key===k}});
+    assert.equal(queued.length,0);assert.equal(main.inert,true);
+    click(study);assert.ok(picker.hidden&&!course.hidden);
+    click(button('roster'));assert.ok(!picker.hidden&&course.hidden);
+    if(action!=='enter')click(study);
+    click(button(action,action==='course'?'build':'frontiers'));
+    assert.ok(sheet.gone&&!main.inert);assert.equal(queued.length,1);
+    assert.deepEqual(opened,action==='course'?[['build',true]]:action==='chapter'?[['frontiers',false]]:[]);
+    assert.deepEqual(profile,{hero:'aldric',side:'angel'});
+  }
+  console.log('Passed splash back, skip, direct play, full tutorial, chapter jump and one scene start');
+}
