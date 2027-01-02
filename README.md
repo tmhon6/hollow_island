@@ -2,11 +2,17 @@
 
 [Play Skybound](https://tmhon6.github.io/hollow_island/) · [Games](https://tmhon6.github.io/games/)
 
-Skybound opens with the Spire. Choose a character to see their ability, then select **Enter the island**. Your last choice is highlighted. A saved battle keeps its original hero.
-
-The first time you enter the island, a skippable tutorial lets you choose a tower, pair it with a second one, pick an upgrade and practice a dodge and counter. Select **Skip tutorial** at any step, or choose **The Gate → Replay tutorial** to practice again. Practice uses separate gold and leaves your saved battle intact.
+Choose a character on the opening screen. Select **Tutorial** to learn the game or **Enter the island** to play immediately. The game remembers your last choice. A saved battle keeps its original hero.
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
+
+## New in v1.68
+
+**Tutorial** opens a list of 17 chapters on the character screen. Start with a practice defense and a training duel, jump to a topic, or continue from the first unfinished chapter. The guide visits all 57 tabs, including airship boarding, the custom map editor, pet ascension and achievements. Locked activities explain how to unlock them.
+
+- **Back** returns to character selection. **Skip tutorial** takes you to the lobby. Open **Library → Guide** to replay a chapter later.
+- Practice uses separate gold and preserves your campaign. The guide marks completed chapters on this device. Each new chapter pays 25 coins once, with a one-time 200-coin bonus for finishing the guide.
+- While you choose a character or read the chapter list, the game waits to draw the 3D world behind the screen.
 
 ## New in v1.67
 
