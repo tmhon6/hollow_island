@@ -2123,3 +2123,72 @@ new Function('document','localStorage','memory','console','assert',setup+rules+c
   console.log('Passed six consecutive live boss fights, carryover health, one reward and campaign return');
 }
 `)(document,localStorage,memory,console,require('node:assert/strict'));
+
+// The splash screen and Library both use Guide. Require actual tab coverage as the game grows.
+memory.clear();
+new Function('document','localStorage','memory','console','assert',tabRules.replace('showQuickSetup=noop,openTimeSettings=noop',
+  'showQuickSetup=()=>assert.fail("unexpected arena dialog"),openTimeSettings=()=>assert.fail("unexpected settings dialog")')+`
+  reset();G.menu=true;
+  document.body.classList.toggle=noop;
+  const target={querySelector:()=>target,focus:noop};$('menu').querySelector=()=>target;$('menu').classList.toggle=noop;
+  const chapters=Guide.chapters,ids=chapters.map(c=>c.id),start=Guide.splash(),book=Guide.panel();
+  assert.equal(new Set(ids).size,17);assert.equal(Guide.count(),0);
+  assert.match(start,/data-course="build"/);assert.ok(start.includes('Skip tutorial'));
+  for(const id of ids)for(const screen of [start,book])assert.ok(screen.includes('data-chapter="'+id+'"'));
+  assert.ok(chapters[0].run&&chapters[1].run);
+  const listed=Sections.groups.flatMap(([,tabs])=>Object.keys(tabs)).sort();
+  const stops=chapters.flatMap(c=>c.steps||[]).filter(s=>s.go?.dest);
+  assert.deepEqual([...new Set(stops.map(s=>s.go.dest))].sort(),listed);
+  const before=JSON.stringify(runData()),money=SAVE.coins,original=G;
+  for(const s of stops){
+    assert.ok(s.t&&s.p&&s.at);s.go();
+    assert.equal(Sections.current(),s.go.dest);
+    assert.ok($('menu').innerHTML.includes('aria-labelledby="nav-'+s.go.dest+'"'),s.go.dest);
+    assert.equal(G,original);assert.equal(SAVE.coins,money);
+  }
+  assert.equal(JSON.stringify(runData()),before);
+  console.log('Passed tutorial links to all '+listed.length+' tabs without opening dialogs, spending coins or replacing a run');
+
+  Guide.complete('build',true);assert.equal(SAVE.coins,money+25);
+  Guide.complete('build',true);assert.equal(SAVE.coins,money+25);
+  assert.match(Guide.splash(),/data-course="fight"/);
+  for(const c of chapters.slice(1))Guide.complete(c.id,true);
+  assert.equal(Guide.count(),17);assert.equal(SAVE.coins,money+25*17+200);
+  assert.match(Guide.splash(),/Replay tutorial/);
+  for(const c of chapters)Guide.complete(c.id,true);
+  assert.equal(SAVE.coins,money+25*17+200);
+  assert.ok(JSON.parse(memory.get('hallowgate.save')).guide.all);
+  console.log('Passed tutorial resume, first-clear payments, full course bonus and no replay payouts');
+`)(document,localStorage,memory,console,require('node:assert/strict'));
+
+// Drive the real splash event handlers with a small, isolated set of controls.
+{
+  const launch=between('function chooseChampion(){','function start(saved)');
+  for(const action of ['enter','skip','course','chapter']){
+    const events={},opened=[],queued=[],stub={querySelector(){return this;},focus(){},append(){},setAttribute(){},children:[]};
+    const study={...stub,dataset:{}},picker={...stub},course={...stub,querySelector:()=>stub};
+    const sheet={...stub,querySelector:q=>({'.study':study,'.arrivalPage':picker,'.course':course})[q]||stub,
+      querySelectorAll:()=>[],addEventListener:(k,fn)=>events[k]=fn,remove(){this.gone=true;}};
+    const main={},fake={createElement:()=>sheet,body:stub,querySelector:q=>q==='main'?main:{cloneNode:()=>stub}};
+    const profile={hero:'aldric',side:'angel'};
+    new Function('document','SAVE','opened','queued',`
+      const G={live:false},HUB={},FACTIONS={angel:{}},BANDS={},SIDES={angel:{}},HEROES={aldric:{}};
+      const factionOf=s=>s.side,sideOpen=()=>true,heroOf=()=>({text:'Guard'}),tx=s=>s;
+      const Guide={chapters:[{id:'build'}],splash:()=>'<p>Course</p>',begin:(...a)=>opened.push(a)};
+      const $=()=>({querySelector:()=>null}),frame=()=>{},requestAnimationFrame=fn=>queued.push(fn);
+      ${launch}
+      chooseChampion();
+    `)(fake,profile,opened,queued);
+    const click=b=>events.click({target:{closest:()=>b}});
+    const button=(key,value='')=>({dataset:{[key]:value},hasAttribute:k=>k==='data-'+key,classList:{contains:k=>key===k}});
+    assert.equal(queued.length,0);assert.equal(main.inert,true);
+    click(study);assert.ok(picker.hidden&&!course.hidden);
+    click(button('roster'));assert.ok(!picker.hidden&&course.hidden);
+    if(action!=='enter')click(study);
+    click(button(action,action==='course'?'build':'frontiers'));
+    assert.ok(sheet.gone&&!main.inert);assert.equal(queued.length,1);
+    assert.deepEqual(opened,action==='course'?[['build',true]]:action==='chapter'?[['frontiers',false]]:[]);
+    assert.deepEqual(profile,{hero:'aldric',side:'angel'});
+  }
+  console.log('Passed splash back, skip, direct play, full tutorial, chapter jump and one scene start');
+}
