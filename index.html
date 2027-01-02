@@ -873,7 +873,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.65</small>
+ <small>v1.66</small>
 </section>
 
 <main class="wrap">
@@ -1851,7 +1851,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> pick a displayed upgrade · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view with no tower selected</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.65</small>
+<small id="gameVersion" aria-label="Game version">v1.66</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -2049,7 +2049,7 @@ button,.hud,.chips{font-variant-numeric:tabular-nums}
   background:radial-gradient(circle,#fff7 1px,transparent 1.5px) 0 0/7px 7px;
   mask-image:linear-gradient(140deg,#000,transparent 29% 62%,#0008 78%,transparent 88%);
 }
-#arrival .roster .cameo{filter:saturate(1.16) drop-shadow(1px 0 var(--pen)) drop-shadow(-1px 1px var(--pen)) drop-shadow(0 3px #25184050)}
+#arrival .roster .cameo{filter:saturate(1.16) drop-shadow(0 4px 5px #25184060)}
 #arrival .roster strong,#arrival .roster em{position:relative}
 #arrival .roster em{color:#fff;text-shadow:0 1px 2px var(--pen)}
 #arrival .roster button[data-pick]:hover{border-color:#fff8d3}
@@ -8042,7 +8042,6 @@ const TX=520;let BIRDG=null,SUN=null,QL=0,qT=0,qN=0;let FILL=null;
 function quality(dt){if(window.__noq)return;qT+=dt;qN++;if(qT<2.5)return;const fps=qN/qT;qT=0;qN=0;if(document.hidden)return;let nq=QL;if(fps<38&&QL<3)nq=QL+1;else if(fps>57&&QL>0&&(quality.up=(quality.up||0)+1)>=6){nq=QL-1;quality.up=0;}if(fps<=57)quality.up=0;
   if(nq!==QL){
     QL=nq;
-    scene.traverse(o=>{if(o.userData.inkM)o.visible=o.userData.leadInk||QL<2;});
     // Reduce refresh cost while idle. Keep current shadows while walking.
     Rn.shadowMap.autoUpdate=QL<2;Rn.shadowMap.needsUpdate=true;
     fit();
@@ -8147,7 +8146,8 @@ function paintedGround(map){
         vec3 tint=mix(vec3(.72,.70,.93),vec3(.96,.98,1.04),smoothstep(.07,.22,slope));
         tint=mix(tint,vec3(1.04,1.03,.99),smoothstep(.57,.71,slope));
         float shade=castShade();
-        outgoingLight=pigment(diffuseColor.rgb)*tint*mix(vec3(1.),vec3(.60,.58,.79),shade);
+        vec3 soil=diffuseColor.rgb;soil=clamp(mix(vec3(dot(soil,vec3(.299,.587,.114))),soil,1.24)+vec3(.022,.014,.036)*(1.-dot(soil,vec3(.299,.587,.114))),0.,1.);
+        outgoingLight=soil*tint*mix(vec3(1.),vec3(.60,.58,.79),shade);
       `);
   };
   return m;
@@ -8172,32 +8172,34 @@ function settleShade(hero){
   }
 }
 
-/* Cel lighting is shared by the hand-painted models and the built-in meshes.
-   Keep hue, costume detail and the dye layers under the same three tones. */
+/* Cartoon-film light, shared by every model: clean bright colour, one soft step from
+   light to a colourful shade, a round shine and a glowing edge. No lines are drawn. */
 const CEL_GL=`
   vec3 pigment(vec3 c){
     float y=dot(c,vec3(.299,.587,.114));
-    vec3 rich=mix(vec3(y),c,1.24);
-    return clamp(rich+vec3(.022,.014,.036)*(1.-y),0.,1.);
+    return clamp(mix(vec3(y),c,1.22)+vec3(.02,.014,.03)*(1.-y),0.,1.);
   }
   vec3 celLight(vec3 base,vec3 n,vec3 eye,float sun,float gloss){
-    vec3 light=normalize((viewMatrix*vec4(-.49,.75,-.33,0.)).xyz);
-    float nl=dot(n,light), face=clamp(dot(n,eye),0.,1.);
-    vec3 tone=mix(vec3(.72,.67,.89),vec3(.97,.95,1.05),smoothstep(-.24,-.14,nl));
-    tone=mix(tone,vec3(1.17,1.10,1.01),smoothstep(.41,.50,nl));
-    tone*=mix(vec3(.76,.76,.94),vec3(1.),sun);
-    vec3 paint=pigment(base)*tone;
-    // A narrow band of reflected light and a small cut of shine on metal.
-    float edge=(1.-smoothstep(.24,.36,face))*smoothstep(-.05,.45,nl);
-    float shine=smoothstep(.945,.97,dot(n,normalize(light+eye)));
-    paint+=vec3(1.,.97,.8)*sun*(edge*.22+shine*(.045+.18*gloss));
-    return mix(paint*.32+vec3(.06,.036,.11),paint,smoothstep(.025,.135,face));
+    vec3 light=normalize((viewMatrix*vec4(-.49,.75,-.33,0.)).xyz),up=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
+    float nl=dot(n,light),face=clamp(dot(n,eye),0.,1.),sky=.5+.5*dot(n,up);
+    float day=smoothstep(-.30,.42,nl)*mix(.35,1.,sun);
+    vec3 paint=pigment(base);
+    vec3 tone=mix(mix(vec3(.66,.62,.86),vec3(.82,.84,1.02),sky),vec3(1.17,1.11,1.02),day);
+    // Skin, cloth and wood glow a little where light turns to shade.
+    tone+=vec3(.16,.05,.02)*day*(1.-day)*2.;
+    tone+=.12*face*(1.-day);
+    vec3 col=paint*tone;
+    float rim=pow(1.-face,2.6)*smoothstep(.2,.85,sky);
+    col+=(paint*.6+vec3(.30,.34,.40))*rim*.34;
+    float h=max(dot(n,normalize(light+eye)),0.);
+    col+=vec3(1.,.97,.88)*sun*(smoothstep(.90,.985,h)*(.05+.20*gloss));
+    vec3 hot=max(col-.80,0.);return min(col,vec3(.80))+hot/(1.+hot*2.4);
   }
 `;
 const paintedBands=`
-  // Lift the painted midtones without washing out the dark linework.
+  // Lift the painted midtones so nothing looks muddy.
   vec3 dye=diffuseColor.rgb;
-  dye+=.32*dye*(1.-dye);
+  dye+=.42*dye*(1.-dye);
   vec3 paintedColor=celLight(dye,normalize(vPN),normalize(vEye),hs,.18);
 `;
 function celPaint(shader){
@@ -8225,35 +8227,6 @@ function celPaint(shader){
 THREE.MeshLambertMaterial.prototype.onBeforeCompile=celPaint;
 THREE.MeshPhongMaterial.prototype.onBeforeCompile=celPaint;
 
-/* Only principal silhouettes get a second pass. Share the original geometry and
-   pose, then expand its back faces in screen space to keep the ink fine at zoom. */
-const inkUnit={value:.003},pens=new Map();
-function traceInk(mesh,width,lead=false){
-  const rig=!!mesh.isSkinnedMesh,key=width+':'+rig;
-  if(!pens.has(key)){
-    const pen=new THREE.MeshLambertMaterial({side:THREE.BackSide,skinning:rig,fog:false});
-    pen.onBeforeCompile=sh=>{
-      sh.uniforms.inkUnit=inkUnit;
-      sh.vertexShader='uniform float inkUnit;\n'+sh.vertexShader.replace('#include <project_vertex>',`
-        #include <project_vertex>
-        // BackSide has already flipped transformedNormal.
-        vec2 dir=-normalize(transformedNormal).xy;
-        dir/=max(.45,length(dir));
-        dir.x*=projectionMatrix[0][0]/projectionMatrix[1][1];
-        gl_Position.xy+=dir*inkUnit*${width.toFixed(2)}*gl_Position.w;
-        gl_Position.z+=.025;
-      `);
-      sh.fragmentShader='void main(){gl_FragColor=vec4(.125,.092,.225,1.);}';
-    };
-    pen.customProgramCacheKey=()=>'ink:'+key;
-    pens.set(key,pen);
-  }
-  const edge=rig?new THREE.SkinnedMesh(mesh.geometry,pens.get(key)):new THREE.Mesh(mesh.geometry,pens.get(key));
-  if(rig){edge.bindMode=mesh.bindMode;edge.bind(mesh.skeleton,mesh.bindMatrix);}
-  edge.name='outline';edge.userData.inkM=1;edge.userData.leadInk=lead;
-  edge.frustumCulled=mesh.frustumCulled;edge.visible=lead||QL<2;
-  edge.raycast=()=>{};mesh.add(edge);
-}
 const lathe=(key,pts,n)=>geo('L'+key,()=>new THREE.LatheGeometry(pts.map(q=>new THREE.Vector2(q[0],q[1])),n||14));
 const LIMB={leg:[[0,.01],[.75,0],[1.2,-.08],[1.38,-.2],[1.3,-.34],[1.02,-.46],[.92,-.52],[1,-.58],[1.12,-.68],[.98,-.8],[.72,-.92],[.62,-.99],[0,-1.01]],arm:[[0,.02],[.8,0],[1.2,-.06],[1.32,-.18],[1.22,-.32],[.95,-.44],[.9,-.5],[1.02,-.58],[1,-.7],[.8,-.86],[.66,-.97],[0,-1]],
   torso:[[0,0],[.24,0],[.3,.06],[.31,.14],[.275,.26],[.265,.34],[.31,.46],[.385,.6],[.43,.72],[.435,.8],[.39,.88],[.27,.94],[.17,.985],[0,1]],hound:[[0,0],[.2,.01],[.34,.07],[.4,.18],[.37,.36],[.33,.52],[.35,.64],[.43,.78],[.44,.88],[.34,.96],[.2,1],[0,1]]};
@@ -8559,7 +8532,6 @@ const propSolid=n=>propKit[n]||(propKit[n]=paintedSolid(PROP3D[n],false));
 function paintProp(g,file,name,h,turn=0,y=0){
   needProps(file,()=>{const {g:a,m}=propSolid(name),o=new THREE.Mesh(a,m);
     for(const old of [...g.children])if(!old.isSprite)old.visible=false;
-    if(file==='lobby')traceInk(o,1.1);
     o.name='painted';o.castShadow=o.receiveShadow=true;o.scale.setScalar(h);o.position.y=y;o.rotation.y=turn;g.add(o);});
   return g;
 }
@@ -8574,7 +8546,7 @@ function paintCastle(c,kind){
   needProps('spire_'+kind,()=>{const d=PROP3D['spire_'+kind];if(!d)return;
     const {g,m}=propSolid('spire_'+kind),o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;o.name='painted';
     g.computeBoundingBox();const b=g.boundingBox,wide=Math.min(108,37/Math.max(b.max.x,-b.min.x,b.max.z,-b.min.z));
-    o.scale.set(wide,108,wide);o.position.y=.4;o.rotation.y=-.18;for(const old of [...c.shell.children])old.visible=false;traceInk(o,1.35);c.shell.add(o);
+    o.scale.set(wide,108,wide);o.position.y=.4;o.rotation.y=-.18;for(const old of [...c.shell.children])old.visible=false;c.shell.add(o);
     c.paints.set({color:new THREE.Color(1,1,1)},m);});
   return c;
 }
@@ -9049,7 +9021,7 @@ function setGuard(h,x,z,y,dx,dz,beat,dt){
 }
 
 function inkHit({object:o}){
-  return o.isMesh&&!o.userData.inkM&&o.visible&&o.material.visible&&!o.material.transparent;
+  return o.isMesh&&o.visible&&o.material.visible&&!o.material.transparent;
 }
 const seasonIndex=['winter','spring','summer','autumn'].indexOf(SEASON);
 const winterHere=()=>!LV.clock&&(LV.n===2||(SEASON==='winter'&&![1,4,7,9,12].includes(LV.n)));
@@ -10435,23 +10407,23 @@ const Folk=(()=>{
     g.setAttribute('skinIndex',new THREE.BufferAttribute(I,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(W,4,true));g.setIndex(new THREE.BufferAttribute(F,1));return g;
   }
   // metal, shine, glow and softness of each colour slot
-  const FEEL=[[0,.10,0,1],[0,.10,0,1],[0,.28,0,0],[1,.9,0,0],[.92,.8,0,0],[0,.5,0,0],[0,.9,1,0],[.45,.5,0,0],[0,.18,0,.6],[0,.12,0,1],[0,.14,0,1],[0,.12,0,1],[0,.9,0,0],[0,.9,1,0]];
+  const FEEL=[[0,.10,0,1],[0,.10,0,1],[0,.28,0,0],[1,.9,0,0],[.92,.8,0,0],[0,.5,0,0],[0,.9,1,0],[.45,.5,0,0],[0,.18,0,.6],[0,.12,0,1],[0,.14,0,1],[0,.12,0,1],[0,.5,.55,0],[0,.9,1,0],[0,.35,.3,0],[0,.2,.3,.4]];
   function paint(k,colors){
-    const pal=[...colors,'#ffdf8a'].map(c=>new THREE.Color(c)),m=new THREE.MeshPhongMaterial({map:k.col,normalMap:k.nrm,normalScale:new THREE.Vector2(.9,.9),skinning:true,shininess:30,specular:0x000000});
-    m.userData.pal=pal;m.customProgramCacheKey=()=>'folk';
+    const pal=[...colors,'#ffdf8a','#2c1c28','#b8585a'].map(c=>new THREE.Color(c)),m=new THREE.MeshPhongMaterial({map:k.col,normalMap:k.nrm,normalScale:new THREE.Vector2(.9,.9),skinning:true,shininess:30,specular:0x000000});
+    pal[15].lerp(pal[8],.22);m.userData.pal=pal;m.customProgramCacheKey=()=>'folk';
     m.onBeforeCompile=sh=>{
       sh.uniforms.pal={value:pal};sh.uniforms.feel={value:FEEL.map(f=>new THREE.Vector4(...f))};
-      sh.vertexShader='attribute vec2 sa;uniform vec3 pal[14];uniform vec4 feel[14];varying vec3 vPal;varying vec4 vFeel;varying float vAO;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nint si=int(sa.x/16.+.5);vPal=pal[si];vFeel=feel[si];vAO=sa.y/255.;');
+      sh.vertexShader='attribute vec2 sa;uniform vec3 pal[16];uniform vec4 feel[16];varying vec3 vPal;varying vec4 vFeel;varying float vAO;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nint si=int(sa.x/16.+.5);vPal=pal[si];vFeel=feel[si];vAO=sa.y/255.;');
       sh.fragmentShader='varying vec3 vPal;varying vec4 vFeel;varying float vAO;\n'+sh.fragmentShader
-        .replace('#include <normal_fragment_maps>','if(length(fwidth(vUv))>1e-6){vec3 n0=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(n0,normal,vFeel.w>.5&&vFeel.w<.7?.45:.9));}')
+        .replace('#include <normal_fragment_maps>','if(length(fwidth(vUv))>1e-6){vec3 n0=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(n0,normal,vFeel.w>.7?.12:vFeel.w>.5?.45:.9));}')
         .replace('#include <map_fragment>','vec3 tx=texture2D(map,vUv).rgb*1.66;diffuseColor.rgb=tx*vPal;')
         .replace('#include <envmap_fragment>',`
           vec3 fV=normalize(vViewPosition),fU=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),fL=normalize((viewMatrix*vec4(-.45,.69,.45,0.)).xyz),fR=reflect(-fV,normal);
-          float ao=mix(.42,1.,vAO),nv=clamp(dot(normal,fV),0.,1.),hi=dot(fR,fU)*.5+.5,wrap=dot(normal,fL)*.5+.5;
+          float ao=mix(.60,1.,vAO),nv=clamp(dot(normal,fV),0.,1.),hi=dot(fR,fU)*.5+.5,wrap=dot(normal,fL)*.5+.5;
           vec3 alb=diffuseColor.rgb,lit=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse;
-          lit=mix(lit,alb*(.34+.86*wrap*wrap+.16*(dot(normal,fU)*.5+.5)),.45)*ao;
+          alb=mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,1.14);alb+=.20*alb*(1.-alb);float sb=smoothstep(.30,.80,wrap);lit=mix(lit,alb*mix(vec3(.60,.56,.76),vec3(1.16,1.10,1.02),sb)+alb*.10*(dot(normal,fU)*.5+.5),.78)*ao;
           lit+=alb*vec3(.26,.10,.06)*vFeel.w*.55*(1.-wrap)*ao;
-          vec3 sky=mix(vec3(.34,.30,.36),vec3(1.08,1.04,1.0),smoothstep(.26,.72,hi))+vec3(.9,.82,.7)*pow(clamp(dot(fR,fL),0.,1.),22.)*1.5;sky*=mix(.80,1.,smoothstep(.48,.54,hi));
+          vec3 sky=mix(vec3(.58,.52,.62),vec3(1.10,1.06,1.02),smoothstep(.22,.74,hi))+vec3(.9,.82,.7)*pow(clamp(dot(fR,fL),0.,1.),22.)*1.5;sky*=mix(.80,1.,smoothstep(.48,.54,hi));
           vec3 met=alb*sky*1.22*ao+alb*.10;
           outgoingLight=mix(lit,met,vFeel.x);
           float sp=pow(clamp(dot(fR,fL),0.,1.),mix(8.,46.,vFeel.y))*vFeel.y*(1.-vFeel.x);outgoingLight+=sp*mix(vec3(1.),alb*2.,.35)*.5*ao;
@@ -10527,6 +10499,9 @@ const Folk=(()=>{
         if(!i){va.x+=p[0];va.y+=p[1];va.z+=p[2];e1.set((this.lean||0)+(this.back?-.10:0),(this.hip||0)*(1-this.aw),-(this.bank||0),'YXZ');qb.setFromEuler(e1);qa.premultiply(qb);}
         B[i].compose(va,qa,one);if(i)B[i].premultiply(B[d.par[i]]);
         if(i===2&&(this.twist||this.hip)){ma.makeRotationY((this.twist||0)-(this.hip||0)*.9*(1-this.aw));const e=B[i].elements,x=e[12],y=e[13],z=e[14];e[12]=e[13]=e[14]=0;B[i].premultiply(ma);B[i].elements[12]=x;B[i].elements[13]=y;B[i].elements[14]=z;}
+        // Heads stay up and look where the body is going, whatever the move does to the back.
+        if(i===5){qa.setFromRotationMatrix(B[5]).multiply(qb.setFromRotationMatrix(k.bind[5]).invert());vb.set(0,0,1).applyQuaternion(qa);const yaw=Math.atan2(vb.x,vb.z),act=this.act&&this.act.n==='roll'?this.aw:0;
+          e1.set(-.04,yaw*.75,0,'YXZ');qb.setFromEuler(e1);qa.slerp(qb,.86*(1-act)).multiply(qb.setFromRotationMatrix(k.bind[5]));const e=B[5].elements,x=e[12],y=e[13],z=e[14];B[5].makeRotationFromQuaternion(qa);B[5].setPosition(x,y,z);}
         if(i===5&&(this.nod||this.look)){e1.set(this.nod||0,this.look||0,0,'YXZ');ma.makeRotationFromEuler(e1);const e=B[i].elements,x=e[12],y=e[13],z=e[14];e[12]=e[13]=e[14]=0;B[i].premultiply(ma);B[i].elements[12]=x;B[i].elements[13]=y;B[i].elements[14]=z;}
       }
       // Archers raise the bow, draw to the cheek and let go.
@@ -10662,7 +10637,7 @@ const Wardrobe=(()=>{
     else if(boots==='sandal')add('boot',{2:4,4:3});
     else add('boot');
     const hair=look.hair?look.hair:h.hair||[];
-    for(const q of hair){if(q==='beard')continue;if(cover===1&&q!=='h_buzz')continue;if(cover===2&&(q==='bangs'||q==='bangs2'||q==='h_spike'||q==='h_curls'||q==='h_topknot'))continue;add(q);}
+    for(const q of hair){if(q==='beard')continue;if(cover===1&&q!=='h_buzz')continue;if(cover===2&&(hat==='nemes'&&q.startsWith('bangs')||q==='h_spike'||q==='h_curls'||q==='h_topknot'))continue;add(q);}
     if(cover&&!hair.includes('h_buzz')&&cover===1)add('h_buzz');
     const beard=look.beard??(hair.includes('beard')||(h.hair||[]).includes('beard'));if(beard&&!f)add('beard');
     if(hat!=='none')add('hat_'+hat);if(h.top&&look.hat===undefined)add('hat_'+h.top);
@@ -11280,7 +11255,7 @@ const STILL3D={sidetowers:[3,4,5,6,7,10,12,13,15,16,17,18,23,25,27,28,31,32,33,3
 const RIGHT3D={sidetowers:[9,14,20,41,110,134,136,143,145,148],timekeeper:[20,26,38],deep:[20,22,37,38],tideborn:[2,38],starfarer:[20,26,37,38]};
 const TOWER_BITS=['art','pivot','pennant','wingL','wingR','flame','bell','ring1','ring2','spin','spin2','orbit','crown'];
 function towerFigure(sheet,n,shown){
-  const {g,m}=propSolid('t_'+sheet+'_'+n),o=new THREE.Mesh(g,m);traceInk(o,1.05);o.name='painted';o.castShadow=true;
+  const {g,m}=propSolid('t_'+sheet+'_'+n),o=new THREE.Mesh(g,m);o.name='painted';o.castShadow=true;
   if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,s=Math.min(47,50/(b.max.x-b.min.x)),right=sheet==='veterans'||!!RIGHT3D[sheet]&&RIGHT3D[sheet].includes(n),calm=(STILL3D[sheet]||[]).includes(n);
   let away=false;o.position.y=-.6;o.rotation.order='YXZ';if(!shown){o.rotation.x=-.3;o.position.y=.6;}
   const base=o.updateMatrixWorld;o.updateMatrixWorld=function(f){
@@ -11466,7 +11441,7 @@ function dressTower(g,t,up,sd,shown,front=DEFENDER,build){
     for(const o of own)g.remove(o);for(const o of [...bare.children]){if(hid&&o.name==='found')o.visible=false;g.add(o);}
     const u=g.userData;for(const k of TOWER_BITS)delete u[k];const fresh=named(g,TOWER_BITS);for(const k of TOWER_BITS)if(fresh[k])u[k]=fresh[k];
     delete u.height;const {g:shape,m}=propSolid('base_'+house),b=new THREE.Mesh(shape,m),fit=PROP3D['base_'+house],top=u.pivot.position.y;
-    traceInk(b,1.05);b.name='painted';b.castShadow=b.receiveShadow=true;b.scale.set(fit.w,(top+1)/fit.top,fit.w);g.add(b);
+    b.name='painted';b.castShadow=b.receiveShadow=true;b.scale.set(fit.w,(top+1)/fit.top,fit.w);g.add(b);
     // The Armory preview starts still. Face the painted side toward the
     // viewer before the player rotates it, without changing battle aim.
     if(shown&&build&&sheet!=='veterans'&&!RIGHT3D[sheet]?.includes(n))u.pivot.rotation.y=Math.PI;
@@ -11931,13 +11906,22 @@ function needFoes(sd){if(foeAsked[sd]||window.FOE3D&&FOE3D[sd])return;foeAsked[s
 function foePicture(type){if(BANDS[DEFENDER]){needFoes(DEFENDER);const n=enemyKeys.indexOf(type),d=window.FOE3D&&FOE3D[DEFENDER]&&FOE3D[DEFENDER][n];return d?[100+Object.keys(BANDS).indexOf(DEFENDER)*14+n,d]:null;}const [,i]=foeFrame(type,DEFENDER),sd=i<14?'angel':i<24?'devil':i<30?'warrior':'cyborg';
   needFoes(sd);return window.FOE3D&&FOE3D[sd]&&FOE3D[sd][i]?[i,FOE3D[sd][i]]:null;}
 const unpack=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);};
+// Even out small bumps in the light, so a model reads as one clean rounded shape.
+function calmForm(g,times){
+  const p=g.attributes.position,n=g.attributes.normal,ix=g.index.array,key=new Map(),at=new Int32Array(p.count);let m=0;
+  for(let i=0;i<p.count;i++){const k=p.getX(i).toFixed(4)+','+p.getY(i).toFixed(4)+','+p.getZ(i).toFixed(4);let j=key.get(k);if(j===undefined)key.set(k,j=m++);at[i]=j;}
+  let a=new Float32Array(m*3),b=new Float32Array(m*3);for(let i=0;i<p.count;i++){const j=at[i]*3;a[j]+=n.getX(i);a[j+1]+=n.getY(i);a[j+2]+=n.getZ(i);}
+  const unit=v=>{for(let i=0;i<v.length;i+=3){const l=Math.hypot(v[i],v[i+1],v[i+2])||1;v[i]/=l;v[i+1]/=l;v[i+2]/=l;}};unit(a);
+  while(times--){b.set(a);for(let i=0;i<ix.length;i+=3){const q=at[ix[i]]*3,r=at[ix[i+1]]*3,s=at[ix[i+2]]*3;for(let c=0;c<3;c++){const x=a[q+c],y=a[r+c],z=a[s+c];b[q+c]+=(y+z)*.5;b[r+c]+=(x+z)*.5;b[s+c]+=(x+y)*.5;}}unit(b);[a,b]=[b,a];}
+  for(let i=0;i<p.count;i++){const j=at[i]*3;n.setXYZ(i,a[j],a[j+1],a[j+2]);}
+}
 // One painted sheet, plus colour for the places no picture shows.
 function paintedSolid(d,skin){
   const q=unpack(d.p,Int16Array),p=new Float32Array(q.length),g=new THREE.BufferGeometry();for(let i=0;i<q.length;i++)p[i]=q[i]*d.s;
   g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(unpack(d.i,Uint16Array),1));
   g.setAttribute('uv',new THREE.BufferAttribute(unpack(d.f,Uint16Array),2,true));g.setAttribute('sideC',new THREE.BufferAttribute(unpack(d.c,Uint8Array),4,true));
   if(skin){g.setAttribute('skinIndex',new THREE.BufferAttribute(unpack(d.bi,Uint8Array),4));g.setAttribute('skinWeight',new THREE.BufferAttribute(unpack(d.bw,Uint8Array),4,true));}
-  const hc=skin?plump(g,d,1.18):null;g.computeVertexNormals();softFace(g,hc);
+  const hc=skin?plump(g,d,1.18):null;g.computeVertexNormals();softFace(g,hc);calmForm(g,skin?3:5);
   const im=new Image(),t=new THREE.Texture(im);t.flipY=false;t.anisotropy=PHONE?4:8;im.onload=()=>{t.needsUpdate=true;};im.src=d.t;
   const m=new THREE.MeshLambertMaterial({map:t,skinning:!!skin});m.customProgramCacheKey=()=>'solid'+(skin?1:0);
   m.onBeforeCompile=sh=>{
@@ -11970,7 +11954,6 @@ function foeSolid(i,d,g,size){
     for(let k=0;k<2;k++)if(J['w'+k])turn(9+k,B[1],J['w'+k],k?flap:-flap,0,0);else B[9+k].copy(B[1]);
     base.call(this,f);};
   mesh.raycast=()=>{};
-  if(!PHONE||G.duel)traceInk(mesh,1.15);
   g.add(mesh);}
 function devilProto(type){
   const pic=foePicture(type);if(BANDS[DEFENDER]&&!pic)return frontUnit(type,DEFENDER);
@@ -12250,7 +12233,7 @@ function shiftView(){if(!cam)return;const w=cv.clientWidth||960,h=cv.clientHeigh
     const wide=matchMedia('(orientation:landscape) and (max-height:540px)').matches;
     cam.setViewOffset(w,h,wide?w*.24:0,wide?0:Math.min(h*.13,56),w,h);
   }else if(dressing())w>h?cam.setViewOffset(w,h,-w*(w>900?.24:.30),0,w,h):cam.setViewOffset(w,h,0,h*.27,w,h);else if(G&&G.menu&&LOB.open&&w>900)cam.setViewOffset(w,h,-w*(LOB.tab==='play'&&LOB.book!=='forge'?.17:.22),0,w,h);else if(G&&G.menu&&inForge())cam.setViewOffset(w,h,w>h?-w*.25:0,w>h?0:h*.31,w,h);else cam.clearViewOffset();}
-function fit(){const w=cv.clientWidth||960,h=cv.clientHeight||600,dpr=Math.max(1,Math.min(window.devicePixelRatio||1,PHONE?1.5:2)*[1,.93,.82,.72][QL]);Rn.setPixelRatio(dpr);Rn.setSize(w,h,false);inkUnit.value=2/h;cam.aspect=w/h;cam.updateProjectionMatrix();placeCam();const labelRatio=Math.min(2,window.devicePixelRatio||1);if(lb.width!==Math.round(w*labelRatio))lb.width=Math.round(w*labelRatio);if(lb.height!==Math.round(h*labelRatio))lb.height=Math.round(h*labelRatio);shiftView();}
+function fit(){const w=cv.clientWidth||960,h=cv.clientHeight||600,dpr=Math.max(1,Math.min(window.devicePixelRatio||1,PHONE?(typeof dressing==='function'&&dressing()?2.5:1.5):2)*[1,.93,.82,.72][QL]);Rn.setPixelRatio(dpr);Rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();placeCam();const labelRatio=Math.min(2,window.devicePixelRatio||1);if(lb.width!==Math.round(w*labelRatio))lb.width=Math.round(w*labelRatio);if(lb.height!==Math.round(h*labelRatio))lb.height=Math.round(h*labelRatio);shiftView();}
 
 /* ---------- interface ---------- */
 let infoKey='',shopKey='';
@@ -12327,7 +12310,7 @@ const bar=(f,col)=>'<span class="bar"><i style="width:'+Math.round(Math.max(0,Ma
 function power(s,k){return k==='beam'?s.dmg*(1+s.ramp)/2*s.beams:k==='choir'?(s.aura||0)*3:k==='shrine'?0:s.dmg/s.rate*(s.multi||1)*(s.chain?Math.min(s.chain,4)*.75:1)*(s.splash?2.2:1);}
 function tcard(t){const d=T[t],st=SAVE.owned[t]||0,r=RAR[d.rar],eq=SAVE.equip.includes(t);
   return '<button type="button" class="tc'+(st?'':' locked')+(eq?' eq':'')+(LOB.drawn.includes(t)?' new':'')+(LOB.tab==='towers'&&LOB.focus===t?' foc':'')+'" style="--rar:'+r[2]+'" data-card="'+t+'"'+(st?' title="'+tdesc(t,factionOf(SAVE))+'"':' title="Show where to summon this tower"')+'>'+icon(towerFrame(t,factionOf(SAVE)),48)+'<b>'+d.name+'</b><span>'+(st?'★'.repeat(st)+'<s>'+'★'.repeat(5-st)+'</s>':'not drawn')+'</span></button>';}
-function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;document.body.classList.toggle('workshop',!!G.menu&&inForge());document.body.classList.toggle('dressing',typeof dressing==='function'&&dressing());shiftView();qSync();document.body.dataset.side=G.menu?SAVE.side:SIDE;
+function renderMenu(msg){if(msg!==undefined)LOB.msg=msg;document.body.classList.toggle('workshop',!!G.menu&&inForge());{const was=document.body.classList.contains?.('dressing'),on=typeof dressing==='function'&&dressing();document.body.classList.toggle('dressing',on);if(typeof PHONE!=='undefined'&&PHONE&&typeof Rn!=='undefined'&&Rn&&!!was!==!!on)fit();};shiftView();qSync();document.body.dataset.side=G.menu?SAVE.side:SIDE;
   const live=G.live&&!G.over,hero=heroOf(SAVE.hero,SAVE.side),note=LOB.msg?'<p class="note">'+LOB.msg+'</p>':'',own=Object.keys(SAVE.owned).length,done=TASKS.filter(t=>t[0]!=='rep'&&SAVE.done[t[0]]).length;let b='';
   const leaf=Sections.current();
   if(LOB.tab==='play'&&LOB.book&&!CFG.raid)b='';
@@ -13362,7 +13345,7 @@ function forgePart(name,color,ok,body='beast'){
       }
       q.setAttribute('sideC',new THREE.BufferAttribute(out,4,true));forgePaint.set(key,q);
     }
-    const o=new THREE.Mesh(forgePaint.get(key),skin);traceInk(o,1.15);o.castShadow=true;o.name='painted';ok(o);
+    const o=new THREE.Mesh(forgePaint.get(key),skin);o.castShadow=true;o.name='painted';ok(o);
   });
 }
 function forgeMesh(b){
