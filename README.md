@@ -6,6 +6,12 @@ Choose a character on the opening screen. Select **Tutorial** to learn the game 
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.71
+
+- All 32 heroes look like hand-painted little warriors: big heads, sturdy bodies, and a painting of each one wrapped around a real 3D body from every side.
+- Dyes, hats, hair and outfits in the dressing room still work on the painted heroes.
+- New painted hero pictures in the menus that match.
+
 ## New in v1.69
 
 - Towers, castles, enemies and pets have a soft hand-painted look with less tiny scratchy detail. Their pictures in the menus match.

@@ -873,7 +873,7 @@ body.cinema .stage:has(#duel:not([hidden])){overflow:clip}
   <div><a class="playLink" href="./">Retry game</a>
    <p id="coverNote">Open the game in Safari or Chrome to play in 3D.</p></div>
  </div>
- <small>v1.69</small>
+ <small>v1.71</small>
 </section>
 
 <main class="wrap">
@@ -1851,7 +1851,7 @@ body.cinema .board{grid-template-columns:100%;grid-template-rows:100%}
     <p id="hintp" class="keys">Drag the board to turn it, scroll to zoom.<span> <kbd>1</kbd>–<kbd>0</kbd> pick a tower · <kbd>Space</kbd> send wave · <kbd>P</kbd> pause · <kbd>F</kbd> speed · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> pick a displayed upgrade · <kbd>L</kbd> lobby · <kbd>M</kbd> music · <kbd>X</kbd> sell · <kbd>R</kbd> reset view with no tower selected</span></p>
   </aside>
 </div>
-<small id="gameVersion" aria-label="Game version">v1.69</small>
+<small id="gameVersion" aria-label="Game version">v1.71</small>
 <style>/* Keep tower choices, preview and summon buttons in view on a sideways phone. */
 @media(orientation:landscape) and (max-height:520px) and (min-width:550px){
   #menu.wishing .lobhead{padding:3px 10px}
@@ -11085,40 +11085,92 @@ const Folk=(()=>{
   /* Put the chosen pieces together as one mesh. Each entry is [piece, {slot:otherSlot}]. */
   function sew(k,list){
     list=parts(k,list);let n=0,m=0;for(const [q] of list){n+=k.parts[q].p.length/3;m+=k.parts[q].f.length;}
+    const span=[];
     const P=new Float32Array(n*3),N=new Int8Array(n*3),T=new Uint16Array(n*2),A=new Uint8Array(n*2),I=new Uint8Array(n*4),W=new Uint8Array(n*4),F=new Uint32Array(m);let v=0,f=0;
     for(const [q,swap] of list){
-      const o=k.parts[q],vn=o.p.length/3,fn=o.f.length,S=o.s;
+      const o=k.parts[q],vn=o.p.length/3,fn=o.f.length,S=o.s;span.push([q,v,vn,f,fn]);
       for(let i=0;i<vn*3;i++)P[v*3+i]=o.p[i]*S;N.set(o.q,v*3);T.set(o.t,v*2);I.set(o.bi,v*4);W.set(o.bw,v*4);
       for(let i=0;i<vn;i++){const s=Math.round(o.a[i*2]/16);A[(v+i)*2]=(swap&&swap[s]!==undefined?swap[s]:swap&&swap.all!==undefined?swap.all:s)*16;A[(v+i)*2+1]=o.a[i*2+1];}
       for(let i=0;i<fn;i++)F[f+i]=o.f[i]+v;v+=vn;f+=fn;
     }
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3,true));g.setAttribute('uv',new THREE.BufferAttribute(T,2,true));g.setAttribute('sa',new THREE.BufferAttribute(A,2));
-    g.setAttribute('skinIndex',new THREE.BufferAttribute(I,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(W,4,true));g.setIndex(new THREE.BufferAttribute(F,1));return g;
+    g.setAttribute('skinIndex',new THREE.BufferAttribute(I,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(W,4,true));g.setIndex(new THREE.BufferAttribute(F,1));g.userData.span=span;return g;
   }
   // metal, shine, glow and softness of each colour slot
   const FEEL=[[0,.10,0,1],[0,.10,0,1],[0,.28,0,0],[1,.9,0,0],[.92,.8,0,0],[0,.5,0,0],[0,.9,1,0],[.45,.5,0,0],[0,.18,0,.6],[0,.12,0,1],[0,.14,0,1],[0,.12,0,1],[0,.5,.55,0],[0,.9,1,0],[0,.35,.3,0],[0,.2,.3,.4]];
+  // Soft brush marks that stay on the clothes as they move.
+  const BRUSH=`float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+    float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  `;
   function paint(k,colors){
     const pal=[...colors,'#ffdf8a','#2c1c28','#b8585a'].map(c=>new THREE.Color(c)),m=new THREE.MeshPhongMaterial({map:k.col,normalMap:k.nrm,normalScale:new THREE.Vector2(.9,.9),skinning:true,shininess:30,specular:0x000000});
-    pal[15].lerp(pal[8],.22);m.userData.pal=pal;m.customProgramCacheKey=()=>'folk';
+    pal[15].lerp(pal[8],.22);m.userData.pal=pal;const ud=m.userData,cs=()=>({value:Array.from({length:16},()=>new THREE.Color(1,1,1))});ud.art={value:null};ud.on={value:0};ud.fc={value:new THREE.Vector2()};ud.pal2=cs();ud.dye={value:Array.from({length:16},()=>new THREE.Vector4(1,1,1,0))};m.customProgramCacheKey=()=>'folk';
     m.onBeforeCompile=sh=>{
-      sh.uniforms.pal={value:pal};sh.uniforms.feel={value:FEEL.map(f=>new THREE.Vector4(...f))};
-      sh.vertexShader='attribute vec2 sa;uniform vec3 pal[16];uniform vec4 feel[16];varying vec3 vPal;varying vec4 vFeel;varying float vAO;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nint si=int(sa.x/16.+.5);vPal=pal[si];vFeel=feel[si];vAO=sa.y/255.;');
-      sh.fragmentShader='varying vec3 vPal;varying vec4 vFeel;varying float vAO;\n'+sh.fragmentShader
+      sh.uniforms.pal={value:pal};Object.assign(sh.uniforms,{art:ud.art,artOn:ud.on,fc:ud.fc,pal2:ud.pal2,dye:ud.dye});sh.uniforms.feel={value:FEEL.map(f=>new THREE.Vector4(...f))};
+      sh.vertexShader='attribute vec2 sa;uniform vec3 pal[16];uniform vec4 feel[16];varying vec3 vPal;varying vec4 vFeel;varying float vAO;varying vec3 vRest;attribute vec3 pp;attribute vec4 pw;attribute float pf;varying vec3 vPP;varying vec4 vPW;varying float vPF;uniform vec3 pal2[16];uniform vec4 dye[16];uniform float artOn;varying vec4 vDye;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvRest=position;vPP=pp;vPW=pw;vPF=pf;int si=int(sa.x/16.+.5);vDye=dye[si];vPal=mix(pal[si],pal2[si],artOn*(1.-step(.2,pf)*step(pf,.3)));vFeel=feel[si];vAO=sa.y/255.;');
+      sh.fragmentShader=BRUSH+'varying vec3 vPal;varying vec4 vFeel;varying float vAO;varying vec3 vRest;varying vec3 vPP;varying vec4 vPW;varying float vPF;varying vec4 vDye;uniform sampler2D art;uniform float artOn;uniform vec2 fc;\n'+sh.fragmentShader
         .replace('#include <normal_fragment_maps>','if(length(fwidth(vUv))>1e-6){vec3 n0=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(n0,normal,vFeel.w>.7?.12:vFeel.w>.5?.45:.9));}')
         .replace('#include <map_fragment>','vec3 tx=texture2D(map,vUv).rgb*1.66;diffuseColor.rgb=tx*vPal;')
         .replace('#include <envmap_fragment>',`
           vec3 fV=normalize(vViewPosition),fU=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),fL=normalize((viewMatrix*vec4(-.45,.69,.45,0.)).xyz),fR=reflect(-fV,normal);
-          float ao=mix(.60,1.,vAO),nv=clamp(dot(normal,fV),0.,1.),hi=dot(fR,fU)*.5+.5,wrap=dot(normal,fL)*.5+.5;
+          float br=vn(vRest*vec3(17.,10.,17.))*.6+vn(vRest*vec3(41.,26.,41.)+7.)*.4-.5,face=step(.7,vFeel.w),soft=1.-.90*face;normal=normalize(normal+fU*br*.34*soft);fR=reflect(-fV,normal);float ao=mix(.50,1.,smoothstep(.05,.95,vAO+br*.16*soft)),nv=clamp(dot(normal,fV),0.,1.),hi=dot(fR,fU)*.5+.5,wrap=dot(normal,fL)*.5+.5;
           vec3 alb=diffuseColor.rgb,lit=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse;
-          alb=mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,1.14);alb+=.20*alb*(1.-alb);float sb=smoothstep(.30,.80,wrap);lit=mix(lit,alb*mix(vec3(.60,.56,.76),vec3(1.16,1.10,1.02),sb)+alb*.10*(dot(normal,fU)*.5+.5),.78)*ao;
+          alb=mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,1.14);alb+=.20*alb*(1.-alb);alb*=1.+br*.30*soft;vec3 cool=mix(vec3(.50,.40,.62),vec3(.78,.66,.76),face);float sb=smoothstep(.34,.74,wrap+br*.10*soft);lit=mix(lit,alb*mix(cool,vec3(1.20,1.12,1.00),sb)+alb*.10*(dot(normal,fU)*.5+.5),.84)*mix(vec3(.66,.44,.58),vec3(1.),ao*1.04);
           lit+=alb*vec3(.26,.10,.06)*vFeel.w*.55*(1.-wrap)*ao;
-          vec3 sky=mix(vec3(.58,.52,.62),vec3(1.10,1.06,1.02),smoothstep(.22,.74,hi))+vec3(.9,.82,.7)*pow(clamp(dot(fR,fL),0.,1.),22.)*1.5;sky*=mix(.80,1.,smoothstep(.48,.54,hi));
+          vec3 sky=mix(vec3(.46,.30,.36),vec3(1.14,1.06,.96),smoothstep(.20,.76,hi))+vec3(.9,.82,.7)*pow(clamp(dot(fR,fL),0.,1.),22.)*1.5;sky*=mix(.80,1.,smoothstep(.48,.54,hi));
           vec3 met=alb*sky*1.22*ao+alb*.10;
           outgoingLight=mix(lit,met,vFeel.x);
           float sp=pow(clamp(dot(fR,fL),0.,1.),mix(8.,46.,vFeel.y))*vFeel.y*(1.-vFeel.x);outgoingLight+=sp*mix(vec3(1.),alb*2.,.35)*.5*ao;
           outgoingLight+=pow(1.-nv,3.2)*(.20+.25*vFeel.w)*(alb*.6+vec3(.34,.38,.46))*smoothstep(.25,.9,dot(normal,fU)*.5+.5)*ao;
-          outgoingLight=mix(outgoingLight*.86,alb*(.95+.5*nv)+.18*nv,vFeel.z);vec3 oc=max(outgoingLight-.72,0.);outgoingLight=min(outgoingLight,vec3(.72))+oc/(1.+oc*2.6);`);
+          outgoingLight=mix(outgoingLight*.86,alb*(.95+.5*nv)+.18*nv,vFeel.z);vec3 oc=max(outgoingLight-.72,0.);outgoingLight=min(outgoingLight,vec3(.72))+oc/(1.+oc*2.6);
+          if(artOn>.5){
+            float y=1.-clamp((vPP.y+.06)/2.06,.002,.998);vec2 h=clamp(vec2(vPP.x-fc.x,fc.y-vPP.y)/.66+.5,.004,.996);float fw=smoothstep(.5,.9,vPF)*smoothstep(.10,.55,vPW.x)*step(.005,h.x)*step(h.x,.995)*step(.005,h.y)*step(h.y,.995);
+            vec3 c=texture2D(art,vec2((vPP.x/2.06+.5)/3.,y*.5)).rgb*vPW.x*(1.-fw)+texture2D(art,vec2((-vPP.x/2.06+.5+1.)/3.,y*.5)).rgb*vPW.y
+              +texture2D(art,vec2((-vPP.z/2.06+.5)/3.,y*.5+.5)).rgb*vPW.z*(1.-fw)+texture2D(art,vec2((vPP.z/2.06+.5+1.)/3.,y*.5+.5)).rgb*vPW.w*(1.-fw)+texture2D(art,vec2((h.x+2.)/3.,h.y*.5)).rgb*fw;
+            float w=(vPW.x+vPW.z+vPW.w)*(1.-fw)+vPW.y+fw;c/=max(w,.01);c=mix(c,min(vec3(1.),vDye.rgb*dot(c,vec3(.3,.59,.11))),vDye.a);float k=smoothstep(.02,.30,w);
+            float sunny=smoothstep(.22,.80,wrap);vec3 pc=c*mix(vec3(.70,.66,.80),vec3(1.0,.985,.96),sunny);
+            pc+=pow(1.-nv,3.)*.16*(pc+vec3(.10,.11,.14))*smoothstep(.3,.9,dot(normal,fU)*.5+.5);outgoingLight=mix(outgoingLight,pc,k);
+          }`);
     };return m;
+  }
+  /* Painted heroes. Every hero was painted from the front, the back and both sides, with a closer
+     picture of the face. Here each point of the real 3D body finds its place in those pictures. */
+  const NOPAINT=/^(w_|b_|t_|s_|wing_|quiver|backpack|jetpack|hat_halo)/,VIEW=2.06,LOW=-.06,places=new Map();
+  function standing(p){
+    const g=p.mesh.geometry,a=g.attributes,n=a.position.count,keep={q:p.q.slice(),p:p.p.slice(),still:p.still,warm:p._warm,bow:p.bowFor};
+    read(moves().idle,0,p.q,p.p);p.still=true;p._warm=false;p.apose=true;p.solve(0);p.apose=false;
+    const O=new Float32Array(n*3),N=new Float32Array(n*3),E=p.M.map(m=>m.elements),P=a.position.array,Nn=a.normal.array,I=a.skinIndex.array,W=a.skinWeight.array;
+    for(let i=0;i<n;i++){const x=P[i*3],y=P[i*3+1],z=P[i*3+2],u=Nn[i*3]/127,v=Nn[i*3+1]/127,w=Nn[i*3+2]/127;
+      for(let j=0;j<4;j++){const k=W[i*4+j]/255;if(!k)continue;const e=E[I[i*4+j]];
+        O[i*3]+=k*(e[0]*x+e[4]*y+e[8]*z+e[12]);O[i*3+1]+=k*(e[1]*x+e[5]*y+e[9]*z+e[13]);O[i*3+2]+=k*(e[2]*x+e[6]*y+e[10]*z+e[14]);
+        N[i*3]+=k*(e[0]*u+e[4]*v+e[8]*w);N[i*3+1]+=k*(e[1]*u+e[5]*v+e[9]*w);N[i*3+2]+=k*(e[2]*u+e[6]*v+e[10]*w);}}
+    p.q.set(keep.q);p.p.set(keep.p);p.still=keep.still;p._warm=false;return {O,N};
+  }
+  // Which pictures can see each point, and how squarely.
+  function place(p,key,plain=()=>false,noBack=false){
+    const hit=places.get(key);if(hit)return hit;
+    const g=p.mesh.geometry,{O,N}=standing(p),n=O.length/3,R=176,F=g.index.array,out=new Uint8Array(n*4),face=new Uint8Array(n),skip=new Uint8Array(n),own=p.k.ix;
+    for(const [q,v,vn] of g.userData.span)if(NOPAINT.test(q)||plain(q))skip.fill(1,v,v+vn);
+    const HD=5,hi=g.attributes.skinIndex.array,hw=g.attributes.skinWeight.array;for(let i=0;i<n;i++){let w=0;for(let j=0;j<4;j++)if(hi[i*4+j]===HD)w+=hw[i*4+j];face[i]=skip[i]?64:w>128?255:0;}
+    const dirs=[[0,2,1],[0,2,-1],[2,0,1],[2,0,-1]],S=R/VIEW,Z=new Float32Array(R*R);
+    dirs.forEach(([a,b,s],k)=>{
+      Z.fill(-9);const px=i=>(O[i*3+a]+VIEW/2)*S,py=i=>(O[i*3+1]-LOW)*S,pz=i=>O[i*3+b]*s;
+      for(let t=0;t<F.length;t+=3){const i=F[t],j=F[t+1],l=F[t+2];if(skip[i])continue;const x0=px(i),y0=py(i),x1=px(j),y1=py(j),x2=px(l),y2=py(l),d=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(Math.abs(d)<1e-6)continue;
+        const X0=Math.max(0,Math.floor(Math.min(x0,x1,x2))),X1=Math.min(R-1,Math.ceil(Math.max(x0,x1,x2))),Y0=Math.max(0,Math.floor(Math.min(y0,y1,y2))),Y1=Math.min(R-1,Math.ceil(Math.max(y0,y1,y2)));
+        for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const u=((x-x0)*(y2-y0)-(x2-x0)*(y-y0))/d,v=((x1-x0)*(y-y0)-(x-x0)*(y1-y0))/d;if(u<-.02||v<-.02||u+v>1.02)continue;const z=pz(i)*(1-u-v)+pz(j)*u+pz(l)*v,c=y*R+x;if(z>Z[c])Z[c]=z;}}
+      for(let i=0;i<n;i++){if(skip[i])continue;const f=N[i*3+b]*s;if(f<.08)continue;const x=Math.round(px(i)),y=Math.round(py(i));let see=0;for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const c=Math.min(R-1,Math.max(0,y+v))*R+Math.min(R-1,Math.max(0,x+u));if(Z[c]<pz(i)+.022)see++;}
+        out[i*4+k]=Math.round(255*Math.min(1,see/6)*Math.min(1,Math.pow(f,k<2?1.7:face[i]===255?7:2.4)*(k<2?1.25:1)));}
+      if(k===1&&noBack)for(let i=0;i<n;i++)if(face[i]!==255)out[i*4+1]=0;
+    });
+    const B=p.B[HD].elements;
+    const c=[B[12],B[13]+.235,B[14]];const r={O,out,face,c};places.set(key,r);return r;
+  }
+  // Lay the pictures on. dyes: new colours the player has picked, by slot. plain: pieces that are not in the pictures.
+  function lay(p,key,art,dyes=[],plain,noBack){
+    const r=place(p,key,plain,noBack),g=p.mesh.geometry,m=p.mesh.material,u=m.userData;
+    g.setAttribute('pp',new THREE.BufferAttribute(r.O,3));g.setAttribute('pw',new THREE.BufferAttribute(r.out,4,true));g.setAttribute('pf',new THREE.BufferAttribute(r.face,1,true));
+    const im=new Image(),t=new THREE.Texture(im);t.flipY=false;t.anisotropy=4;im.onload=()=>{t.needsUpdate=true;u.art.value=t;u.on.value=1;};im.src=art.src;u.fc.value.set(r.c[0],r.c[1]);
+    if(art.pal)art.pal.forEach((c,i)=>{if(c)u.pal2.value[i].set(c);});else u.pal2.value.forEach((c,i)=>c.copy(u.pal[i]));for(let i=0;i<16;i++){const c=dyes[i],d=u.dye.value[i],o=u.pal2.value[i];(u.was||(u.was=[]))[i]=o.clone();if(c){const n=new THREE.Color(c),l=Math.max(.12,o.r*.3+o.g*.59+o.b*.11);d.set(n.r/l,n.g/l,n.b/l,1);o.copy(n);}else d.set(1,1,1,0);}
   }
   const Q=(n)=>new Float32Array(n*4);
   // Read a move at a moment in time.
@@ -11136,7 +11188,7 @@ const Folk=(()=>{
   const LEFT=new Float32Array(22);[6,7,8,9].forEach(i=>LEFT[i]=i===6?.6:1);const RIGHT=new Float32Array(22);[10,11,12,13].forEach(i=>RIGHT[i]=i===10?.6:1);
   const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),va=new THREE.Vector3(),vb=new THREE.Vector3(),vc=new THREE.Vector3(),e1=new THREE.Euler(),ma=new THREE.Matrix4(),one=new THREE.Vector3(1,1,1);
   // How fast the ground goes by in each way of moving, metres a second.
-  const PACE={walk:1.45,jog:3.3,run:5.6};
+  const PACE={walk:1.18,jog:2.7,run:4.6};
   class Person{
     constructor(spec){
       const k=this.k=kit(spec.sex),N=k.N;this.spec=spec;this.q=Q(22);this.r=Q(22);this.o=new Float32Array(3);this.p=new Float32Array(3);this.s=Q(22);this.ph=0;this.t=Math.random()*5;this.speed=0;this.sp=0;this.act=null;this.aw=0;this.lean=0;this.twist=0;this.nod=0;this.sit=0;
@@ -11146,7 +11198,7 @@ const Folk=(()=>{
       this.chain={};for(const n of ['cape','tail','hair']){const c=k.d.chains[n].map(a=>new THREE.Vector3(...a));this.chain[n]={rest:c,p:c.map(v=>v.clone()),v:c.map(()=>new THREE.Vector3()),par:n==='cape'?3:n==='tail'?0:5,i:k.ix[n+'0'],len:c.slice(1).map((v,i)=>v.distanceTo(c[i])),on:false};}
       this.still=false;this.pose(0);
     }
-    colors(c){c.forEach((v,i)=>this.mesh.material.userData.pal[i].set(v));}
+    colors(c){const u=this.mesh.material.userData;c.forEach((v,i)=>{if(!u.pal[i])return;u.pal[i].set(v);const d=u.dye?.value[i];if(d&&u.on.value&&this.last&&this.last[i]!==v){const o=u.pal2.value[i],l=Math.max(.12,(u.was?.[i]||o).r*.3+(u.was?.[i]||o).g*.59+(u.was?.[i]||o).b*.11);d.set(u.pal[i].r/l,u.pal[i].g/l,u.pal[i].b/l,1);o.copy(u.pal[i]);}});this.last=[...c];}
     play(n,o={}){this.act={n,t:o.at||0,rate:o.rate||1,hold:!!o.hold,mask:o.mask||null,loop:!!o.loop,fade:o.fade||.08,until:o.until||0};}
     stop(){if(this.act)this.act.done=true;}
     // Blend walking, jogging and running by how fast the ground really moves.
@@ -11185,7 +11237,7 @@ const Folk=(()=>{
       const k=this.k,{q,p,B,M}=this,d=k.d;
       for(let i=0;i<22;i++){
         const o=k.off[i];qa.set(q[i*4],q[i*4+1],q[i*4+2],q[i*4+3]);va.copy(o.v);
-        if(!i){va.x+=p[0];va.y+=p[1];va.z+=p[2];e1.set((this.lean||0)+(this.back?-.10:0),(this.hip||0)*(1-this.aw),-(this.bank||0),'YXZ');qb.setFromEuler(e1);qa.premultiply(qb);}
+        if(!i){va.x+=p[0]*.78;va.y+=p[1]*.74;va.z+=p[2]*.78;e1.set((this.lean||0)+(this.back?-.10:0),(this.hip||0)*(1-this.aw),-(this.bank||0),'YXZ');qb.setFromEuler(e1);qa.premultiply(qb);}
         B[i].compose(va,qa,one);if(i)B[i].premultiply(B[d.par[i]]);
         if(i===2&&(this.twist||this.hip)){ma.makeRotationY((this.twist||0)-(this.hip||0)*.9*(1-this.aw));const e=B[i].elements,x=e[12],y=e[13],z=e[14];e[12]=e[13]=e[14]=0;B[i].premultiply(ma);B[i].elements[12]=x;B[i].elements[13]=y;B[i].elements[14]=z;}
         // Heads stay up and look where the body is going, whatever the move does to the back.
@@ -11193,6 +11245,7 @@ const Folk=(()=>{
           e1.set(-.04,yaw*.75,0,'YXZ');qb.setFromEuler(e1);qa.slerp(qb,.86*(1-act)).multiply(qb.setFromRotationMatrix(k.bind[5]));const e=B[5].elements,x=e[12],y=e[13],z=e[14];B[5].makeRotationFromQuaternion(qa);B[5].setPosition(x,y,z);}
         if(i===5&&(this.nod||this.look)){e1.set(this.nod||0,this.look||0,0,'YXZ');ma.makeRotationFromEuler(e1);const e=B[i].elements,x=e[12],y=e[13],z=e[14];e[12]=e[13]=e[14]=0;B[i].premultiply(ma);B[i].elements[12]=x;B[i].elements[13]=y;B[i].elements[14]=z;}
       }
+      if(this.apose){this.reach('l',[.66,-.75,.04],[.58,-.81,.10],1);this.reach('r',[-.66,-.75,.04],[-.58,-.81,.10],1);}
       // Archers raise the bow, draw to the cheek and let go.
       if(this.bowFor>0){this.bowFor-=dt;const D=this.draw;D.t+=dt;const q=Math.min(1,D.t/D.d),w=Math.min(1,D.t/.07,Math.max(0,this.bowFor)/.10),pull=q<.5?q*2:Math.max(0,1-(q-.5)*7);
         this.reach('l',[.22,.02,.97],[.02,.02,1],w);this.reach('r',[-.62-.30*pull,.02,.55-.62*pull],[.50+.25*pull,.10,.80-.10*pull],w);if(this.bowFor<=0&&this.act)this.act.done=true;this.bowUp=w;}else this.bowUp=0;
@@ -11206,7 +11259,7 @@ const Folk=(()=>{
       for(const [sd,h] of [['r',13],['l',9]]){
         const i=k.ix['held_'+sd],m=M[i],g=k.d.grip[sd],what=hold[sd];m.copy(M[h]);if(!what||what==='shield')continue;
         vc.set(g[0],g[1],g[2]);va.set(0,0,1).transformDirection(M[h]); // where the fist points
-        if(what==='blade')vb.set(-.30,-.52,.80);else if(what==='staff')vb.set(-.05,1,.10);else vb.set(.10,.93,.36);
+        if(what==='blade')vb.set(-.34,-.16,.92);else if(what==='staff')vb.set(-.05,1,.10);else vb.set(.10,.93,.36);
         vb.normalize();const free=what==='blade'?1-act:what==='bow'?1-.0*act:1-.75*act*(this.act&&this.act.n==='cast'?1:.3);
         qa.setFromUnitVectors(va,vb);qb.identity().slerp(qa,Math.max(0,free)*(what==='blade'&&this.drawn?.0:1));
         ma.makeRotationFromQuaternion(qb);vc.applyMatrix4(M[h]);const x=vc.x,y=vc.y,z=vc.z;const e=m.elements;e[12]-=x;e[13]-=y;e[14]-=z;m.premultiply(ma);e[12]+=x;e[13]+=y;e[14]+=z;
@@ -11246,12 +11299,12 @@ const Folk=(()=>{
       if(dt)this._warm=true;
       const t=this.t,f=this.flap??.5;
       for(const [s,a] of [[1,'wingl'],[-1,'wingr']]){const i=this.k.ix[a+'0'];if(i===undefined)continue;const w=(.06+.10*f)*Math.sin(t*(1.8+2.5*f))+(this.foldNow=(this.foldNow||0)+(Math.min(.95,(this.fold||0)+.3*Math.min(1,v/3))-(this.foldNow||0))*Math.min(1,dt*6));M[i].copy(M[3]);
-        for(let j=0;j<2;j++){const piv=va.set(s*(j?.42:.05),j?1.62:1.40,-.16),m=M[i+j];e1.set(0,s*(w*(j?1.1:1)+(j?.0:-.1)),s*w*.35);ma.makeRotationFromEuler(e1);vc.copy(piv).applyMatrix4(ma);ma.setPosition(piv.x-vc.x,piv.y-vc.y,piv.z-vc.z);m.copy(j?M[i]:M[3]).multiply(ma);}}
+        for(let j=0;j<2;j++){const piv=va.set(s*(j?.42:.05),(j?1.62:1.40)+(this.k.d.lift||0),-.16),m=M[i+j];e1.set(0,s*(w*(j?1.1:1)+(j?.0:-.1)),s*w*.35);ma.makeRotationFromEuler(e1);vc.copy(piv).applyMatrix4(ma);ma.setPosition(piv.x-vc.x,piv.y-vc.y,piv.z-vc.z);m.copy(j?M[i]:M[3]).multiply(ma);}}
     }
     bone(n,out=new THREE.Matrix4()){const i=this.k.ix[n];return out.copy(this.B[i]);}
     dispose(){this.mesh.geometry.dispose();this.mesh.material.dispose();}
   }
-  return {need,Person,kit,moves,UP,ARMS,LEFT,RIGHT,PACE,ready:(x,list)=>!!(window.FOLK&&FOLK[x]&&FOLK.clips)&&(!list||list.every(([n])=>kit(x).parts[n])),
+  return {lay,place,standing,NOPAINT,VIEW,LOW,need,Person,kit,moves,UP,ARMS,LEFT,RIGHT,PACE,ready:(x,list)=>!!(window.FOLK&&FOLK[x]&&FOLK.clips)&&(!list||list.every(([n])=>kit(x).parts[n])),
     // Fetch the body, the moves and just the pieces this person wears.
     load(x,list,ok){need('clips',()=>need(x,()=>{const k=kit(x);let left=1;const done=()=>{if(!--left)ok();};
       for(const [n] of list||[]){if(k.parts[n])continue;left++;const w=x+'/'+n;if(wait[w]){wait[w].push(done);continue;}wait[w]=[done];
@@ -11319,7 +11372,7 @@ const Wardrobe=(()=>{
     else if(body==='tunic'){add('tunic');add('belts');}
     else{add(f?'bodice':body);if(f)add('straps');else add('gorget');}
     if(body!=='tunic')add('belt');
-    for(const s of look.skirt||h.skirt||[])add(s);
+    const sk=look.skirt||h.skirt||[];if(f&&legs==='bare'&&!sk.includes('skirt_short')&&!sk.includes('gown_full'))add('skirt_short');for(const s of sk)add(s);
     for(const a of h.arm||[])add(a);
     const boots=look.boots||h.boots||(legs==='plate'||legs==='bare'&&!f?'greave':'boot');
     if(boots==='greave'){add('boot',{2:7});add('greave');if(!f&&legs==='plate')add('cuisse');}
@@ -11334,7 +11387,7 @@ const Wardrobe=(()=>{
     const cape=look.cape??(h.cape?1:0);if(cape)add('cape');
     if(h.scarf)add('scarf');const back=look.back??h.back;if(back&&back!=='none'&&!cape)add(back);
     if(look.gear!==false){add(look.w||h.w);if(h.sh)add(h.sh);}
-    return {sex:h.s,parts:P,colors:KEYS.map(k=>c[k]||{a:'#ccc',b:'#999',leather:'#6a4a30',trim:'#e0b050',plate:'#b8c0cc',hair:'#5a3a28',glow:'#8fe0ff',dark:'#33303a',skin:'#f0cfae',white:'#ffffff',cape:'#a03030',c:'#7a2a2a',eye:'#5a86c8'}[k]),
+    return {key:H[side+'_'+id]?side+'_'+id:'angel_seraphine',sex:h.s,parts:P,colors:KEYS.map(k=>c[k]||{a:'#ccc',b:'#999',leather:'#6a4a30',trim:'#e0b050',plate:'#b8c0cc',hair:'#5a3a28',glow:'#8fe0ff',dark:'#33303a',skin:'#f0cfae',white:'#ffffff',cape:'#a03030',c:'#7a2a2a',eye:'#5a86c8'}[k]),
       hold:{r:id==='mira'?'staff':id==='seraphine'?'':'blade',l:id==='seraphine'?'bow':id==='aldric'?'shield':''},carry:id==='mira'?'torch':id==='aldric'?'guard':null,size:{aldric:1.06,uriel:1.0,seraphine:.97,mira:.97}[id]||1};
   }
   return {H,dress,HATS,KEYS};
@@ -11484,13 +11537,28 @@ function folkRig(){
   for(let i=0;i<2;i++){add('thigh'+i,0,0,0);add('shin'+i,0,0,0);add('boot'+i,0,0,0);}return g;
 }
 const folkUp=new THREE.Vector3();
+// Each hero's own paintings, fetched when first needed.
+const skinWait={};window.skinReady=k=>{(skinWait[k]||[]).forEach(f=>f(SKIN[k]));skinWait[k]=null;};
+function skinOf(k,ok){
+  if(window.SKIN&&SKIN[k])return ok(SKIN[k]);if(skinWait[k]){skinWait[k].push(ok);return;}skinWait[k]=[ok];
+  const s=document.createElement('script');s.src='art/folk/skin/'+k+'.js';s.onerror=()=>{const q=skinWait[k]||[];skinWait[k]=null;q.forEach(f=>f(null));};document.head.appendChild(s);
+}
+// Keep the painting wherever the hero still wears what was painted, and recolour what the player has dyed.
+function wearPaint(p,spec,own,art){
+  const has=(s,t)=>s.some(([n])=>t.test(n)),was=new Set(own.parts.map(([n])=>n)),is=new Set(spec.parts.map(([n])=>n)),hair=/^(h_|bangs|hat_)/;
+  const head=[...was].some(n=>hair.test(n)&&!is.has(n))||[...is].some(n=>hair.test(n)&&!was.has(n));
+  const plain=n=>!was.has(n)&&n!=='eyes'&&n!=='brows'||head&&hair.test(n)||n==='eyes'||n==='brows';
+  const dyes=spec.colors.map((c,i)=>i!==12&&c!==own.colors[i]?c:null);
+  Folk.lay(p,spec.key+'|'+spec.parts.map(q=>q[0]).join(),art,dyes,plain,was.has('cape')&&!is.has('cape'));
+}
 function heroBuild(id,side,look=side,mine=true){
   const g=folkRig(),u=g.userData=named(g,['top','head','armL','armR','coat','wingL','wingR','orbit']),spec=Closet.dress(look,id,mine);
   u.size=49/190;u.legs=[0,1].map(i=>({thigh:g.getObjectByName('thigh'+i),shin:g.getObjectByName('shin'+i),boot:g.getObjectByName('boot'+i)}));
   u.style=id==='mira'?'staff':id==='seraphine'?'bow':id==='aldric'?'shield':'blade';u.aura=mine?Closet.look(look,id).aura:'';
   const hit=new THREE.Mesh(geo('folkhit',()=>new THREE.CylinderGeometry(9,10,44,8)),mats.folkhit||(mats.folkhit=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false})));hit.position.y=22;hit.name='folkhit';g.add(hit);
-  Folk.load(spec.sex,spec.parts,()=>{
-    const p=u.folk=new Folk.Person(spec),m=p.mesh,k=23.4*(spec.size||1);m.scale.setScalar(k);m.rotation.y=Math.PI/2;m.name='folk';m.raycast=()=>{};
+  skinOf(spec.key,art=>Folk.load(spec.sex,spec.parts,()=>{
+    const own=Wardrobe.dress(...spec.key.split('_')),mineEye=spec.colors[12]!==own.colors[12];if(art&&!mineEye)spec.parts=spec.parts.filter(([n])=>n!=='eyes'&&n!=='brows');
+    const p=u.folk=new Folk.Person(spec),m=p.mesh,k=26.2*(spec.size||1);m.scale.setScalar(k);m.rotation.y=Math.PI/2;m.name='folk';m.raycast=()=>{};
     if(spec.carry){p.carry=spec.carry;p.carryIdle=true;p.carryMask=spec.carry==='guard'?Folk.LEFT:Folk.RIGHT;}
     const last=new THREE.Vector3(),s={t:performance.now(),seen:false,swing:0},base=m.updateMatrixWorld;
     m.updateMatrixWorld=function(f){
@@ -11510,8 +11578,9 @@ function heroBuild(id,side,look=side,mine=true){
       }
       base.call(this,f);
     };
+    if(art)wearPaint(p,spec,own,art);
     g.add(m);u.ready=true;if(u.onReady)u.onReady(p);
-  });
+  }));
   return g;
 }
 // A little magic that follows the hero.
