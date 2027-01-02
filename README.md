@@ -8,6 +8,23 @@ The first time you enter the island, a skippable tutorial lets you choose a towe
 
 Defend the Spire on ten floating islands. Visit the Gate to play, the Mirror to change sides, and the Armory to equip towers. Click a building, its sign or its navigation button. You can also walk with WASD or the arrows and press E at a station.
 
+## New in v1.67
+
+Try **Adventure → Airships** first. Pick a sail, rig and three deck towers. Aim a broadside by tapping the other ship, survive two waves, then cross the gold bridge and defeat the captain. A first victory earns Skyhook and reveals the Sunken Observatory.
+
+- **Adventure → Dungeons** reshuffles five rooms on every descent. Bring your pet, grab each chest before the last enemy falls and choose healing or damage between rooms. Guardians defend rooms three and five.
+- **Adventure → Vaults** holds two hidden islands. Clear Airships and Dungeons to find their charts. Follow each clue, step on four seals in order and defeat the keeper.
+- **Adventure → Build** adds six floating plots to the home island. Spend timber on buildings that earn resources or help you survive fights.
+- **Play → Wars** puts eight sides on a map of 16 ports. Pick a neighboring port to attack. Computer rivals advance after a battle, and a loss can cost you a port. Your last port is safe.
+- **Play → Custom** lets you paint a 7 × 9 island, pick towers, set three waves and choose a boss and sky. Save and play your map or copy a challenge code for a friend. Custom battles use a standard loadout and award no repeatable loot.
+- **Heroes → Ultimates** previews the 32 hero and side combinations. Each pairs a hero attack with a side effect. Use the charged special in duels or Hero Power from level four in campaign defenses.
+- **Heroes → Legends** shows five weapons. Equip one to change your attacks in new campaign defenses and frontier battles. Existing runs keep their loadout.
+- **Pets → Ascend** unlocks Solar wings and a Lunar crown for each of the seven pets at bond 10 with a completed path. Choose extra damage or healing in Airships, Dungeons, Wars and Vaults.
+- **Events → Boss Rush** pits you against six bosses in a row. Power carries over and you recover only eight health between fights. Clear the gauntlet for 350 coins, timber and Duskbringer.
+- **Progress → Achievements** tracks 20 goals, including earlier campaign milestones. Claim 100 coins and three timber once per goal.
+
+In the new island battles, tap to walk or use WASD or the arrow keys. Choose Auto or press J to attack, K to dodge and L to use a charged ultimate. Press P or Escape to pause. Results and purchases save to your profile. Leaving an unfinished attempt gives it up and keeps your campaign intact.
+
 ## New in v1.66
 
 - A clean cartoon look: no black outlines, smooth shapes, bright colors and soft light on every character, enemy, pet and tower.
@@ -47,13 +64,13 @@ Open any station and choose a section, then a tab. The gold tab shows your secti
 
 | Section | Tabs |
 | --- | --- |
-| Play | Campaign, Raid, Arena, Endless, Sandbox, Saves |
-| Adventure | Windpost, Islands, Garden, Bosses, Festival |
-| Heroes | Heroes, Sides, Talents, Look, Gear |
-| Pets | Lodge, Skins, Gear, Trials, Battles, Sanctuary, Decor |
+| Play | Campaign, Raid, Arena, Endless, Sandbox, Saves, Wars, Custom |
+| Adventure | Airships, Dungeons, Vaults, Build, Windpost, Islands, Garden, Bosses |
+| Heroes | Heroes, Sides, Talents, Look, Gear, Ultimates, Legends |
+| Pets | Lodge, Skins, Gear, Trials, Battles, Sanctuary, Decor, Ascend |
 | Towers | Deck, Summon, Teams, Fusion, Evolution |
-| Events | Challenges, Daily, Weekly, Daily Tower, Monsters, Workshop |
-| Progress | Quests, Gifts, Milestones, Mastery, Skills, Boons, Titles |
+| Events | Challenges, Daily, Weekly, Daily Tower, Monsters, Workshop, Boss Rush, Festival |
+| Progress | Quests, Gifts, Milestones, Mastery, Skills, Boons, Titles, Achievements |
 | Library | Guide, Codex, Records, Versions, Settings |
 
 ### Explore on foot
